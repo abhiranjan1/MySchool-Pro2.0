@@ -1,0 +1,56 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function isDocument() {
+      return request.resource.contentType.matches('application/pdf')
+        || request.resource.contentType.matches('image/.*')
+        || request.resource.contentType.matches('application/msword')
+        || request.resource.contentType.matches('application/vnd.*');
+    }
+
+    function underSize(maxMb) {
+      return request.resource.size < maxMb * 1024 * 1024;
+    }
+
+    match /schools/{schoolId}/avatars/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn()
+        && request.auth.uid == userId
+        && isImage()
+        && underSize(5);
+    }
+
+    match /schools/{schoolId}/homework/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isDocument() && underSize(20);
+    }
+
+    match /schools/{schoolId}/assignments/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isDocument() && underSize(20);
+    }
+
+    match /schools/{schoolId}/certificates/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isDocument() && underSize(10);
+    }
+
+    match /schools/{schoolId}/gallery/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImage() && underSize(10);
+    }
+
+    match /schools/{schoolId}/documents/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isDocument() && underSize(25);
+    }
+  }
+}

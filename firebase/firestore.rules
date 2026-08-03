@@ -1,0 +1,205 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function userRole() {
+      return userDoc().role;
+    }
+
+    function sameSchool(schoolId) {
+      return isSignedIn() && userDoc().schoolId == schoolId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && userRole() in ['admin', 'principal'];
+    }
+
+    function isStaff() {
+      return isSignedIn() && userRole() in [
+        'admin', 'principal', 'teacher', 'accountant',
+        'librarian', 'transportManager'
+      ];
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && (isOwner(userId) || isStaff());
+      allow create: if isAdmin();
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /schools/{schoolId} {
+      allow read: if sameSchool(schoolId);
+      allow write: if isAdmin() && sameSchool(schoolId);
+    }
+
+    match /students/{docId} {
+      allow read: if isSignedIn() && sameSchool(resource.data.schoolId);
+      allow write: if isAdmin() || userRole() == 'teacher';
+    }
+
+    match /parents/{docId} {
+      allow read: if isSignedIn() && (
+        isOwner(resource.data.userId) || isStaff()
+      );
+      allow write: if isAdmin();
+    }
+
+    match /teachers/{docId} {
+      allow read: if isSignedIn() && sameSchool(resource.data.schoolId);
+      allow write: if isAdmin();
+    }
+
+    match /classes/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /sections/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /attendance/{docId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() || userRole() == 'teacher';
+      allow delete: if isAdmin();
+    }
+
+    match /homework/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'teacher';
+    }
+
+    match /assignments/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'teacher';
+    }
+
+    match /exams/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'teacher';
+    }
+
+    match /results/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'teacher';
+    }
+
+    match /fees/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'accountant';
+    }
+
+    match /payments/{docId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin() || userRole() == 'accountant';
+    }
+
+    match /transport/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'transportManager';
+    }
+
+    match /buses/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'transportManager';
+    }
+
+    match /routes/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'transportManager';
+    }
+
+    match /library_books/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'librarian';
+    }
+
+    match /issued_books/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'librarian';
+    }
+
+    match /notices/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isStaff();
+    }
+
+    match /events/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /holidays/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /leaves/{docId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin() || isOwner(resource.data.userId);
+    }
+
+    match /staff/{docId} {
+      allow read: if isStaff();
+      allow write: if isAdmin();
+    }
+
+    match /payroll/{docId} {
+      allow read: if isAdmin() || userRole() == 'accountant';
+      allow write: if isAdmin() || userRole() == 'accountant';
+    }
+
+    match /inventory/{docId} {
+      allow read: if isStaff();
+      allow write: if isAdmin();
+    }
+
+    match /chat_rooms/{roomId} {
+      allow read, write: if isSignedIn()
+        && request.auth.uid in resource.data.memberIds;
+
+      match /messages/{messageId} {
+        allow read: if isSignedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/chat_rooms/$(roomId)).data.memberIds;
+        allow create: if isSignedIn()
+          && request.auth.uid == request.resource.data.senderId;
+      }
+    }
+
+    match /notifications/{docId} {
+      allow read: if isSignedIn() && isOwner(resource.data.userId);
+      allow write: if isStaff();
+    }
+
+    match /certificates/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /settings/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /audit_logs/{docId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+  }
+}
