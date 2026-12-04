@@ -32,6 +32,7 @@ import 'package:edu_connect/presentation/screens/librarian/librarian_dashboard.d
 import 'package:edu_connect/presentation/screens/parent/parent_dashboard.dart';
 import 'package:edu_connect/presentation/screens/parent/parent_shell.dart';
 import 'package:edu_connect/presentation/screens/parent/parent_sub_screens.dart';
+import 'package:edu_connect/presentation/screens/shared/chat_screens.dart';
 import 'package:edu_connect/presentation/screens/student/student_dashboard.dart';
 import 'package:edu_connect/presentation/screens/student/student_shell.dart';
 import 'package:edu_connect/presentation/screens/student/student_sub_screens.dart';
@@ -148,7 +149,17 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/teacher/homework', builder: (_, __) => const TeacherHomeworkScreen()),
           GoRoute(path: '/teacher/marks', builder: (_, __) => const TeacherMarksScreen()),
           GoRoute(path: '/teacher/schedule', builder: (_, __) => const TeacherScheduleScreen()),
-          GoRoute(path: '/teacher/chat', builder: (_, __) => const TeacherChatScreen()),
+          GoRoute(
+            path: '/teacher/chat',
+            builder: (_, __) => const ChatListScreen(threadRoutePrefix: '/teacher/chat/thread'),
+          ),
+          GoRoute(
+            path: '/teacher/chat/thread',
+            builder: (_, state) => ChatThreadScreen(
+              roomId: state.uri.queryParameters['roomId'] ?? '',
+              title: state.uri.queryParameters['title'],
+            ),
+          ),
         ],
       ),
       ShellRoute(
@@ -161,6 +172,17 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/student/results', builder: (_, __) => const StudentResultsScreen()),
           GoRoute(path: '/student/timetable', builder: (_, __) => const StudentTimetableScreen()),
           GoRoute(path: '/student/notices', builder: (_, __) => const StudentNoticesScreen()),
+          GoRoute(
+            path: '/student/chat',
+            builder: (_, __) => const ChatListScreen(threadRoutePrefix: '/student/chat/thread'),
+          ),
+          GoRoute(
+            path: '/student/chat/thread',
+            builder: (_, state) => ChatThreadScreen(
+              roomId: state.uri.queryParameters['roomId'] ?? '',
+              title: state.uri.queryParameters['title'],
+            ),
+          ),
         ],
       ),
       ShellRoute(
@@ -172,6 +194,17 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/parent/homework', builder: (_, __) => const ParentHomeworkScreen()),
           GoRoute(path: '/parent/results', builder: (_, __) => const ParentResultsScreen()),
           GoRoute(path: '/parent/bus', builder: (_, __) => const ParentBusScreen()),
+          GoRoute(
+            path: '/parent/chat',
+            builder: (_, __) => const ChatListScreen(threadRoutePrefix: '/parent/chat/thread'),
+          ),
+          GoRoute(
+            path: '/parent/chat/thread',
+            builder: (_, state) => ChatThreadScreen(
+              roomId: state.uri.queryParameters['roomId'] ?? '',
+              title: state.uri.queryParameters['title'],
+            ),
+          ),
         ],
       ),
       GoRoute(path: '/accountant', builder: (_, __) => const AccountantDashboard()),

@@ -4,8 +4,10 @@ import 'package:edu_connect/data/datasources/remote/auth_remote_datasource.dart'
 import 'package:edu_connect/data/repositories/attendance_repository_impl.dart';
 import 'package:edu_connect/data/repositories/auth_repository_impl.dart';
 import 'package:edu_connect/data/repositories/certificate_repository_impl.dart';
+import 'package:edu_connect/data/repositories/chat_repository_impl.dart';
 import 'package:edu_connect/data/repositories/event_repository_impl.dart';
 import 'package:edu_connect/data/repositories/exam_repository_impl.dart';
+import 'package:edu_connect/data/repositories/exam_result_repository_impl.dart';
 import 'package:edu_connect/data/repositories/fee_repository_impl.dart';
 import 'package:edu_connect/data/repositories/homework_repository_impl.dart';
 import 'package:edu_connect/data/repositories/hostel_repository_impl.dart';
@@ -21,8 +23,10 @@ import 'package:edu_connect/data/repositories/transport_repository_impl.dart';
 import 'package:edu_connect/domain/repositories/attendance_repository.dart';
 import 'package:edu_connect/domain/repositories/auth_repository.dart';
 import 'package:edu_connect/domain/repositories/certificate_repository.dart';
+import 'package:edu_connect/domain/repositories/chat_repository.dart';
 import 'package:edu_connect/domain/repositories/event_repository.dart';
 import 'package:edu_connect/domain/repositories/exam_repository.dart';
+import 'package:edu_connect/domain/repositories/exam_result_repository.dart';
 import 'package:edu_connect/domain/repositories/fee_repository.dart';
 import 'package:edu_connect/domain/repositories/homework_repository.dart';
 import 'package:edu_connect/domain/repositories/hostel_repository.dart';
@@ -87,6 +91,10 @@ final examRepositoryProvider = Provider<ExamRepository>((ref) {
   return ExamRepositoryImpl();
 });
 
+final examResultRepositoryProvider = Provider<ExamResultRepository>((ref) {
+  return ExamResultRepositoryImpl();
+});
+
 final libraryRepositoryProvider = Provider<LibraryRepository>((ref) {
   return LibraryRepositoryImpl();
 });
@@ -121,4 +129,8 @@ final timetableRepositoryProvider = Provider<TimetableRepository>((ref) {
 
 final parentRepositoryProvider = Provider<ParentRepository>((ref) {
   return ParentRepositoryImpl();
+});
+
+final chatRepositoryProvider = Provider<ChatRepository>((ref) {
+  return ChatRepositoryImpl();
 });

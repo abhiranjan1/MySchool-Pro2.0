@@ -35,3 +35,18 @@ class TimetableEntriesNotifier
     await refresh();
   }
 }
+
+/// Read-only weekly timetable for a specific class/section, keyed by
+/// (classId, sectionId) so the student/parent view never collides with the
+/// mutable admin-editor state above.
+final classTimetableProvider = FutureProvider.family<
+    List<TimetableEntryEntity>, (String classId, String sectionId)>(
+  (ref, args) {
+    final repo = ref.read(timetableRepositoryProvider);
+    return repo.getEntries(
+      schoolId: MockData.schoolId,
+      classId: args.$1,
+      sectionId: args.$2,
+    );
+  },
+);

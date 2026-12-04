@@ -1,0 +1,14 @@
+# Copy this file to android/key.properties (same folder) and fill in your
+# own release keystore details. android/key.properties is already in
+# .gitignore — never commit your real keystore or passwords.
+#
+# Generate a keystore first if you don't have one:
+#   keytool -genkey -v -keystore ~/upload-keystore.jks \
+#     -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+#
+# Then fill in the matching values below.
+
+storePassword=REPLACE_WITH_YOUR_KEYSTORE_PASSWORD
+keyPassword=REPLACE_WITH_YOUR_KEY_PASSWORD
+keyAlias=upload
+storeFile=/absolute/path/to/upload-keystore.jks

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:edu_connect/core/constants/app_constants.dart';
 import 'package:edu_connect/core/constants/firestore_collections.dart';
+import 'package:edu_connect/core/services/notification_service.dart';
 import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/data/models/notice_model.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
@@ -82,18 +85,31 @@ class NoticeRepositoryImpl implements NoticeRepository {
 
   @override
   Future<NoticeEntity> createNotice(NoticeEntity notice) async {
+    final NoticeEntity created;
     if (_useDemoMode) {
       final model = NoticeModel.fromEntity(notice);
       MockData.notices.add(model);
-      return model;
+      created = model;
+    } else {
+      final model = NoticeModel.fromEntity(notice);
+      final docRef =
+          notice.id.isEmpty ? _collection.doc() : _collection.doc(notice.id);
+      await docRef.set(model.toFirestore());
+      final saved = await docRef.get();
+      created = NoticeModel.fromFirestore(saved);
     }
 
-    final model = NoticeModel.fromEntity(notice);
-    final docRef =
-        notice.id.isEmpty ? _collection.doc() : _collection.doc(notice.id);
-    await docRef.set(model.toFirestore());
-    final created = await docRef.get();
-    return NoticeModel.fromFirestore(created);
+    // Every new notice is also pushed as a notification — local in demo
+    // mode, and (once a real Firebase project sends the FCM payload from
+    // the server side) through the same channel in production.
+    unawaited(
+      NotificationService.instance.showLocal(
+        title: 'New notice: ${created.title}',
+        body: created.body,
+      ),
+    );
+
+    return created;
   }
 
   @override

@@ -44,6 +44,12 @@ class ParentShell extends StatelessWidget {
       selectedIcon: Icons.directions_bus,
       path: '/parent/bus',
     ),
+    NavDestination(
+      label: 'Chat',
+      icon: Icons.chat_outlined,
+      selectedIcon: Icons.chat,
+      path: '/parent/chat',
+    ),
   ];
 
   @override

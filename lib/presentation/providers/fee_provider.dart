@@ -44,3 +44,24 @@ class FeeListNotifier extends AsyncNotifier<List<FeeEntity>> {
     await refresh();
   }
 }
+
+/// Fee records for a single student (used by student/parent fee screens).
+final studentFeesProvider = AsyncNotifierProvider.family<StudentFeesNotifier,
+    List<FeeEntity>, String>(StudentFeesNotifier.new);
+
+class StudentFeesNotifier extends FamilyAsyncNotifier<List<FeeEntity>, String> {
+  @override
+  Future<List<FeeEntity>> build(String arg) => _fetch(arg);
+
+  Future<List<FeeEntity>> _fetch(String studentId) async {
+    final feeRepo = ref.read(feeRepositoryProvider);
+    final fees = await feeRepo.getFeesByStudent(studentId: studentId);
+    fees.sort((a, b) => a.dueDate.compareTo(b.dueDate));
+    return fees;
+  }
+
+  Future<void> refresh() async {
+    state = const AsyncLoading();
+    state = AsyncData(await _fetch(arg));
+  }
+}

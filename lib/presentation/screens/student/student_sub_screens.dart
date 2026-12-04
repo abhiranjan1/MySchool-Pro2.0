@@ -1,8 +1,11 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
-import 'package:edu_connect/presentation/screens/admin/module_placeholder_screen.dart';
+import 'package:edu_connect/presentation/providers/my_profile_provider.dart';
+import 'package:edu_connect/presentation/screens/shared/academic_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class StudentAttendanceScreen extends StatelessWidget {
   const StudentAttendanceScreen({super.key});
@@ -61,15 +64,8 @@ class StudentFeesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ModulePlaceholderScreen(
-      title: 'My Fees',
-      description: 'View fee statements and payment history.',
-      icon: Icons.payments,
-      comingSoon: false,
-      metrics: [
-        ModuleMetric(label: 'Paid', value: '₹24,500', icon: Icons.check),
-        ModuleMetric(label: 'Due', value: '₹12,500', icon: Icons.schedule),
-      ],
+    return MyStudentGate(
+      builder: (context, studentId) => FeeStatementView(studentId: studentId),
     );
   }
 }
@@ -79,49 +75,39 @@ class StudentResultsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        GlassCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Term 1 Results', style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 12),
-              _resultRow('Mathematics', '92'),
-              _resultRow('Science', '88'),
-              _resultRow('English', '85'),
-              _resultRow('Hindi', '90'),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _resultRow(String subject, String score) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        children: [
-          Expanded(child: Text(subject)),
-          Text(score, style: const TextStyle(fontWeight: FontWeight.bold)),
-        ],
-      ),
+    return MyStudentGate(
+      builder: (context, studentId) => ReportCardView(studentId: studentId),
     );
   }
 }
 
-class StudentTimetableScreen extends StatelessWidget {
+class StudentTimetableScreen extends ConsumerWidget {
   const StudentTimetableScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const ModulePlaceholderScreen(
-      title: 'Timetable',
-      description: 'Your weekly class schedule.',
-      icon: Icons.calendar_month,
-      comingSoon: false,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final studentAsync = ref.watch(myStudentProvider);
+
+    return studentAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (error, _) => EmptyState(
+        icon: Icons.error_outline,
+        title: 'Could not load timetable',
+        message: '$error',
+        isError: true,
+      ),
+      data: (student) {
+        if (student == null) {
+          return const EmptyState(
+            icon: Icons.person_off_outlined,
+            title: 'No linked student record',
+          );
+        }
+        return WeeklyTimetableView(
+          classId: student.classId,
+          sectionId: student.sectionId,
+        );
+      },
     );
   }
 }

@@ -2,6 +2,9 @@ import 'package:edu_connect/core/constants/app_roles.dart';
 import 'package:edu_connect/data/models/attendance_model.dart';
 import 'package:edu_connect/data/models/bus_model.dart';
 import 'package:edu_connect/data/models/certificate_model.dart';
+import 'package:edu_connect/data/models/chat_message_model.dart';
+import 'package:edu_connect/data/models/chat_room_model.dart';
+import 'package:edu_connect/data/models/exam_result_model.dart';
 import 'package:edu_connect/data/models/fee_model.dart';
 import 'package:edu_connect/data/models/homework_model.dart';
 import 'package:edu_connect/data/models/hostel_room_model.dart';
@@ -638,6 +641,83 @@ abstract final class MockData {
       academicYear: '${_now.year}-${_now.year + 1}',
       term: 'Term 1',
     ),
+    ExamEntity(
+      id: 'exam_004',
+      schoolId: schoolId,
+      name: 'Term 1 Examination',
+      type: 'term',
+      classId: class10Id,
+      startDate: _now.subtract(const Duration(days: 30)),
+      endDate: _now.subtract(const Duration(days: 24)),
+      totalMarks: 100,
+      passingMarks: 35,
+      status: ExamStatus.published,
+      academicYear: '${_now.year}-${_now.year + 1}',
+      term: 'Term 1',
+      instructions: 'Report cards available to students and parents.',
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Exam results (published report cards)
+  // ---------------------------------------------------------------------------
+
+  static final List<ExamResultModel> examResults = [
+    ExamResultModel(
+      id: 'result_001',
+      examId: 'exam_004',
+      studentId: 'student_001',
+      schoolId: schoolId,
+      subject: 'Mathematics',
+      marksObtained: 92,
+      totalMarks: 100,
+      grade: 'A+',
+      publishedAt: _now.subtract(const Duration(days: 20)),
+    ),
+    ExamResultModel(
+      id: 'result_002',
+      examId: 'exam_004',
+      studentId: 'student_001',
+      schoolId: schoolId,
+      subject: 'Science',
+      marksObtained: 88,
+      totalMarks: 100,
+      grade: 'A',
+      publishedAt: _now.subtract(const Duration(days: 20)),
+    ),
+    ExamResultModel(
+      id: 'result_003',
+      examId: 'exam_004',
+      studentId: 'student_001',
+      schoolId: schoolId,
+      subject: 'English',
+      marksObtained: 85,
+      totalMarks: 100,
+      grade: 'A',
+      publishedAt: _now.subtract(const Duration(days: 20)),
+    ),
+    ExamResultModel(
+      id: 'result_004',
+      examId: 'exam_004',
+      studentId: 'student_001',
+      schoolId: schoolId,
+      subject: 'Hindi',
+      marksObtained: 90,
+      totalMarks: 100,
+      grade: 'A+',
+      publishedAt: _now.subtract(const Duration(days: 20)),
+    ),
+    ExamResultModel(
+      id: 'result_005',
+      examId: 'exam_003',
+      studentId: 'student_002',
+      schoolId: schoolId,
+      subject: 'English',
+      marksObtained: 32,
+      totalMarks: 40,
+      grade: 'B+',
+      publishedAt: _now.subtract(const Duration(days: 8)),
+    ),
   ];
 
   // ---------------------------------------------------------------------------
@@ -788,6 +868,15 @@ abstract final class MockData {
       status: 'maintenance',
     ),
   ];
+
+  /// Which bus serves each student's route (no such field exists on
+  /// [StudentEntity] yet — see TransportRepository.getBusIdForStudent).
+  static const Map<String, String> studentBusAssignments = {
+    'student_001': 'bus_001',
+    'student_002': 'bus_002',
+    'student_003': 'bus_001',
+    'student_004': 'bus_003',
+  };
 
   // ---------------------------------------------------------------------------
   // Events
@@ -1063,7 +1152,10 @@ abstract final class MockData {
   static final List<ParentModel> parents = [
     ParentModel(
       id: 'parent_001',
-      userId: 'user_parent_001',
+      // Matches UserModel.id for the parent@educonnect.demo login
+      // ('user_${role.name}'), so the demo parent account resolves to
+      // this parent's own children rather than falling through to null.
+      userId: 'user_parent',
       schoolId: schoolId,
       firstName: 'Rajesh',
       lastName: 'Sharma',
@@ -1175,54 +1267,99 @@ abstract final class MockData {
   ];
 
   // ---------------------------------------------------------------------------
-  // Chat messages
+  // Chat (rooms keyed by the same user ids auth sessions resolve to, so
+  // ChatRepositoryImpl.watchRoomsForUser('user_parent') etc. finds them)
   // ---------------------------------------------------------------------------
 
-  static final List<MockChatMessage> chatMessages = [
-    MockChatMessage(
+  static final List<ChatRoomModel> chatRooms = [
+    ChatRoomModel(
+      id: 'room_parent_teacher_001',
+      schoolId: schoolId,
+      memberIds: const ['user_parent', 'user_teacher'],
+      memberNames: const {
+        'user_parent': 'Sunita Mehta',
+        'user_teacher': 'Anita Verma',
+      },
+      lastMessage: 'Thank you! Please share the homework for maths.',
+      lastMessageAt: _now.subtract(const Duration(hours: 2, minutes: 30)),
+      lastSenderId: 'user_parent',
+    ),
+    ChatRoomModel(
+      id: 'room_student_teacher_001',
+      schoolId: schoolId,
+      memberIds: const ['user_student', 'user_teacher'],
+      memberNames: const {
+        'user_student': 'Rahul Sharma',
+        'user_teacher': 'Anita Verma',
+      },
+      lastMessage: 'Uploaded on the portal — Algebra Ch.5 worksheet.',
+      lastMessageAt: _now.subtract(const Duration(hours: 5)),
+      lastSenderId: 'user_teacher',
+    ),
+    ChatRoomModel(
+      id: 'room_staff_channel',
+      schoolId: schoolId,
+      memberIds: const ['user_admin', 'user_teacher', 'user_principal'],
+      memberNames: const {
+        'user_admin': 'Aarav Sharma',
+        'user_teacher': 'Anita Verma',
+        'user_principal': 'Dr. Meera Iyer',
+      },
+      title: 'Staff Channel',
+      lastMessage: 'Staff meeting at 4 PM in the conference room.',
+      lastMessageAt: _now.subtract(const Duration(hours: 1)),
+      lastSenderId: 'user_admin',
+    ),
+  ];
+
+  static final List<ChatMessageModel> chatMessages = [
+    ChatMessageModel(
       id: 'msg_001',
       roomId: 'room_parent_teacher_001',
-      senderId: 'parent_001',
+      senderId: 'user_parent',
       senderName: 'Sunita Mehta',
       text: 'Good morning, is Rohan attending class today?',
       sentAt: _now.subtract(const Duration(hours: 3)),
-      isRead: true,
     ),
-    MockChatMessage(
+    ChatMessageModel(
       id: 'msg_002',
       roomId: 'room_parent_teacher_001',
-      senderId: 'teacher_001',
+      senderId: 'user_teacher',
       senderName: 'Anita Verma',
       text: 'Yes, Rohan is present and participated actively today.',
       sentAt: _now.subtract(const Duration(hours: 2, minutes: 45)),
-      isRead: true,
     ),
-    MockChatMessage(
+    ChatMessageModel(
       id: 'msg_003',
       roomId: 'room_parent_teacher_001',
-      senderId: 'parent_001',
+      senderId: 'user_parent',
       senderName: 'Sunita Mehta',
       text: 'Thank you! Please share the homework for maths.',
       sentAt: _now.subtract(const Duration(hours: 2, minutes: 30)),
-      isRead: false,
     ),
-    MockChatMessage(
+    ChatMessageModel(
       id: 'msg_004',
-      roomId: 'room_admin_all',
+      roomId: 'room_student_teacher_001',
+      senderId: 'user_student',
+      senderName: 'Rahul Sharma',
+      text: "Ma'am, can you share the homework for today?",
+      sentAt: _now.subtract(const Duration(hours: 5, minutes: 10)),
+    ),
+    ChatMessageModel(
+      id: 'msg_005',
+      roomId: 'room_student_teacher_001',
+      senderId: 'user_teacher',
+      senderName: 'Anita Verma',
+      text: 'Uploaded on the portal — Algebra Ch.5 worksheet.',
+      sentAt: _now.subtract(const Duration(hours: 5)),
+    ),
+    ChatMessageModel(
+      id: 'msg_006',
+      roomId: 'room_staff_channel',
       senderId: 'user_admin',
       senderName: 'Aarav Sharma',
       text: 'Staff meeting at 4 PM in the conference room.',
       sentAt: _now.subtract(const Duration(hours: 1)),
-      isRead: false,
-    ),
-    MockChatMessage(
-      id: 'msg_005',
-      roomId: 'room_class_10a',
-      senderId: 'teacher_002',
-      senderName: 'Rajesh Kumar',
-      text: 'Essay submissions are due by Friday 5 PM.',
-      sentAt: _now.subtract(const Duration(minutes: 45)),
-      isRead: false,
     ),
   ];
 }
@@ -1250,25 +1387,4 @@ class MockLeaveRequest {
   final DateTime endDate;
   final String reason;
   final String status;
-}
-
-/// Chat message record for demo screens.
-class MockChatMessage {
-  const MockChatMessage({
-    required this.id,
-    required this.roomId,
-    required this.senderId,
-    required this.senderName,
-    required this.text,
-    required this.sentAt,
-    required this.isRead,
-  });
-
-  final String id;
-  final String roomId;
-  final String senderId;
-  final String senderName;
-  final String text;
-  final DateTime sentAt;
-  final bool isRead;
 }

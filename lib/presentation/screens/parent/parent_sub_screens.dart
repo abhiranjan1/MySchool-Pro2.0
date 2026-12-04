@@ -1,7 +1,8 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
-import 'package:edu_connect/presentation/screens/admin/module_placeholder_screen.dart';
+import 'package:edu_connect/presentation/screens/shared/academic_widgets.dart';
+import 'package:edu_connect/presentation/screens/shared/bus_tracking_view.dart';
 import 'package:flutter/material.dart';
 
 class ParentAttendanceScreen extends StatelessWidget {
@@ -30,15 +31,8 @@ class ParentFeesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ModulePlaceholderScreen(
-      title: 'Fee Payments',
-      description: 'Pay school fees online and download receipts.',
-      icon: Icons.payments,
-      comingSoon: false,
-      metrics: [
-        ModuleMetric(label: 'Outstanding', value: '₹12,500', icon: Icons.warning_amber),
-        ModuleMetric(label: 'Last paid', value: '₹12,500', icon: Icons.receipt),
-      ],
+    return MyStudentGate(
+      builder: (context, studentId) => FeeStatementView(studentId: studentId),
     );
   }
 }
@@ -68,15 +62,8 @@ class ParentResultsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ModulePlaceholderScreen(
-      title: 'Academic Results',
-      description: 'View report cards and exam performance.',
-      icon: Icons.emoji_events,
-      comingSoon: false,
-      metrics: [
-        ModuleMetric(label: 'Term 1 Avg', value: '89%', icon: Icons.grade),
-        ModuleMetric(label: 'Rank', value: '12 / 42', icon: Icons.leaderboard),
-      ],
+    return MyStudentGate(
+      builder: (context, studentId) => ReportCardView(studentId: studentId),
     );
   }
 }
@@ -86,24 +73,6 @@ class ParentBusScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        GlassCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Bus Route 7', style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 8),
-              const Text('Driver: Rajesh Kumar · +91 98765 43210'),
-              const SizedBox(height: 12),
-              LinearProgressIndicator(value: 0.65, color: AppColors.primary),
-              const SizedBox(height: 8),
-              const Text('ETA to stop: 8 min'),
-            ],
-          ),
-        ),
-      ],
-    );
+    return const BusTrackingView();
   }
 }
