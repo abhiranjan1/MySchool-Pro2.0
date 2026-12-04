@@ -135,7 +135,7 @@ class AdminDashboard extends ConsumerWidget {
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
-          childAspectRatio: responsiveValue(context, phone: 1.6, tablet: 2.2),
+          childAspectRatio: responsiveValue(context, phone: 1.3, tablet: 2.2),
           children: stats
               .map(
                 (s) => StatCard(

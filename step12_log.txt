@@ -156,3 +156,15 @@ Analyzing MySchool-Pro...
 151 issues found. (ran in 6.6s)
 analyze exit code 1 
 === git add/commit/push === 
+warning: in the working copy of 'step11_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step9_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step12_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step12_verify_and_push.bat', LF will be replaced by CRLF the next time Git touches it
+[main 46e38af] Fix CI: actually await fetchUserProfile (previous commit did not persist)
+ 5 files changed, 789 insertions(+), 4 deletions(-)
+ create mode 100644 step12_log.txt
+ create mode 100644 step12_verify_and_push.bat
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   59763c4..46e38af  main -> main
+git exit code 0 
+DONE 

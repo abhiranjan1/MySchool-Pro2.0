@@ -1,0 +1,100 @@
+import 'dart:io';
+
+import 'package:edu_connect/app.dart';
+import 'package:edu_connect/data/datasources/local/hive_service.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// End-to-end regression test for the demo login flow.
+///
+/// This exercises exactly the path that was broken by two real bugs fixed
+/// in this session:
+///  1. Splash screen hung forever because a Riverpod provider was mutated
+///     synchronously during initState (fixed via Future.microtask).
+///  2. Every login attempt crashed with "[core/no-app] No Firebase App
+///     '[DEFAULT]' has been created" because FirebaseAuthRemoteDataSource
+///     eagerly resolved FirebaseAuth.instance in its constructor, even in
+///     demo mode where Firebase is never actually configured (fixed by
+///     resolving it lazily).
+///
+/// If either regresses, this test will hang/time out or throw, catching the
+/// bug before it reaches a real user.
+void main() {
+  // The real app initializes Hive (local/offline storage) in main() before
+  // runApp(). Widget tests never run main(), so without this, every demo
+  // login would silently fail inside AuthLocalDataSourceImpl.cacheUser()
+  // ("HiveService not initialized") - caught by AuthNotifier and shown only
+  // as an error snackbar, which looks identical to the Firebase crash this
+  // test was written to catch. initForTesting() avoids needing the
+  // path_provider platform channel that Hive.initFlutter() requires.
+  late Directory tempDir;
+
+  setUp(() async {
+    tempDir = Directory.systemTemp.createTempSync('educonnect_test_');
+    await HiveService.instance.initForTesting(tempDir.path);
+  });
+
+  tearDown(() async {
+    await HiveService.instance.close();
+    if (tempDir.existsSync()) {
+      tempDir.deleteSync(recursive: true);
+    }
+  });
+
+  testWidgets(
+    'demo login as Administrator reaches the Admin Dashboard',
+    (tester) async {
+      // Use a realistic phone-sized surface (the default 800x600 test
+      // surface is shorter than the login screen's content, which hides
+      // the demo-login button below the fold and also makes layout
+      // overflows easy to miss).
+      tester.view.physicalSize = const Size(430, 932);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(const ProviderScope(child: EduConnectApp()));
+
+      // Let the splash screen's bootstrap microtask run and the router
+      // settle on the login screen (no session cached yet).
+      await tester.pumpAndSettle(const Duration(seconds: 2));
+
+      expect(find.text('Sign In'), findsWidgets);
+      expect(find.textContaining('Continue as'), findsWidgets);
+
+      // Use the demo "Continue as <role>" shortcut for Administrator, which
+      // is selected by default on the login screen.
+      final continueButton = find.widgetWithText(
+        FilledButton,
+        'Continue as Administrator',
+      );
+      expect(
+        continueButton,
+        findsOneWidget,
+        reason:
+            'Expected the default-selected role on the login screen to be '
+            'Administrator; if this fails, select the Administrator role '
+            'chip first.',
+      );
+
+      await tester.ensureVisible(continueButton);
+      await tester.pumpAndSettle();
+      await tester.tap(continueButton);
+      await tester.pumpAndSettle(const Duration(seconds: 2));
+
+      // A failed login would leave us on the login screen with an error
+      // snackbar (e.g. the "[core/no-app]" crash this test guards against)
+      // instead of navigating to the dashboard.
+      expect(
+        find.text('Quick Modules'),
+        findsOneWidget,
+        reason:
+            'Login did not reach the Admin Dashboard. Check for an error '
+            'snackbar on the login screen (e.g. a Firebase/[core/no-app] '
+            'crash) - this is the exact failure mode this test guards '
+            'against.',
+      );
+    },
+  );
+}

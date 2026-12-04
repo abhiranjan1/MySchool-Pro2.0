@@ -50,7 +50,21 @@ class HiveService {
     if (_initialized) return;
 
     await Hive.initFlutter();
+    await _openBoxes();
+  }
 
+  /// Initializes Hive for widget/unit tests, without using [Hive.initFlutter]
+  /// (which requires the path_provider platform channel that plain
+  /// `flutter test` widget tests don't provide). Pass a writable directory,
+  /// e.g. one created with `Directory.systemTemp.createTempSync()`.
+  Future<void> initForTesting(String storagePath) async {
+    if (_initialized) return;
+
+    Hive.init(storagePath);
+    await _openBoxes();
+  }
+
+  Future<void> _openBoxes() async {
     _userBox = await Hive.openBox<dynamic>(AppConstants.hiveUserBox);
     _settingsBox = await Hive.openBox<dynamic>(AppConstants.hiveSettingsBox);
     _cacheBox = await Hive.openBox<dynamic>(AppConstants.hiveCacheBox);

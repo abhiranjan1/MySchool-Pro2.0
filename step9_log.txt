@@ -547,3 +547,959 @@ Another exception was thrown: Cannot hit test a render box that has never been l
 Another exception was thrown: Cannot hit test a render box that has never been laid out.
 Another exception was thrown: Cannot hit test a render box that has never been laid out.
 Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/mouse_tracker.dart:199:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/mouse_tracker.dart:199:12
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/mouse_tracker.dart:199:12
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Starting application from main method in: org-dartlang-app:///web_entrypoint.dart.
+Got object store box in database user_box.
+Got object store box in database settings_box.
+Got object store box in database cache_box.
+NotificationService: Firebase not configured — FCM stays off, local notifications still work.
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during performLayout():
+RenderFlex children have non-zero flex but incoming width constraints are unbounded.
+When a row is in a parent that does not provide a finite width constraint, for example if it is in a
+horizontal scrollable, it will try to shrink-wrap its children along the horizontal axis. Setting a
+flex on a child (e.g. using Expanded) indicates that the child is to expand to fill the remaining
+space in the horizontal direction.
+These two directives are mutually exclusive. If a parent is to shrink-wrap its child, the child
+cannot simultaneously expand to fit its parent.
+Consider setting mainAxisSize to MainAxisSize.min and using FlexFit.loose fits for the flexible
+children (using Flexible rather than Expanded). This will allow the flexible children to size
+themselves to less than the infinite remaining space they would otherwise be forced to take, and
+then will cause the RenderFlex to shrink-wrap the children rather than expanding to fit the maximum
+constraints provided by the parent.
+If this message did not help you determine the problem, consider using debugDumpRenderTree():
+  https://flutter.dev/to/debug-render-layer
+  https://api.flutter.dev/flutter/rendering/debugDumpRenderTree.html
+The affected RenderFlex is:
+  RenderFlex#29365 relayoutBoundary=up9 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE(creator: Row ← Padding ← _BrandHeader ← Column ← MediaQuery ← Padding ← SafeArea ← DefaultTextStyle ← AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#fd16a ink renderer] ← NotificationListener<LayoutChangedNotification> ← PhysicalModel ← ⋯, parentData: offset=Offset(0.0, 0.0) (can use size), constraints: BoxConstraints(unconstrained), size: MISSING, direction: horizontal, mainAxisAlignment: start, mainAxisSize: max, crossAxisAlignment: center, textDirection: ltr, verticalDirection: down, spacing: 0.0)
+The creator information is set to:
+  Row ← Padding ← _BrandHeader ← Column ← MediaQuery ← Padding ← SafeArea ← DefaultTextStyle ←
+  AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#fd16a ink renderer] ←
+  NotificationListener<LayoutChangedNotification> ← PhysicalModel ← ⋯
+The nearest ancestor providing an unbounded width constraint is: RenderFlex#1e4e1 relayoutBoundary=up1 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE:
+  creator: Row ← KeyedSubtree-[GlobalKey#cca5e] ← _BodyBuilder ← MediaQuery ←
+    LayoutId-[<_ScaffoldSlot.body>] ← CustomMultiChildLayout ← _ActionsScope ← Actions ← Builder ←
+    DefaultTextStyle ← AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#e206a ink renderer] ← ⋯
+  parentData: offset=Offset(0.0, 0.0); id=_ScaffoldSlot.body (can use size)
+  constraints: BoxConstraints(0.0<=w<=1280.0, 0.0<=h<=603.3)
+  size: MISSING
+  direction: horizontal
+  mainAxisAlignment: start
+  mainAxisSize: max
+  crossAxisAlignment: center
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+See also: https://flutter.dev/unbounded-constraints
+If none of the above helps enough to fix this problem, please don't hesitate to file a bug:
+  https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+The relevant error-causing widget was:
+  Row Row:file:///C:/MySchool-Pro/lib/core/widgets/role_shell_scaffold.dart:198:14
+
+When the exception was thrown, this was the stack:
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/errors.dart 274:3       throw_
+package:flutter/src/rendering/flex.dart 1316:9                                    <fn>
+package:flutter/src/rendering/flex.dart 1318:14                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/shifted_box.dart 258:5                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/layout_helper.dart 65:10                            layoutChild
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+package:flutter/src/rendering/flex.dart 1229:28                                   [_computeSizes]
+package:flutter/src/rendering/flex.dart 1321:32                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/shifted_box.dart 258:5                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/proxy_box.dart 1554:11                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/layout_helper.dart 65:10                            layoutChild
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+package:flutter/src/rendering/flex.dart 1229:28                                   [_computeSizes]
+package:flutter/src/rendering/flex.dart 1321:32                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/custom_layout.dart 180:10                           layoutChild
+package:flutter/src/material/scaffold.dart 1110:7                                 performLayout
+package:flutter/src/rendering/custom_layout.dart 246:7                            [_callPerformLayout]
+package:flutter/src/rendering/custom_layout.dart 414:5                            performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/proxy_box.dart 1554:11                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 3858:14                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/widgets/overlay.dart 1125:12                                  layoutChild
+package:flutter/src/widgets/overlay.dart 1490:9                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/view.dart 291:12                                    performLayout
+package:flutter/src/rendering/object.dart 2777:7                                  [_layoutWithoutResize]
+package:flutter/src/rendering/object.dart 1175:17                                 flushLayout
+package:flutter/src/rendering/object.dart 1188:14                                 flushLayout
+package:flutter/src/rendering/binding.dart 692:5                                  drawFrame
+package:flutter/src/widgets/binding.dart 1587:13                                  drawFrame
+package:flutter/src/rendering/binding.dart 558:5                                  [_handlePersistentFrameCallback]
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+package:flutter/src/scheduler/binding.dart 1433:7                                 [_invokeFrameCallback]
+package:flutter/src/scheduler/binding.dart 1348:9                                 handleDrawFrame
+package:flutter/src/scheduler/binding.dart 1058:9                                 <fn>
+lib/_engine/engine/frame_service.dart 163:9                                       <fn>
+dart-sdk/lib/_internal/js_dev_runtime/private/isolate_helper.dart 47:11           internalCallback
+
+The following RenderObject was being processed when the exception was fired: RenderFlex#29365 relayoutBoundary=up9 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE:
+  creator: Row ← Padding ← _BrandHeader ← Column ← MediaQuery ← Padding ← SafeArea ← DefaultTextStyle
+    ← AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#fd16a ink renderer] ←
+    NotificationListener<LayoutChangedNotification> ← PhysicalModel ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(unconstrained)
+  size: MISSING
+  direction: horizontal
+  mainAxisAlignment: start
+  mainAxisSize: max
+  crossAxisAlignment: center
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+This RenderObject had the following descendants (showing up to depth 5):
+    child 1: RenderConstrainedBox#f9366 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+      child: RenderDecoratedBox#a398e NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+        child: RenderPadding#7efcf NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+          child: RenderSemanticsAnnotations#9a6f3 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+            child: RenderExcludeSemantics#566a3 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+    child 2: RenderConstrainedBox#528eb NEEDS-LAYOUT NEEDS-PAINT
+    child 3: RenderFlex#8a3cc NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+      child 1: RenderParagraph#7f5fa NEEDS-LAYOUT NEEDS-PAINT
+        text: TextSpan
+      child 2: RenderParagraph#5256b NEEDS-LAYOUT NEEDS-PAINT
+        text: TextSpan
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/proxy_box.dart:2183:12
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Starting application from main method in: org-dartlang-app:///web_entrypoint.dart.
+Got object store box in database user_box.
+Got object store box in database settings_box.
+Got object store box in database cache_box.
+NotificationService: Firebase not configured — FCM stays off, local notifications still work.
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during performLayout():
+RenderFlex children have non-zero flex but incoming width constraints are unbounded.
+When a row is in a parent that does not provide a finite width constraint, for example if it is in a
+horizontal scrollable, it will try to shrink-wrap its children along the horizontal axis. Setting a
+flex on a child (e.g. using Expanded) indicates that the child is to expand to fill the remaining
+space in the horizontal direction.
+These two directives are mutually exclusive. If a parent is to shrink-wrap its child, the child
+cannot simultaneously expand to fit its parent.
+Consider setting mainAxisSize to MainAxisSize.min and using FlexFit.loose fits for the flexible
+children (using Flexible rather than Expanded). This will allow the flexible children to size
+themselves to less than the infinite remaining space they would otherwise be forced to take, and
+then will cause the RenderFlex to shrink-wrap the children rather than expanding to fit the maximum
+constraints provided by the parent.
+If this message did not help you determine the problem, consider using debugDumpRenderTree():
+  https://flutter.dev/to/debug-render-layer
+  https://api.flutter.dev/flutter/rendering/debugDumpRenderTree.html
+The affected RenderFlex is:
+  RenderFlex#92bfe relayoutBoundary=up9 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE(creator: Row ← Padding ← _BrandHeader ← Column ← MediaQuery ← Padding ← SafeArea ← DefaultTextStyle ← AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#70c2b ink renderer] ← NotificationListener<LayoutChangedNotification> ← PhysicalModel ← ⋯, parentData: offset=Offset(0.0, 0.0) (can use size), constraints: BoxConstraints(unconstrained), size: MISSING, direction: horizontal, mainAxisAlignment: start, mainAxisSize: max, crossAxisAlignment: center, textDirection: ltr, verticalDirection: down, spacing: 0.0)
+The creator information is set to:
+  Row ← Padding ← _BrandHeader ← Column ← MediaQuery ← Padding ← SafeArea ← DefaultTextStyle ←
+  AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#70c2b ink renderer] ←
+  NotificationListener<LayoutChangedNotification> ← PhysicalModel ← ⋯
+The nearest ancestor providing an unbounded width constraint is: RenderFlex#a840c relayoutBoundary=up1 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE:
+  creator: Row ← KeyedSubtree-[GlobalKey#a53c5] ← _BodyBuilder ← MediaQuery ←
+    LayoutId-[<_ScaffoldSlot.body>] ← CustomMultiChildLayout ← _ActionsScope ← Actions ← Builder ←
+    DefaultTextStyle ← AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#ab994 ink renderer] ← ⋯
+  parentData: offset=Offset(0.0, 0.0); id=_ScaffoldSlot.body (can use size)
+  constraints: BoxConstraints(0.0<=w<=1280.0, 0.0<=h<=603.3)
+  size: MISSING
+  direction: horizontal
+  mainAxisAlignment: start
+  mainAxisSize: max
+  crossAxisAlignment: center
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+See also: https://flutter.dev/unbounded-constraints
+If none of the above helps enough to fix this problem, please don't hesitate to file a bug:
+  https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+The relevant error-causing widget was:
+  Row Row:file:///C:/MySchool-Pro/lib/core/widgets/role_shell_scaffold.dart:198:14
+
+When the exception was thrown, this was the stack:
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/errors.dart 274:3       throw_
+package:flutter/src/rendering/flex.dart 1316:9                                    <fn>
+package:flutter/src/rendering/flex.dart 1318:14                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/shifted_box.dart 258:5                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/layout_helper.dart 65:10                            layoutChild
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+package:flutter/src/rendering/flex.dart 1229:28                                   [_computeSizes]
+package:flutter/src/rendering/flex.dart 1321:32                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/shifted_box.dart 258:5                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/proxy_box.dart 1554:11                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/layout_helper.dart 65:10                            layoutChild
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+package:flutter/src/rendering/flex.dart 1229:28                                   [_computeSizes]
+package:flutter/src/rendering/flex.dart 1321:32                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/custom_layout.dart 180:10                           layoutChild
+package:flutter/src/material/scaffold.dart 1110:7                                 performLayout
+package:flutter/src/rendering/custom_layout.dart 246:7                            [_callPerformLayout]
+package:flutter/src/rendering/custom_layout.dart 414:5                            performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/proxy_box.dart 1554:11                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 3858:14                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/widgets/overlay.dart 1125:12                                  layoutChild
+package:flutter/src/widgets/overlay.dart 1490:9                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/view.dart 291:12                                    performLayout
+package:flutter/src/rendering/object.dart 2777:7                                  [_layoutWithoutResize]
+package:flutter/src/rendering/object.dart 1175:17                                 flushLayout
+package:flutter/src/rendering/object.dart 1188:14                                 flushLayout
+package:flutter/src/rendering/binding.dart 692:5                                  drawFrame
+package:flutter/src/widgets/binding.dart 1587:13                                  drawFrame
+package:flutter/src/rendering/binding.dart 558:5                                  [_handlePersistentFrameCallback]
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+package:flutter/src/scheduler/binding.dart 1433:7                                 [_invokeFrameCallback]
+package:flutter/src/scheduler/binding.dart 1348:9                                 handleDrawFrame
+package:flutter/src/scheduler/binding.dart 1058:9                                 <fn>
+lib/_engine/engine/frame_service.dart 163:9                                       <fn>
+dart-sdk/lib/_internal/js_dev_runtime/private/isolate_helper.dart 47:11           internalCallback
+
+The following RenderObject was being processed when the exception was fired: RenderFlex#92bfe relayoutBoundary=up9 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE:
+  creator: Row ← Padding ← _BrandHeader ← Column ← MediaQuery ← Padding ← SafeArea ← DefaultTextStyle
+    ← AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#70c2b ink renderer] ←
+    NotificationListener<LayoutChangedNotification> ← PhysicalModel ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(unconstrained)
+  size: MISSING
+  direction: horizontal
+  mainAxisAlignment: start
+  mainAxisSize: max
+  crossAxisAlignment: center
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+This RenderObject had the following descendants (showing up to depth 5):
+    child 1: RenderConstrainedBox#e83c2 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+      child: RenderDecoratedBox#d67e1 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+        child: RenderPadding#69f95 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+          child: RenderSemanticsAnnotations#e7343 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+            child: RenderExcludeSemantics#c0236 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+    child 2: RenderConstrainedBox#edce4 NEEDS-LAYOUT NEEDS-PAINT
+    child 3: RenderFlex#8e46b NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+      child 1: RenderParagraph#23878 NEEDS-LAYOUT NEEDS-PAINT
+        text: TextSpan
+      child 2: RenderParagraph#7675b NEEDS-LAYOUT NEEDS-PAINT
+        text: TextSpan
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/proxy_box.dart:2183:12
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Starting application from main method in: org-dartlang-app:///web_entrypoint.dart.
+Got object store box in database user_box.
+Got object store box in database settings_box.
+Got object store box in database cache_box.
+NotificationService: Firebase not configured — FCM stays off, local notifications still work.
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during performLayout():
+RenderFlex children have non-zero flex but incoming width constraints are unbounded.
+When a row is in a parent that does not provide a finite width constraint, for example if it is in a
+horizontal scrollable, it will try to shrink-wrap its children along the horizontal axis. Setting a
+flex on a child (e.g. using Expanded) indicates that the child is to expand to fill the remaining
+space in the horizontal direction.
+These two directives are mutually exclusive. If a parent is to shrink-wrap its child, the child
+cannot simultaneously expand to fit its parent.
+Consider setting mainAxisSize to MainAxisSize.min and using FlexFit.loose fits for the flexible
+children (using Flexible rather than Expanded). This will allow the flexible children to size
+themselves to less than the infinite remaining space they would otherwise be forced to take, and
+then will cause the RenderFlex to shrink-wrap the children rather than expanding to fit the maximum
+constraints provided by the parent.
+If this message did not help you determine the problem, consider using debugDumpRenderTree():
+  https://flutter.dev/to/debug-render-layer
+  https://api.flutter.dev/flutter/rendering/debugDumpRenderTree.html
+The affected RenderFlex is:
+  RenderFlex#2e44c relayoutBoundary=up9 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE(creator: Row ← Padding ← _BrandHeader ← Column ← MediaQuery ← Padding ← SafeArea ← DefaultTextStyle ← AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#b04ba ink renderer] ← NotificationListener<LayoutChangedNotification> ← PhysicalModel ← ⋯, parentData: offset=Offset(0.0, 0.0) (can use size), constraints: BoxConstraints(unconstrained), size: MISSING, direction: horizontal, mainAxisAlignment: start, mainAxisSize: max, crossAxisAlignment: center, textDirection: ltr, verticalDirection: down, spacing: 0.0)
+The creator information is set to:
+  Row ← Padding ← _BrandHeader ← Column ← MediaQuery ← Padding ← SafeArea ← DefaultTextStyle ←
+  AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#b04ba ink renderer] ←
+  NotificationListener<LayoutChangedNotification> ← PhysicalModel ← ⋯
+The nearest ancestor providing an unbounded width constraint is: RenderFlex#bdb61 relayoutBoundary=up1 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE:
+  creator: Row ← KeyedSubtree-[GlobalKey#b7b7b] ← _BodyBuilder ← MediaQuery ←
+    LayoutId-[<_ScaffoldSlot.body>] ← CustomMultiChildLayout ← _ActionsScope ← Actions ← Builder ←
+    DefaultTextStyle ← AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#34817 ink renderer] ← ⋯
+  parentData: offset=Offset(0.0, 0.0); id=_ScaffoldSlot.body (can use size)
+  constraints: BoxConstraints(0.0<=w<=1280.0, 0.0<=h<=603.3)
+  size: MISSING
+  direction: horizontal
+  mainAxisAlignment: start
+  mainAxisSize: max
+  crossAxisAlignment: center
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+See also: https://flutter.dev/unbounded-constraints
+If none of the above helps enough to fix this problem, please don't hesitate to file a bug:
+  https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+The relevant error-causing widget was:
+  Row Row:file:///C:/MySchool-Pro/lib/core/widgets/role_shell_scaffold.dart:198:14
+
+When the exception was thrown, this was the stack:
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/errors.dart 274:3       throw_
+package:flutter/src/rendering/flex.dart 1316:9                                    <fn>
+package:flutter/src/rendering/flex.dart 1318:14                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/shifted_box.dart 258:5                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/layout_helper.dart 65:10                            layoutChild
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+package:flutter/src/rendering/flex.dart 1229:28                                   [_computeSizes]
+package:flutter/src/rendering/flex.dart 1321:32                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/shifted_box.dart 258:5                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/proxy_box.dart 1554:11                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/layout_helper.dart 65:10                            layoutChild
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+package:flutter/src/rendering/flex.dart 1229:28                                   [_computeSizes]
+package:flutter/src/rendering/flex.dart 1321:32                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/custom_layout.dart 180:10                           layoutChild
+package:flutter/src/material/scaffold.dart 1110:7                                 performLayout
+package:flutter/src/rendering/custom_layout.dart 246:7                            [_callPerformLayout]
+package:flutter/src/rendering/custom_layout.dart 414:5                            performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/proxy_box.dart 1554:11                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 3858:14                              performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/widgets/overlay.dart 1125:12                                  layoutChild
+package:flutter/src/widgets/overlay.dart 1490:9                                   performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/proxy_box.dart 116:10                               <fn>
+package:flutter/src/rendering/proxy_box.dart 116:10                               performLayout
+package:flutter/src/rendering/object.dart 2929:7                                  layout
+package:flutter/src/rendering/view.dart 291:12                                    performLayout
+package:flutter/src/rendering/object.dart 2777:7                                  [_layoutWithoutResize]
+package:flutter/src/rendering/object.dart 1175:17                                 flushLayout
+package:flutter/src/rendering/object.dart 1188:14                                 flushLayout
+package:flutter/src/rendering/binding.dart 692:5                                  drawFrame
+package:flutter/src/widgets/binding.dart 1587:13                                  drawFrame
+package:flutter/src/rendering/binding.dart 558:5                                  [_handlePersistentFrameCallback]
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+package:flutter/src/scheduler/binding.dart 1433:7                                 [_invokeFrameCallback]
+package:flutter/src/scheduler/binding.dart 1348:9                                 handleDrawFrame
+package:flutter/src/scheduler/binding.dart 1058:9                                 <fn>
+lib/_engine/engine/frame_service.dart 163:9                                       <fn>
+dart-sdk/lib/_internal/js_dev_runtime/private/isolate_helper.dart 47:11           internalCallback
+
+The following RenderObject was being processed when the exception was fired: RenderFlex#2e44c relayoutBoundary=up9 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE:
+  creator: Row ← Padding ← _BrandHeader ← Column ← MediaQuery ← Padding ← SafeArea ← DefaultTextStyle
+    ← AnimatedDefaultTextStyle ← _InkFeatures-[GlobalKey#b04ba ink renderer] ←
+    NotificationListener<LayoutChangedNotification> ← PhysicalModel ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(unconstrained)
+  size: MISSING
+  direction: horizontal
+  mainAxisAlignment: start
+  mainAxisSize: max
+  crossAxisAlignment: center
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+This RenderObject had the following descendants (showing up to depth 5):
+    child 1: RenderConstrainedBox#e2d2d NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+      child: RenderDecoratedBox#7ff47 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+        child: RenderPadding#2f28f NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+          child: RenderSemanticsAnnotations#c7650 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+            child: RenderExcludeSemantics#ddfef NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+    child 2: RenderConstrainedBox#c2fa0 NEEDS-LAYOUT NEEDS-PAINT
+    child 3: RenderFlex#88e78 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+      child 1: RenderParagraph#43cd3 NEEDS-LAYOUT NEEDS-PAINT
+        text: TextSpan
+      child 2: RenderParagraph#2d9c5 NEEDS-LAYOUT NEEDS-PAINT
+        text: TextSpan
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/box.dart:2256:12
+Another exception was thrown: Assertion failed: file:///C:/Users/Abhiranjan/Downloads/flutter/packages/flutter/lib/src/rendering/proxy_box.dart:2183:12
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.
+Another exception was thrown: Cannot hit test a render box that has never been laid out.

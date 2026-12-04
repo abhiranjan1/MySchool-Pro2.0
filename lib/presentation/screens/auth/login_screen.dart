@@ -168,11 +168,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                           Row(
                             children: [
                               Checkbox(
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
                                 value: _rememberMe,
                                 onChanged: (v) =>
                                     setState(() => _rememberMe = v ?? false),
                               ),
-                              const Text('Remember me'),
+                              const Flexible(
+                                child: Text(
+                                  'Remember me',
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
                               const Spacer(),
                               TextButton(
                                 onPressed: () =>
