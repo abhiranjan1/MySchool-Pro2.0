@@ -43,3 +43,17 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local dev-setup scratch scripts/logs (not part of the app)
+/check_devices.bat
+/step2_pubget.bat
+/step3_devices.bat
+/step4_run_windows.bat
+/step5_run_web.bat
+/step6_run_web2.bat
+/pubget_log.txt
+/devices_log.txt
+/flutter_setup_log.txt
+/run_log.txt
+/run_web_log.txt
+/run_web_log2.txt

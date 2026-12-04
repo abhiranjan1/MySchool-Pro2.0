@@ -32,7 +32,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
     );
     _controller.forward();
-    _bootstrap();
+    // Defer to a microtask so the first provider mutation inside
+    // checkSession() happens after this initState/build phase finishes,
+    // instead of synchronously during initState (which Riverpod forbids).
+    Future.microtask(_bootstrap);
   }
 
   Future<void> _bootstrap() async {
