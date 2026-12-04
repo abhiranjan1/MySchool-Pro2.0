@@ -20,11 +20,18 @@ import 'package:edu_connect/domain/repositories/chat_repository.dart';
 /// needing a real backend.
 class ChatRepositoryImpl implements ChatRepository {
   ChatRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
-    : _firestore = firestore ?? FirebaseFirestore.instance,
+    : _injectedFirestore = firestore,
       _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
-  final FirebaseFirestore _firestore;
+  final FirebaseFirestore? _injectedFirestore;
   final bool _useDemoMode;
+
+  // Resolved lazily (not in the constructor) so that merely
+  // constructing this repository - which Riverpod does eagerly for
+  // its provider, even while the app only ever runs in demo mode -
+  // never touches Firebase. See FirebaseAuthRemoteDataSource for the
+  // same fix applied to auth.
+  FirebaseFirestore get _firestore => _injectedFirestore ?? FirebaseFirestore.instance;
 
   // Shared across every instance (repository Providers may be rebuilt), so
   // all open screens observe the same in-memory demo state.

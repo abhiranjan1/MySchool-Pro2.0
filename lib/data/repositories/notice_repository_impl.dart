@@ -12,11 +12,18 @@ import 'package:edu_connect/domain/repositories/notice_repository.dart';
 /// Firestore-backed notice repository with demo-mode fallback.
 class NoticeRepositoryImpl implements NoticeRepository {
   NoticeRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
-    : _firestore = firestore ?? FirebaseFirestore.instance,
+    : _injectedFirestore = firestore,
       _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
-  final FirebaseFirestore _firestore;
+  final FirebaseFirestore? _injectedFirestore;
   final bool _useDemoMode;
+
+  // Resolved lazily (not in the constructor) so that merely
+  // constructing this repository - which Riverpod does eagerly for
+  // its provider, even while the app only ever runs in demo mode -
+  // never touches Firebase. See FirebaseAuthRemoteDataSource for the
+  // same fix applied to auth.
+  FirebaseFirestore get _firestore => _injectedFirestore ?? FirebaseFirestore.instance;
 
   CollectionReference<Map<String, dynamic>> get _collection =>
       _firestore.collection(FirestoreCollections.notices);

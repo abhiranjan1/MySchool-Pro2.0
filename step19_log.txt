@@ -166,3 +166,20 @@ Compiling lib\main.dart for the Web...                            120.3s
 √ Built build\web
 build exit code 0 
 === git add/commit/push === 
+warning: in the working copy of 'lib/core/widgets/role_shell_scaffold.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step15_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step17_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step9_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step18_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step18_run_chrome.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step19_analyze_build_push.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step19_log.txt', LF will be replaced by CRLF the next time Git touches it
+[main f2f9a76] Fix blank-screen crash: unbounded-width RenderFlex in RoleShellScaffold brand header
+ 8 files changed, 1376 insertions(+), 1 deletion(-)
+ create mode 100644 step18_log.txt
+ create mode 100644 step18_run_chrome.bat
+ create mode 100644 step19_analyze_build_push.bat
+ create mode 100644 step19_log.txt
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   319f3d2..f2f9a76  main -> main
+DONE 

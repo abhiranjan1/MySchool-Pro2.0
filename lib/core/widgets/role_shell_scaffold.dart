@@ -65,32 +65,54 @@ class RoleShellScaffold extends ConsumerWidget {
       return Scaffold(
         body: Row(
           children: [
-            NavigationRail(
-              extended: isDesktop(context),
-              selectedIndex: selected,
-              onDestinationSelected: (i) => _onTap(context, i),
-              leading: _BrandHeader(
-                compact: !isDesktop(context),
-                subtitle: headerSubtitle,
-              ),
-              trailing: Expanded(
-                child: Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: _UserMenu(userName: user?.displayName),
-                  ),
-                ),
-              ),
-              destinations: destinations
-                  .map(
-                    (d) => NavigationRailDestination(
-                      icon: Icon(d.icon),
-                      selectedIcon: Icon(d.selectedIcon),
-                      label: Text(d.label),
+            // Destination lists here can run to 8-10+ items (e.g. the admin
+            // role). NavigationRail sizes itself to its natural content
+            // height and does not scroll on its own, so with a leading
+            // brand header + many destinations + a trailing user menu, it
+            // reliably overflows on anything shorter than a tall desktop
+            // window ("RenderFlex overflowed ... NavigationRail"). Wrapping
+            // it in a scroll view (the standard workaround for this known
+            // NavigationRail limitation) lets it scroll instead of
+            // overflowing when content doesn't fit the available height.
+            LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
                     ),
-                  )
-                  .toList(),
+                    child: IntrinsicHeight(
+                      child: NavigationRail(
+                        extended: isDesktop(context),
+                        selectedIndex: selected,
+                        onDestinationSelected: (i) => _onTap(context, i),
+                        leading: _BrandHeader(
+                          compact: !isDesktop(context),
+                          subtitle: headerSubtitle,
+                        ),
+                        trailing: Expanded(
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: _UserMenu(userName: user?.displayName),
+                            ),
+                          ),
+                        ),
+                        destinations: destinations
+                            .map(
+                              (d) => NavigationRailDestination(
+                                icon: Icon(d.icon),
+                                selectedIcon: Icon(d.selectedIcon),
+                                label: Text(d.label),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
             const VerticalDivider(width: 1),
             Expanded(
