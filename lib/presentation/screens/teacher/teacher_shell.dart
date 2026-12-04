@@ -44,6 +44,30 @@ class TeacherShell extends StatelessWidget {
       selectedIcon: Icons.chat,
       path: '/teacher/chat',
     ),
+    NavDestination(
+      label: 'Leave',
+      icon: Icons.beach_access_outlined,
+      selectedIcon: Icons.beach_access,
+      path: '/teacher/leave',
+    ),
+    NavDestination(
+      label: 'Materials',
+      icon: Icons.folder_outlined,
+      selectedIcon: Icons.folder,
+      path: '/teacher/materials',
+    ),
+    NavDestination(
+      label: 'Online Class',
+      icon: Icons.videocam_outlined,
+      selectedIcon: Icons.videocam,
+      path: '/teacher/online-class',
+    ),
+    NavDestination(
+      label: 'Reports',
+      icon: Icons.assessment_outlined,
+      selectedIcon: Icons.assessment,
+      path: '/teacher/reports',
+    ),
   ];
 
   @override

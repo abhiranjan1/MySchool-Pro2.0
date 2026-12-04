@@ -1,5 +1,9 @@
 import 'package:edu_connect/core/constants/app_roles.dart';
+import 'package:edu_connect/data/datasources/remote/auth_remote_datasource.dart';
+import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/user_entity.dart';
+import 'package:edu_connect/domain/repositories/auth_repository.dart';
+import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Authentication lifecycle states.
@@ -29,7 +33,7 @@ class AuthError extends AuthState {
   final String message;
 }
 
-/// Demo credential catalog for development and QA.
+/// Demo credential catalog for development and QA UI helpers.
 abstract final class DemoCredentials {
   static const adminEmail = 'admin@educonnect.demo';
   static const adminPassword = 'admin123';
@@ -55,105 +59,29 @@ abstract final class DemoCredentials {
   static const principalEmail = 'principal@educonnect.demo';
   static const principalPassword = 'principal123';
 
-  static const Map<String, ({String password, UserEntity user})> _accounts = {
-    adminEmail: (
-      password: adminPassword,
-      user: UserEntity(
-        id: 'demo-admin',
-        email: adminEmail,
-        displayName: 'Aarav Sharma',
-        role: UserRole.admin,
-        schoolName: 'Green Valley International School',
-      ),
-    ),
-    principalEmail: (
-      password: principalPassword,
-      user: UserEntity(
-        id: 'demo-principal',
-        email: principalEmail,
-        displayName: 'Dr. Meera Iyer',
-        role: UserRole.principal,
-        schoolName: 'Green Valley International School',
-      ),
-    ),
-    teacherEmail: (
-      password: teacherPassword,
-      user: UserEntity(
-        id: 'demo-teacher',
-        email: teacherEmail,
-        displayName: 'Priya Nair',
-        role: UserRole.teacher,
-        schoolName: 'Green Valley International School',
-      ),
-    ),
-    studentEmail: (
-      password: studentPassword,
-      user: UserEntity(
-        id: 'demo-student',
-        email: studentEmail,
-        displayName: 'Rohan Mehta',
-        role: UserRole.student,
-        schoolName: 'Green Valley International School',
-      ),
-    ),
-    parentEmail: (
-      password: parentPassword,
-      user: UserEntity(
-        id: 'demo-parent',
-        email: parentEmail,
-        displayName: 'Sunita Mehta',
-        role: UserRole.parent,
-        schoolName: 'Green Valley International School',
-      ),
-    ),
-    accountantEmail: (
-      password: accountantPassword,
-      user: UserEntity(
-        id: 'demo-accountant',
-        email: accountantEmail,
-        displayName: 'Vikram Singh',
-        role: UserRole.accountant,
-        schoolName: 'Green Valley International School',
-      ),
-    ),
-    librarianEmail: (
-      password: librarianPassword,
-      user: UserEntity(
-        id: 'demo-librarian',
-        email: librarianEmail,
-        displayName: 'Anita Desai',
-        role: UserRole.librarian,
-        schoolName: 'Green Valley International School',
-      ),
-    ),
-    transportEmail: (
-      password: transportPassword,
-      user: UserEntity(
-        id: 'demo-transport',
-        email: transportEmail,
-        displayName: 'Rajesh Kumar',
-        role: UserRole.transportManager,
-        schoolName: 'Green Valley International School',
-      ),
-    ),
-  };
+  static String? emailForRole(UserRole role) => MockData.emailForRole(role);
 
-  static UserEntity? userForRole(UserRole role) {
-    for (final entry in _accounts.entries) {
-      if (entry.value.user.role == role) return entry.value.user;
-    }
-    return null;
+  static String? passwordForRole(UserRole role) {
+    final email = emailForRole(role);
+    if (email == null) return null;
+    return MockData.demoCredentials[email];
   }
 
-  static UserEntity? authenticate(String email, String password) {
-    final account = _accounts[email.trim().toLowerCase()];
-    if (account == null || account.password != password) return null;
-    return account.user;
+  static UserEntity? userForRole(UserRole role) {
+    try {
+      return MockData.userForRole(role);
+    } on StateError {
+      return null;
+    }
   }
 }
 
 class AuthNotifier extends StateNotifier<AuthState> {
-  AuthNotifier() : super(const AuthInitial());
+  AuthNotifier(this._ref) : super(const AuthInitial());
+
+  final Ref _ref;
+
+  AuthRepository get _repository => _ref.read(authRepositoryProvider);
 
   UserEntity? get currentUser {
     final current = state;
@@ -162,64 +90,76 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
   Future<void> checkSession() async {
     state = const AuthLoading();
-    await Future<void>.delayed(const Duration(milliseconds: 800));
-    state = const AuthUnauthenticated();
+    try {
+      final user = await _repository.getCurrentUser();
+      if (user != null) {
+        state = AuthAuthenticated(user);
+      } else {
+        state = const AuthUnauthenticated();
+      }
+    } on AuthException catch (e) {
+      state = AuthError(e.message);
+    } catch (e) {
+      state = AuthError(e.toString());
+    }
   }
 
   Future<void> loginEmail(String email, String password) async {
     state = const AuthLoading();
-    await Future<void>.delayed(const Duration(milliseconds: 600));
-
-    final user = DemoCredentials.authenticate(email, password);
-    if (user != null) {
+    try {
+      final user = await _repository.loginEmail(
+        email: email,
+        password: password,
+      );
       state = AuthAuthenticated(user);
-      return;
+    } on AuthException catch (e) {
+      state = AuthError(e.message);
+    } catch (e) {
+      state = AuthError(e.toString());
     }
-
-    state = const AuthError('Invalid email or password. Try demo credentials.');
   }
 
   Future<void> loginDemo(UserRole role) async {
-    state = const AuthLoading();
-    await Future<void>.delayed(const Duration(milliseconds: 500));
-
-    final user = DemoCredentials.userForRole(role);
-    if (user != null) {
-      state = AuthAuthenticated(user);
+    final email = DemoCredentials.emailForRole(role);
+    final password = DemoCredentials.passwordForRole(role);
+    if (email == null || password == null) {
+      state = const AuthError('Demo account not available for this role.');
       return;
     }
-
-    state = const AuthError('Demo account not available for this role.');
+    await loginEmail(email, password);
   }
 
   Future<void> verifyOtp(String phone, String otp) async {
     state = const AuthLoading();
-    await Future<void>.delayed(const Duration(milliseconds: 600));
-
-    if (otp.length == 6) {
-      state = AuthAuthenticated(
-        UserEntity(
-          id: 'otp-user',
-          email: '$phone@otp.demo',
-          displayName: 'OTP User',
-          role: UserRole.parent,
-          phone: phone,
-          schoolName: 'Green Valley International School',
-        ),
-      );
-      return;
+    try {
+      final user = await _repository.verifyOtp(phone: phone, otp: otp);
+      state = AuthAuthenticated(user);
+    } on AuthException catch (e) {
+      state = AuthError(e.message);
+    } catch (e) {
+      state = AuthError(e.toString());
     }
-
-    state = const AuthError('Invalid OTP. Please try again.');
   }
 
   Future<void> forgotPassword(String email) async {
     state = const AuthLoading();
-    await Future<void>.delayed(const Duration(milliseconds: 800));
-    state = const AuthUnauthenticated();
+    try {
+      await _repository.forgotPassword(email: email);
+      state = const AuthUnauthenticated();
+    } on AuthException catch (e) {
+      state = AuthError(e.message);
+    } catch (e) {
+      state = AuthError(e.toString());
+    }
   }
 
-  void logout() {
+  Future<void> logout() async {
+    try {
+      await _repository.logout();
+    } on AuthException catch (e) {
+      state = AuthError(e.message);
+      return;
+    }
     state = const AuthUnauthenticated();
   }
 
@@ -231,7 +171,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
 }
 
 final authProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref) {
-  return AuthNotifier();
+  return AuthNotifier(ref);
 });
 
 final currentUserProvider = Provider<UserEntity?>((ref) {

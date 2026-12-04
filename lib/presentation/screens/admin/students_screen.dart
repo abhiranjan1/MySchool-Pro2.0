@@ -1,40 +1,22 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/utils/extensions.dart';
+import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
+import 'package:edu_connect/core/widgets/shimmer_loading.dart';
+import 'package:edu_connect/domain/entities/student_entity.dart';
+import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class _Student {
-  const _Student({
-    required this.name,
-    required this.className,
-    required this.rollNo,
-    required this.status,
-  });
-
-  final String name;
-  final String className;
-  final String rollNo;
-  final String status;
-}
-
-class StudentsScreen extends StatefulWidget {
+class StudentsScreen extends ConsumerStatefulWidget {
   const StudentsScreen({super.key});
 
   @override
-  State<StudentsScreen> createState() => _StudentsScreenState();
+  ConsumerState<StudentsScreen> createState() => _StudentsScreenState();
 }
 
-class _StudentsScreenState extends State<StudentsScreen> {
+class _StudentsScreenState extends ConsumerState<StudentsScreen> {
   final _searchController = TextEditingController();
-  String _query = '';
-
-  static const _students = [
-    _Student(name: 'Rohan Mehta', className: '10-A', rollNo: '1042', status: 'Active'),
-    _Student(name: 'Ananya Patel', className: '8-B', rollNo: '0821', status: 'Active'),
-    _Student(name: 'Kabir Singh', className: '12-C', rollNo: '1205', status: 'Active'),
-    _Student(name: 'Isha Verma', className: '6-A', rollNo: '0618', status: 'Inactive'),
-    _Student(name: 'Dev Sharma', className: '9-B', rollNo: '0933', status: 'Active'),
-    _Student(name: 'Sara Khan', className: '11-A', rollNo: '1107', status: 'Active'),
-  ];
 
   @override
   void dispose() {
@@ -42,24 +24,15 @@ class _StudentsScreenState extends State<StudentsScreen> {
     super.dispose();
   }
 
-  List<_Student> get _filtered {
-    if (_query.isEmpty) return _students;
-    final q = _query.toLowerCase();
-    return _students
-        .where(
-          (s) =>
-              s.name.toLowerCase().contains(q) ||
-              s.className.toLowerCase().contains(q) ||
-              s.rollNo.contains(q),
-        )
-        .toList();
-  }
-
   @override
   Widget build(BuildContext context) {
+    final studentsAsync = ref.watch(studentListProvider);
+
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {},
+        onPressed: () {
+          context.showSnackBar('Add Student form coming soon');
+        },
         icon: const Icon(Icons.person_add),
         label: const Text('Add Student'),
       ),
@@ -69,7 +42,8 @@ class _StudentsScreenState extends State<StudentsScreen> {
             padding: const EdgeInsets.all(16),
             child: TextField(
               controller: _searchController,
-              onChanged: (v) => setState(() => _query = v),
+              onChanged: (value) =>
+                  ref.read(studentListProvider.notifier).setSearchQuery(value),
               decoration: const InputDecoration(
                 hintText: 'Search students...',
                 prefixIcon: Icon(Icons.search),
@@ -77,43 +51,123 @@ class _StudentsScreenState extends State<StudentsScreen> {
             ),
           ),
           Expanded(
-            child: ListView.separated(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 88),
-              itemCount: _filtered.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 8),
-              itemBuilder: (context, index) {
-                final s = _filtered[index];
-                final active = s.status == 'Active';
-                return GlassCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                  child: ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: AppColors.primary.withValues(alpha: 0.12),
-                      child: Text(
-                        s.name.substring(0, 1),
-                        style: const TextStyle(color: AppColors.primary),
-                      ),
-                    ),
-                    title: Text(s.name),
-                    subtitle: Text('${s.className} · Roll ${s.rollNo}'),
-                    trailing: Chip(
-                      label: Text(s.status, style: const TextStyle(fontSize: 11)),
-                      backgroundColor: active
-                          ? AppColors.success.withValues(alpha: 0.15)
-                          : AppColors.error.withValues(alpha: 0.12),
-                      labelStyle: TextStyle(
-                        color: active ? AppColors.success : AppColors.error,
-                      ),
-                      padding: EdgeInsets.zero,
-                      visualDensity: VisualDensity.compact,
-                    ),
-                    onTap: () {},
+            child: studentsAsync.when(
+              loading: () => const ShimmerList(
+                padding: EdgeInsets.fromLTRB(16, 0, 16, 88),
+              ),
+              error: (error, _) => EmptyState(
+                icon: Icons.error_outline,
+                title: 'Could not load students',
+                message: error.toString(),
+                isError: true,
+                actionLabel: 'Retry',
+                onAction: () => ref.read(studentListProvider.notifier).refresh(),
+              ),
+              data: (students) {
+                if (students.isEmpty) {
+                  return const EmptyState(
+                    icon: Icons.groups_outlined,
+                    title: 'No students found',
+                    message: 'Try a different search or add a new student.',
+                  );
+                }
+
+                return RefreshIndicator(
+                  onRefresh: () => ref.read(studentListProvider.notifier).refresh(),
+                  child: ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 88),
+                    itemCount: students.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    itemBuilder: (context, index) {
+                      final student = students[index];
+                      return _StudentTile(
+                        student: student,
+                        onDelete: () async {
+                          await ref
+                              .read(studentListProvider.notifier)
+                              .deleteStudent(student.id);
+                          if (context.mounted) {
+                            context.showSuccessSnackBar(
+                              '${student.fullName} removed',
+                            );
+                          }
+                        },
+                      );
+                    },
                   ),
                 );
               },
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _StudentTile extends StatelessWidget {
+  const _StudentTile({required this.student, required this.onDelete});
+
+  final StudentEntity student;
+  final VoidCallback onDelete;
+
+  /// Formats a mock id like `class_10` / `section_a` into `Class 10` / `Section A`.
+  String _prettify(String id) {
+    final parts = id.split('_');
+    if (parts.length < 2) return id.capitalizeWords();
+    final label = parts.first.capitalize();
+    final value = parts.sublist(1).join(' ').toUpperCase();
+    return '$label $value';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final active = student.isActive;
+    final classLabel = _prettify(student.classId);
+    final sectionLabel = student.sectionId.split('_').last.toUpperCase();
+
+    return GlassCard(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: AppColors.primary.withValues(alpha: 0.12),
+          child: Text(
+            student.fullName.isNotEmpty ? student.fullName[0] : '?',
+            style: const TextStyle(color: AppColors.primary),
+          ),
+        ),
+        title: Text(student.fullName),
+        subtitle: Text(
+          '$classLabel-$sectionLabel · Roll ${student.rollNumber ?? '—'}',
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Chip(
+              label: Text(
+                active ? 'Active' : 'Inactive',
+                style: const TextStyle(fontSize: 11),
+              ),
+              backgroundColor: active
+                  ? AppColors.success.withValues(alpha: 0.15)
+                  : AppColors.error.withValues(alpha: 0.12),
+              labelStyle: TextStyle(
+                color: active ? AppColors.success : AppColors.error,
+              ),
+              padding: EdgeInsets.zero,
+              visualDensity: VisualDensity.compact,
+            ),
+            PopupMenuButton<String>(
+              onSelected: (value) {
+                if (value == 'delete') onDelete();
+              },
+              itemBuilder: (context) => const [
+                PopupMenuItem(value: 'delete', child: Text('Remove')),
+              ],
+            ),
+          ],
+        ),
+        onTap: () {},
       ),
     );
   }

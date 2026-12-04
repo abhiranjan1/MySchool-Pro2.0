@@ -1,0 +1,124 @@
+import 'package:edu_connect/data/datasources/local/auth_local_datasource.dart';
+import 'package:edu_connect/data/datasources/local/hive_service.dart';
+import 'package:edu_connect/data/datasources/remote/auth_remote_datasource.dart';
+import 'package:edu_connect/data/repositories/attendance_repository_impl.dart';
+import 'package:edu_connect/data/repositories/auth_repository_impl.dart';
+import 'package:edu_connect/data/repositories/certificate_repository_impl.dart';
+import 'package:edu_connect/data/repositories/event_repository_impl.dart';
+import 'package:edu_connect/data/repositories/exam_repository_impl.dart';
+import 'package:edu_connect/data/repositories/fee_repository_impl.dart';
+import 'package:edu_connect/data/repositories/homework_repository_impl.dart';
+import 'package:edu_connect/data/repositories/hostel_repository_impl.dart';
+import 'package:edu_connect/data/repositories/inventory_repository_impl.dart';
+import 'package:edu_connect/data/repositories/library_repository_impl.dart';
+import 'package:edu_connect/data/repositories/notice_repository_impl.dart';
+import 'package:edu_connect/data/repositories/parent_repository_impl.dart';
+import 'package:edu_connect/data/repositories/staff_repository_impl.dart';
+import 'package:edu_connect/data/repositories/student_repository_impl.dart';
+import 'package:edu_connect/data/repositories/teacher_repository_impl.dart';
+import 'package:edu_connect/data/repositories/timetable_repository_impl.dart';
+import 'package:edu_connect/data/repositories/transport_repository_impl.dart';
+import 'package:edu_connect/domain/repositories/attendance_repository.dart';
+import 'package:edu_connect/domain/repositories/auth_repository.dart';
+import 'package:edu_connect/domain/repositories/certificate_repository.dart';
+import 'package:edu_connect/domain/repositories/event_repository.dart';
+import 'package:edu_connect/domain/repositories/exam_repository.dart';
+import 'package:edu_connect/domain/repositories/fee_repository.dart';
+import 'package:edu_connect/domain/repositories/homework_repository.dart';
+import 'package:edu_connect/domain/repositories/hostel_repository.dart';
+import 'package:edu_connect/domain/repositories/inventory_repository.dart';
+import 'package:edu_connect/domain/repositories/library_repository.dart';
+import 'package:edu_connect/domain/repositories/notice_repository.dart';
+import 'package:edu_connect/domain/repositories/parent_repository.dart';
+import 'package:edu_connect/domain/repositories/staff_repository.dart';
+import 'package:edu_connect/domain/repositories/student_repository.dart';
+import 'package:edu_connect/domain/repositories/teacher_repository.dart';
+import 'package:edu_connect/domain/repositories/timetable_repository.dart';
+import 'package:edu_connect/domain/repositories/transport_repository.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final hiveServiceProvider = Provider<HiveService>((ref) {
+  return HiveService.instance;
+});
+
+final authLocalDataSourceProvider = Provider<AuthLocalDataSource>((ref) {
+  final hive = ref.watch(hiveServiceProvider);
+  return AuthLocalDataSourceImpl(userBox: hive.userBox);
+});
+
+final authRemoteDataSourceProvider = Provider<AuthRemoteDataSource>((ref) {
+  return FirebaseAuthRemoteDataSource();
+});
+
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  final repo = AuthRepositoryImpl(
+    remoteDataSource: ref.watch(authRemoteDataSourceProvider),
+    localDataSource: ref.watch(authLocalDataSourceProvider),
+  );
+  ref.onDispose(repo.dispose);
+  return repo;
+});
+
+final studentRepositoryProvider = Provider<StudentRepository>((ref) {
+  return StudentRepositoryImpl();
+});
+
+final teacherRepositoryProvider = Provider<TeacherRepository>((ref) {
+  return TeacherRepositoryImpl();
+});
+
+final attendanceRepositoryProvider = Provider<AttendanceRepository>((ref) {
+  return AttendanceRepositoryImpl();
+});
+
+final feeRepositoryProvider = Provider<FeeRepository>((ref) {
+  return FeeRepositoryImpl();
+});
+
+final homeworkRepositoryProvider = Provider<HomeworkRepository>((ref) {
+  return HomeworkRepositoryImpl();
+});
+
+final noticeRepositoryProvider = Provider<NoticeRepository>((ref) {
+  return NoticeRepositoryImpl();
+});
+
+final examRepositoryProvider = Provider<ExamRepository>((ref) {
+  return ExamRepositoryImpl();
+});
+
+final libraryRepositoryProvider = Provider<LibraryRepository>((ref) {
+  return LibraryRepositoryImpl();
+});
+
+final transportRepositoryProvider = Provider<TransportRepository>((ref) {
+  return TransportRepositoryImpl();
+});
+
+final hostelRepositoryProvider = Provider<HostelRepository>((ref) {
+  return HostelRepositoryImpl();
+});
+
+final inventoryRepositoryProvider = Provider<InventoryRepository>((ref) {
+  return InventoryRepositoryImpl();
+});
+
+final staffRepositoryProvider = Provider<StaffRepository>((ref) {
+  return StaffRepositoryImpl();
+});
+
+final eventRepositoryProvider = Provider<EventRepository>((ref) {
+  return EventRepositoryImpl();
+});
+
+final certificateRepositoryProvider = Provider<CertificateRepository>((ref) {
+  return CertificateRepositoryImpl();
+});
+
+final timetableRepositoryProvider = Provider<TimetableRepository>((ref) {
+  return TimetableRepositoryImpl();
+});
+
+final parentRepositoryProvider = Provider<ParentRepository>((ref) {
+  return ParentRepositoryImpl();
+});

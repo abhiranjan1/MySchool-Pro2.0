@@ -1,16 +1,16 @@
 import 'package:edu_connect/app.dart';
+import 'package:edu_connect/data/datasources/local/hive_service.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   try {
-    await Hive.initFlutter();
+    await HiveService.instance.init();
   } catch (_) {
-    // Hive init stub — boxes registered in data layer later.
+    // Hive optional — local persistence falls back when init fails.
   }
 
   try {

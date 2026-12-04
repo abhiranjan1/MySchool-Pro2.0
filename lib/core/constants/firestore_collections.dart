@@ -34,4 +34,6 @@ abstract final class FirestoreCollections {
   static const String certificates = 'certificates';
   static const String settings = 'settings';
   static const String auditLogs = 'audit_logs';
+  static const String hostelRooms = 'hostel_rooms';
+  static const String timetables = 'timetables';
 }

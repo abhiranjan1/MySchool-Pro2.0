@@ -4,13 +4,26 @@ import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/screens/accountant/accountant_dashboard.dart';
 import 'package:edu_connect/presentation/screens/admin/admin_dashboard.dart';
 import 'package:edu_connect/presentation/screens/admin/admin_shell.dart';
+import 'package:edu_connect/presentation/screens/admin/admission_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/analytics_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/attendance_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/certificates_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/events_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/exams_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/fees_screen.dart';
-import 'package:edu_connect/presentation/screens/admin/module_placeholder_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/homework_admin_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/hostel_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/inventory_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/library_admin_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/notices_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/parents_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/reports_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/settings_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/staff_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/students_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/teachers_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/timetable_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/transport_admin_screen.dart';
 import 'package:edu_connect/presentation/screens/auth/forgot_password_screen.dart';
 import 'package:edu_connect/presentation/screens/auth/login_screen.dart';
 import 'package:edu_connect/presentation/screens/auth/otp_screen.dart';
@@ -108,126 +121,23 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/admin/fees', builder: (_, __) => const FeesScreen()),
           GoRoute(path: '/admin/notices', builder: (_, __) => const NoticesScreen()),
           GoRoute(path: '/admin/settings', builder: (_, __) => const SettingsScreen()),
-          GoRoute(
-            path: '/admin/reports',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Reports',
-              description: 'Generate attendance, fee, and academic reports.',
-              icon: Icons.assessment,
-              metrics: [
-                ModuleMetric(label: 'Generated', value: '48', icon: Icons.description),
-                ModuleMetric(label: 'Scheduled', value: '6', icon: Icons.schedule),
-              ],
-            ),
-          ),
-          GoRoute(
-            path: '/admin/exams',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Exams',
-              description: 'Manage exam schedules, halls, and invigilation.',
-              icon: Icons.quiz,
-              metrics: [
-                ModuleMetric(label: 'Upcoming', value: '3', icon: Icons.event),
-                ModuleMetric(label: 'Classes', value: '12', icon: Icons.class_),
-              ],
-            ),
-          ),
-          GoRoute(
-            path: '/admin/transport',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Transport',
-              description: 'Manage routes, buses, and drivers.',
-              icon: Icons.directions_bus,
-              metrics: [
-                ModuleMetric(label: 'Routes', value: '12', icon: Icons.route),
-                ModuleMetric(label: 'Students', value: '486', icon: Icons.people),
-              ],
-            ),
-          ),
-          GoRoute(
-            path: '/admin/library',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Library',
-              description: 'Catalog books and track circulation.',
-              icon: Icons.local_library,
-              metrics: [
-                ModuleMetric(label: 'Books', value: '5,162', icon: Icons.menu_book),
-                ModuleMetric(label: 'Issued', value: '342', icon: Icons.book),
-              ],
-            ),
-          ),
-          GoRoute(
-            path: '/admin/hostel',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Hostel',
-              description: 'Room allocation and hostel attendance.',
-              icon: Icons.hotel,
-              metrics: [
-                ModuleMetric(label: 'Rooms', value: '120', icon: Icons.bed),
-                ModuleMetric(label: 'Occupancy', value: '94%', icon: Icons.people),
-              ],
-            ),
-          ),
-          GoRoute(
-            path: '/admin/staff',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Staff',
-              description: 'Non-teaching staff records and payroll.',
-              icon: Icons.badge,
-              metrics: [
-                ModuleMetric(label: 'Active', value: '64', icon: Icons.person),
-                ModuleMetric(label: 'On leave', value: '3', icon: Icons.beach_access),
-              ],
-            ),
-          ),
-          GoRoute(
-            path: '/admin/timetable',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Timetable',
-              description: 'Build and publish class timetables.',
-              icon: Icons.calendar_month,
-              metrics: [
-                ModuleMetric(label: 'Classes', value: '42', icon: Icons.class_),
-                ModuleMetric(label: 'Conflicts', value: '0', icon: Icons.check),
-              ],
-            ),
-          ),
+          GoRoute(path: '/admin/reports', builder: (_, __) => const ReportsScreen()),
+          GoRoute(path: '/admin/exams', builder: (_, __) => const ExamsScreen()),
+          GoRoute(path: '/admin/transport', builder: (_, __) => const TransportAdminScreen()),
+          GoRoute(path: '/admin/library', builder: (_, __) => const LibraryAdminScreen()),
+          GoRoute(path: '/admin/hostel', builder: (_, __) => const HostelScreen()),
+          GoRoute(path: '/admin/staff', builder: (_, __) => const StaffScreen()),
+          GoRoute(path: '/admin/timetable', builder: (_, __) => const TimetableScreen()),
           GoRoute(
             path: '/admin/homework',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Homework',
-              description: 'School-wide homework overview and compliance.',
-              icon: Icons.assignment,
-              metrics: [
-                ModuleMetric(label: 'Assigned', value: '128', icon: Icons.assignment),
-                ModuleMetric(label: 'Submitted', value: '89%', icon: Icons.upload),
-              ],
-            ),
+            builder: (_, __) => const HomeworkAdminScreen(),
           ),
-          GoRoute(
-            path: '/admin/events',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Events',
-              description: 'Plan school events and calendar.',
-              icon: Icons.event,
-              metrics: [
-                ModuleMetric(label: 'This month', value: '5', icon: Icons.event),
-                ModuleMetric(label: 'Registrations', value: '312', icon: Icons.how_to_reg),
-              ],
-            ),
-          ),
-          GoRoute(
-            path: '/admin/analytics',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Analytics',
-              description: 'Insights across attendance, fees, and academics.',
-              icon: Icons.insights,
-              metrics: [
-                ModuleMetric(label: 'KPIs tracked', value: '24', icon: Icons.analytics),
-                ModuleMetric(label: 'Alerts', value: '2', icon: Icons.notification_important),
-              ],
-            ),
-          ),
+          GoRoute(path: '/admin/events', builder: (_, __) => const EventsScreen()),
+          GoRoute(path: '/admin/analytics', builder: (_, __) => const AnalyticsScreen()),
+          GoRoute(path: '/admin/admission', builder: (_, __) => const AdmissionScreen()),
+          GoRoute(path: '/admin/certificates', builder: (_, __) => const CertificatesScreen()),
+          GoRoute(path: '/admin/parents', builder: (_, __) => const ParentsScreen()),
+          GoRoute(path: '/admin/inventory', builder: (_, __) => const InventoryScreen()),
         ],
       ),
       ShellRoute(

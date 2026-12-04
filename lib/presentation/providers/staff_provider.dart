@@ -1,0 +1,24 @@
+import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/domain/entities/staff_entity.dart';
+import 'package:edu_connect/presentation/providers/repository_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final staffListProvider =
+    AsyncNotifierProvider<StaffListNotifier, List<StaffEntity>>(
+  StaffListNotifier.new,
+);
+
+class StaffListNotifier extends AsyncNotifier<List<StaffEntity>> {
+  @override
+  Future<List<StaffEntity>> build() => _fetch();
+
+  Future<List<StaffEntity>> _fetch() async {
+    final repo = ref.read(staffRepositoryProvider);
+    return repo.getStaff(schoolId: MockData.schoolId);
+  }
+
+  Future<void> refresh() async {
+    state = const AsyncLoading();
+    state = AsyncData(await _fetch());
+  }
+}

@@ -21,8 +21,8 @@ class TeacherDashboard extends StatelessWidget {
             trend: 'Next: 10-A Math at 9:00 AM',
           ),
           const SizedBox(height: 12),
-          Row(
-            children: const [
+          const Row(
+            children: [
               Expanded(
                 child: StatCard(
                   label: 'Attendance Pending',
@@ -50,6 +50,10 @@ class TeacherDashboard extends StatelessWidget {
               _actionChip(context, 'Take Attendance', Icons.fact_check, '/teacher/attendance'),
               _actionChip(context, 'Assign Homework', Icons.assignment, '/teacher/homework'),
               _actionChip(context, 'Enter Marks', Icons.grade, '/teacher/marks'),
+              _actionChip(context, 'Leave Request', Icons.beach_access, '/teacher/leave'),
+              _actionChip(context, 'Study Materials', Icons.folder, '/teacher/materials'),
+              _actionChip(context, 'Online Class', Icons.videocam, '/teacher/online-class'),
+              _actionChip(context, 'Reports', Icons.assessment, '/teacher/reports'),
             ],
           ),
           const SizedBox(height: 24),

@@ -1,0 +1,72 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:edu_connect/core/constants/app_constants.dart';
+import 'package:edu_connect/core/constants/firestore_collections.dart';
+import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/data/models/bus_model.dart';
+import 'package:edu_connect/domain/entities/bus_entity.dart';
+import 'package:edu_connect/domain/repositories/transport_repository.dart';
+
+/// Firestore-backed transport repository with demo-mode fallback.
+class TransportRepositoryImpl implements TransportRepository {
+  TransportRepositoryImpl({
+    FirebaseFirestore? firestore,
+    bool? useDemoMode,
+  })  : _firestore = firestore ?? FirebaseFirestore.instance,
+        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+
+  final FirebaseFirestore _firestore;
+  final bool _useDemoMode;
+
+  CollectionReference<Map<String, dynamic>> get _collection =>
+      _firestore.collection(FirestoreCollections.buses);
+
+  @override
+  Future<List<BusEntity>> getBuses({required String schoolId}) async {
+    if (_useDemoMode) {
+      return MockData.buses.where((b) => b.schoolId == schoolId).toList();
+    }
+    final snapshot = await _collection
+        .where('schoolId', isEqualTo: schoolId)
+        .orderBy('number')
+        .get();
+    return snapshot.docs.map(BusModel.fromFirestore).toList();
+  }
+
+  @override
+  Future<BusEntity> createBus(BusEntity bus) async {
+    if (_useDemoMode) {
+      final model = BusModel.fromEntity(bus);
+      MockData.buses.add(model);
+      return model;
+    }
+    final model = BusModel.fromEntity(bus);
+    final docRef = bus.id.isEmpty ? _collection.doc() : _collection.doc(bus.id);
+    await docRef.set(model.toFirestore());
+    final created = await docRef.get();
+    return BusModel.fromFirestore(created);
+  }
+
+  @override
+  Future<BusEntity> updateBus(BusEntity bus) async {
+    if (_useDemoMode) {
+      final index = MockData.buses.indexWhere((b) => b.id == bus.id);
+      if (index == -1) throw StateError('Bus not found: ${bus.id}');
+      final model = BusModel.fromEntity(bus);
+      MockData.buses[index] = model;
+      return model;
+    }
+    final model = BusModel.fromEntity(bus);
+    await _collection.doc(bus.id).update(model.toFirestore());
+    final updated = await _collection.doc(bus.id).get();
+    return BusModel.fromFirestore(updated);
+  }
+
+  @override
+  Future<void> deleteBus(String busId) async {
+    if (_useDemoMode) {
+      MockData.buses.removeWhere((b) => b.id == busId);
+      return;
+    }
+    await _collection.doc(busId).delete();
+  }
+}

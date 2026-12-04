@@ -106,6 +106,30 @@ class AdminShell extends StatelessWidget {
       path: '/admin/analytics',
     ),
     NavDestination(
+      label: 'Admission',
+      icon: Icons.how_to_reg_outlined,
+      selectedIcon: Icons.how_to_reg,
+      path: '/admin/admission',
+    ),
+    NavDestination(
+      label: 'Certificates',
+      icon: Icons.verified_outlined,
+      selectedIcon: Icons.verified,
+      path: '/admin/certificates',
+    ),
+    NavDestination(
+      label: 'Parents',
+      icon: Icons.family_restroom_outlined,
+      selectedIcon: Icons.family_restroom,
+      path: '/admin/parents',
+    ),
+    NavDestination(
+      label: 'Inventory',
+      icon: Icons.inventory_2_outlined,
+      selectedIcon: Icons.inventory_2,
+      path: '/admin/inventory',
+    ),
+    NavDestination(
       label: 'Settings',
       icon: Icons.settings_outlined,
       selectedIcon: Icons.settings,

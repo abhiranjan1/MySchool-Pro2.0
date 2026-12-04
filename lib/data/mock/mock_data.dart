@@ -1,14 +1,24 @@
 import 'package:edu_connect/core/constants/app_roles.dart';
 import 'package:edu_connect/data/models/attendance_model.dart';
+import 'package:edu_connect/data/models/bus_model.dart';
+import 'package:edu_connect/data/models/certificate_model.dart';
 import 'package:edu_connect/data/models/fee_model.dart';
 import 'package:edu_connect/data/models/homework_model.dart';
+import 'package:edu_connect/data/models/hostel_room_model.dart';
+import 'package:edu_connect/data/models/inventory_item_model.dart';
+import 'package:edu_connect/data/models/library_book_model.dart';
 import 'package:edu_connect/data/models/notice_model.dart';
+import 'package:edu_connect/data/models/parent_model.dart';
+import 'package:edu_connect/data/models/school_event_model.dart';
+import 'package:edu_connect/data/models/staff_model.dart';
 import 'package:edu_connect/data/models/student_model.dart';
 import 'package:edu_connect/data/models/teacher_model.dart';
+import 'package:edu_connect/data/models/timetable_entry_model.dart';
 import 'package:edu_connect/data/models/user_model.dart';
 import 'package:edu_connect/domain/entities/attendance_entity.dart';
 import 'package:edu_connect/domain/entities/fee_entity.dart';
 import 'package:edu_connect/domain/entities/homework_entity.dart';
+import 'package:edu_connect/domain/entities/exam_entity.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
 
 /// Rich in-memory data for demo mode when Firebase is not configured.
@@ -83,6 +93,21 @@ abstract final class MockData {
   static bool validateCredentials(String email, String password) {
     final normalizedEmail = email.trim().toLowerCase();
     return demoCredentials[normalizedEmail] == password;
+  }
+
+  static String? emailForRole(UserRole role) {
+    for (final entry in demoCredentials.entries) {
+      if (roleForEmail(entry.key) == role) return entry.key;
+    }
+    return null;
+  }
+
+  static UserModel userForRole(UserRole role) {
+    final email = emailForRole(role);
+    if (email == null) {
+      throw StateError('No demo user for role: $role');
+    }
+    return userForEmail(email);
   }
 
   // ---------------------------------------------------------------------------
@@ -413,6 +438,33 @@ abstract final class MockData {
       dueDate: _now.subtract(const Duration(days: 1)),
       status: HomeworkStatus.completed,
     ),
+    HomeworkModel(
+      id: 'hw_004',
+      schoolId: schoolId,
+      classId: class10Id,
+      sectionId: sectionAId,
+      subjectId: 'subject_hindi',
+      title: 'Poem Recitation Preparation',
+      description: 'Memorize the assigned poem for class recitation next week.',
+      assignedBy: 'teacher_002',
+      assignedAt: _now.subtract(const Duration(hours: 6)),
+      dueDate: _now.add(const Duration(days: 7)),
+      status: HomeworkStatus.active,
+    ),
+    HomeworkModel(
+      id: 'hw_005',
+      schoolId: schoolId,
+      classId: class10Id,
+      sectionId: sectionAId,
+      subjectId: 'subject_math',
+      title: 'Practice Set: Trigonometry',
+      description: 'Complete problems 1–20 from the supplementary workbook.',
+      assignedBy: 'teacher_001',
+      assignedAt: _now.subtract(const Duration(days: 3)),
+      dueDate: _now.add(const Duration(days: 1)),
+      status: HomeworkStatus.active,
+      attachments: const ['trigonometry_practice.pdf'],
+    ),
   ];
 
   // ---------------------------------------------------------------------------
@@ -491,5 +543,732 @@ abstract final class MockData {
       expiresAt: _now.add(const Duration(days: 7)),
       targetRoles: const ['parent', 'teacher'],
     ),
+    NoticeModel(
+      id: 'notice_006',
+      schoolId: schoolId,
+      title: 'Library Week Celebration',
+      body:
+          'Library Week begins Monday. Students can participate in book reviews, '
+          'storytelling, and reading challenges.',
+      type: NoticeType.event,
+      priority: NoticePriority.normal,
+      publishedBy: 'user_librarian',
+      publishedAt: _now.subtract(const Duration(days: 2)),
+      expiresAt: _now.add(const Duration(days: 10)),
+      targetRoles: const ['student', 'teacher'],
+    ),
+    NoticeModel(
+      id: 'notice_007',
+      schoolId: schoolId,
+      title: 'Bus Route Change — Route 3',
+      body:
+          'Route 3 pickup times are revised from next Monday. '
+          'Please check the updated schedule on the transport portal.',
+      type: NoticeType.general,
+      priority: NoticePriority.high,
+      publishedBy: 'user_transportmanager',
+      publishedAt: _now.subtract(const Duration(days: 1)),
+      expiresAt: _now.add(const Duration(days: 14)),
+      targetRoles: const ['parent', 'student'],
+    ),
+    NoticeModel(
+      id: 'notice_008',
+      schoolId: schoolId,
+      title: 'Science Exhibition Registration',
+      body:
+          'Registration for the inter-school science exhibition is open. '
+          'Submit project proposals by Friday.',
+      type: NoticeType.academic,
+      priority: NoticePriority.normal,
+      publishedBy: 'user_teacher',
+      publishedAt: _now.subtract(const Duration(hours: 8)),
+      expiresAt: _now.add(const Duration(days: 5)),
+      targetRoles: const ['student', 'teacher'],
+      targetClassIds: const [class10Id],
+    ),
   ];
+
+  // ---------------------------------------------------------------------------
+  // Exams
+  // ---------------------------------------------------------------------------
+
+  static final List<ExamEntity> exams = [
+    ExamEntity(
+      id: 'exam_001',
+      schoolId: schoolId,
+      name: 'Mid-Term Examination',
+      type: 'term',
+      classId: class10Id,
+      startDate: _now.add(const Duration(days: 14)),
+      endDate: _now.add(const Duration(days: 21)),
+      totalMarks: 100,
+      passingMarks: 35,
+      status: ExamStatus.scheduled,
+      academicYear: '${_now.year}-${_now.year + 1}',
+      term: 'Term 1',
+      instructions: 'Bring school ID and required stationery.',
+    ),
+    ExamEntity(
+      id: 'exam_002',
+      schoolId: schoolId,
+      name: 'Mathematics Unit Test',
+      type: 'unit',
+      classId: class10Id,
+      subjectId: 'subject_math',
+      startDate: _now.add(const Duration(days: 5)),
+      endDate: _now.add(const Duration(days: 5)),
+      totalMarks: 50,
+      passingMarks: 18,
+      status: ExamStatus.scheduled,
+      academicYear: '${_now.year}-${_now.year + 1}',
+      term: 'Term 1',
+    ),
+    ExamEntity(
+      id: 'exam_003',
+      schoolId: schoolId,
+      name: 'English Literature Assessment',
+      type: 'unit',
+      classId: class10Id,
+      subjectId: 'subject_english',
+      startDate: _now.subtract(const Duration(days: 10)),
+      endDate: _now.subtract(const Duration(days: 10)),
+      totalMarks: 40,
+      passingMarks: 14,
+      status: ExamStatus.completed,
+      academicYear: '${_now.year}-${_now.year + 1}',
+      term: 'Term 1',
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Library books
+  // ---------------------------------------------------------------------------
+
+  static final List<LibraryBookModel> libraryBooks = [
+    LibraryBookModel(
+      id: 'book_001',
+      schoolId: schoolId,
+      title: 'The Discovery of India',
+      author: 'Jawaharlal Nehru',
+      isbn: '978-0670058017',
+      category: 'History',
+      totalCopies: 5,
+      availableCopies: 3,
+    ),
+    LibraryBookModel(
+      id: 'book_002',
+      schoolId: schoolId,
+      title: 'Concepts of Physics',
+      author: 'H.C. Verma',
+      isbn: '978-8177091878',
+      category: 'Science',
+      totalCopies: 10,
+      availableCopies: 2,
+    ),
+    LibraryBookModel(
+      id: 'book_003',
+      schoolId: schoolId,
+      title: 'Wings of Fire',
+      author: 'A.P.J. Abdul Kalam',
+      isbn: '978-8173711461',
+      category: 'Biography',
+      totalCopies: 4,
+      availableCopies: 0,
+    ),
+    LibraryBookModel(
+      id: 'book_004',
+      schoolId: schoolId,
+      title: 'Mathematics for Class 10',
+      author: 'R.D. Sharma',
+      isbn: '978-9389187995',
+      category: 'Textbook',
+      totalCopies: 15,
+      availableCopies: 8,
+    ),
+    LibraryBookModel(
+      id: 'book_005',
+      schoolId: schoolId,
+      title: 'Harry Potter and the Philosopher\'s Stone',
+      author: 'J.K. Rowling',
+      isbn: '978-0747532699',
+      category: 'Fiction',
+      totalCopies: 6,
+      availableCopies: 4,
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Issued library books
+  // ---------------------------------------------------------------------------
+
+  static final List<IssuedBookModel> issuedBooks = [
+    IssuedBookModel(
+      id: 'issued_001',
+      schoolId: schoolId,
+      bookId: 'book_002',
+      studentId: 'student_001',
+      issuedAt: _now.subtract(const Duration(days: 10)),
+      dueDate: _now.add(const Duration(days: 4)),
+    ),
+    IssuedBookModel(
+      id: 'issued_002',
+      schoolId: schoolId,
+      bookId: 'book_001',
+      studentId: 'student_002',
+      issuedAt: _now.subtract(const Duration(days: 12)),
+      dueDate: _now.add(const Duration(days: 2)),
+    ),
+    IssuedBookModel(
+      id: 'issued_003',
+      schoolId: schoolId,
+      bookId: 'book_003',
+      studentId: 'student_003',
+      issuedAt: _now.subtract(const Duration(days: 18)),
+      dueDate: _now.subtract(const Duration(days: 6)),
+      fineAmount: 120,
+    ),
+    IssuedBookModel(
+      id: 'issued_004',
+      schoolId: schoolId,
+      bookId: 'book_004',
+      studentId: 'student_004',
+      issuedAt: _now.subtract(const Duration(days: 20)),
+      dueDate: _now.subtract(const Duration(days: 2)),
+      fineAmount: 50,
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Transport buses
+  // ---------------------------------------------------------------------------
+
+  static final List<BusModel> buses = [
+    BusModel(
+      id: 'bus_001',
+      schoolId: schoolId,
+      number: 'GV-01',
+      routeName: 'Route 1 — Kothrud',
+      driverName: 'Suresh Patil',
+      driverPhone: '+91-9876543201',
+      capacity: 40,
+      occupiedSeats: 36,
+      status: 'active',
+    ),
+    BusModel(
+      id: 'bus_002',
+      schoolId: schoolId,
+      number: 'GV-02',
+      routeName: 'Route 2 — Baner',
+      driverName: 'Ramesh Yadav',
+      driverPhone: '+91-9876543202',
+      capacity: 40,
+      occupiedSeats: 38,
+      status: 'active',
+    ),
+    BusModel(
+      id: 'bus_003',
+      schoolId: schoolId,
+      number: 'GV-03',
+      routeName: 'Route 3 — Wakad',
+      driverName: 'Dinesh More',
+      driverPhone: '+91-9876543203',
+      capacity: 35,
+      occupiedSeats: 30,
+      status: 'active',
+    ),
+    BusModel(
+      id: 'bus_004',
+      schoolId: schoolId,
+      number: 'GV-04',
+      routeName: 'Route 4 — Hinjewadi',
+      driverName: 'Ajay Kulkarni',
+      driverPhone: '+91-9876543204',
+      capacity: 40,
+      occupiedSeats: 0,
+      status: 'maintenance',
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Events
+  // ---------------------------------------------------------------------------
+
+  static final List<SchoolEventModel> events = [
+    SchoolEventModel(
+      id: 'event_001',
+      schoolId: schoolId,
+      title: 'Annual Sports Day',
+      description: 'Track and field events for all classes.',
+      location: 'School Ground',
+      startAt: DateTime(_now.year, 8, 15, 8, 0),
+      endAt: DateTime(_now.year, 8, 15, 16, 0),
+      type: 'sports',
+      registrationCount: 312,
+    ),
+    SchoolEventModel(
+      id: 'event_002',
+      schoolId: schoolId,
+      title: 'Science Exhibition',
+      description: 'Student science projects on display.',
+      location: 'Science Block',
+      startAt: _now.add(const Duration(days: 20)),
+      endAt: _now.add(const Duration(days: 21)),
+      type: 'academic',
+      registrationCount: 86,
+    ),
+    SchoolEventModel(
+      id: 'event_003',
+      schoolId: schoolId,
+      title: 'Cultural Fest — Rangoli',
+      description: 'Inter-house cultural performances and competitions.',
+      location: 'Main Auditorium',
+      startAt: _now.add(const Duration(days: 30)),
+      endAt: _now.add(const Duration(days: 31)),
+      type: 'cultural',
+      registrationCount: 204,
+    ),
+    SchoolEventModel(
+      id: 'event_004',
+      schoolId: schoolId,
+      title: 'Career Guidance Seminar',
+      description: 'Guest speakers on higher education and career paths.',
+      location: 'Conference Hall',
+      startAt: _now.add(const Duration(days: 12)),
+      endAt: _now.add(const Duration(days: 12, hours: 3)),
+      type: 'seminar',
+      registrationCount: 58,
+    ),
+    SchoolEventModel(
+      id: 'event_005',
+      schoolId: schoolId,
+      title: 'Independence Day',
+      description: 'National holiday — school closed.',
+      location: 'School Campus',
+      startAt: DateTime(_now.year, 8, 15, 0, 0),
+      endAt: DateTime(_now.year, 8, 15, 23, 59),
+      type: 'holiday',
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Staff (non-teaching)
+  // ---------------------------------------------------------------------------
+
+  static final List<StaffModel> staff = [
+    StaffModel(
+      id: 'staff_001',
+      schoolId: schoolId,
+      name: 'Vikram Singh',
+      role: 'Accountant',
+      department: 'Finance',
+      phone: '+91-9876543301',
+      email: 'accountant@educonnect.demo',
+      isActive: true,
+    ),
+    StaffModel(
+      id: 'staff_002',
+      schoolId: schoolId,
+      name: 'Anita Desai',
+      role: 'Librarian',
+      department: 'Library',
+      phone: '+91-9876543302',
+      email: 'librarian@educonnect.demo',
+      isActive: true,
+    ),
+    StaffModel(
+      id: 'staff_003',
+      schoolId: schoolId,
+      name: 'Rajesh Kumar',
+      role: 'Transport Manager',
+      department: 'Transport',
+      phone: '+91-9876543303',
+      email: 'transport@educonnect.demo',
+      isActive: true,
+    ),
+    StaffModel(
+      id: 'staff_004',
+      schoolId: schoolId,
+      name: 'Sunita Pawar',
+      role: 'Office Administrator',
+      department: 'Administration',
+      phone: '+91-9876543304',
+      email: 'admin.office@educonnect.com',
+      isActive: true,
+    ),
+    StaffModel(
+      id: 'staff_005',
+      schoolId: schoolId,
+      name: 'Kiran Joshi',
+      role: 'Lab Assistant',
+      department: 'Science',
+      phone: '+91-9876543305',
+      email: 'kiran.joshi@educonnect.com',
+      isActive: true,
+      isOnLeave: true,
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Hostel rooms
+  // ---------------------------------------------------------------------------
+
+  static final List<HostelRoomModel> hostelRooms = [
+    HostelRoomModel(
+      id: 'room_a101',
+      schoolId: schoolId,
+      block: 'A',
+      roomNumber: '101',
+      capacity: 4,
+      gender: 'Boys',
+      occupantIds: const ['student_001', 'student_003', 'student_005'],
+    ),
+    HostelRoomModel(
+      id: 'room_a102',
+      schoolId: schoolId,
+      block: 'A',
+      roomNumber: '102',
+      capacity: 4,
+      gender: 'Boys',
+      occupantIds: const ['student_005'],
+    ),
+    HostelRoomModel(
+      id: 'room_b201',
+      schoolId: schoolId,
+      block: 'B',
+      roomNumber: '201',
+      capacity: 4,
+      gender: 'Girls',
+      occupantIds: const ['student_002'],
+    ),
+    HostelRoomModel(
+      id: 'room_b202',
+      schoolId: schoolId,
+      block: 'B',
+      roomNumber: '202',
+      capacity: 4,
+      gender: 'Girls',
+      occupantIds: const ['student_002', 'student_004'],
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Inventory
+  // ---------------------------------------------------------------------------
+
+  static final List<InventoryItemModel> inventoryItems = [
+    InventoryItemModel(
+      id: 'inv_001',
+      schoolId: schoolId,
+      name: 'Whiteboard Markers',
+      category: 'Stationery',
+      quantity: 48,
+      status: 'In Stock',
+    ),
+    InventoryItemModel(
+      id: 'inv_002',
+      schoolId: schoolId,
+      name: 'Lab Microscopes',
+      category: 'Science Lab',
+      quantity: 12,
+      status: 'In Stock',
+    ),
+    InventoryItemModel(
+      id: 'inv_003',
+      schoolId: schoolId,
+      name: 'Sports Footballs',
+      category: 'Sports',
+      quantity: 6,
+      status: 'Low Stock',
+    ),
+    InventoryItemModel(
+      id: 'inv_004',
+      schoolId: schoolId,
+      name: 'Desktop Computers',
+      category: 'IT',
+      quantity: 24,
+      status: 'In Stock',
+    ),
+    InventoryItemModel(
+      id: 'inv_005',
+      schoolId: schoolId,
+      name: 'Cleaning Supplies',
+      category: 'Maintenance',
+      quantity: 3,
+      status: 'Critical',
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Certificates generated
+  // ---------------------------------------------------------------------------
+
+  static final List<CertificateModel> certificates = [
+    CertificateModel(
+      id: 'cert_001',
+      schoolId: schoolId,
+      studentId: 'student_001',
+      studentName: 'Rahul Sharma',
+      type: 'Bonafide Certificate',
+      generatedAt: _now.subtract(const Duration(hours: 4)),
+      generatedBy: 'user_admin',
+    ),
+    CertificateModel(
+      id: 'cert_002',
+      schoolId: schoolId,
+      studentId: 'student_004',
+      studentName: 'Sneha Desai',
+      type: 'Transfer Certificate',
+      generatedAt: _now.subtract(const Duration(days: 1)),
+      generatedBy: 'user_admin',
+    ),
+    CertificateModel(
+      id: 'cert_003',
+      schoolId: schoolId,
+      studentId: 'student_005',
+      studentName: 'Vikram Singh',
+      type: 'Achievement Certificate',
+      generatedAt: _now.subtract(const Duration(days: 2)),
+      generatedBy: 'user_principal',
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Timetable (Class 10 - Section A)
+  // ---------------------------------------------------------------------------
+
+  static final List<TimetableEntryModel> timetableEntries = [
+    for (var day = 0; day < 5; day++)
+      for (var period = 0; period < 6; period++)
+        TimetableEntryModel(
+          id: 'tt_${class10Id}_${sectionAId}_${day}_$period',
+          schoolId: schoolId,
+          classId: class10Id,
+          sectionId: sectionAId,
+          day: day,
+          period: period + 1,
+          subject: const [
+            ['Math', 'English', 'Physics', 'Chemistry', 'Hindi', 'PE'],
+            ['English', 'Math', 'Biology', 'Physics', 'CS', 'Art'],
+            ['Physics', 'Chemistry', 'Math', 'English', 'Hindi', 'Library'],
+            ['Chemistry', 'Biology', 'English', 'Math', 'PE', 'Music'],
+            ['Math', 'Physics', 'English', 'Biology', 'CS', 'Hindi'],
+          ][day][period],
+        ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Parents
+  // ---------------------------------------------------------------------------
+
+  static final List<ParentModel> parents = [
+    ParentModel(
+      id: 'parent_001',
+      userId: 'user_parent_001',
+      schoolId: schoolId,
+      firstName: 'Rajesh',
+      lastName: 'Sharma',
+      phone: '+91-9876501001',
+      email: 'rajesh.sharma.parent@email.com',
+      childrenIds: const ['student_001'],
+      relation: 'Father',
+      isActive: true,
+    ),
+    ParentModel(
+      id: 'parent_002',
+      userId: 'user_parent_002',
+      schoolId: schoolId,
+      firstName: 'Sunita',
+      lastName: 'Patel',
+      phone: '+91-9876501002',
+      email: 'sunita.patel.parent@email.com',
+      childrenIds: const ['student_002'],
+      relation: 'Mother',
+      isActive: true,
+    ),
+    ParentModel(
+      id: 'parent_003',
+      userId: 'user_parent_003',
+      schoolId: schoolId,
+      firstName: 'Harish',
+      lastName: 'Mehta',
+      phone: '+91-9876501003',
+      email: 'harish.mehta.parent@email.com',
+      childrenIds: const ['student_003'],
+      relation: 'Father',
+      isActive: true,
+    ),
+    ParentModel(
+      id: 'parent_004',
+      userId: 'user_parent_004',
+      schoolId: schoolId,
+      firstName: 'Kavita',
+      lastName: 'Desai',
+      phone: '+91-9876501004',
+      email: 'kavita.desai.parent@email.com',
+      childrenIds: const ['student_004'],
+      relation: 'Mother',
+      isActive: true,
+    ),
+    ParentModel(
+      id: 'parent_005',
+      userId: 'user_parent_005',
+      schoolId: schoolId,
+      firstName: 'Deepak',
+      lastName: 'Singh',
+      phone: '+91-9876501005',
+      email: 'deepak.singh.parent@email.com',
+      childrenIds: const ['student_005'],
+      relation: 'Father',
+      isActive: true,
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Leave requests
+  // ---------------------------------------------------------------------------
+
+  static final List<MockLeaveRequest> leaveRequests = [
+    MockLeaveRequest(
+      id: 'leave_001',
+      requesterId: 'teacher_001',
+      requesterName: 'Anita Verma',
+      requesterRole: 'teacher',
+      leaveType: 'sick',
+      startDate: _now.subtract(const Duration(days: 2)),
+      endDate: _now.subtract(const Duration(days: 1)),
+      reason: 'Fever and rest',
+      status: 'approved',
+    ),
+    MockLeaveRequest(
+      id: 'leave_002',
+      requesterId: 'teacher_002',
+      requesterName: 'Rajesh Kumar',
+      requesterRole: 'teacher',
+      leaveType: 'personal',
+      startDate: _now.add(const Duration(days: 5)),
+      endDate: _now.add(const Duration(days: 6)),
+      reason: 'Family function',
+      status: 'pending',
+    ),
+    MockLeaveRequest(
+      id: 'leave_003',
+      requesterId: 'student_001',
+      requesterName: 'Rahul Sharma',
+      requesterRole: 'student',
+      leaveType: 'medical',
+      startDate: _now,
+      endDate: _now,
+      reason: 'Doctor appointment',
+      status: 'pending',
+    ),
+    MockLeaveRequest(
+      id: 'leave_004',
+      requesterId: 'staff_004',
+      requesterName: 'Sunita Pawar',
+      requesterRole: 'staff',
+      leaveType: 'casual',
+      startDate: _now.add(const Duration(days: 3)),
+      endDate: _now.add(const Duration(days: 3)),
+      reason: 'Personal errands',
+      status: 'approved',
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Chat messages
+  // ---------------------------------------------------------------------------
+
+  static final List<MockChatMessage> chatMessages = [
+    MockChatMessage(
+      id: 'msg_001',
+      roomId: 'room_parent_teacher_001',
+      senderId: 'parent_001',
+      senderName: 'Sunita Mehta',
+      text: 'Good morning, is Rohan attending class today?',
+      sentAt: _now.subtract(const Duration(hours: 3)),
+      isRead: true,
+    ),
+    MockChatMessage(
+      id: 'msg_002',
+      roomId: 'room_parent_teacher_001',
+      senderId: 'teacher_001',
+      senderName: 'Anita Verma',
+      text: 'Yes, Rohan is present and participated actively today.',
+      sentAt: _now.subtract(const Duration(hours: 2, minutes: 45)),
+      isRead: true,
+    ),
+    MockChatMessage(
+      id: 'msg_003',
+      roomId: 'room_parent_teacher_001',
+      senderId: 'parent_001',
+      senderName: 'Sunita Mehta',
+      text: 'Thank you! Please share the homework for maths.',
+      sentAt: _now.subtract(const Duration(hours: 2, minutes: 30)),
+      isRead: false,
+    ),
+    MockChatMessage(
+      id: 'msg_004',
+      roomId: 'room_admin_all',
+      senderId: 'user_admin',
+      senderName: 'Aarav Sharma',
+      text: 'Staff meeting at 4 PM in the conference room.',
+      sentAt: _now.subtract(const Duration(hours: 1)),
+      isRead: false,
+    ),
+    MockChatMessage(
+      id: 'msg_005',
+      roomId: 'room_class_10a',
+      senderId: 'teacher_002',
+      senderName: 'Rajesh Kumar',
+      text: 'Essay submissions are due by Friday 5 PM.',
+      sentAt: _now.subtract(const Duration(minutes: 45)),
+      isRead: false,
+    ),
+  ];
+}
+
+/// Leave request record for demo screens.
+class MockLeaveRequest {
+  const MockLeaveRequest({
+    required this.id,
+    required this.requesterId,
+    required this.requesterName,
+    required this.requesterRole,
+    required this.leaveType,
+    required this.startDate,
+    required this.endDate,
+    required this.reason,
+    required this.status,
+  });
+
+  final String id;
+  final String requesterId;
+  final String requesterName;
+  final String requesterRole;
+  final String leaveType;
+  final DateTime startDate;
+  final DateTime endDate;
+  final String reason;
+  final String status;
+}
+
+/// Chat message record for demo screens.
+class MockChatMessage {
+  const MockChatMessage({
+    required this.id,
+    required this.roomId,
+    required this.senderId,
+    required this.senderName,
+    required this.text,
+    required this.sentAt,
+    required this.isRead,
+  });
+
+  final String id;
+  final String roomId;
+  final String senderId;
+  final String senderName;
+  final String text;
+  final DateTime sentAt;
+  final bool isRead;
 }

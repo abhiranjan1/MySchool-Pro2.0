@@ -2,21 +2,53 @@ import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/responsive_layout.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
+import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/presentation/providers/attendance_provider.dart';
+import 'package:edu_connect/presentation/providers/fee_provider.dart';
+import 'package:edu_connect/presentation/providers/notice_provider.dart';
+import 'package:edu_connect/presentation/providers/student_provider.dart';
+import 'package:edu_connect/presentation/providers/teacher_provider.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class AdminDashboard extends StatelessWidget {
+class _ActivityItem {
+  _ActivityItem(this.title, this.subtitle, this.at);
+  final String title;
+  final String subtitle;
+  final DateTime at;
+}
+
+String _timeAgo(DateTime at) {
+  final diff = DateTime.now().difference(at);
+  if (diff.inMinutes < 1) return 'Just now';
+  if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
+  if (diff.inHours < 24) return '${diff.inHours}h ago';
+  return '${diff.inDays}d ago';
+}
+
+String _formatLakhs(double amount) {
+  if (amount >= 100000) {
+    return '₹${(amount / 100000).toStringAsFixed(1)}L';
+  }
+  if (amount >= 1000) {
+    return '₹${(amount / 1000).toStringAsFixed(1)}K';
+  }
+  return '₹${amount.toStringAsFixed(0)}';
+}
+
+class AdminDashboard extends ConsumerWidget {
   const AdminDashboard({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildStatsRow(context),
+          _buildStatsRow(context, ref),
           const SizedBox(height: 24),
           Text(
             'Quick Modules',
@@ -31,17 +63,17 @@ class AdminDashboard extends StatelessWidget {
             context,
             phone: Column(
               children: [
-                _buildChart(context),
+                _buildChart(context, ref),
                 const SizedBox(height: 16),
-                _buildRecentActivity(context),
+                _buildRecentActivity(context, ref),
               ],
             ),
             tablet: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(flex: 2, child: _buildChart(context)),
+                Expanded(flex: 2, child: _buildChart(context, ref)),
                 const SizedBox(width: 16),
-                Expanded(child: _buildRecentActivity(context)),
+                Expanded(child: _buildRecentActivity(context, ref)),
               ],
             ),
           ),
@@ -50,12 +82,45 @@ class AdminDashboard extends StatelessWidget {
     );
   }
 
-  Widget _buildStatsRow(BuildContext context) {
+  Widget _buildStatsRow(BuildContext context, WidgetRef ref) {
+    final studentsAsync = ref.watch(studentListProvider);
+    final teachersAsync = ref.watch(teacherListProvider);
+    final attendanceAsync = ref.watch(attendanceProvider);
+    final feesAsync = ref.watch(feeListProvider);
+
+    final studentCount = studentsAsync.valueOrNull?.length;
+    final teacherCount = teachersAsync.valueOrNull?.length;
+    final attendancePct = attendanceAsync.valueOrNull?.stats.attendancePercentage;
+    final totalCollected = feesAsync.valueOrNull
+        ?.fold<double>(0, (sum, f) => sum + f.paidAmount);
+
     final stats = [
-      (label: 'Students', value: '1,248', icon: Icons.people, trend: '+12 this month'),
-      (label: 'Teachers', value: '86', icon: Icons.school, trend: '+3 new'),
-      (label: 'Attendance', value: '94.2%', icon: Icons.fact_check, trend: 'Today'),
-      (label: 'Fee Collection', value: '₹42.8L', icon: Icons.payments, trend: '+8.4%'),
+      (
+        label: 'Students',
+        value: studentCount == null ? '—' : '$studentCount',
+        icon: Icons.people,
+        trend: null as String?,
+      ),
+      (
+        label: 'Teachers',
+        value: teacherCount == null ? '—' : '$teacherCount',
+        icon: Icons.school,
+        trend: null as String?,
+      ),
+      (
+        label: 'Attendance',
+        value: attendancePct == null
+            ? '—'
+            : '${attendancePct.toStringAsFixed(1)}%',
+        icon: Icons.fact_check,
+        trend: 'Today',
+      ),
+      (
+        label: 'Fee Collection',
+        value: totalCollected == null ? '—' : _formatLakhs(totalCollected),
+        icon: Icons.payments,
+        trend: null as String?,
+      ),
     ];
 
     return LayoutBuilder(
@@ -129,13 +194,32 @@ class AdminDashboard extends StatelessWidget {
     );
   }
 
-  Widget _buildChart(BuildContext context) {
+  Widget _buildChart(BuildContext context, WidgetRef ref) {
+    final feesAsync = ref.watch(feeListProvider);
+
+    final spots = <FlSpot>[];
+    final fees = feesAsync.valueOrNull;
+    if (fees != null && fees.isNotEmpty) {
+      final now = DateTime.now();
+      for (var i = 6; i >= 0; i--) {
+        final day = now.subtract(Duration(days: i));
+        final collectedThatDay = fees
+            .where((f) =>
+                f.paidAt != null &&
+                f.paidAt!.year == day.year &&
+                f.paidAt!.month == day.month &&
+                f.paidAt!.day == day.day)
+            .fold<double>(0, (sum, f) => sum + f.paidAmount);
+        spots.add(FlSpot((6 - i).toDouble(), collectedThatDay));
+      }
+    }
+
     return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Attendance Trend',
+            'Fee Collection (7 days)',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -143,47 +227,69 @@ class AdminDashboard extends StatelessWidget {
           const SizedBox(height: 16),
           SizedBox(
             height: 200,
-            child: LineChart(
-              LineChartData(
-                gridData: const FlGridData(show: false),
-                titlesData: const FlTitlesData(show: false),
-                borderData: FlBorderData(show: false),
-                lineBarsData: [
-                  LineChartBarData(
-                    isCurved: true,
-                    color: AppColors.primary,
-                    barWidth: 3,
-                    dotData: const FlDotData(show: false),
-                    belowBarData: BarAreaData(
-                      show: true,
-                      color: AppColors.primary.withValues(alpha: 0.12),
+            child: spots.isEmpty
+                ? const Center(child: Text('No data yet'))
+                : LineChart(
+                    LineChartData(
+                      gridData: const FlGridData(show: false),
+                      titlesData: const FlTitlesData(show: false),
+                      borderData: FlBorderData(show: false),
+                      lineBarsData: [
+                        LineChartBarData(
+                          isCurved: true,
+                          color: AppColors.primary,
+                          barWidth: 3,
+                          dotData: const FlDotData(show: false),
+                          belowBarData: BarAreaData(
+                            show: true,
+                            color: AppColors.primary.withValues(alpha: 0.12),
+                          ),
+                          spots: spots,
+                        ),
+                      ],
                     ),
-                    spots: const [
-                      FlSpot(0, 88),
-                      FlSpot(1, 91),
-                      FlSpot(2, 89),
-                      FlSpot(3, 94),
-                      FlSpot(4, 92),
-                      FlSpot(5, 95),
-                      FlSpot(6, 94),
-                    ],
                   ),
-                ],
-              ),
-            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildRecentActivity(BuildContext context) {
-    final items = [
-      ('Fee payment received', 'Rohan Mehta · ₹12,500', '2m ago'),
-      ('New admission', 'Ananya Patel · Class 5', '15m ago'),
-      ('Bus route updated', 'Route 7 · Sector 21', '1h ago'),
-      ('Notice published', 'Parent-Teacher Meet', '3h ago'),
-    ];
+  Widget _buildRecentActivity(BuildContext context, WidgetRef ref) {
+    final feesAsync = ref.watch(feeListProvider);
+    final studentsAsync = ref.watch(studentListProvider);
+    final noticesAsync = ref.watch(noticeListProvider);
+
+    final items = <_ActivityItem>[];
+
+    for (final f in feesAsync.valueOrNull ?? const []) {
+      if (f.paidAt != null) {
+        final studentMatches =
+            MockData.students.where((s) => s.id == f.studentId);
+        final name =
+            studentMatches.isEmpty ? f.studentId : studentMatches.first.fullName;
+        items.add(_ActivityItem(
+          'Fee payment received',
+          '$name · ₹${f.paidAmount.toStringAsFixed(0)}',
+          f.paidAt!,
+        ));
+      }
+    }
+
+    for (final s in studentsAsync.valueOrNull ?? const []) {
+      items.add(_ActivityItem(
+        'New admission',
+        '${s.fullName} · ${s.classId}',
+        s.createdAt,
+      ));
+    }
+
+    for (final n in noticesAsync.valueOrNull ?? const []) {
+      items.add(_ActivityItem('Notice published', n.title, n.publishedAt));
+    }
+
+    items.sort((a, b) => b.at.compareTo(a.at));
+    final topItems = items.take(4).toList();
 
     return GlassCard(
       child: Column(
@@ -196,20 +302,27 @@ class AdminDashboard extends StatelessWidget {
                 ),
           ),
           const SizedBox(height: 12),
-          for (final item in items)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(
-                backgroundColor: AppColors.primary.withValues(alpha: 0.12),
-                child: const Icon(Icons.bolt, size: 18, color: AppColors.primary),
+          if (topItems.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
+              child: Text('No recent activity yet.'),
+            )
+          else
+            for (final item in topItems)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: CircleAvatar(
+                  backgroundColor: AppColors.primary.withValues(alpha: 0.12),
+                  child:
+                      const Icon(Icons.bolt, size: 18, color: AppColors.primary),
+                ),
+                title: Text(item.title, style: const TextStyle(fontSize: 14)),
+                subtitle: Text(item.subtitle),
+                trailing: Text(
+                  _timeAgo(item.at),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               ),
-              title: Text(item.$1, style: const TextStyle(fontSize: 14)),
-              subtitle: Text(item.$2),
-              trailing: Text(
-                item.$3,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ),
         ],
       ),
     );
