@@ -212,12 +212,25 @@ class _BrandHeader extends StatelessWidget {
           ),
           if (!compact) ...[
             const SizedBox(width: 12),
-            Expanded(
+            // Deliberately NOT an Expanded/Flexible child: this Row sits
+            // inside NavigationRail's `leading` slot, which measures its
+            // intrinsic width by giving it unbounded width constraints.
+            // A flex child (Expanded/Flexible) in a Row under unbounded
+            // width constraints throws "RenderFlex children have non-zero
+            // flex but incoming width constraints are unbounded" and wedges
+            // the whole render tree (blank screen that never recovers) -
+            // this hit every role dashboard at desktop/tablet widths.
+            // A fixed max-width ConstrainedBox gives the Column a concrete
+            // width to work with either way.
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 160),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     AppConstants.appName,
+                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),

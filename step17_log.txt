@@ -166,3 +166,31 @@ Compiling lib\main.dart for the Web...                            121.7s
 √ Built build\web
 build exit code 0 
 === git add/commit/push === 
+warning: in the working copy of 'lib/presentation/screens/admin/admin_dashboard.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step12_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step9_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'flutter_ci_new.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step14_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step14_run_tests.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step15_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step15_run_tests.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step16_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step16_run_tests.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step17_analyze_build_push.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step17_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test/login_flow_test.dart', LF will be replaced by CRLF the next time Git touches it
+[main 319f3d2] Code review + E2E test pass: fix login/StatCard overflow bugs, add Hive test init, add login E2E regression test
+ 16 files changed, 1548 insertions(+), 5 deletions(-)
+ create mode 100644 flutter_ci_new.yml
+ create mode 100644 step14_log.txt
+ create mode 100644 step14_run_tests.bat
+ create mode 100644 step15_log.txt
+ create mode 100644 step15_run_tests.bat
+ create mode 100644 step16_log.txt
+ create mode 100644 step16_run_tests.bat
+ create mode 100644 step17_analyze_build_push.bat
+ create mode 100644 step17_log.txt
+ create mode 100644 test/login_flow_test.dart
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   46e38af..319f3d2  main -> main
+DONE 
