@@ -46,11 +46,27 @@ class FirebaseAuthRemoteDataSource implements AuthRemoteDataSource {
   FirebaseAuthRemoteDataSource({
     FirebaseAuth? firebaseAuth,
     FirebaseFirestore? firestore,
-  })  : _auth = firebaseAuth ?? FirebaseAuth.instance,
-        _firestore = firestore ?? FirebaseFirestore.instance;
+  })  : _injectedAuth = firebaseAuth,
+        _injectedFirestore = firestore;
 
-  final FirebaseAuth _auth;
-  final FirebaseFirestore _firestore;
+  final FirebaseAuth? _injectedAuth;
+  final FirebaseFirestore? _injectedFirestore;
+
+  // Resolved lazily (not in the constructor) so that merely constructing
+  // this class — which Riverpod does eagerly for authRepositoryProvider,
+  // even while the app is only ever used in demo mode — never touches
+  // Firebase. Firebase.initializeApp() is optional/best-effort in main.dart
+  // (no firebase_options.dart is configured for this demo project), so
+  // FirebaseAuth.instance / FirebaseFirestore.instance throw
+  // "[core/no-app] No Firebase App '[DEFAULT]' has been created" the
+  // instant they're accessed. Demo-mode sign-in (AuthRepositoryImpl's
+  // _demoLoginEmail / loginDemo paths) never calls any method on this
+  // class, so deferring resolution here means demo login no longer
+  // crashes with that error. Only a real (non-demo) sign-in attempt will
+  // touch these getters, and by then Firebase is expected to be configured.
+  FirebaseAuth get _auth => _injectedAuth ?? FirebaseAuth.instance;
+  FirebaseFirestore get _firestore =>
+      _injectedFirestore ?? FirebaseFirestore.instance;
 
   CollectionReference<Map<String, dynamic>> get _usersCollection =>
       _firestore.collection(FirestoreCollections.users);

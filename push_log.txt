@@ -1,1 +1,19 @@
 === add === 
+warning: in the working copy of '.metadata', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pubspec.lock', LF will be replaced by CRLF the next time Git touches it
+=== commit === 
+[main 3964c71] Update EduConnect implementation
+ 12 files changed, 251 insertions(+), 52 deletions(-)
+ create mode 100644 web/favicon.png
+ create mode 100644 web/icons/Icon-192.png
+ create mode 100644 web/icons/Icon-512.png
+ create mode 100644 web/icons/Icon-maskable-192.png
+ create mode 100644 web/icons/Icon-maskable-512.png
+ create mode 100644 web/index.html
+ create mode 100644 web/manifest.json
+=== remote === 
+=== push === 
+branch 'main' set up to track 'origin/main'.
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   54323df..3964c71  main -> main
+=== DONE === 
