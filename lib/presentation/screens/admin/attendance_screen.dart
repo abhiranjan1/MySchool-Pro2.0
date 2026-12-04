@@ -86,7 +86,11 @@ class AdminAttendanceScreen extends ConsumerWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _summary('Present', '${stats.present}', AppColors.success),
+                        _summary(
+                          'Present',
+                          '${stats.present}',
+                          AppColors.success,
+                        ),
                         _summary('Absent', '${stats.absent}', AppColors.error),
                         _summary(
                           'Rate',
@@ -103,7 +107,8 @@ class AdminAttendanceScreen extends ConsumerWidget {
                 const EmptyState(
                   icon: Icons.event_busy,
                   title: 'No attendance marked',
-                  message: 'Attendance for this date has not been recorded yet.',
+                  message:
+                      'Attendance for this date has not been recorded yet.',
                 )
               else
                 ...dayState.records.map((record) {
@@ -126,7 +131,9 @@ class AdminAttendanceScreen extends ConsumerWidget {
                             child: Text(
                               namesById[record.studentId] ??
                                   'Student ${record.studentId}',
-                              style: const TextStyle(fontWeight: FontWeight.w600),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                           Text(record.status.name.capitalize()),
@@ -147,7 +154,11 @@ class AdminAttendanceScreen extends ConsumerWidget {
       children: [
         Text(
           value,
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: color),
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
         ),
         Text(label),
       ],

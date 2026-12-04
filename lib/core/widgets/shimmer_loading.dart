@@ -4,11 +4,7 @@ import 'package:shimmer/shimmer.dart';
 
 /// Shimmer loading placeholders for lists and cards.
 class ShimmerLoading extends StatelessWidget {
-  const ShimmerLoading({
-    super.key,
-    required this.child,
-    this.enabled = true,
-  });
+  const ShimmerLoading({super.key, required this.child, this.enabled = true});
 
   final Widget child;
   final bool enabled;
@@ -18,9 +14,12 @@ class ShimmerLoading extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Shimmer.fromColors(
-      baseColor: isDark ? AppColors.shimmerBaseDark : AppColors.shimmerBaseLight,
-      highlightColor:
-          isDark ? AppColors.shimmerHighlightDark : AppColors.shimmerHighlightLight,
+      baseColor: isDark
+          ? AppColors.shimmerBaseDark
+          : AppColors.shimmerBaseLight,
+      highlightColor: isDark
+          ? AppColors.shimmerHighlightDark
+          : AppColors.shimmerHighlightLight,
       enabled: enabled,
       child: child,
     );
@@ -29,11 +28,7 @@ class ShimmerLoading extends StatelessWidget {
 
 /// A single shimmer card placeholder.
 class ShimmerCard extends StatelessWidget {
-  const ShimmerCard({
-    super.key,
-    this.height = 100,
-    this.borderRadius = 16,
-  });
+  const ShimmerCard({super.key, this.height = 100, this.borderRadius = 16});
 
   final double height;
   final double borderRadius;

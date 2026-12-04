@@ -13,7 +13,11 @@ class ParentAttendanceScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const StatCard(label: 'Rohan Mehta', value: '96% this month', icon: Icons.fact_check),
+        const StatCard(
+          label: 'Rohan Mehta',
+          value: '96% this month',
+          icon: Icons.fact_check,
+        ),
         const SizedBox(height: 16),
         GlassCard(
           child: ListTile(

@@ -15,7 +15,12 @@ class StudentAttendanceScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const StatCard(label: 'This Month', value: '22/23 days', icon: Icons.calendar_month, trend: '96% present'),
+        const StatCard(
+          label: 'This Month',
+          value: '22/23 days',
+          icon: Icons.calendar_month,
+          trend: '96% present',
+        ),
         const SizedBox(height: 16),
         ...['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map(
           (d) => GlassCard(

@@ -25,8 +25,9 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
-      scaffoldBackgroundColor:
-          isLight ? AppColors.lightBackground : AppColors.darkBackground,
+      scaffoldBackgroundColor: isLight
+          ? AppColors.lightBackground
+          : AppColors.darkBackground,
       dividerColor: isLight ? AppColors.lightDivider : AppColors.darkDivider,
       cardTheme: CardThemeData(
         elevation: 0,
@@ -52,8 +53,10 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.primary, width: 2),
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
@@ -80,8 +83,9 @@ abstract final class AppTheme {
         centerTitle: false,
         scrolledUnderElevation: 0,
         backgroundColor: Colors.transparent,
-        foregroundColor:
-            isLight ? AppColors.lightOnSurface : AppColors.darkOnSurface,
+        foregroundColor: isLight
+            ? AppColors.lightOnSurface
+            : AppColors.darkOnSurface,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

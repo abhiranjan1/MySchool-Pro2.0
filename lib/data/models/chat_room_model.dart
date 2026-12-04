@@ -34,8 +34,9 @@ class ChatRoomModel extends ChatRoomEntity {
       memberIds: (json['memberIds'] as List<dynamic>? ?? [])
           .map((e) => e as String)
           .toList(),
-      memberNames: (json['memberNames'] as Map<String, dynamic>? ?? {})
-          .map((key, value) => MapEntry(key, value as String)),
+      memberNames: (json['memberNames'] as Map<String, dynamic>? ?? {}).map(
+        (key, value) => MapEntry(key, value as String),
+      ),
       title: json['title'] as String?,
       lastMessage: json['lastMessage'] as String?,
       lastMessageAt: ModelSerialization.parseDateTime(json['lastMessageAt']),

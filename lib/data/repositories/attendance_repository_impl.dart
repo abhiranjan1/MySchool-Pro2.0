@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/attendance_repository.dart';
 
 /// Firestore-backed attendance repository with demo-mode fallback.
 class AttendanceRepositoryImpl implements AttendanceRepository {
-  AttendanceRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  AttendanceRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -74,10 +72,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
           ? record.id
           : '${schoolId}_${classId}_${sectionId}_${dateKey}_${record.studentId}';
       final docRef = _collection.doc(docId);
-      batch.set(docRef, {
-        ...model.toFirestore(),
-        'markedBy': markedBy,
-      });
+      batch.set(docRef, {...model.toFirestore(), 'markedBy': markedBy});
     }
 
     await batch.commit();
@@ -94,8 +89,9 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
       final records = <AttendanceEntity>[];
       for (var i = 0; i < days; i++) {
         final date = startDate.add(Duration(days: i));
-        final dayRecords = MockData.attendanceForDate(date)
-            .where((a) => a.studentId == studentId);
+        final dayRecords = MockData.attendanceForDate(
+          date,
+        ).where((a) => a.studentId == studentId);
         records.addAll(dayRecords);
       }
       return records;
@@ -133,13 +129,14 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
       present: records
           .where((r) => r.status == AttendanceStatus.present)
           .length,
-      absent:
-          records.where((r) => r.status == AttendanceStatus.absent).length,
+      absent: records.where((r) => r.status == AttendanceStatus.absent).length,
       late: records.where((r) => r.status == AttendanceStatus.late).length,
-      halfDay:
-          records.where((r) => r.status == AttendanceStatus.halfDay).length,
-      excused:
-          records.where((r) => r.status == AttendanceStatus.excused).length,
+      halfDay: records
+          .where((r) => r.status == AttendanceStatus.halfDay)
+          .length,
+      excused: records
+          .where((r) => r.status == AttendanceStatus.excused)
+          .length,
     );
   }
 }

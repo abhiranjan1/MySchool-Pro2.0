@@ -53,8 +53,7 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
 
     final nameParts = _fullNameController.text.trim().split(' ');
     final firstName = nameParts.first;
-    final lastName =
-        nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
+    final lastName = nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
     final now = DateTime.now();
     final newId = 'student_${now.millisecondsSinceEpoch}';
 
@@ -99,9 +98,9 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
       });
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Admission failed: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Admission failed: $e')));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -120,10 +119,9 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
               children: [
                 Text(
                   'New Admission',
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -134,7 +132,9 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                 const Text(
                   'Student Information',
                   style: TextStyle(
-                      fontWeight: FontWeight.w600, color: AppColors.primary),
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primary,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
@@ -152,8 +152,9 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                         value: _selectedClass,
                         decoration: const InputDecoration(labelText: 'Class'),
                         items: _classes
-                            .map((c) =>
-                                DropdownMenuItem(value: c, child: Text(c)))
+                            .map(
+                              (c) => DropdownMenuItem(value: c, child: Text(c)),
+                            )
                             .toList(),
                         onChanged: (v) => setState(() => _selectedClass = v),
                       ),
@@ -162,11 +163,11 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                     Expanded(
                       child: DropdownButtonFormField<String>(
                         value: _selectedSection,
-                        decoration:
-                            const InputDecoration(labelText: 'Section'),
+                        decoration: const InputDecoration(labelText: 'Section'),
                         items: _sections
-                            .map((s) =>
-                                DropdownMenuItem(value: s, child: Text(s)))
+                            .map(
+                              (s) => DropdownMenuItem(value: s, child: Text(s)),
+                            )
                             .toList(),
                         onChanged: (v) => setState(() => _selectedSection = v),
                       ),
@@ -194,7 +195,9 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                 const Text(
                   'Parent / Guardian',
                   style: TextStyle(
-                      fontWeight: FontWeight.w600, color: AppColors.primary),
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primary,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
@@ -217,7 +220,9 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                 const Text(
                   'Address',
                   style: TextStyle(
-                      fontWeight: FontWeight.w600, color: AppColors.primary),
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primary,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 TextFormField(

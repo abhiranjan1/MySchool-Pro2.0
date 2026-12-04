@@ -294,7 +294,9 @@ abstract final class MockData {
         status: statuses[index],
         markedBy: 'teacher_001',
         markedAt: normalized.add(const Duration(hours: 9)),
-        remarks: statuses[index] == AttendanceStatus.absent ? 'Sick leave' : null,
+        remarks: statuses[index] == AttendanceStatus.absent
+            ? 'Sick leave'
+            : null,
       );
     });
   }
@@ -306,13 +308,16 @@ abstract final class MockData {
       'present': records
           .where((r) => r.status == AttendanceStatus.present)
           .length,
-      'absent':
-          records.where((r) => r.status == AttendanceStatus.absent).length,
+      'absent': records
+          .where((r) => r.status == AttendanceStatus.absent)
+          .length,
       'late': records.where((r) => r.status == AttendanceStatus.late).length,
-      'halfDay':
-          records.where((r) => r.status == AttendanceStatus.halfDay).length,
-      'excused':
-          records.where((r) => r.status == AttendanceStatus.excused).length,
+      'halfDay': records
+          .where((r) => r.status == AttendanceStatus.halfDay)
+          .length,
+      'excused': records
+          .where((r) => r.status == AttendanceStatus.excused)
+          .length,
     };
   }
 

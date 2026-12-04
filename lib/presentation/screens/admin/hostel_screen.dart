@@ -32,10 +32,11 @@ class HostelScreen extends ConsumerWidget {
           );
         }
 
-        final totalCapacity =
-            rooms.fold<int>(0, (sum, r) => sum + r.capacity);
-        final totalOccupied =
-            rooms.fold<int>(0, (sum, r) => sum + r.occupantIds.length);
+        final totalCapacity = rooms.fold<int>(0, (sum, r) => sum + r.capacity);
+        final totalOccupied = rooms.fold<int>(
+          0,
+          (sum, r) => sum + r.occupantIds.length,
+        );
         final occupancyPct = totalCapacity == 0
             ? 0
             : ((totalOccupied / totalCapacity) * 100).round();
@@ -75,10 +76,9 @@ class HostelScreen extends ConsumerWidget {
               const SizedBox(height: 20),
               Text(
                 'Rooms & Beds',
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               ...rooms.map((r) {
@@ -94,8 +94,9 @@ class HostelScreen extends ConsumerWidget {
                           children: [
                             Text(
                               'Block ${r.block} · Room ${r.roomNumber}',
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w600),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                             Text(
                               r.gender,
@@ -124,10 +125,9 @@ class HostelScreen extends ConsumerWidget {
               const SizedBox(height: 16),
               Text(
                 'Recent Allocations',
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               if (allocations.isEmpty)
@@ -137,8 +137,9 @@ class HostelScreen extends ConsumerWidget {
                 )
               else
                 ...allocations.map((entry) {
-                  final studentMatches = MockData.students
-                      .where((s) => s.id == entry.key);
+                  final studentMatches = MockData.students.where(
+                    (s) => s.id == entry.key,
+                  );
                   final name = studentMatches.isEmpty
                       ? entry.key
                       : studentMatches.first.fullName;
@@ -149,16 +150,18 @@ class HostelScreen extends ConsumerWidget {
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: CircleAvatar(
-                        backgroundColor:
-                            AppColors.primary.withValues(alpha: 0.12),
+                        backgroundColor: AppColors.primary.withValues(
+                          alpha: 0.12,
+                        ),
                         child: Text(
                           name.isNotEmpty ? name[0] : '?',
                           style: const TextStyle(color: AppColors.primary),
                         ),
                       ),
                       title: Text(name),
-                      subtitle:
-                          Text('Block ${room.block} · ${room.roomNumber}'),
+                      subtitle: Text(
+                        'Block ${room.block} · ${room.roomNumber}',
+                      ),
                     ),
                   );
                 }),

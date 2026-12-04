@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final hostelRoomListProvider =
     AsyncNotifierProvider<HostelRoomListNotifier, List<HostelRoomEntity>>(
-  HostelRoomListNotifier.new,
-);
+      HostelRoomListNotifier.new,
+    );
 
 class HostelRoomListNotifier extends AsyncNotifier<List<HostelRoomEntity>> {
   @override
@@ -22,7 +22,10 @@ class HostelRoomListNotifier extends AsyncNotifier<List<HostelRoomEntity>> {
     state = AsyncData(await _fetch());
   }
 
-  Future<void> allocate({required String roomId, required String studentId}) async {
+  Future<void> allocate({
+    required String roomId,
+    required String studentId,
+  }) async {
     final repo = ref.read(hostelRepositoryProvider);
     await repo.allocateStudent(roomId: roomId, studentId: studentId);
     await refresh();

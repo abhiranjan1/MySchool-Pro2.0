@@ -3,8 +3,7 @@ import 'package:edu_connect/domain/entities/bus_entity.dart';
 import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final busListProvider =
-    AsyncNotifierProvider<BusListNotifier, List<BusEntity>>(
+final busListProvider = AsyncNotifierProvider<BusListNotifier, List<BusEntity>>(
   BusListNotifier.new,
 );
 

@@ -6,7 +6,8 @@ import 'package:edu_connect/core/constants/firestore_collections.dart';
 import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/data/models/chat_message_model.dart';
 import 'package:edu_connect/data/models/chat_room_model.dart';
-import 'package:edu_connect/data/models/user_model.dart' show ModelSerialization;
+import 'package:edu_connect/data/models/user_model.dart'
+    show ModelSerialization;
 import 'package:edu_connect/domain/entities/chat_message_entity.dart';
 import 'package:edu_connect/domain/entities/chat_room_entity.dart';
 import 'package:edu_connect/domain/repositories/chat_repository.dart';
@@ -18,11 +19,9 @@ import 'package:edu_connect/domain/repositories/chat_repository.dart';
 /// whenever anything changes, so every open chat screen updates live without
 /// needing a real backend.
 class ChatRepositoryImpl implements ChatRepository {
-  ChatRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  ChatRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -41,14 +40,15 @@ class ChatRepositoryImpl implements ChatRepository {
   @override
   Stream<List<ChatRoomEntity>> watchRoomsForUser(String userId) {
     if (_useDemoMode) {
-      Iterable<ChatRoomModel> snapshot() => MockData.chatRooms
-          .where((r) => r.memberIds.contains(userId))
-          .toList()
-        ..sort((a, b) {
-          final aTime = a.lastMessageAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-          final bTime = b.lastMessageAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-          return bTime.compareTo(aTime);
-        });
+      Iterable<ChatRoomModel> snapshot() =>
+          MockData.chatRooms.where((r) => r.memberIds.contains(userId)).toList()
+            ..sort((a, b) {
+              final aTime =
+                  a.lastMessageAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+              final bTime =
+                  b.lastMessageAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+              return bTime.compareTo(aTime);
+            });
 
       return Stream<void>.multi((controller) {
         controller.add(null);
@@ -66,10 +66,9 @@ class ChatRepositoryImpl implements ChatRepository {
   @override
   Stream<List<ChatMessageEntity>> watchMessages(String roomId) {
     if (_useDemoMode) {
-      List<ChatMessageModel> snapshot() => MockData.chatMessages
-          .where((m) => m.roomId == roomId)
-          .toList()
-        ..sort((a, b) => a.sentAt.compareTo(b.sentAt));
+      List<ChatMessageModel> snapshot() =>
+          MockData.chatMessages.where((m) => m.roomId == roomId).toList()
+            ..sort((a, b) => a.sentAt.compareTo(b.sentAt));
 
       return Stream<void>.multi((controller) {
         controller.add(null);

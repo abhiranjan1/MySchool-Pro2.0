@@ -27,9 +27,7 @@ class LoadingOverlay extends StatelessWidget {
             child: AbsorbPointer(
               child: ColoredBox(
                 color: (color ?? Colors.black).withValues(alpha: 0.45),
-                child: Center(
-                  child: _LoadingCard(message: message),
-                ),
+                child: Center(child: _LoadingCard(message: message)),
               ),
             ),
           ),

@@ -33,14 +33,12 @@ class AppScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final colors = gradientColors ??
+    final colors =
+        gradientColors ??
         (isDark ? AppColors.darkGradient : AppColors.lightGradient);
 
     Widget content = SafeArea(
-      child: Padding(
-        padding: padding ?? EdgeInsets.zero,
-        child: body,
-      ),
+      child: Padding(padding: padding ?? EdgeInsets.zero, child: body),
     );
 
     if (useGradientBackground) {

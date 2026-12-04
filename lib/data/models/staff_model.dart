@@ -46,9 +46,7 @@ class StaffModel extends StaffEntity {
     );
   }
 
-  factory StaffModel.fromFirestore(
-    DocumentSnapshot<Map<String, dynamic>> doc,
-  ) {
+  factory StaffModel.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data() ?? {};
     return StaffModel.fromJson({...data, 'id': doc.id});
   }

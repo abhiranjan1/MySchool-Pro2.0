@@ -52,7 +52,8 @@ class NotificationService {
       );
       await _local
           .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>()
+            AndroidFlutterLocalNotificationsPlugin
+          >()
           ?.createNotificationChannel(NotificationChannels.general);
     } catch (e) {
       debugPrint('NotificationService: local init failed — $e');

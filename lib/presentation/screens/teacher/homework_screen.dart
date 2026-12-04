@@ -26,7 +26,10 @@ class TeacherHomeworkScreen extends StatelessWidget {
           final item = items[index];
           return GlassCard(
             child: ListTile(
-              title: Text(item.$1, style: const TextStyle(fontWeight: FontWeight.w600)),
+              title: Text(
+                item.$1,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
               subtitle: Text('${item.$2} · ${item.$3}'),
               trailing: const Icon(Icons.chevron_right),
             ),

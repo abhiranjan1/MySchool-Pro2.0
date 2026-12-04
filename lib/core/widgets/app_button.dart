@@ -2,12 +2,7 @@ import 'package:edu_connect/core/constants/app_constants.dart';
 import 'package:flutter/material.dart';
 
 /// Button style variants for EduConnect.
-enum AppButtonVariant {
-  primary,
-  secondary,
-  outline,
-  text,
-}
+enum AppButtonVariant { primary, secondary, outline, text }
 
 /// Reusable button with loading state and multiple visual variants.
 class AppButton extends StatelessWidget {
@@ -37,35 +32,35 @@ class AppButton extends StatelessWidget {
 
     final button = switch (variant) {
       AppButtonVariant.primary => ElevatedButton(
-          onPressed: effectiveOnPressed,
-          style: ElevatedButton.styleFrom(
-            minimumSize: Size(isExpanded ? double.infinity : 0, height),
-          ),
-          child: child,
+        onPressed: effectiveOnPressed,
+        style: ElevatedButton.styleFrom(
+          minimumSize: Size(isExpanded ? double.infinity : 0, height),
         ),
+        child: child,
+      ),
       AppButtonVariant.secondary => ElevatedButton(
-          onPressed: effectiveOnPressed,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Theme.of(context).colorScheme.secondary,
-            foregroundColor: Theme.of(context).colorScheme.onSecondary,
-            minimumSize: Size(isExpanded ? double.infinity : 0, height),
-          ),
-          child: child,
+        onPressed: effectiveOnPressed,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Theme.of(context).colorScheme.secondary,
+          foregroundColor: Theme.of(context).colorScheme.onSecondary,
+          minimumSize: Size(isExpanded ? double.infinity : 0, height),
         ),
+        child: child,
+      ),
       AppButtonVariant.outline => OutlinedButton(
-          onPressed: effectiveOnPressed,
-          style: OutlinedButton.styleFrom(
-            minimumSize: Size(isExpanded ? double.infinity : 0, height),
-          ),
-          child: child,
+        onPressed: effectiveOnPressed,
+        style: OutlinedButton.styleFrom(
+          minimumSize: Size(isExpanded ? double.infinity : 0, height),
         ),
+        child: child,
+      ),
       AppButtonVariant.text => TextButton(
-          onPressed: effectiveOnPressed,
-          style: TextButton.styleFrom(
-            minimumSize: Size(isExpanded ? double.infinity : 0, height),
-          ),
-          child: child,
+        onPressed: effectiveOnPressed,
+        style: TextButton.styleFrom(
+          minimumSize: Size(isExpanded ? double.infinity : 0, height),
         ),
+        child: child,
+      ),
     };
 
     return AnimatedSwitcher(
@@ -81,7 +76,8 @@ class AppButton extends StatelessWidget {
         width: 20,
         child: CircularProgressIndicator(
           strokeWidth: 2,
-          color: variant == AppButtonVariant.outline ||
+          color:
+              variant == AppButtonVariant.outline ||
                   variant == AppButtonVariant.text
               ? Theme.of(context).colorScheme.primary
               : Theme.of(context).colorScheme.onPrimary,
@@ -93,11 +89,7 @@ class AppButton extends StatelessWidget {
       return Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, size: 20),
-          const SizedBox(width: 8),
-          Text(label),
-        ],
+        children: [Icon(icon, size: 20), const SizedBox(width: 8), Text(label)],
       );
     }
 

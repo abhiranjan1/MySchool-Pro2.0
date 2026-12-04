@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/hostel_repository.dart';
 
 /// Firestore-backed hostel repository with demo-mode fallback.
 class HostelRepositoryImpl implements HostelRepository {
-  HostelRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  HostelRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -40,7 +38,9 @@ class HostelRepositoryImpl implements HostelRepository {
       return model;
     }
     final model = HostelRoomModel.fromEntity(room);
-    final docRef = room.id.isEmpty ? _collection.doc() : _collection.doc(room.id);
+    final docRef = room.id.isEmpty
+        ? _collection.doc()
+        : _collection.doc(room.id);
     await docRef.set(model.toFirestore());
     final created = await docRef.get();
     return HostelRoomModel.fromFirestore(created);

@@ -28,19 +28,39 @@ class AccountantDashboard extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            const StatCard(label: 'Collected Today', value: '₹1,24,500', icon: Icons.payments, trend: '+12% vs yesterday'),
+            const StatCard(
+              label: 'Collected Today',
+              value: '₹1,24,500',
+              icon: Icons.payments,
+              trend: '+12% vs yesterday',
+            ),
             SizedBox(height: 12),
             Row(
               children: [
-                Expanded(child: StatCard(label: 'Pending', value: '₹8.4L', icon: Icons.pending)),
+                Expanded(
+                  child: StatCard(
+                    label: 'Pending',
+                    value: '₹8.4L',
+                    icon: Icons.pending,
+                  ),
+                ),
                 SizedBox(width: 12),
-                Expanded(child: StatCard(label: 'Receipts', value: '48', icon: Icons.receipt)),
+                Expanded(
+                  child: StatCard(
+                    label: 'Receipts',
+                    value: '48',
+                    icon: Icons.receipt,
+                  ),
+                ),
               ],
             ),
             SizedBox(height: 24),
             GlassCard(
               child: ListTile(
-                leading: Icon(Icons.account_balance_wallet, color: AppColors.roleAccountant),
+                leading: Icon(
+                  Icons.account_balance_wallet,
+                  color: AppColors.roleAccountant,
+                ),
                 title: const Text('Fee reconciliation'),
                 subtitle: const Text('124 transactions pending review'),
                 trailing: const Icon(Icons.chevron_right),

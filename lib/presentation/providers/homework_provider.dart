@@ -3,13 +3,14 @@ import 'package:edu_connect/domain/entities/homework_entity.dart';
 import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final homeworkStatusFilterProvider =
-    StateProvider<HomeworkStatus?>((ref) => null);
+final homeworkStatusFilterProvider = StateProvider<HomeworkStatus?>(
+  (ref) => null,
+);
 
 final homeworkListProvider =
     AsyncNotifierProvider<HomeworkListNotifier, List<HomeworkEntity>>(
-  HomeworkListNotifier.new,
-);
+      HomeworkListNotifier.new,
+    );
 
 class HomeworkListNotifier extends AsyncNotifier<List<HomeworkEntity>> {
   @override

@@ -58,7 +58,10 @@ class ChatListScreen extends ConsumerWidget {
                     color: AppColors.primary,
                   ),
                 ),
-                title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+                title: Text(
+                  title,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text(
                   room.lastMessage ?? 'Say hello 👋',
                   maxLines: 1,
@@ -163,10 +166,15 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
                 });
                 return ListView.builder(
                   controller: _scrollController,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   itemCount: messages.length,
-                  itemBuilder: (context, i) =>
-                      _MessageBubble(message: messages[i], isMine: messages[i].senderId == userId),
+                  itemBuilder: (context, i) => _MessageBubble(
+                    message: messages[i],
+                    isMine: messages[i].senderId == userId,
+                  ),
                 );
               },
             ),
@@ -223,14 +231,21 @@ class _MessageBubble extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.all(12),
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.75),
+          constraints: BoxConstraints(
+            maxWidth: MediaQuery.sizeOf(context).width * 0.75,
+          ),
           child: Column(
-            crossAxisAlignment: isMine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+            crossAxisAlignment: isMine
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
             children: [
               if (!isMine)
                 Text(
                   message.senderName,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                  ),
                 ),
               const SizedBox(height: 4),
               Text(message.text),

@@ -25,134 +25,134 @@ abstract final class AppTextStyles {
   // ---------------------------------------------------------------------------
 
   static TextStyle displayLarge({Color? color}) => _base(
-        fontSize: 57,
-        fontWeight: FontWeight.w700,
-        height: 1.12,
-        letterSpacing: -0.25,
-        color: color,
-      );
+    fontSize: 57,
+    fontWeight: FontWeight.w700,
+    height: 1.12,
+    letterSpacing: -0.25,
+    color: color,
+  );
 
   static TextStyle displayMedium({Color? color}) => _base(
-        fontSize: 45,
-        fontWeight: FontWeight.w700,
-        height: 1.16,
-        color: color,
-      );
+    fontSize: 45,
+    fontWeight: FontWeight.w700,
+    height: 1.16,
+    color: color,
+  );
 
   static TextStyle displaySmall({Color? color}) => _base(
-        fontSize: 36,
-        fontWeight: FontWeight.w600,
-        height: 1.22,
-        color: color,
-      );
+    fontSize: 36,
+    fontWeight: FontWeight.w600,
+    height: 1.22,
+    color: color,
+  );
 
   // ---------------------------------------------------------------------------
   // Headline
   // ---------------------------------------------------------------------------
 
   static TextStyle headlineLarge({Color? color}) => _base(
-        fontSize: 32,
-        fontWeight: FontWeight.w700,
-        height: 1.25,
-        color: color,
-      );
+    fontSize: 32,
+    fontWeight: FontWeight.w700,
+    height: 1.25,
+    color: color,
+  );
 
   static TextStyle headlineMedium({Color? color}) => _base(
-        fontSize: 28,
-        fontWeight: FontWeight.w600,
-        height: 1.29,
-        color: color,
-      );
+    fontSize: 28,
+    fontWeight: FontWeight.w600,
+    height: 1.29,
+    color: color,
+  );
 
   static TextStyle headlineSmall({Color? color}) => _base(
-        fontSize: 24,
-        fontWeight: FontWeight.w600,
-        height: 1.33,
-        color: color,
-      );
+    fontSize: 24,
+    fontWeight: FontWeight.w600,
+    height: 1.33,
+    color: color,
+  );
 
   // ---------------------------------------------------------------------------
   // Title
   // ---------------------------------------------------------------------------
 
   static TextStyle titleLarge({Color? color}) => _base(
-        fontSize: 22,
-        fontWeight: FontWeight.w600,
-        height: 1.27,
-        color: color,
-      );
+    fontSize: 22,
+    fontWeight: FontWeight.w600,
+    height: 1.27,
+    color: color,
+  );
 
   static TextStyle titleMedium({Color? color}) => _base(
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
-        height: 1.5,
-        letterSpacing: 0.15,
-        color: color,
-      );
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    height: 1.5,
+    letterSpacing: 0.15,
+    color: color,
+  );
 
   static TextStyle titleSmall({Color? color}) => _base(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        height: 1.43,
-        letterSpacing: 0.1,
-        color: color,
-      );
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+    height: 1.43,
+    letterSpacing: 0.1,
+    color: color,
+  );
 
   // ---------------------------------------------------------------------------
   // Body
   // ---------------------------------------------------------------------------
 
   static TextStyle bodyLarge({Color? color}) => _base(
-        fontSize: 16,
-        fontWeight: FontWeight.w400,
-        height: 1.5,
-        letterSpacing: 0.5,
-        color: color,
-      );
+    fontSize: 16,
+    fontWeight: FontWeight.w400,
+    height: 1.5,
+    letterSpacing: 0.5,
+    color: color,
+  );
 
   static TextStyle bodyMedium({Color? color}) => _base(
-        fontSize: 14,
-        fontWeight: FontWeight.w400,
-        height: 1.43,
-        letterSpacing: 0.25,
-        color: color,
-      );
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    height: 1.43,
+    letterSpacing: 0.25,
+    color: color,
+  );
 
   static TextStyle bodySmall({Color? color}) => _base(
-        fontSize: 12,
-        fontWeight: FontWeight.w400,
-        height: 1.33,
-        letterSpacing: 0.4,
-        color: color,
-      );
+    fontSize: 12,
+    fontWeight: FontWeight.w400,
+    height: 1.33,
+    letterSpacing: 0.4,
+    color: color,
+  );
 
   // ---------------------------------------------------------------------------
   // Label
   // ---------------------------------------------------------------------------
 
   static TextStyle labelLarge({Color? color}) => _base(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        height: 1.43,
-        letterSpacing: 0.1,
-        color: color,
-      );
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+    height: 1.43,
+    letterSpacing: 0.1,
+    color: color,
+  );
 
   static TextStyle labelMedium({Color? color}) => _base(
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
-        height: 1.33,
-        letterSpacing: 0.5,
-        color: color,
-      );
+    fontSize: 12,
+    fontWeight: FontWeight.w600,
+    height: 1.33,
+    letterSpacing: 0.5,
+    color: color,
+  );
 
   static TextStyle labelSmall({Color? color}) => _base(
-        fontSize: 11,
-        fontWeight: FontWeight.w500,
-        height: 1.45,
-        letterSpacing: 0.5,
-        color: color,
-      );
+    fontSize: 11,
+    fontWeight: FontWeight.w500,
+    height: 1.45,
+    letterSpacing: 0.5,
+    color: color,
+  );
 
   // ---------------------------------------------------------------------------
   // Context-aware helpers

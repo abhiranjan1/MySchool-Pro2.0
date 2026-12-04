@@ -18,10 +18,7 @@ abstract class AuthLocalDataSource {
 
   Future<bool> isRememberMeEnabled();
 
-  Future<void> saveTokens({
-    required String authToken,
-    String? refreshToken,
-  });
+  Future<void> saveTokens({required String authToken, String? refreshToken});
 
   Future<String?> getAuthToken();
 
@@ -42,8 +39,7 @@ abstract class AuthLocalDataSource {
 
 /// Hive-backed implementation of [AuthLocalDataSource].
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
-  AuthLocalDataSourceImpl({required Box<dynamic> userBox})
-      : _userBox = userBox;
+  AuthLocalDataSourceImpl({required Box<dynamic> userBox}) : _userBox = userBox;
 
   final Box<dynamic> _userBox;
 
@@ -54,8 +50,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
 
   @override
   Future<bool> isRememberMeEnabled() async {
-    return _userBox.get(AuthLocalKeys.rememberMe, defaultValue: false)
-        as bool;
+    return _userBox.get(AuthLocalKeys.rememberMe, defaultValue: false) as bool;
   }
 
   @override

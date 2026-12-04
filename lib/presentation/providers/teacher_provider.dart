@@ -7,8 +7,8 @@ final teacherSearchQueryProvider = StateProvider<String>((ref) => '');
 
 final teacherListProvider =
     AsyncNotifierProvider<TeacherListNotifier, List<TeacherEntity>>(
-  TeacherListNotifier.new,
-);
+      TeacherListNotifier.new,
+    );
 
 class TeacherListNotifier extends AsyncNotifier<List<TeacherEntity>> {
   @override

@@ -15,6 +15,10 @@ bool isDesktop(BuildContext context) =>
     MediaQuery.sizeOf(context).width >= Breakpoints.desktop;
 
 /// Picks [tablet] on wide screens, otherwise [phone].
-T responsiveValue<T>(BuildContext context, {required T phone, required T tablet}) {
+T responsiveValue<T>(
+  BuildContext context, {
+  required T phone,
+  required T tablet,
+}) {
   return isTablet(context) ? tablet : phone;
 }

@@ -11,38 +11,38 @@ enum UserRole {
 
   /// Human-readable label for UI display.
   String get displayName => switch (this) {
-        UserRole.admin => 'Administrator',
-        UserRole.principal => 'Principal',
-        UserRole.teacher => 'Teacher',
-        UserRole.student => 'Student',
-        UserRole.parent => 'Parent',
-        UserRole.accountant => 'Accountant',
-        UserRole.librarian => 'Librarian',
-        UserRole.transportManager => 'Transport Manager',
-      };
+    UserRole.admin => 'Administrator',
+    UserRole.principal => 'Principal',
+    UserRole.teacher => 'Teacher',
+    UserRole.student => 'Student',
+    UserRole.parent => 'Parent',
+    UserRole.accountant => 'Accountant',
+    UserRole.librarian => 'Librarian',
+    UserRole.transportManager => 'Transport Manager',
+  };
 
   /// Suggested [Icons] name (Material) for role badges and navigation.
   String get iconName => switch (this) {
-        UserRole.admin => 'admin_panel_settings',
-        UserRole.principal => 'school',
-        UserRole.teacher => 'cast_for_education',
-        UserRole.student => 'school_outlined',
-        UserRole.parent => 'family_restroom',
-        UserRole.accountant => 'account_balance_wallet',
-        UserRole.librarian => 'local_library',
-        UserRole.transportManager => 'directions_bus',
-      };
+    UserRole.admin => 'admin_panel_settings',
+    UserRole.principal => 'school',
+    UserRole.teacher => 'cast_for_education',
+    UserRole.student => 'school_outlined',
+    UserRole.parent => 'family_restroom',
+    UserRole.accountant => 'account_balance_wallet',
+    UserRole.librarian => 'local_library',
+    UserRole.transportManager => 'directions_bus',
+  };
 
   /// Base dashboard route for this role.
   String get dashboardRoute => switch (this) {
-        UserRole.admin || UserRole.principal => '/admin',
-        UserRole.teacher => '/teacher',
-        UserRole.student => '/student',
-        UserRole.parent => '/parent',
-        UserRole.accountant => '/accountant',
-        UserRole.librarian => '/librarian',
-        UserRole.transportManager => '/transport',
-      };
+    UserRole.admin || UserRole.principal => '/admin',
+    UserRole.teacher => '/teacher',
+    UserRole.student => '/student',
+    UserRole.parent => '/parent',
+    UserRole.accountant => '/accountant',
+    UserRole.librarian => '/librarian',
+    UserRole.transportManager => '/transport',
+  };
 
   /// Home route after successful authentication.
   String get homeRoute => dashboardRoute;
@@ -63,8 +63,7 @@ enum UserRole {
   }
 
   /// Whether this role has school-wide administrative privileges.
-  bool get isAdminLevel =>
-      this == UserRole.admin || this == UserRole.principal;
+  bool get isAdminLevel => this == UserRole.admin || this == UserRole.principal;
 
   /// Whether this role belongs to teaching staff.
   bool get isTeachingStaff =>

@@ -25,9 +25,5 @@ Future<void> main() async {
   await NotificationService.instance.init();
   await NotificationService.instance.initFirebaseMessaging();
 
-  runApp(
-    const ProviderScope(
-      child: EduConnectApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: EduConnectApp()));
 }

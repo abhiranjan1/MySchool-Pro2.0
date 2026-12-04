@@ -6,7 +6,8 @@ class TeacherLeaveRequestScreen extends StatefulWidget {
   const TeacherLeaveRequestScreen({super.key});
 
   @override
-  State<TeacherLeaveRequestScreen> createState() => _TeacherLeaveRequestScreenState();
+  State<TeacherLeaveRequestScreen> createState() =>
+      _TeacherLeaveRequestScreenState();
 }
 
 class _TeacherLeaveRequestScreenState extends State<TeacherLeaveRequestScreen> {
@@ -51,15 +52,24 @@ class _TeacherLeaveRequestScreenState extends State<TeacherLeaveRequestScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Apply for Leave', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Apply for Leave',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 16),
               DropdownMenu<String>(
                 initialSelection: _leaveType,
                 label: const Text('Leave Type'),
                 dropdownMenuEntries: const [
-                  DropdownMenuEntry(value: 'Casual Leave', label: 'Casual Leave'),
+                  DropdownMenuEntry(
+                    value: 'Casual Leave',
+                    label: 'Casual Leave',
+                  ),
                   DropdownMenuEntry(value: 'Sick Leave', label: 'Sick Leave'),
-                  DropdownMenuEntry(value: 'Earned Leave', label: 'Earned Leave'),
+                  DropdownMenuEntry(
+                    value: 'Earned Leave',
+                    label: 'Earned Leave',
+                  ),
                 ],
                 onSelected: (v) => setState(() => _leaveType = v ?? _leaveType),
               ),
@@ -70,7 +80,11 @@ class _TeacherLeaveRequestScreenState extends State<TeacherLeaveRequestScreen> {
                     child: OutlinedButton.icon(
                       onPressed: () => _pickDate(true),
                       icon: const Icon(Icons.date_range),
-                      label: Text(_from == null ? 'From' : '${_from!.day}/${_from!.month}'),
+                      label: Text(
+                        _from == null
+                            ? 'From'
+                            : '${_from!.day}/${_from!.month}',
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -78,7 +92,9 @@ class _TeacherLeaveRequestScreenState extends State<TeacherLeaveRequestScreen> {
                     child: OutlinedButton.icon(
                       onPressed: () => _pickDate(false),
                       icon: const Icon(Icons.date_range),
-                      label: Text(_to == null ? 'To' : '${_to!.day}/${_to!.month}'),
+                      label: Text(
+                        _to == null ? 'To' : '${_to!.day}/${_to!.month}',
+                      ),
                     ),
                   ),
                 ],
@@ -104,9 +120,24 @@ class _TeacherLeaveRequestScreenState extends State<TeacherLeaveRequestScreen> {
         const SizedBox(height: 24),
         Text('Recent Requests', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
-        _historyTile('Sick Leave', '2–3 Aug 2026', 'Approved', AppColors.success),
-        _historyTile('Casual Leave', '15 Jul 2026', 'Approved', AppColors.success),
-        _historyTile('Earned Leave', '1–5 Jun 2026', 'Rejected', AppColors.error),
+        _historyTile(
+          'Sick Leave',
+          '2–3 Aug 2026',
+          'Approved',
+          AppColors.success,
+        ),
+        _historyTile(
+          'Casual Leave',
+          '15 Jul 2026',
+          'Approved',
+          AppColors.success,
+        ),
+        _historyTile(
+          'Earned Leave',
+          '1–5 Jun 2026',
+          'Rejected',
+          AppColors.error,
+        ),
       ],
     );
   }

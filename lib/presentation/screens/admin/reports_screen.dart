@@ -27,8 +27,10 @@ class ReportsScreen extends ConsumerWidget {
 
     final stats = attendanceAsync.valueOrNull?.stats;
     final attendancePct = stats?.attendancePercentage;
-    final totalCollected =
-        feesAsync.valueOrNull?.fold<double>(0, (sum, f) => sum + f.paidAmount);
+    final totalCollected = feesAsync.valueOrNull?.fold<double>(
+      0,
+      (sum, f) => sum + f.paidAmount,
+    );
 
     final barCounts = stats == null
         ? const <String, int>{}
@@ -50,11 +52,13 @@ class ReportsScreen extends ConsumerWidget {
       for (var i = 6; i >= 0; i--) {
         final day = now.subtract(Duration(days: i));
         final collected = fees
-            .where((f) =>
-                f.paidAt != null &&
-                f.paidAt!.year == day.year &&
-                f.paidAt!.month == day.month &&
-                f.paidAt!.day == day.day)
+            .where(
+              (f) =>
+                  f.paidAt != null &&
+                  f.paidAt!.year == day.year &&
+                  f.paidAt!.month == day.month &&
+                  f.paidAt!.day == day.day,
+            )
             .fold<double>(0, (sum, f) => sum + f.paidAmount);
         feeSpots.add(FlSpot((6 - i).toDouble(), collected));
       }
@@ -92,8 +96,9 @@ class ReportsScreen extends ConsumerWidget {
             ),
             StatCard(
               label: 'Fee Collection',
-              value:
-                  totalCollected == null ? '—' : _formatLakhs(totalCollected),
+              value: totalCollected == null
+                  ? '—'
+                  : _formatLakhs(totalCollected),
               icon: Icons.payments,
             ),
           ],
@@ -101,10 +106,9 @@ class ReportsScreen extends ConsumerWidget {
         const SizedBox(height: 20),
         Text(
           'Attendance Summary (Today)',
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
         GlassCard(
@@ -128,11 +132,14 @@ class ReportsScreen extends ConsumerWidget {
                           ),
                         ),
                         leftTitles: const AxisTitles(
-                            sideTitles: SideTitles(showTitles: false)),
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
                         topTitles: const AxisTitles(
-                            sideTitles: SideTitles(showTitles: false)),
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
                         rightTitles: const AxisTitles(
-                            sideTitles: SideTitles(showTitles: false)),
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
                       ),
                       barGroups: [
                         for (var i = 0; i < barLabels.length; i++)
@@ -144,7 +151,8 @@ class ReportsScreen extends ConsumerWidget {
                                 color: AppColors.primary,
                                 width: 20,
                                 borderRadius: const BorderRadius.vertical(
-                                    top: Radius.circular(6)),
+                                  top: Radius.circular(6),
+                                ),
                               ),
                             ],
                           ),
@@ -156,10 +164,9 @@ class ReportsScreen extends ConsumerWidget {
         const SizedBox(height: 20),
         Text(
           'Fee Collection (7 days)',
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
         GlassCard(
@@ -179,8 +186,9 @@ class ReportsScreen extends ConsumerWidget {
                           barWidth: 3,
                           dotData: const FlDotData(show: false),
                           belowBarData: BarAreaData(
-                              show: true,
-                              color: AppColors.accent.withValues(alpha: 0.12)),
+                            show: true,
+                            color: AppColors.accent.withValues(alpha: 0.12),
+                          ),
                           spots: feeSpots,
                         ),
                       ],
@@ -191,10 +199,9 @@ class ReportsScreen extends ConsumerWidget {
         const SizedBox(height: 20),
         Text(
           'Export Reports',
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
         Wrap(

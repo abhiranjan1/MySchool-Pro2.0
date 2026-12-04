@@ -35,8 +35,9 @@ class HomeworkAdminScreen extends ConsumerWidget {
         onAction: () => ref.read(homeworkListProvider.notifier).refresh(),
       ),
       data: (homeworkList) {
-        final active =
-            homeworkList.where((h) => h.status == HomeworkStatus.active).length;
+        final active = homeworkList
+            .where((h) => h.status == HomeworkStatus.active)
+            .length;
         final overdue = homeworkList.where((h) => h.isOverdue).length;
 
         return RefreshIndicator(
@@ -84,7 +85,9 @@ class HomeworkAdminScreen extends ConsumerWidget {
                             Expanded(
                               child: Text(
                                 homework.title,
-                                style: const TextStyle(fontWeight: FontWeight.w600),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                             Chip(
@@ -106,9 +109,13 @@ class HomeworkAdminScreen extends ConsumerWidget {
                         Row(
                           children: [
                             Icon(
-                              overdueNow ? Icons.warning_amber : Icons.check_circle,
+                              overdueNow
+                                  ? Icons.warning_amber
+                                  : Icons.check_circle,
                               size: 14,
-                              color: overdueNow ? AppColors.error : AppColors.success,
+                              color: overdueNow
+                                  ? AppColors.error
+                                  : AppColors.success,
                             ),
                             const SizedBox(width: 6),
                             Text(
@@ -117,7 +124,9 @@ class HomeworkAdminScreen extends ConsumerWidget {
                                   : homework.status.name.capitalize(),
                               style: TextStyle(
                                 fontSize: 12,
-                                color: overdueNow ? AppColors.error : AppColors.success,
+                                color: overdueNow
+                                    ? AppColors.error
+                                    : AppColors.success,
                               ),
                             ),
                           ],

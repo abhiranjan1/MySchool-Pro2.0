@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/fee_repository.dart';
 
 /// Firestore-backed fee repository with demo-mode fallback.
 class FeeRepositoryImpl implements FeeRepository {
-  FeeRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  FeeRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -27,11 +25,11 @@ class FeeRepositoryImpl implements FeeRepository {
     FeeStatus? status,
   }) async {
     if (_useDemoMode) {
-      var results =
-          MockData.fees.where((f) => f.studentId == studentId).toList();
+      var results = MockData.fees
+          .where((f) => f.studentId == studentId)
+          .toList();
       if (academicYear != null) {
-        results =
-            results.where((f) => f.academicYear == academicYear).toList();
+        results = results.where((f) => f.academicYear == academicYear).toList();
       }
       if (status != null) {
         results = results.where((f) => f.status == status).toList();
@@ -39,8 +37,10 @@ class FeeRepositoryImpl implements FeeRepository {
       return results;
     }
 
-    Query<Map<String, dynamic>> query =
-        _collection.where('studentId', isEqualTo: studentId);
+    Query<Map<String, dynamic>> query = _collection.where(
+      'studentId',
+      isEqualTo: studentId,
+    );
 
     if (academicYear != null) {
       query = query.where('academicYear', isEqualTo: academicYear);
@@ -83,8 +83,8 @@ class FeeRepositoryImpl implements FeeRepository {
     final newStatus = newPaidAmount >= existing.amount
         ? FeeStatus.paid
         : newPaidAmount > 0
-            ? FeeStatus.partial
-            : existing.status;
+        ? FeeStatus.partial
+        : existing.status;
 
     final updated = existing.copyWith(
       paidAmount: newPaidAmount,
@@ -115,7 +115,10 @@ class FeeRepositoryImpl implements FeeRepository {
 
     final snapshot = await _collection
         .where('schoolId', isEqualTo: schoolId)
-        .where('status', whereIn: [FeeStatus.overdue.name, FeeStatus.pending.name])
+        .where(
+          'status',
+          whereIn: [FeeStatus.overdue.name, FeeStatus.pending.name],
+        )
         .get();
 
     final now = DateTime.now();

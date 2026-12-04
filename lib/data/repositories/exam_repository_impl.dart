@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/exam_repository.dart';
 
 /// Firestore-backed exam repository with demo-mode fallback.
 class ExamRepositoryImpl implements ExamRepository {
-  ExamRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  ExamRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -27,8 +25,9 @@ class ExamRepositoryImpl implements ExamRepository {
     ExamStatus? status,
   }) async {
     if (_useDemoMode) {
-      var results =
-          MockData.exams.where((e) => e.schoolId == schoolId).toList();
+      var results = MockData.exams
+          .where((e) => e.schoolId == schoolId)
+          .toList();
       if (classId != null) {
         results = results.where((e) => e.classId == classId).toList();
       }
@@ -39,8 +38,10 @@ class ExamRepositoryImpl implements ExamRepository {
       return results;
     }
 
-    Query<Map<String, dynamic>> query =
-        _collection.where('schoolId', isEqualTo: schoolId);
+    Query<Map<String, dynamic>> query = _collection.where(
+      'schoolId',
+      isEqualTo: schoolId,
+    );
     if (classId != null) {
       query = query.where('classId', isEqualTo: classId);
     }
@@ -75,7 +76,9 @@ class ExamRepositoryImpl implements ExamRepository {
       return model;
     }
     final model = ExamModel.fromEntity(exam);
-    final docRef = exam.id.isEmpty ? _collection.doc() : _collection.doc(exam.id);
+    final docRef = exam.id.isEmpty
+        ? _collection.doc()
+        : _collection.doc(exam.id);
     await docRef.set(model.toFirestore());
     final created = await docRef.get();
     return ExamModel.fromFirestore(created);

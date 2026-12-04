@@ -41,8 +41,9 @@ class StatCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: (iconColor ?? colorScheme.primary)
-                            .withValues(alpha: 0.12),
+                        color: (iconColor ?? colorScheme.primary).withValues(
+                          alpha: 0.12,
+                        ),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
@@ -54,25 +55,26 @@ class StatCard extends StatelessWidget {
                     const Spacer(),
                   ] else
                     const Spacer(),
-                  if (trend != null) _TrendBadge(
-                    trend: trend!,
-                    isPositive: trendIsPositive ?? true,
-                  ),
+                  if (trend != null)
+                    _TrendBadge(
+                      trend: trend!,
+                      isPositive: trendIsPositive ?? true,
+                    ),
                 ],
               ),
               const SizedBox(height: 12),
               Text(
                 value,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               const SizedBox(height: 4),
               Text(
                 label,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                  color: colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
@@ -83,10 +85,7 @@ class StatCard extends StatelessWidget {
 }
 
 class _TrendBadge extends StatelessWidget {
-  const _TrendBadge({
-    required this.trend,
-    required this.isPositive,
-  });
+  const _TrendBadge({required this.trend, required this.isPositive});
 
   final String trend;
   final bool isPositive;
@@ -113,9 +112,9 @@ class _TrendBadge extends StatelessWidget {
           Text(
             trend,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: color,
-                  fontWeight: FontWeight.w600,
-                ),
+              color: color,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),

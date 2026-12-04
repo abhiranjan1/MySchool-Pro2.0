@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/parent_repository.dart';
 
 /// Firestore-backed parent repository with demo-mode fallback.
 class ParentRepositoryImpl implements ParentRepository {
-  ParentRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  ParentRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -26,8 +24,9 @@ class ParentRepositoryImpl implements ParentRepository {
     String? query,
   }) async {
     if (_useDemoMode) {
-      var results =
-          MockData.parents.where((p) => p.schoolId == schoolId).toList();
+      var results = MockData.parents
+          .where((p) => p.schoolId == schoolId)
+          .toList();
       final normalized = query?.trim().toLowerCase();
       if (normalized != null && normalized.isNotEmpty) {
         results = results
@@ -77,8 +76,9 @@ class ParentRepositoryImpl implements ParentRepository {
       return model;
     }
     final model = ParentModel.fromEntity(parent);
-    final docRef =
-        parent.id.isEmpty ? _collection.doc() : _collection.doc(parent.id);
+    final docRef = parent.id.isEmpty
+        ? _collection.doc()
+        : _collection.doc(parent.id);
     await docRef.set(model.toFirestore());
     final created = await docRef.get();
     return ParentModel.fromFirestore(created);

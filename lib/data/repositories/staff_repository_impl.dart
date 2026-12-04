@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/staff_repository.dart';
 
 /// Firestore-backed staff repository with demo-mode fallback.
 class StaffRepositoryImpl implements StaffRepository {
-  StaffRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  StaffRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -26,16 +24,19 @@ class StaffRepositoryImpl implements StaffRepository {
     String? role,
   }) async {
     if (_useDemoMode) {
-      var results =
-          MockData.staff.where((s) => s.schoolId == schoolId).toList();
+      var results = MockData.staff
+          .where((s) => s.schoolId == schoolId)
+          .toList();
       if (role != null) {
         results = results.where((s) => s.role == role).toList();
       }
       return results;
     }
 
-    Query<Map<String, dynamic>> query =
-        _collection.where('schoolId', isEqualTo: schoolId);
+    Query<Map<String, dynamic>> query = _collection.where(
+      'schoolId',
+      isEqualTo: schoolId,
+    );
     if (role != null) {
       query = query.where('role', isEqualTo: role);
     }
@@ -51,7 +52,9 @@ class StaffRepositoryImpl implements StaffRepository {
       return model;
     }
     final model = StaffModel.fromEntity(staff);
-    final docRef = staff.id.isEmpty ? _collection.doc() : _collection.doc(staff.id);
+    final docRef = staff.id.isEmpty
+        ? _collection.doc()
+        : _collection.doc(staff.id);
     await docRef.set(model.toFirestore());
     final created = await docRef.get();
     return StaffModel.fromFirestore(created);

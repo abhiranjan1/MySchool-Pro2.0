@@ -62,7 +62,8 @@ class TeacherModel extends TeacherEntity {
       email: json['email'] as String?,
       photoUrl: json['photoUrl'] as String?,
       isActive: json['isActive'] as bool? ?? true,
-      joiningDate: ModelSerialization.parseDateTime(json['joiningDate']) ??
+      joiningDate:
+          ModelSerialization.parseDateTime(json['joiningDate']) ??
           DateTime.now(),
       metadata: ModelSerialization.parseMetadata(json['metadata']),
     );

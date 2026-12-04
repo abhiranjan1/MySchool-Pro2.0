@@ -75,8 +75,7 @@ class IssuedBookEntity {
 
   bool get isReturned => returnedAt != null;
 
-  bool get isOverdue =>
-      !isReturned && dueDate.isBefore(DateTime.now());
+  bool get isOverdue => !isReturned && dueDate.isBefore(DateTime.now());
 
   IssuedBookEntity copyWith({
     String? id,

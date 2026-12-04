@@ -27,10 +27,11 @@ class StudentDashboard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Good morning, Rohan!',
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              )),
+                      Text(
+                        'Good morning, Rohan!',
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.bold),
+                      ),
                       const Text('Class 10-A · Roll 1042'),
                     ],
                   ),
@@ -41,9 +42,21 @@ class StudentDashboard extends StatelessWidget {
           const SizedBox(height: 16),
           const Row(
             children: [
-              Expanded(child: StatCard(label: 'Attendance', value: '96%', icon: Icons.fact_check)),
+              Expanded(
+                child: StatCard(
+                  label: 'Attendance',
+                  value: '96%',
+                  icon: Icons.fact_check,
+                ),
+              ),
               SizedBox(width: 12),
-              Expanded(child: StatCard(label: 'Avg. Score', value: '87%', icon: Icons.grade)),
+              Expanded(
+                child: StatCard(
+                  label: 'Avg. Score',
+                  value: '87%',
+                  icon: Icons.grade,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 24),

@@ -41,7 +41,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
         final filtered = _roleFilter == 'All'
             ? staff
             : staff.where((s) => s.role == _roleFilter).toList();
-        final activeCount = staff.where((s) => s.isActive && !s.isOnLeave).length;
+        final activeCount = staff
+            .where((s) => s.isActive && !s.isOnLeave)
+            .length;
         final onLeaveCount = staff.where((s) => s.isOnLeave).length;
 
         return RefreshIndicator(
@@ -106,8 +108,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                       child: ListTile(
                         contentPadding: EdgeInsets.zero,
                         leading: CircleAvatar(
-                          backgroundColor:
-                              AppColors.secondary.withValues(alpha: 0.12),
+                          backgroundColor: AppColors.secondary.withValues(
+                            alpha: 0.12,
+                          ),
                           child: Text(
                             s.name.isNotEmpty ? s.name[0] : '?',
                             style: const TextStyle(color: AppColors.secondary),

@@ -10,7 +10,12 @@ class StudyMaterialScreen extends StatelessWidget {
     ('Quadratic Equations PPT', 'PPT · 5.1 MB', Icons.slideshow, 'Mathematics'),
     ('Science Lab Manual', 'PDF · 8.2 MB', Icons.science, 'Science'),
     ('Sample Question Paper', 'PDF · 1.1 MB', Icons.quiz, 'Mathematics'),
-    ('Video: Trigonometry Intro', 'MP4 · 45 min', Icons.play_circle, 'Mathematics'),
+    (
+      'Video: Trigonometry Intro',
+      'MP4 · 45 min',
+      Icons.play_circle,
+      'Mathematics',
+    ),
   ];
 
   @override
@@ -22,7 +27,9 @@ class StudyMaterialScreen extends StatelessWidget {
           child: SearchBar(
             hintText: 'Search materials...',
             leading: const Icon(Icons.search),
-            trailing: [IconButton(onPressed: () {}, icon: const Icon(Icons.filter_list))],
+            trailing: [
+              IconButton(onPressed: () {}, icon: const Icon(Icons.filter_list)),
+            ],
           ),
         ),
         Expanded(
@@ -42,8 +49,14 @@ class StudyMaterialScreen extends StatelessWidget {
                   subtitle: Text('${m.$4} · ${m.$2}'),
                   trailing: PopupMenuButton<String>(
                     itemBuilder: (_) => [
-                      const PopupMenuItem(value: 'share', child: Text('Share with class')),
-                      const PopupMenuItem(value: 'download', child: Text('Download')),
+                      const PopupMenuItem(
+                        value: 'share',
+                        child: Text('Share with class'),
+                      ),
+                      const PopupMenuItem(
+                        value: 'download',
+                        child: Text('Download'),
+                      ),
                     ],
                     onSelected: (_) {
                       ScaffoldMessenger.of(context).showSnackBar(

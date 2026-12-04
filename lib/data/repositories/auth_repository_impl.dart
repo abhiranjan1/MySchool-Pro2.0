@@ -13,9 +13,9 @@ class AuthRepositoryImpl implements AuthRepository {
     required AuthRemoteDataSource remoteDataSource,
     required AuthLocalDataSource localDataSource,
     bool? useDemoMode,
-  })  : _remote = remoteDataSource,
-        _local = localDataSource,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode {
+  }) : _remote = remoteDataSource,
+       _local = localDataSource,
+       _useDemoMode = useDemoMode ?? AppConstants.useDemoMode {
     if (_useDemoMode) {
       _demoAuthController = StreamController<UserEntity?>.broadcast();
     }

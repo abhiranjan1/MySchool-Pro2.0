@@ -48,10 +48,13 @@ class HomeworkModel extends HomeworkEntity {
       description: json['description'] as String?,
       assignedBy: json['assignedBy'] as String? ?? '',
       assignedAt:
-          ModelSerialization.parseDateTime(json['assignedAt']) ?? DateTime.now(),
-      dueDate: ModelSerialization.parseDateTime(json['dueDate']) ?? DateTime.now(),
+          ModelSerialization.parseDateTime(json['assignedAt']) ??
+          DateTime.now(),
+      dueDate:
+          ModelSerialization.parseDateTime(json['dueDate']) ?? DateTime.now(),
       attachments: ModelSerialization.parseStringList(json['attachments']),
-      status: HomeworkStatus.fromString(json['status'] as String?) ??
+      status:
+          HomeworkStatus.fromString(json['status'] as String?) ??
           HomeworkStatus.active,
       metadata: ModelSerialization.parseMetadata(json['metadata']),
     );

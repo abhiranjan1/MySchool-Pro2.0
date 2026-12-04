@@ -45,16 +45,20 @@ class NoticeModel extends NoticeEntity {
       schoolId: json['schoolId'] as String? ?? '',
       title: json['title'] as String? ?? '',
       body: json['body'] as String? ?? '',
-      type: NoticeType.fromString(json['type'] as String?) ?? NoticeType.general,
-      priority: NoticePriority.fromString(json['priority'] as String?) ??
+      type:
+          NoticeType.fromString(json['type'] as String?) ?? NoticeType.general,
+      priority:
+          NoticePriority.fromString(json['priority'] as String?) ??
           NoticePriority.normal,
       publishedBy: json['publishedBy'] as String? ?? '',
-      publishedAt: ModelSerialization.parseDateTime(json['publishedAt']) ??
+      publishedAt:
+          ModelSerialization.parseDateTime(json['publishedAt']) ??
           DateTime.now(),
       expiresAt: ModelSerialization.parseDateTime(json['expiresAt']),
       targetRoles: ModelSerialization.parseStringList(json['targetRoles']),
-      targetClassIds:
-          ModelSerialization.parseStringList(json['targetClassIds']),
+      targetClassIds: ModelSerialization.parseStringList(
+        json['targetClassIds'],
+      ),
       attachments: ModelSerialization.parseStringList(json['attachments']),
       isPinned: json['isPinned'] as bool? ?? false,
       metadata: ModelSerialization.parseMetadata(json['metadata']),

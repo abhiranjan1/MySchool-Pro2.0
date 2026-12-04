@@ -34,7 +34,8 @@ class CertificateModel extends CertificateEntity {
       studentId: json['studentId'] as String? ?? '',
       studentName: json['studentName'] as String? ?? '',
       type: json['type'] as String? ?? '',
-      generatedAt: ModelSerialization.parseDateTime(json['generatedAt']) ??
+      generatedAt:
+          ModelSerialization.parseDateTime(json['generatedAt']) ??
           DateTime.now(),
       generatedBy: json['generatedBy'] as String? ?? '',
       metadata: ModelSerialization.parseMetadata(json['metadata']),

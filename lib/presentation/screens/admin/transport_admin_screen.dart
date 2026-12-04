@@ -15,8 +15,7 @@ class TransportAdminScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final busesAsync = ref.watch(busListProvider);
     final buses = busesAsync.valueOrNull ?? const <BusEntity>[];
-    final totalStudents =
-        buses.fold<int>(0, (sum, b) => sum + b.occupiedSeats);
+    final totalStudents = buses.fold<int>(0, (sum, b) => sum + b.occupiedSeats);
 
     return DefaultTabController(
       length: 3,
@@ -54,11 +53,7 @@ class TransportAdminScreen extends ConsumerWidget {
           ),
           const Expanded(
             child: TabBarView(
-              children: [
-                _BusesTab(),
-                _RoutesTab(),
-                _DriversTab(),
-              ],
+              children: [_BusesTab(), _RoutesTab(), _DriversTab()],
             ),
           ),
         ],
@@ -112,8 +107,9 @@ class _BusesTab extends ConsumerWidget {
                     b.number,
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
-                  subtitle:
-                      Text('${b.occupiedSeats}/${b.capacity} seats filled'),
+                  subtitle: Text(
+                    '${b.occupiedSeats}/${b.capacity} seats filled',
+                  ),
                   trailing: Chip(
                     label: Text(
                       active ? 'Active' : 'Maintenance',
@@ -224,7 +220,10 @@ class _DriversTab extends ConsumerWidget {
                 title: Text(b.driverName),
                 subtitle: Text(b.driverPhone),
                 trailing: Chip(
-                  label: Text(b.routeName, style: const TextStyle(fontSize: 11)),
+                  label: Text(
+                    b.routeName,
+                    style: const TextStyle(fontSize: 11),
+                  ),
                 ),
               ),
             );

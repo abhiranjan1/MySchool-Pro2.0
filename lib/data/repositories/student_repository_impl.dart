@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/student_repository.dart';
 
 /// Firestore-backed student repository with demo-mode fallback.
 class StudentRepositoryImpl implements StudentRepository {
-  StudentRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  StudentRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -44,8 +42,10 @@ class StudentRepositoryImpl implements StudentRepository {
       return results;
     }
 
-    Query<Map<String, dynamic>> query =
-        _collection.where('schoolId', isEqualTo: schoolId);
+    Query<Map<String, dynamic>> query = _collection.where(
+      'schoolId',
+      isEqualTo: schoolId,
+    );
 
     if (classId != null) {
       query = query.where('classId', isEqualTo: classId);
@@ -87,7 +87,9 @@ class StudentRepositoryImpl implements StudentRepository {
     }
 
     final model = StudentModel.fromEntity(student);
-    final docRef = student.id.isEmpty ? _collection.doc() : _collection.doc(student.id);
+    final docRef = student.id.isEmpty
+        ? _collection.doc()
+        : _collection.doc(student.id);
     await docRef.set(model.toFirestore());
     final created = await docRef.get();
     return StudentModel.fromFirestore(created);

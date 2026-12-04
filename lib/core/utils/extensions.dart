@@ -45,18 +45,12 @@ extension BuildContextX on BuildContext {
 
   /// Shows a success-styled snackbar.
   void showSuccessSnackBar(String message) {
-    showSnackBar(
-      message,
-      backgroundColor: colorScheme.primary,
-    );
+    showSnackBar(message, backgroundColor: colorScheme.primary);
   }
 
   /// Shows an error-styled snackbar.
   void showErrorSnackBar(String message) {
-    showSnackBar(
-      message,
-      backgroundColor: colorScheme.error,
-    );
+    showSnackBar(message, backgroundColor: colorScheme.error);
   }
 }
 
@@ -85,6 +79,5 @@ extension NullableStringX on String? {
   bool get isNullOrEmpty => this == null || this!.trim().isEmpty;
 
   /// Returns the string or [fallback] if null/empty.
-  String orEmpty([String fallback = '']) =>
-      isNullOrEmpty ? fallback : this!;
+  String orEmpty([String fallback = '']) => isNullOrEmpty ? fallback : this!;
 }

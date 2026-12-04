@@ -55,8 +55,14 @@ class _TeacherMarksScreenState extends State<TeacherMarksScreen> {
                   initialSelection: _exam,
                   label: const Text('Assessment'),
                   dropdownMenuEntries: const [
-                    DropdownMenuEntry(value: 'Unit Test 1', label: 'Unit Test 1'),
-                    DropdownMenuEntry(value: 'Unit Test 2', label: 'Unit Test 2'),
+                    DropdownMenuEntry(
+                      value: 'Unit Test 1',
+                      label: 'Unit Test 1',
+                    ),
+                    DropdownMenuEntry(
+                      value: 'Unit Test 2',
+                      label: 'Unit Test 2',
+                    ),
                     DropdownMenuEntry(value: 'Mid Term', label: 'Mid Term'),
                   ],
                   onSelected: (v) => setState(() => _exam = v ?? _exam),
@@ -68,7 +74,10 @@ class _TeacherMarksScreenState extends State<TeacherMarksScreen> {
                   initialSelection: _subject,
                   label: const Text('Subject'),
                   dropdownMenuEntries: const [
-                    DropdownMenuEntry(value: 'Mathematics', label: 'Mathematics'),
+                    DropdownMenuEntry(
+                      value: 'Mathematics',
+                      label: 'Mathematics',
+                    ),
                     DropdownMenuEntry(value: 'Science', label: 'Science'),
                   ],
                   onSelected: (v) => setState(() => _subject = v ?? _subject),
@@ -85,7 +94,12 @@ class _TeacherMarksScreenState extends State<TeacherMarksScreen> {
                 margin: const EdgeInsets.only(bottom: 8),
                 child: Row(
                   children: [
-                    Expanded(child: Text(e.key, style: const TextStyle(fontWeight: FontWeight.w600))),
+                    Expanded(
+                      child: Text(
+                        e.key,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ),
                     SizedBox(
                       width: 72,
                       child: TextField(
@@ -149,11 +163,27 @@ class TeacherScheduleScreen extends StatelessWidget {
         const SizedBox(height: 16),
         Text('Today', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
-        ...today.map((s) => _ScheduleTile(day: s.$1, time: s.$2, cls: s.$3, subject: s.$4, room: s.$5)),
+        ...today.map(
+          (s) => _ScheduleTile(
+            day: s.$1,
+            time: s.$2,
+            cls: s.$3,
+            subject: s.$4,
+            room: s.$5,
+          ),
+        ),
         const SizedBox(height: 16),
         Text('This Week', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
-        ..._schedule.map((s) => _ScheduleTile(day: s.$1, time: s.$2, cls: s.$3, subject: s.$4, room: s.$5)),
+        ..._schedule.map(
+          (s) => _ScheduleTile(
+            day: s.$1,
+            time: s.$2,
+            cls: s.$3,
+            subject: s.$4,
+            room: s.$5,
+          ),
+        ),
       ],
     );
   }
@@ -181,7 +211,10 @@ class _ScheduleTile extends StatelessWidget {
       child: ListTile(
         leading: CircleAvatar(
           backgroundColor: AppColors.primary.withValues(alpha: 0.12),
-          child: Text(time.split(' ').first, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+          child: Text(
+            time.split(' ').first,
+            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+          ),
         ),
         title: Text('$cls · $subject'),
         subtitle: Text('$day · $time · $room'),
@@ -205,11 +238,36 @@ class TeacherChatScreen extends StatefulWidget {
 class _TeacherChatScreenState extends State<TeacherChatScreen> {
   final _controller = TextEditingController();
   final _messages = <_ChatMessage>[
-    _ChatMessage('Mrs. Sharma (Parent)', 'Is Rohan present today?', false, '9:12 AM'),
-    _ChatMessage('You', 'Yes, Rohan is present. He participated well in class.', true, '9:15 AM'),
-    _ChatMessage('Ananya Patel', 'Ma\'am, can you share the homework for today?', false, '10:02 AM'),
-    _ChatMessage('You', 'Uploaded on the portal — Algebra Ch.5 worksheet.', true, '10:05 AM'),
-    _ChatMessage('Principal Office', 'Staff meeting at 3 PM in conference room.', false, '11:30 AM'),
+    _ChatMessage(
+      'Mrs. Sharma (Parent)',
+      'Is Rohan present today?',
+      false,
+      '9:12 AM',
+    ),
+    _ChatMessage(
+      'You',
+      'Yes, Rohan is present. He participated well in class.',
+      true,
+      '9:15 AM',
+    ),
+    _ChatMessage(
+      'Ananya Patel',
+      'Ma\'am, can you share the homework for today?',
+      false,
+      '10:02 AM',
+    ),
+    _ChatMessage(
+      'You',
+      'Uploaded on the portal — Algebra Ch.5 worksheet.',
+      true,
+      '10:05 AM',
+    ),
+    _ChatMessage(
+      'Principal Office',
+      'Staff meeting at 3 PM in conference room.',
+      false,
+      '11:30 AM',
+    ),
   ];
 
   @override
@@ -237,7 +295,10 @@ class _TeacherChatScreenState extends State<TeacherChatScreen> {
             initialSelection: '10-A Parents Group',
             label: const Text('Conversation'),
             dropdownMenuEntries: const [
-              DropdownMenuEntry(value: '10-A Parents Group', label: '10-A Parents Group'),
+              DropdownMenuEntry(
+                value: '10-A Parents Group',
+                label: '10-A Parents Group',
+              ),
               DropdownMenuEntry(value: 'Ananya Patel', label: 'Ananya Patel'),
               DropdownMenuEntry(value: 'Staff Channel', label: 'Staff Channel'),
             ],
@@ -251,23 +312,36 @@ class _TeacherChatScreenState extends State<TeacherChatScreen> {
             itemBuilder: (context, i) {
               final m = _messages[i];
               return Align(
-                alignment: m.isMine ? Alignment.centerRight : Alignment.centerLeft,
+                alignment: m.isMine
+                    ? Alignment.centerRight
+                    : Alignment.centerLeft,
                 child: GlassCard(
                   margin: const EdgeInsets.only(bottom: 8),
                   padding: const EdgeInsets.all(12),
                   child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.75),
+                    constraints: BoxConstraints(
+                      maxWidth: MediaQuery.sizeOf(context).width * 0.75,
+                    ),
                     child: Column(
-                      crossAxisAlignment:
-                          m.isMine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                      crossAxisAlignment: m.isMine
+                          ? CrossAxisAlignment.end
+                          : CrossAxisAlignment.start,
                       children: [
                         if (!m.isMine)
-                          Text(m.sender,
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                          Text(
+                            m.sender,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                            ),
+                          ),
                         const SizedBox(height: 4),
                         Text(m.text),
                         const SizedBox(height: 4),
-                        Text(m.time, style: Theme.of(context).textTheme.bodySmall),
+                        Text(
+                          m.time,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                       ],
                     ),
                   ),
@@ -293,7 +367,10 @@ class _TeacherChatScreenState extends State<TeacherChatScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                IconButton.filled(onPressed: _send, icon: const Icon(Icons.send)),
+                IconButton.filled(
+                  onPressed: _send,
+                  icon: const Icon(Icons.send),
+                ),
               ],
             ),
           ),

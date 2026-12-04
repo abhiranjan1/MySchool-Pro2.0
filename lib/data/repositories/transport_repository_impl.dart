@@ -12,11 +12,9 @@ import 'package:edu_connect/domain/repositories/transport_repository.dart';
 
 /// Firestore-backed transport repository with demo-mode fallback.
 class TransportRepositoryImpl implements TransportRepository {
-  TransportRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  TransportRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -106,10 +104,28 @@ class TransportRepositoryImpl implements TransportRepository {
   static final _random = Random();
 
   static const _stopsByBus = <String, List<String>>{
-    'bus_001': ['School Gate', 'Kothrud Depot', 'Paud Road', 'Karve Nagar', 'Home Stop'],
+    'bus_001': [
+      'School Gate',
+      'Kothrud Depot',
+      'Paud Road',
+      'Karve Nagar',
+      'Home Stop',
+    ],
     'bus_002': ['School Gate', 'Baner Road', 'Pashan', 'Sus Road', 'Home Stop'],
-    'bus_003': ['School Gate', 'Wakad Bridge', 'Hinjewadi Phase 1', 'Tathawade', 'Home Stop'],
-    'bus_004': ['School Gate', 'Hinjewadi Phase 2', 'Marunji', 'Maan', 'Home Stop'],
+    'bus_003': [
+      'School Gate',
+      'Wakad Bridge',
+      'Hinjewadi Phase 1',
+      'Tathawade',
+      'Home Stop',
+    ],
+    'bus_004': [
+      'School Gate',
+      'Hinjewadi Phase 2',
+      'Marunji',
+      'Maan',
+      'Home Stop',
+    ],
   };
 
   List<String> _stopsFor(String busId) =>
@@ -122,7 +138,8 @@ class TransportRepositoryImpl implements TransportRepository {
         final current = _demoLocations[busId]!;
         if (current.hasArrived) continue;
 
-        final nextProgress = current.progressToNextStop + 0.12 + _random.nextDouble() * 0.08;
+        final nextProgress =
+            current.progressToNextStop + 0.12 + _random.nextDouble() * 0.08;
         if (nextProgress >= 1.0) {
           final arrivedIndex = current.currentStopIndex + 1;
           _demoLocations[busId] = BusLocationEntity(
@@ -130,7 +147,9 @@ class TransportRepositoryImpl implements TransportRepository {
             stops: current.stops,
             currentStopIndex: arrivedIndex,
             progressToNextStop: 0,
-            etaMinutesToNextStop: arrivedIndex + 1 < current.stops.length ? 6 : 0,
+            etaMinutesToNextStop: arrivedIndex + 1 < current.stops.length
+                ? 6
+                : 0,
             updatedAt: DateTime.now(),
           );
         } else {

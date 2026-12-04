@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/event_repository.dart';
 
 /// Firestore-backed event repository with demo-mode fallback.
 class EventRepositoryImpl implements EventRepository {
-  EventRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  EventRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -23,8 +21,9 @@ class EventRepositoryImpl implements EventRepository {
   @override
   Future<List<SchoolEventEntity>> getEvents({required String schoolId}) async {
     if (_useDemoMode) {
-      final results =
-          MockData.events.where((e) => e.schoolId == schoolId).toList();
+      final results = MockData.events
+          .where((e) => e.schoolId == schoolId)
+          .toList();
       results.sort((a, b) => a.startAt.compareTo(b.startAt));
       return results;
     }
@@ -43,7 +42,9 @@ class EventRepositoryImpl implements EventRepository {
       return model;
     }
     final model = SchoolEventModel.fromEntity(event);
-    final docRef = event.id.isEmpty ? _collection.doc() : _collection.doc(event.id);
+    final docRef = event.id.isEmpty
+        ? _collection.doc()
+        : _collection.doc(event.id);
     await docRef.set(model.toFirestore());
     final created = await docRef.get();
     return SchoolEventModel.fromFirestore(created);

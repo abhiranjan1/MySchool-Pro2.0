@@ -28,9 +28,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       duration: AppConstants.animationSlow,
     );
     _fade = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
-    _scale = Tween<double>(begin: 0.85, end: 1).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
-    );
+    _scale = Tween<double>(
+      begin: 0.85,
+      end: 1,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
     _controller.forward();
     // Defer to a microtask so the first provider mutation inside
     // checkSession() happens after this initState/build phase finishes,
@@ -93,16 +94,16 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                   Text(
                     AppConstants.appName,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primaryDark,
-                        ),
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primaryDark,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'School Management System',
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: AppColors.lightOnSurfaceVariant,
-                        ),
+                      color: AppColors.lightOnSurfaceVariant,
+                    ),
                   ),
                   const SizedBox(height: 48),
                   const SizedBox(

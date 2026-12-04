@@ -28,19 +28,38 @@ class LibrarianDashboard extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            const StatCard(label: 'Books Issued', value: '342', icon: Icons.menu_book),
+            const StatCard(
+              label: 'Books Issued',
+              value: '342',
+              icon: Icons.menu_book,
+            ),
             SizedBox(height: 12),
             Row(
               children: [
-                Expanded(child: StatCard(label: 'Overdue', value: '18', icon: Icons.warning)),
+                Expanded(
+                  child: StatCard(
+                    label: 'Overdue',
+                    value: '18',
+                    icon: Icons.warning,
+                  ),
+                ),
                 SizedBox(width: 12),
-                Expanded(child: StatCard(label: 'Available', value: '4,820', icon: Icons.library_books)),
+                Expanded(
+                  child: StatCard(
+                    label: 'Available',
+                    value: '4,820',
+                    icon: Icons.library_books,
+                  ),
+                ),
               ],
             ),
             SizedBox(height: 24),
             GlassCard(
               child: ListTile(
-                leading: Icon(Icons.local_library, color: AppColors.roleLibrarian),
+                leading: Icon(
+                  Icons.local_library,
+                  color: AppColors.roleLibrarian,
+                ),
                 title: const Text('Issue / Return'),
                 subtitle: const Text('Scan barcode to process'),
                 trailing: const Icon(Icons.qr_code_scanner),

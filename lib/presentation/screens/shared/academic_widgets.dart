@@ -84,7 +84,9 @@ class FeeStatementView extends ConsumerWidget {
 
         final paid = fees.fold<double>(0, (sum, f) => sum + f.paidAmount);
         final due = fees
-            .where((f) => f.status != FeeStatus.paid && f.status != FeeStatus.waived)
+            .where(
+              (f) => f.status != FeeStatus.paid && f.status != FeeStatus.waived,
+            )
             .fold<double>(0, (sum, f) => sum + f.balance);
 
         return RefreshIndicator(
@@ -162,12 +164,14 @@ class _FeeTileState extends ConsumerState<_FeeTile> {
         );
         ref.invalidate(studentFeesProvider(widget.studentId));
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Payment successful')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Payment successful')));
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(result.message ?? 'Payment was not completed')),
+          SnackBar(
+            content: Text(result.message ?? 'Payment was not completed'),
+          ),
         );
       }
     } finally {
@@ -185,7 +189,10 @@ class _FeeTileState extends ConsumerState<_FeeTile> {
       FeeStatus.partial || FeeStatus.pending => AppColors.warning,
     };
     final dueLabel = DateFormat('d MMM yyyy').format(fee.dueDate);
-    final canPay = fee.status != FeeStatus.paid && fee.status != FeeStatus.waived && fee.balance > 0;
+    final canPay =
+        fee.status != FeeStatus.paid &&
+        fee.status != FeeStatus.waived &&
+        fee.balance > 0;
 
     return GlassCard(
       margin: const EdgeInsets.only(bottom: 8),
@@ -279,7 +286,11 @@ class _SummaryTile extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             value,
-            style: TextStyle(fontWeight: FontWeight.bold, color: color, fontSize: 15),
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: color,
+              fontSize: 15,
+            ),
           ),
           Text(label, style: Theme.of(context).textTheme.bodySmall),
         ],
@@ -308,9 +319,8 @@ class ReportCardView extends ConsumerWidget {
         message: '$error',
         isError: true,
         actionLabel: 'Retry',
-        onAction: () => ref
-            .read(studentExamResultsProvider(studentId).notifier)
-            .refresh(),
+        onAction: () =>
+            ref.read(studentExamResultsProvider(studentId).notifier).refresh(),
       ),
       data: (results) {
         if (results.isEmpty) {
@@ -321,10 +331,8 @@ class ReportCardView extends ConsumerWidget {
           );
         }
 
-        final average = results.fold<double>(
-              0,
-              (sum, r) => sum + r.percentage,
-            ) /
+        final average =
+            results.fold<double>(0, (sum, r) => sum + r.percentage) /
             results.length;
 
         return RefreshIndicator(
@@ -341,7 +349,9 @@ class ReportCardView extends ConsumerWidget {
                       label: 'Average',
                       value: '${average.toStringAsFixed(0)}%',
                       icon: Icons.grade,
-                      color: average >= 35 ? AppColors.success : AppColors.error,
+                      color: average >= 35
+                          ? AppColors.success
+                          : AppColors.error,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -356,7 +366,10 @@ class ReportCardView extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              Text('Report Card', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Report Card',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 8),
               ...results.map((result) => _ResultTile(result: result)),
             ],
@@ -384,7 +397,10 @@ class _ResultTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(result.subject, style: const TextStyle(fontWeight: FontWeight.w600)),
+                Text(
+                  result.subject,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 Text(
                   '${result.marksObtained.toStringAsFixed(0)} / ${result.totalMarks.toStringAsFixed(0)}',
                   style: Theme.of(context).textTheme.bodySmall,
@@ -427,8 +443,9 @@ class WeeklyTimetableView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final entriesAsync =
-        ref.watch(classTimetableProvider((classId, sectionId)));
+    final entriesAsync = ref.watch(
+      classTimetableProvider((classId, sectionId)),
+    );
 
     return entriesAsync.when(
       loading: () => const ShimmerList(itemCount: 6),
@@ -447,8 +464,9 @@ class WeeklyTimetableView extends ConsumerWidget {
         }
         final periods = entries.map((e) => e.period).toSet().toList()..sort();
         String subjectFor(int day, int period) {
-          final matches =
-              entries.where((e) => e.day == day && e.period == period);
+          final matches = entries.where(
+            (e) => e.day == day && e.period == period,
+          );
           return matches.isEmpty ? '—' : matches.first.subject;
         }
 
@@ -460,11 +478,15 @@ class WeeklyTimetableView extends ConsumerWidget {
               padding: const EdgeInsets.all(12),
               child: Table(
                 defaultColumnWidth: const FixedColumnWidth(72),
-                border: TableBorder.all(color: AppColors.lightOutline, width: 0.5),
+                border: TableBorder.all(
+                  color: AppColors.lightOutline,
+                  width: 0.5,
+                ),
                 children: [
                   TableRow(
-                    decoration:
-                        BoxDecoration(color: AppColors.primary.withValues(alpha: 0.08)),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withValues(alpha: 0.08),
+                    ),
                     children: [
                       const _Cell(text: '', bold: true),
                       ..._days.map((d) => _Cell(text: d, bold: true)),

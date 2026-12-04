@@ -12,10 +12,7 @@ abstract class AuthRepository {
   Future<void> loginOtp({required String phone});
 
   /// Verifies the OTP sent to [phone] and returns the authenticated user.
-  Future<UserEntity> verifyOtp({
-    required String phone,
-    required String otp,
-  });
+  Future<UserEntity> verifyOtp({required String phone, required String otp});
 
   /// Signs out the current user and clears local session data.
   Future<void> logout();

@@ -8,3 +8,13 @@ Compiling lib\main.dart for the Web...                             84.6s
 √ Built build\web
 build exit code 0 
 === git add/commit/push === 
+warning: in the working copy of 'step8_log.txt', LF will be replaced by CRLF the next time Git touches it
+[main 87261c7] Fix login crash: defer Firebase instance resolution
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   ff8f17b..87261c7  main -> main
+git exit code 0 
+=== stopping any server on 8899 === 
+=== starting static server on 8899 (fresh build) === 
+server launch attempted 
+DONE 

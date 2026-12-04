@@ -19,14 +19,23 @@ class ParentDashboard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   backgroundColor: AppColors.roleParent.withValues(alpha: 0.15),
-                  child: const Icon(Icons.child_care, color: AppColors.roleParent),
+                  child: const Icon(
+                    Icons.child_care,
+                    color: AppColors.roleParent,
+                  ),
                 ),
                 const SizedBox(width: 16),
                 const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Rohan Mehta', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      Text(
+                        'Rohan Mehta',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
                       Text('Class 10-A · Green Valley School'),
                     ],
                   ),
@@ -38,9 +47,21 @@ class ParentDashboard extends StatelessWidget {
           const SizedBox(height: 16),
           const Row(
             children: [
-              Expanded(child: StatCard(label: 'Attendance', value: '96%', icon: Icons.fact_check)),
+              Expanded(
+                child: StatCard(
+                  label: 'Attendance',
+                  value: '96%',
+                  icon: Icons.fact_check,
+                ),
+              ),
               SizedBox(width: 12),
-              Expanded(child: StatCard(label: 'Fees Due', value: '₹12.5K', icon: Icons.payments)),
+              Expanded(
+                child: StatCard(
+                  label: 'Fees Due',
+                  value: '₹12.5K',
+                  icon: Icons.payments,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 24),

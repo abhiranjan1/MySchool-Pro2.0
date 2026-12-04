@@ -49,13 +49,14 @@ class ExamModel extends ExamEntity {
       type: json['type'] as String? ?? 'unit',
       classId: json['classId'] as String? ?? '',
       subjectId: json['subjectId'] as String?,
-      startDate: ModelSerialization.parseDateTime(json['startDate']) ??
-          DateTime.now(),
-      endDate: ModelSerialization.parseDateTime(json['endDate']) ??
-          DateTime.now(),
+      startDate:
+          ModelSerialization.parseDateTime(json['startDate']) ?? DateTime.now(),
+      endDate:
+          ModelSerialization.parseDateTime(json['endDate']) ?? DateTime.now(),
       totalMarks: (json['totalMarks'] as num?)?.toDouble() ?? 100,
       passingMarks: (json['passingMarks'] as num?)?.toDouble() ?? 35,
-      status: ExamStatus.fromString(json['status'] as String?) ??
+      status:
+          ExamStatus.fromString(json['status'] as String?) ??
           ExamStatus.scheduled,
       academicYear: json['academicYear'] as String?,
       term: json['term'] as String?,
@@ -64,9 +65,7 @@ class ExamModel extends ExamEntity {
     );
   }
 
-  factory ExamModel.fromFirestore(
-    DocumentSnapshot<Map<String, dynamic>> doc,
-  ) {
+  factory ExamModel.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data() ?? {};
     return ExamModel.fromJson({...data, 'id': doc.id});
   }

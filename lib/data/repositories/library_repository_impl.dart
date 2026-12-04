@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/library_repository.dart';
 
 /// Firestore-backed library repository with demo-mode fallback.
 class LibraryRepositoryImpl implements LibraryRepository {
-  LibraryRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  LibraryRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -29,16 +27,19 @@ class LibraryRepositoryImpl implements LibraryRepository {
     String? category,
   }) async {
     if (_useDemoMode) {
-      var results =
-          MockData.libraryBooks.where((b) => b.schoolId == schoolId).toList();
+      var results = MockData.libraryBooks
+          .where((b) => b.schoolId == schoolId)
+          .toList();
       if (category != null) {
         results = results.where((b) => b.category == category).toList();
       }
       return results;
     }
 
-    Query<Map<String, dynamic>> query =
-        _booksCollection.where('schoolId', isEqualTo: schoolId);
+    Query<Map<String, dynamic>> query = _booksCollection.where(
+      'schoolId',
+      isEqualTo: schoolId,
+    );
     if (category != null) {
       query = query.where('category', isEqualTo: category);
     }
@@ -54,7 +55,9 @@ class LibraryRepositoryImpl implements LibraryRepository {
       return model;
     }
     final model = LibraryBookModel.fromEntity(book);
-    final docRef = book.id.isEmpty ? _booksCollection.doc() : _booksCollection.doc(book.id);
+    final docRef = book.id.isEmpty
+        ? _booksCollection.doc()
+        : _booksCollection.doc(book.id);
     await docRef.set(model.toFirestore());
     final created = await docRef.get();
     return LibraryBookModel.fromFirestore(created);
@@ -90,16 +93,19 @@ class LibraryRepositoryImpl implements LibraryRepository {
     bool onlyOutstanding = false,
   }) async {
     if (_useDemoMode) {
-      var results =
-          MockData.issuedBooks.where((i) => i.schoolId == schoolId).toList();
+      var results = MockData.issuedBooks
+          .where((i) => i.schoolId == schoolId)
+          .toList();
       if (onlyOutstanding) {
         results = results.where((i) => !i.isReturned).toList();
       }
       return results;
     }
 
-    Query<Map<String, dynamic>> query =
-        _issuedCollection.where('schoolId', isEqualTo: schoolId);
+    Query<Map<String, dynamic>> query = _issuedCollection.where(
+      'schoolId',
+      isEqualTo: schoolId,
+    );
     final snapshot = await query.get();
     var results = snapshot.docs.map(IssuedBookModel.fromFirestore).toList();
     if (onlyOutstanding) {
@@ -148,14 +154,18 @@ class LibraryRepositoryImpl implements LibraryRepository {
   @override
   Future<IssuedBookEntity> returnBook(String issuedBookId) async {
     if (_useDemoMode) {
-      final index = MockData.issuedBooks.indexWhere((i) => i.id == issuedBookId);
+      final index = MockData.issuedBooks.indexWhere(
+        (i) => i.id == issuedBookId,
+      );
       if (index == -1) throw StateError('Issued book not found: $issuedBookId');
       final issued = MockData.issuedBooks[index];
       final updated = IssuedBookModel.fromEntity(
         issued.copyWith(returnedAt: DateTime.now()),
       );
       MockData.issuedBooks[index] = updated;
-      final bookIndex = MockData.libraryBooks.indexWhere((b) => b.id == issued.bookId);
+      final bookIndex = MockData.libraryBooks.indexWhere(
+        (b) => b.id == issued.bookId,
+      );
       if (bookIndex != -1) {
         final book = MockData.libraryBooks[bookIndex];
         MockData.libraryBooks[bookIndex] = LibraryBookModel.fromEntity(
@@ -168,9 +178,7 @@ class LibraryRepositoryImpl implements LibraryRepository {
     final docRef = _issuedCollection.doc(issuedBookId);
     final doc = await docRef.get();
     final issued = IssuedBookModel.fromFirestore(doc);
-    await docRef.update({
-      'returnedAt': FieldValue.serverTimestamp(),
-    });
+    await docRef.update({'returnedAt': FieldValue.serverTimestamp()});
     await _booksCollection.doc(issued.bookId).update({
       'availableCopies': FieldValue.increment(1),
     });
@@ -181,11 +189,14 @@ class LibraryRepositoryImpl implements LibraryRepository {
   @override
   Future<void> waiveFine(String issuedBookId) async {
     if (_useDemoMode) {
-      final index = MockData.issuedBooks.indexWhere((i) => i.id == issuedBookId);
+      final index = MockData.issuedBooks.indexWhere(
+        (i) => i.id == issuedBookId,
+      );
       if (index == -1) return;
       final issued = MockData.issuedBooks[index];
-      MockData.issuedBooks[index] =
-          IssuedBookModel.fromEntity(issued.copyWith(fineAmount: 0));
+      MockData.issuedBooks[index] = IssuedBookModel.fromEntity(
+        issued.copyWith(fineAmount: 0),
+      );
       return;
     }
     await _issuedCollection.doc(issuedBookId).update({'fineAmount': 0});

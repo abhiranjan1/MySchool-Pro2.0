@@ -42,7 +42,11 @@ class OnlineClassTeacherScreen extends StatelessWidget {
               trailing: FilledButton.tonal(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(s.$4 ? 'Starting ${s.$1}...' : 'Session scheduled')),
+                    SnackBar(
+                      content: Text(
+                        s.$4 ? 'Starting ${s.$1}...' : 'Session scheduled',
+                      ),
+                    ),
                   );
                 },
                 child: Text(s.$4 ? 'Start' : 'Schedule'),
@@ -55,7 +59,10 @@ class OnlineClassTeacherScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Meeting Tools', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Meeting Tools',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 12),
               Wrap(
                 spacing: 8,

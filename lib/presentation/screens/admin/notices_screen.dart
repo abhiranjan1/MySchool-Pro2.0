@@ -53,9 +53,8 @@ class NoticesScreen extends ConsumerWidget {
         label: const Text('New Notice'),
       ),
       body: noticesAsync.when(
-        loading: () => const ShimmerList(
-          padding: EdgeInsets.fromLTRB(16, 16, 16, 88),
-        ),
+        loading: () =>
+            const ShimmerList(padding: EdgeInsets.fromLTRB(16, 16, 16, 88)),
         error: (error, _) => EmptyState(
           icon: Icons.error_outline,
           title: 'Could not load notices',
@@ -85,7 +84,11 @@ class NoticesScreen extends ConsumerWidget {
                   child: ListTile(
                     leading: CircleAvatar(
                       backgroundColor: color.withValues(alpha: 0.12),
-                      child: Icon(_iconFor(notice.type), color: color, size: 20),
+                      child: Icon(
+                        _iconFor(notice.type),
+                        color: color,
+                        size: 20,
+                      ),
                     ),
                     title: Text(
                       notice.title,

@@ -7,8 +7,8 @@ final noticeTypeFilterProvider = StateProvider<NoticeType?>((ref) => null);
 
 final noticeListProvider =
     AsyncNotifierProvider<NoticeListNotifier, List<NoticeEntity>>(
-  NoticeListNotifier.new,
-);
+      NoticeListNotifier.new,
+    );
 
 class NoticeListNotifier extends AsyncNotifier<List<NoticeEntity>> {
   @override

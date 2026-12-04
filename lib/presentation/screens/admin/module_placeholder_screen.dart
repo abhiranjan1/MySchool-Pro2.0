@@ -58,8 +58,8 @@ class ModulePlaceholderScreen extends StatelessWidget {
                       Text(
                         title,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Text(description),
@@ -67,8 +67,9 @@ class ModulePlaceholderScreen extends StatelessWidget {
                         const SizedBox(height: 8),
                         Chip(
                           label: const Text('Coming in next phase'),
-                          backgroundColor:
-                              AppColors.accent.withValues(alpha: 0.15),
+                          backgroundColor: AppColors.accent.withValues(
+                            alpha: 0.15,
+                          ),
                           labelStyle: const TextStyle(
                             color: AppColors.accentDark,
                             fontSize: 12,
@@ -100,15 +101,18 @@ class ModulePlaceholderScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      if (m.icon != null) Icon(m.icon, color: AppColors.primary),
+                      if (m.icon != null)
+                        Icon(m.icon, color: AppColors.primary),
                       const SizedBox(height: 8),
                       Text(
                         m.value,
-                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
                       ),
-                      Text(m.label, style: Theme.of(context).textTheme.bodySmall),
+                      Text(
+                        m.label,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
                     ],
                   ),
                 );

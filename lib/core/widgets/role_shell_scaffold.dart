@@ -93,7 +93,9 @@ class RoleShellScaffold extends ConsumerWidget {
                   .toList(),
             ),
             const VerticalDivider(width: 1),
-            Expanded(child: _ShellBody(title: title, child: child)),
+            Expanded(
+              child: _ShellBody(title: title, child: child),
+            ),
           ],
         ),
       );
@@ -174,9 +176,9 @@ class _ShellBody extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
           child: Text(
             title,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
         ),
         Expanded(child: child),
@@ -217,8 +219,8 @@ class _BrandHeader extends StatelessWidget {
                   Text(
                     AppConstants.appName,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   if (subtitle != null)
                     Text(
@@ -261,10 +263,7 @@ class _UserMenu extends ConsumerWidget {
         }
       },
       itemBuilder: (context) => [
-        PopupMenuItem(
-          enabled: false,
-          child: Text(userName ?? 'User'),
-        ),
+        PopupMenuItem(enabled: false, child: Text(userName ?? 'User')),
         const PopupMenuItem(value: 'logout', child: Text('Sign out')),
       ],
     );

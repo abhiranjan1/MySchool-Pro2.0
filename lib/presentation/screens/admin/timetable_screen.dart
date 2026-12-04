@@ -7,9 +7,7 @@ import 'package:edu_connect/presentation/providers/timetable_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-const _classOptions = {
-  '10-A': (MockData.class10Id, MockData.sectionAId),
-};
+const _classOptions = {'10-A': (MockData.class10Id, MockData.sectionAId)};
 
 class TimetableScreen extends ConsumerWidget {
   const TimetableScreen({super.key});
@@ -63,8 +61,9 @@ class TimetableScreen extends ConsumerWidget {
               final periods = entries.map((e) => e.period).toSet().toList()
                 ..sort();
               String subjectFor(int day, int period) {
-                final matches = entries
-                    .where((e) => e.day == day && e.period == period);
+                final matches = entries.where(
+                  (e) => e.day == day && e.period == period,
+                );
                 return matches.isEmpty ? '—' : matches.first.subject;
               }
 
@@ -76,7 +75,9 @@ class TimetableScreen extends ConsumerWidget {
                   child: Table(
                     defaultColumnWidth: const FixedColumnWidth(72),
                     border: TableBorder.all(
-                        color: AppColors.lightOutline, width: 0.5),
+                      color: AppColors.lightOutline,
+                      width: 0.5,
+                    ),
                     children: [
                       TableRow(
                         decoration: BoxDecoration(

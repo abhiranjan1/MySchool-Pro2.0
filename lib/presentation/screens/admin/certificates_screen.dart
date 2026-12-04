@@ -31,10 +31,9 @@ class CertificatesScreen extends ConsumerWidget {
       children: [
         Text(
           'Generate Certificates',
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 4),
         Text(
@@ -66,10 +65,9 @@ class CertificatesScreen extends ConsumerWidget {
         const SizedBox(height: 20),
         Text(
           'Recently Generated',
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
         certsAsync.when(
@@ -93,8 +91,10 @@ class CertificatesScreen extends ConsumerWidget {
                   padding: const EdgeInsets.all(12),
                   child: ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading:
-                        const Icon(Icons.description, color: AppColors.primary),
+                    leading: const Icon(
+                      Icons.description,
+                      color: AppColors.primary,
+                    ),
                     title: Text('${c.type} – ${c.studentName}'),
                     subtitle: Text(
                       'Generated ${DateFormat('MMM d, yyyy').format(c.generatedAt)}',
@@ -151,13 +151,16 @@ class CertificatesScreen extends ConsumerWidget {
               onPressed: selectedStudentId == null
                   ? null
                   : () {
-                      final studentMatches = MockData.students
-                          .where((s) => s.id == selectedStudentId);
+                      final studentMatches = MockData.students.where(
+                        (s) => s.id == selectedStudentId,
+                      );
                       final student = studentMatches.isEmpty
                           ? null
                           : studentMatches.first;
                       final now = DateTime.now();
-                      ref.read(certificateListProvider.notifier).generate(
+                      ref
+                          .read(certificateListProvider.notifier)
+                          .generate(
                             CertificateEntity(
                               id: '',
                               schoolId: MockData.schoolId,

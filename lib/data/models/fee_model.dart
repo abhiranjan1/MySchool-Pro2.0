@@ -49,8 +49,10 @@ class FeeModel extends FeeEntity {
       feeType: json['feeType'] as String? ?? '',
       amount: (json['amount'] as num?)?.toDouble() ?? 0,
       paidAmount: (json['paidAmount'] as num?)?.toDouble() ?? 0,
-      dueDate: ModelSerialization.parseDateTime(json['dueDate']) ?? DateTime.now(),
-      status: FeeStatus.fromString(json['status'] as String?) ?? FeeStatus.pending,
+      dueDate:
+          ModelSerialization.parseDateTime(json['dueDate']) ?? DateTime.now(),
+      status:
+          FeeStatus.fromString(json['status'] as String?) ?? FeeStatus.pending,
       academicYear: json['academicYear'] as String? ?? '',
       term: json['term'] as String?,
       description: json['description'] as String?,
@@ -62,9 +64,7 @@ class FeeModel extends FeeEntity {
     );
   }
 
-  factory FeeModel.fromFirestore(
-    DocumentSnapshot<Map<String, dynamic>> doc,
-  ) {
+  factory FeeModel.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data() ?? {};
     return FeeModel.fromJson({...data, 'id': doc.id});
   }

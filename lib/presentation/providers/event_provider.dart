@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final eventListProvider =
     AsyncNotifierProvider<EventListNotifier, List<SchoolEventEntity>>(
-  EventListNotifier.new,
-);
+      EventListNotifier.new,
+    );
 
 class EventListNotifier extends AsyncNotifier<List<SchoolEventEntity>> {
   @override

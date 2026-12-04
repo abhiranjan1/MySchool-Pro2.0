@@ -13,11 +13,7 @@ abstract final class Breakpoints {
 }
 
 /// Device form-factor classification.
-enum ScreenType {
-  mobile,
-  tablet,
-  desktop,
-}
+enum ScreenType { mobile, tablet, desktop }
 
 /// Responsive layout helpers.
 abstract final class Responsive {
@@ -55,28 +51,20 @@ abstract final class Responsive {
   }
 
   /// Grid column count adapted to screen size.
-  static int gridColumns(BuildContext context) => value(
-        context: context,
-        mobile: 2,
-        tablet: 3,
-        desktop: 4,
-      );
+  static int gridColumns(BuildContext context) =>
+      value(context: context, mobile: 2, tablet: 3, desktop: 4);
 
   /// Horizontal padding adapted to screen size.
-  static double horizontalPadding(BuildContext context) => value(
-        context: context,
-        mobile: 16,
-        tablet: 24,
-        desktop: 32,
-      );
+  static double horizontalPadding(BuildContext context) =>
+      value(context: context, mobile: 16, tablet: 24, desktop: 32);
 
   /// Maximum content width for centered layouts on large screens.
   static double maxContentWidth(BuildContext context) => value(
-        context: context,
-        mobile: double.infinity,
-        tablet: 720,
-        desktop: 1200,
-      );
+    context: context,
+    mobile: double.infinity,
+    tablet: 720,
+    desktop: 1200,
+  );
 }
 
 /// Builds different layouts for mobile, tablet, and desktop.
@@ -105,11 +93,7 @@ class ResponsiveBuilder extends StatelessWidget {
 
 /// Constrains child width on large screens and centers it.
 class ResponsiveContainer extends StatelessWidget {
-  const ResponsiveContainer({
-    super.key,
-    required this.child,
-    this.padding,
-  });
+  const ResponsiveContainer({super.key, required this.child, this.padding});
 
   final Widget child;
   final EdgeInsetsGeometry? padding;
@@ -123,7 +107,8 @@ class ResponsiveContainer extends StatelessWidget {
           maxWidth: Responsive.maxContentWidth(context),
         ),
         child: Padding(
-          padding: padding ??
+          padding:
+              padding ??
               EdgeInsets.symmetric(
                 horizontal: Responsive.horizontalPadding(context),
               ),

@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/inventory_repository.dart';
 
 /// Firestore-backed inventory repository with demo-mode fallback.
 class InventoryRepositoryImpl implements InventoryRepository {
-  InventoryRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  InventoryRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -26,16 +24,19 @@ class InventoryRepositoryImpl implements InventoryRepository {
     String? category,
   }) async {
     if (_useDemoMode) {
-      var results =
-          MockData.inventoryItems.where((i) => i.schoolId == schoolId).toList();
+      var results = MockData.inventoryItems
+          .where((i) => i.schoolId == schoolId)
+          .toList();
       if (category != null) {
         results = results.where((i) => i.category == category).toList();
       }
       return results;
     }
 
-    Query<Map<String, dynamic>> query =
-        _collection.where('schoolId', isEqualTo: schoolId);
+    Query<Map<String, dynamic>> query = _collection.where(
+      'schoolId',
+      isEqualTo: schoolId,
+    );
     if (category != null) {
       query = query.where('category', isEqualTo: category);
     }
@@ -51,7 +52,9 @@ class InventoryRepositoryImpl implements InventoryRepository {
       return model;
     }
     final model = InventoryItemModel.fromEntity(item);
-    final docRef = item.id.isEmpty ? _collection.doc() : _collection.doc(item.id);
+    final docRef = item.id.isEmpty
+        ? _collection.doc()
+        : _collection.doc(item.id);
     await docRef.set(model.toFirestore());
     final created = await docRef.get();
     return InventoryItemModel.fromFirestore(created);

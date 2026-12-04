@@ -61,7 +61,8 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
                 message: error.toString(),
                 isError: true,
                 actionLabel: 'Retry',
-                onAction: () => ref.read(teacherListProvider.notifier).refresh(),
+                onAction: () =>
+                    ref.read(teacherListProvider.notifier).refresh(),
               ),
               data: (teachers) {
                 if (teachers.isEmpty) {
@@ -73,7 +74,8 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
                 }
 
                 return RefreshIndicator(
-                  onRefresh: () => ref.read(teacherListProvider.notifier).refresh(),
+                  onRefresh: () =>
+                      ref.read(teacherListProvider.notifier).refresh(),
                   child: ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 88),
                     itemCount: teachers.length,
@@ -113,9 +115,11 @@ class _TeacherTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final subjectLabel =
-        teacher.subjects.isNotEmpty ? teacher.subjects.join(', ') : 'General';
-    final experienceYears = DateTime.now().difference(teacher.joiningDate).inDays ~/ 365;
+    final subjectLabel = teacher.subjects.isNotEmpty
+        ? teacher.subjects.join(', ')
+        : 'General';
+    final experienceYears =
+        DateTime.now().difference(teacher.joiningDate).inDays ~/ 365;
     final experienceLabel = experienceYears < 1
         ? 'Joined this year'
         : '$experienceYears yr${experienceYears == 1 ? '' : 's'} experience';

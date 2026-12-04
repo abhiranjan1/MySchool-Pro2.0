@@ -28,13 +28,29 @@ class TransportDashboard extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            const StatCard(label: 'Active Routes', value: '12', icon: Icons.route),
+            const StatCard(
+              label: 'Active Routes',
+              value: '12',
+              icon: Icons.route,
+            ),
             SizedBox(height: 12),
             Row(
               children: [
-                Expanded(child: StatCard(label: 'Buses', value: '18', icon: Icons.directions_bus)),
+                Expanded(
+                  child: StatCard(
+                    label: 'Buses',
+                    value: '18',
+                    icon: Icons.directions_bus,
+                  ),
+                ),
                 SizedBox(width: 12),
-                Expanded(child: StatCard(label: 'On Trip', value: '9', icon: Icons.gps_fixed)),
+                Expanded(
+                  child: StatCard(
+                    label: 'On Trip',
+                    value: '9',
+                    icon: Icons.gps_fixed,
+                  ),
+                ),
               ],
             ),
             SizedBox(height: 24),

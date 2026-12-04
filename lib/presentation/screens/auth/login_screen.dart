@@ -47,18 +47,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     if (next is AuthAuthenticated) {
       context.go(homeRouteForRole(next.user.role));
     } else if (next is AuthError) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(next.message)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(next.message)));
       ref.read(authProvider.notifier).clearError();
     }
   }
 
   Future<void> _loginEmail() async {
-    await ref.read(authProvider.notifier).loginEmail(
-          _emailController.text,
-          _passwordController.text,
-        );
+    await ref
+        .read(authProvider.notifier)
+        .loginEmail(_emailController.text, _passwordController.text);
   }
 
   Future<void> _loginDemo() async {
@@ -68,33 +67,33 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
   void _fillDemoForRole() {
     final creds = switch (_selectedRole) {
       UserRole.admin || UserRole.principal => (
-          DemoCredentials.adminEmail,
-          DemoCredentials.adminPassword,
-        ),
+        DemoCredentials.adminEmail,
+        DemoCredentials.adminPassword,
+      ),
       UserRole.teacher => (
-          DemoCredentials.teacherEmail,
-          DemoCredentials.teacherPassword,
-        ),
+        DemoCredentials.teacherEmail,
+        DemoCredentials.teacherPassword,
+      ),
       UserRole.student => (
-          DemoCredentials.studentEmail,
-          DemoCredentials.studentPassword,
-        ),
+        DemoCredentials.studentEmail,
+        DemoCredentials.studentPassword,
+      ),
       UserRole.parent => (
-          DemoCredentials.parentEmail,
-          DemoCredentials.parentPassword,
-        ),
+        DemoCredentials.parentEmail,
+        DemoCredentials.parentPassword,
+      ),
       UserRole.accountant => (
-          DemoCredentials.accountantEmail,
-          DemoCredentials.accountantPassword,
-        ),
+        DemoCredentials.accountantEmail,
+        DemoCredentials.accountantPassword,
+      ),
       UserRole.librarian => (
-          DemoCredentials.librarianEmail,
-          DemoCredentials.librarianPassword,
-        ),
+        DemoCredentials.librarianEmail,
+        DemoCredentials.librarianPassword,
+      ),
       UserRole.transportManager => (
-          DemoCredentials.transportEmail,
-          DemoCredentials.transportPassword,
-        ),
+        DemoCredentials.transportEmail,
+        DemoCredentials.transportPassword,
+      ),
     };
     _emailController.text = creds.$1;
     _passwordController.text = creds.$2;
@@ -131,18 +130,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                         children: [
                           Text(
                             'Welcome back',
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineSmall
+                            style: Theme.of(context).textTheme.headlineSmall
                                 ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'Sign in to manage your school',
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurfaceVariant,
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
                                 ),
                           ),
                           const SizedBox(height: 20),
@@ -192,7 +190,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                           const SizedBox(height: 12),
                           FilledButton.tonal(
                             onPressed: isLoading ? null : _loginDemo,
-                            child: Text('Continue as ${_selectedRole.displayName}'),
+                            child: Text(
+                              'Continue as ${_selectedRole.displayName}',
+                            ),
                           ),
                           const SizedBox(height: 16),
                           _buildDemoHelper(),
@@ -221,15 +221,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
             ),
             borderRadius: BorderRadius.circular(20),
           ),
-          child: const Icon(Icons.school_rounded, color: Colors.white, size: 36),
+          child: const Icon(
+            Icons.school_rounded,
+            color: Colors.white,
+            size: 36,
+          ),
         ),
         const SizedBox(height: 12),
         Text(
           AppConstants.appName,
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: AppColors.primaryDark,
-              ),
+            fontWeight: FontWeight.bold,
+            color: AppColors.primaryDark,
+          ),
         ),
       ],
     );
@@ -366,10 +370,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _credRow('Admin', DemoCredentials.adminEmail, DemoCredentials.adminPassword),
-                _credRow('Teacher', DemoCredentials.teacherEmail, DemoCredentials.teacherPassword),
-                _credRow('Student', DemoCredentials.studentEmail, DemoCredentials.studentPassword),
-                _credRow('Parent', DemoCredentials.parentEmail, DemoCredentials.parentPassword),
+                _credRow(
+                  'Admin',
+                  DemoCredentials.adminEmail,
+                  DemoCredentials.adminPassword,
+                ),
+                _credRow(
+                  'Teacher',
+                  DemoCredentials.teacherEmail,
+                  DemoCredentials.teacherPassword,
+                ),
+                _credRow(
+                  'Student',
+                  DemoCredentials.studentEmail,
+                  DemoCredentials.studentPassword,
+                ),
+                _credRow(
+                  'Parent',
+                  DemoCredentials.parentEmail,
+                  DemoCredentials.parentPassword,
+                ),
                 const SizedBox(height: 8),
                 TextButton(
                   onPressed: _fillDemoForRole,

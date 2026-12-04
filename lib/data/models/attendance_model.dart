@@ -41,7 +41,8 @@ class AttendanceModel extends AttendanceEntity {
       sectionId: json['sectionId'] as String? ?? '',
       schoolId: json['schoolId'] as String? ?? '',
       date: ModelSerialization.parseDateTime(json['date']) ?? DateTime.now(),
-      status: AttendanceStatus.fromString(json['status'] as String?) ??
+      status:
+          AttendanceStatus.fromString(json['status'] as String?) ??
           AttendanceStatus.present,
       markedBy: json['markedBy'] as String?,
       markedAt:

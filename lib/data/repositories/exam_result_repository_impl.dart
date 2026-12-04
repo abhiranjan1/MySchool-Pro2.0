@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/exam_result_repository.dart';
 
 /// Firestore-backed exam result repository with demo-mode fallback.
 class ExamResultRepositoryImpl implements ExamResultRepository {
-  ExamResultRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  ExamResultRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -26,16 +24,19 @@ class ExamResultRepositoryImpl implements ExamResultRepository {
     String? examId,
   }) async {
     if (_useDemoMode) {
-      var results =
-          MockData.examResults.where((r) => r.studentId == studentId).toList();
+      var results = MockData.examResults
+          .where((r) => r.studentId == studentId)
+          .toList();
       if (examId != null) {
         results = results.where((r) => r.examId == examId).toList();
       }
       return results;
     }
 
-    Query<Map<String, dynamic>> query =
-        _collection.where('studentId', isEqualTo: studentId);
+    Query<Map<String, dynamic>> query = _collection.where(
+      'studentId',
+      isEqualTo: studentId,
+    );
     if (examId != null) {
       query = query.where('examId', isEqualTo: examId);
     }
@@ -48,8 +49,7 @@ class ExamResultRepositoryImpl implements ExamResultRepository {
     if (_useDemoMode) {
       return MockData.examResults.where((r) => r.examId == examId).toList();
     }
-    final snapshot =
-        await _collection.where('examId', isEqualTo: examId).get();
+    final snapshot = await _collection.where('examId', isEqualTo: examId).get();
     return snapshot.docs.map(ExamResultModel.fromFirestore).toList();
   }
 
@@ -57,8 +57,7 @@ class ExamResultRepositoryImpl implements ExamResultRepository {
   Future<ExamResultEntity> upsertResult(ExamResultEntity result) async {
     if (_useDemoMode) {
       final model = ExamResultModel.fromEntity(result);
-      final index =
-          MockData.examResults.indexWhere((r) => r.id == model.id);
+      final index = MockData.examResults.indexWhere((r) => r.id == model.id);
       if (index == -1) {
         MockData.examResults.add(model);
       } else {
@@ -68,8 +67,9 @@ class ExamResultRepositoryImpl implements ExamResultRepository {
     }
 
     final model = ExamResultModel.fromEntity(result);
-    final docRef =
-        result.id.isEmpty ? _collection.doc() : _collection.doc(result.id);
+    final docRef = result.id.isEmpty
+        ? _collection.doc()
+        : _collection.doc(result.id);
     await docRef.set(model.toFirestore());
     final saved = await docRef.get();
     return ExamResultModel.fromFirestore(saved);

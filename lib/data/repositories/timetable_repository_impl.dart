@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/timetable_repository.dart';
 
 /// Firestore-backed timetable repository with demo-mode fallback.
 class TimetableRepositoryImpl implements TimetableRepository {
-  TimetableRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  TimetableRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -65,8 +63,9 @@ class TimetableRepositoryImpl implements TimetableRepository {
     }
 
     final model = TimetableEntryModel.fromEntity(entry);
-    final docRef =
-        entry.id.isEmpty ? _collection.doc() : _collection.doc(entry.id);
+    final docRef = entry.id.isEmpty
+        ? _collection.doc()
+        : _collection.doc(entry.id);
     await docRef.set(model.toFirestore());
     final saved = await docRef.get();
     return TimetableEntryModel.fromFirestore(saved);

@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final staffListProvider =
     AsyncNotifierProvider<StaffListNotifier, List<StaffEntity>>(
-  StaffListNotifier.new,
-);
+      StaffListNotifier.new,
+    );
 
 class StaffListNotifier extends AsyncNotifier<List<StaffEntity>> {
   @override

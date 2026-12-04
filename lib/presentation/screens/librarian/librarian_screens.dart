@@ -13,28 +13,56 @@ class LibrarianDashboard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          const StatCard(label: 'Books Issued', value: '342', icon: Icons.menu_book),
+          const StatCard(
+            label: 'Books Issued',
+            value: '342',
+            icon: Icons.menu_book,
+          ),
           const SizedBox(height: 12),
           const Row(
             children: [
-              Expanded(child: StatCard(label: 'Overdue', value: '18', icon: Icons.warning)),
+              Expanded(
+                child: StatCard(
+                  label: 'Overdue',
+                  value: '18',
+                  icon: Icons.warning,
+                ),
+              ),
               SizedBox(width: 12),
-              Expanded(child: StatCard(label: 'Available', value: '4,820', icon: Icons.library_books)),
+              Expanded(
+                child: StatCard(
+                  label: 'Available',
+                  value: '4,820',
+                  icon: Icons.library_books,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 24),
           Wrap(
             spacing: 8,
             children: [
-              ActionChip(label: const Text('Issue Book'), onPressed: () => context.go('/librarian/issue')),
-              ActionChip(label: const Text('Return Book'), onPressed: () => context.go('/librarian/return')),
-              ActionChip(label: const Text('Search'), onPressed: () => context.go('/librarian/search')),
+              ActionChip(
+                label: const Text('Issue Book'),
+                onPressed: () => context.go('/librarian/issue'),
+              ),
+              ActionChip(
+                label: const Text('Return Book'),
+                onPressed: () => context.go('/librarian/return'),
+              ),
+              ActionChip(
+                label: const Text('Search'),
+                onPressed: () => context.go('/librarian/search'),
+              ),
             ],
           ),
           const SizedBox(height: 16),
           GlassCard(
             child: ListTile(
-              leading: Icon(Icons.local_library, color: AppColors.roleLibrarian),
+              leading: Icon(
+                Icons.local_library,
+                color: AppColors.roleLibrarian,
+              ),
               title: const Text('Issue / Return'),
               subtitle: const Text('Scan barcode to process'),
               trailing: const Icon(Icons.qr_code_scanner),
@@ -106,12 +134,20 @@ class _IssueBookScreenState extends State<IssueBookScreen> {
             children: [
               TextField(
                 controller: _student,
-                decoration: const InputDecoration(labelText: 'Student ID / Name', border: OutlineInputBorder(), prefixIcon: Icon(Icons.person)),
+                decoration: const InputDecoration(
+                  labelText: 'Student ID / Name',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.person),
+                ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: _bookId,
-                decoration: const InputDecoration(labelText: 'Book Barcode', border: OutlineInputBorder(), prefixIcon: Icon(Icons.qr_code_scanner)),
+                decoration: const InputDecoration(
+                  labelText: 'Book Barcode',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.qr_code_scanner),
+                ),
               ),
               const SizedBox(height: 12),
               const ListTile(
@@ -122,7 +158,9 @@ class _IssueBookScreenState extends State<IssueBookScreen> {
               const SizedBox(height: 12),
               FilledButton.icon(
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Book issued successfully')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Book issued successfully')),
+                  );
                 },
                 icon: const Icon(Icons.check),
                 label: const Text('Issue Book'),
@@ -161,12 +199,20 @@ class _ReturnBookScreenState extends State<ReturnBookScreen> {
             children: [
               TextField(
                 controller: _bookId,
-                decoration: const InputDecoration(labelText: 'Book Barcode', border: OutlineInputBorder(), prefixIcon: Icon(Icons.qr_code_scanner)),
+                decoration: const InputDecoration(
+                  labelText: 'Book Barcode',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.qr_code_scanner),
+                ),
               ),
               const SizedBox(height: 16),
               FilledButton.icon(
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Book returned. No fine due.')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Book returned. No fine due.'),
+                    ),
+                  );
                 },
                 icon: const Icon(Icons.input),
                 label: const Text('Process Return'),
@@ -197,25 +243,36 @@ class FinesScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const StatCard(label: 'Outstanding Fines', value: '₹2,840', icon: Icons.gavel, trend: '18 students'),
+        const StatCard(
+          label: 'Outstanding Fines',
+          value: '₹2,840',
+          icon: Icons.gavel,
+          trend: '18 students',
+        ),
         const SizedBox(height: 16),
         ...[
           ('Kabir Singh', '₹120', '3 days overdue'),
           ('Priya Nair', '₹80', '2 days overdue'),
           ('Arjun Das', '₹200', '5 days overdue'),
-        ].map((f) => GlassCard(
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                title: Text(f.$1),
-                subtitle: Text(f.$3),
-                trailing: FilledButton.tonal(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Fine ${f.$2} collected from ${f.$1}')));
-                  },
-                  child: Text(f.$2),
-                ),
+        ].map(
+          (f) => GlassCard(
+            margin: const EdgeInsets.only(bottom: 8),
+            child: ListTile(
+              title: Text(f.$1),
+              subtitle: Text(f.$3),
+              trailing: FilledButton.tonal(
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Fine ${f.$2} collected from ${f.$1}'),
+                    ),
+                  );
+                },
+                child: Text(f.$2),
               ),
-            )),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -243,7 +300,9 @@ class _SearchBooksScreenState extends State<SearchBooksScreen> {
   Widget build(BuildContext context) {
     final results = _query.isEmpty
         ? _all
-        : _all.where((b) => b.toLowerCase().contains(_query.toLowerCase())).toList();
+        : _all
+              .where((b) => b.toLowerCase().contains(_query.toLowerCase()))
+              .toList();
 
     return Column(
       children: [

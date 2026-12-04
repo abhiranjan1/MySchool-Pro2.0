@@ -29,7 +29,5 @@ final myStudentProvider = FutureProvider<StudentEntity?>((ref) async {
   final parent = _firstOrNull(parents.where((p) => p.userId == user.id));
   if (parent == null || parent.childrenIds.isEmpty) return null;
 
-  return _firstOrNull(
-    students.where((s) => s.id == parent.childrenIds.first),
-  );
+  return _firstOrNull(students.where((s) => s.id == parent.childrenIds.first));
 });

@@ -97,10 +97,10 @@ class IssuedBookModel extends IssuedBookEntity {
       schoolId: json['schoolId'] as String? ?? '',
       bookId: json['bookId'] as String? ?? '',
       studentId: json['studentId'] as String? ?? '',
-      issuedAt: ModelSerialization.parseDateTime(json['issuedAt']) ??
-          DateTime.now(),
-      dueDate: ModelSerialization.parseDateTime(json['dueDate']) ??
-          DateTime.now(),
+      issuedAt:
+          ModelSerialization.parseDateTime(json['issuedAt']) ?? DateTime.now(),
+      dueDate:
+          ModelSerialization.parseDateTime(json['dueDate']) ?? DateTime.now(),
       returnedAt: ModelSerialization.parseDateTime(json['returnedAt']),
       fineAmount: (json['fineAmount'] as num?)?.toDouble() ?? 0,
       metadata: ModelSerialization.parseMetadata(json['metadata']),

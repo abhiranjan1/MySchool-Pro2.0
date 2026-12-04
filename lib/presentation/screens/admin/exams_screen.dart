@@ -63,7 +63,9 @@ class ExamsScreen extends ConsumerWidget {
             FilledButton(
               onPressed: () {
                 if (nameController.text.trim().isEmpty) return;
-                ref.read(examListProvider.notifier).addExam(
+                ref
+                    .read(examListProvider.notifier)
+                    .addExam(
                       ExamEntity(
                         id: '',
                         schoolId: MockData.schoolId,
@@ -142,22 +144,23 @@ class ExamsScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
                 Text(
                   'Exam Schedule',
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 ...exams.map((e) {
                   final isDone = e.status == ExamStatus.completed;
-                  final isPlanning = e.status == ExamStatus.scheduled &&
+                  final isPlanning =
+                      e.status == ExamStatus.scheduled &&
                       e.startDate.difference(DateTime.now()).inDays > 14;
                   final color = isDone
                       ? AppColors.success
                       : isPlanning
-                          ? AppColors.warning
-                          : AppColors.primary;
-                  final dateLabel = e.startDate == e.endDate ||
+                      ? AppColors.warning
+                      : AppColors.primary;
+                  final dateLabel =
+                      e.startDate == e.endDate ||
                           DateFormat('yMd').format(e.startDate) ==
                               DateFormat('yMd').format(e.endDate)
                       ? DateFormat('MMM d, yyyy').format(e.startDate)
@@ -183,7 +186,8 @@ class ExamsScreen extends ConsumerWidget {
                               Text(
                                 e.name,
                                 style: const TextStyle(
-                                    fontWeight: FontWeight.w600),
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                               Text(
                                 '$dateLabel · ${e.classId}',

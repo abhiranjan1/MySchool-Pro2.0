@@ -11,11 +11,9 @@ import 'package:edu_connect/domain/repositories/notice_repository.dart';
 
 /// Firestore-backed notice repository with demo-mode fallback.
 class NoticeRepositoryImpl implements NoticeRepository {
-  NoticeRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  NoticeRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -31,8 +29,9 @@ class NoticeRepositoryImpl implements NoticeRepository {
     int limit = 20,
   }) async {
     if (_useDemoMode) {
-      var results =
-          MockData.notices.where((n) => n.schoolId == schoolId).toList();
+      var results = MockData.notices
+          .where((n) => n.schoolId == schoolId)
+          .toList();
       if (type != null) {
         results = results.where((n) => n.type == type).toList();
       }
@@ -49,8 +48,10 @@ class NoticeRepositoryImpl implements NoticeRepository {
       return results;
     }
 
-    Query<Map<String, dynamic>> query =
-        _collection.where('schoolId', isEqualTo: schoolId);
+    Query<Map<String, dynamic>> query = _collection.where(
+      'schoolId',
+      isEqualTo: schoolId,
+    );
 
     if (type != null) {
       query = query.where('type', isEqualTo: type.name);
@@ -92,8 +93,9 @@ class NoticeRepositoryImpl implements NoticeRepository {
       created = model;
     } else {
       final model = NoticeModel.fromEntity(notice);
-      final docRef =
-          notice.id.isEmpty ? _collection.doc() : _collection.doc(notice.id);
+      final docRef = notice.id.isEmpty
+          ? _collection.doc()
+          : _collection.doc(notice.id);
       await docRef.set(model.toFirestore());
       final saved = await docRef.get();
       created = NoticeModel.fromFirestore(saved);

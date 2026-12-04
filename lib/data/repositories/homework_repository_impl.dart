@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/homework_repository.dart';
 
 /// Firestore-backed homework repository with demo-mode fallback.
 class HomeworkRepositoryImpl implements HomeworkRepository {
-  HomeworkRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  HomeworkRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -79,8 +77,9 @@ class HomeworkRepositoryImpl implements HomeworkRepository {
     }
 
     final model = HomeworkModel.fromEntity(homework);
-    final docRef =
-        homework.id.isEmpty ? _collection.doc() : _collection.doc(homework.id);
+    final docRef = homework.id.isEmpty
+        ? _collection.doc()
+        : _collection.doc(homework.id);
     await docRef.set(model.toFirestore());
     final created = await docRef.get();
     return HomeworkModel.fromFirestore(created);

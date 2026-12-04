@@ -7,8 +7,8 @@ final parentSearchQueryProvider = StateProvider<String>((ref) => '');
 
 final parentListProvider =
     AsyncNotifierProvider<ParentListNotifier, List<ParentEntity>>(
-  ParentListNotifier.new,
-);
+      ParentListNotifier.new,
+    );
 
 class ParentListNotifier extends AsyncNotifier<List<ParentEntity>> {
   @override

@@ -18,8 +18,7 @@ class FeeListNotifier extends AsyncNotifier<List<FeeEntity>> {
     final studentRepo = ref.read(studentRepositoryProvider);
     final statusFilter = ref.read(feeStatusFilterProvider);
 
-    final students =
-        await studentRepo.getStudents(schoolId: MockData.schoolId);
+    final students = await studentRepo.getStudents(schoolId: MockData.schoolId);
     final allFees = <FeeEntity>[];
 
     for (final student in students) {
@@ -46,8 +45,10 @@ class FeeListNotifier extends AsyncNotifier<List<FeeEntity>> {
 }
 
 /// Fee records for a single student (used by student/parent fee screens).
-final studentFeesProvider = AsyncNotifierProvider.family<StudentFeesNotifier,
-    List<FeeEntity>, String>(StudentFeesNotifier.new);
+final studentFeesProvider =
+    AsyncNotifierProvider.family<StudentFeesNotifier, List<FeeEntity>, String>(
+      StudentFeesNotifier.new,
+    );
 
 class StudentFeesNotifier extends FamilyAsyncNotifier<List<FeeEntity>, String> {
   @override

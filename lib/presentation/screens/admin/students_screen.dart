@@ -61,7 +61,8 @@ class _StudentsScreenState extends ConsumerState<StudentsScreen> {
                 message: error.toString(),
                 isError: true,
                 actionLabel: 'Retry',
-                onAction: () => ref.read(studentListProvider.notifier).refresh(),
+                onAction: () =>
+                    ref.read(studentListProvider.notifier).refresh(),
               ),
               data: (students) {
                 if (students.isEmpty) {
@@ -73,7 +74,8 @@ class _StudentsScreenState extends ConsumerState<StudentsScreen> {
                 }
 
                 return RefreshIndicator(
-                  onRefresh: () => ref.read(studentListProvider.notifier).refresh(),
+                  onRefresh: () =>
+                      ref.read(studentListProvider.notifier).refresh(),
                   child: ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 88),
                     itemCount: students.length,

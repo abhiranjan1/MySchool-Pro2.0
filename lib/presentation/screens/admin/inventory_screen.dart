@@ -18,10 +18,10 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
   String _category = 'All';
 
   Color _statusColor(String status) => switch (status) {
-        'In Stock' => AppColors.success,
-        'Low Stock' => AppColors.warning,
-        _ => AppColors.error,
-      };
+    'In Stock' => AppColors.success,
+    'Low Stock' => AppColors.warning,
+    _ => AppColors.error,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +117,8 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                                 Text(
                                   item.name,
                                   style: const TextStyle(
-                                      fontWeight: FontWeight.w600),
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                                 Text(
                                   '${item.category} · ${item.quantity} units',

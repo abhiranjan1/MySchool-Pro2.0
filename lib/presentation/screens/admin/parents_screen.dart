@@ -78,8 +78,9 @@ class _ParentsScreenState extends ConsumerState<ParentsScreen> {
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: CircleAvatar(
-                        backgroundColor:
-                            AppColors.roleParent.withValues(alpha: 0.12),
+                        backgroundColor: AppColors.roleParent.withValues(
+                          alpha: 0.12,
+                        ),
                         child: const Icon(
                           Icons.family_restroom,
                           color: AppColors.roleParent,

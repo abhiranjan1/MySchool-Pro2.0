@@ -9,9 +9,7 @@ abstract final class Validators {
   );
 
   /// Indian mobile numbers: optional +91, then 10 digits starting 6–9.
-  static final RegExp _indianPhoneRegex = RegExp(
-    r'^(\+91[\-\s]?)?[6-9]\d{9}$',
-  );
+  static final RegExp _indianPhoneRegex = RegExp(r'^(\+91[\-\s]?)?[6-9]\d{9}$');
 
   /// Validates that [value] is non-null and non-empty after trimming.
   static String? required(String? value, {String fieldName = 'This field'}) {

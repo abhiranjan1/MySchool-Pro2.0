@@ -3,10 +3,12 @@ import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Published exam results for a single student (report card).
-final studentExamResultsProvider = AsyncNotifierProvider.family<
-    StudentExamResultsNotifier, List<ExamResultEntity>, String>(
-  StudentExamResultsNotifier.new,
-);
+final studentExamResultsProvider =
+    AsyncNotifierProvider.family<
+      StudentExamResultsNotifier,
+      List<ExamResultEntity>,
+      String
+    >(StudentExamResultsNotifier.new);
 
 class StudentExamResultsNotifier
     extends FamilyAsyncNotifier<List<ExamResultEntity>, String> {

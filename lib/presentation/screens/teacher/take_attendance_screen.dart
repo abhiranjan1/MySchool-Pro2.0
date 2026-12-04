@@ -74,7 +74,8 @@ class _TakeAttendanceScreenState extends State<TakeAttendanceScreen> {
                     DropdownMenuEntry(value: '10-B', label: '10-B'),
                     DropdownMenuEntry(value: '9-A', label: '9-A'),
                   ],
-                  onSelected: (v) => setState(() => _selectedClass = v ?? _selectedClass),
+                  onSelected: (v) =>
+                      setState(() => _selectedClass = v ?? _selectedClass),
                 ),
               ),
               const SizedBox(width: 12),
@@ -95,7 +96,8 @@ class _TakeAttendanceScreenState extends State<TakeAttendanceScreen> {
                   label: 'Present',
                   value: '$_presentCount',
                   icon: Icons.check_circle,
-                  trend: '${((_presentCount / _attendance.length) * 100).round()}%',
+                  trend:
+                      '${((_presentCount / _attendance.length) * 100).round()}%',
                 ),
               ),
               const SizedBox(width: 12),
@@ -146,7 +148,9 @@ class _TakeAttendanceScreenState extends State<TakeAttendanceScreen> {
                       child: Text(
                         entry.key.substring(0, 1),
                         style: TextStyle(
-                          color: isPresent ? AppColors.success : AppColors.error,
+                          color: isPresent
+                              ? AppColors.success
+                              : AppColors.error,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -156,19 +160,33 @@ class _TakeAttendanceScreenState extends State<TakeAttendanceScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(entry.key, style: const TextStyle(fontWeight: FontWeight.w600)),
-                          Text('Roll ${1040 + index} · $_selectedClass',
-                              style: Theme.of(context).textTheme.bodySmall),
+                          Text(
+                            entry.key,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          Text(
+                            'Roll ${1040 + index} · $_selectedClass',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
                         ],
                       ),
                     ),
                     SegmentedButton<bool>(
                       segments: const [
-                        ButtonSegment(value: true, label: Text('P'), icon: Icon(Icons.check, size: 16)),
-                        ButtonSegment(value: false, label: Text('A'), icon: Icon(Icons.close, size: 16)),
+                        ButtonSegment(
+                          value: true,
+                          label: Text('P'),
+                          icon: Icon(Icons.check, size: 16),
+                        ),
+                        ButtonSegment(
+                          value: false,
+                          label: Text('A'),
+                          icon: Icon(Icons.close, size: 16),
+                        ),
                       ],
                       selected: {isPresent},
-                      onSelectionChanged: (s) => setState(() => _attendance[entry.key] = s.first),
+                      onSelectionChanged: (s) =>
+                          setState(() => _attendance[entry.key] = s.first),
                       style: ButtonStyle(
                         visualDensity: VisualDensity.compact,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,

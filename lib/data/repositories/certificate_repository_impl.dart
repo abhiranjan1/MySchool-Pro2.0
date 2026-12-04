@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/certificate_repository.dart';
 
 /// Firestore-backed certificate repository with demo-mode fallback.
 class CertificateRepositoryImpl implements CertificateRepository {
-  CertificateRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  CertificateRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -25,8 +23,9 @@ class CertificateRepositoryImpl implements CertificateRepository {
     required String schoolId,
   }) async {
     if (_useDemoMode) {
-      final results =
-          MockData.certificates.where((c) => c.schoolId == schoolId).toList();
+      final results = MockData.certificates
+          .where((c) => c.schoolId == schoolId)
+          .toList();
       results.sort((a, b) => b.generatedAt.compareTo(a.generatedAt));
       return results;
     }

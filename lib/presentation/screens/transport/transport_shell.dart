@@ -8,14 +8,54 @@ class TransportShell extends StatelessWidget {
   final Widget child;
 
   static const destinations = <NavDestination>[
-    NavDestination(label: 'Dashboard', icon: Icons.dashboard_outlined, selectedIcon: Icons.dashboard, path: '/transport'),
-    NavDestination(label: 'Vehicles', icon: Icons.directions_bus_outlined, selectedIcon: Icons.directions_bus, path: '/transport/vehicles'),
-    NavDestination(label: 'Drivers', icon: Icons.person_outlined, selectedIcon: Icons.person, path: '/transport/drivers'),
-    NavDestination(label: 'Routes', icon: Icons.route_outlined, selectedIcon: Icons.route, path: '/transport/routes'),
-    NavDestination(label: 'GPS', icon: Icons.gps_fixed_outlined, selectedIcon: Icons.gps_fixed, path: '/transport/gps'),
-    NavDestination(label: 'Fuel', icon: Icons.local_gas_station_outlined, selectedIcon: Icons.local_gas_station, path: '/transport/fuel'),
-    NavDestination(label: 'Maintenance', icon: Icons.build_outlined, selectedIcon: Icons.build, path: '/transport/maintenance'),
-    NavDestination(label: 'Emergency', icon: Icons.emergency_outlined, selectedIcon: Icons.emergency, path: '/transport/emergency'),
+    NavDestination(
+      label: 'Dashboard',
+      icon: Icons.dashboard_outlined,
+      selectedIcon: Icons.dashboard,
+      path: '/transport',
+    ),
+    NavDestination(
+      label: 'Vehicles',
+      icon: Icons.directions_bus_outlined,
+      selectedIcon: Icons.directions_bus,
+      path: '/transport/vehicles',
+    ),
+    NavDestination(
+      label: 'Drivers',
+      icon: Icons.person_outlined,
+      selectedIcon: Icons.person,
+      path: '/transport/drivers',
+    ),
+    NavDestination(
+      label: 'Routes',
+      icon: Icons.route_outlined,
+      selectedIcon: Icons.route,
+      path: '/transport/routes',
+    ),
+    NavDestination(
+      label: 'GPS',
+      icon: Icons.gps_fixed_outlined,
+      selectedIcon: Icons.gps_fixed,
+      path: '/transport/gps',
+    ),
+    NavDestination(
+      label: 'Fuel',
+      icon: Icons.local_gas_station_outlined,
+      selectedIcon: Icons.local_gas_station,
+      path: '/transport/fuel',
+    ),
+    NavDestination(
+      label: 'Maintenance',
+      icon: Icons.build_outlined,
+      selectedIcon: Icons.build,
+      path: '/transport/maintenance',
+    ),
+    NavDestination(
+      label: 'Emergency',
+      icon: Icons.emergency_outlined,
+      selectedIcon: Icons.emergency,
+      path: '/transport/emergency',
+    ),
   ];
 
   @override

@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final examListProvider =
     AsyncNotifierProvider<ExamListNotifier, List<ExamEntity>>(
-  ExamListNotifier.new,
-);
+      ExamListNotifier.new,
+    );
 
 class ExamListNotifier extends AsyncNotifier<List<ExamEntity>> {
   @override

@@ -47,13 +47,48 @@ class TeacherDashboard extends StatelessWidget {
             spacing: 12,
             runSpacing: 12,
             children: [
-              _actionChip(context, 'Take Attendance', Icons.fact_check, '/teacher/attendance'),
-              _actionChip(context, 'Assign Homework', Icons.assignment, '/teacher/homework'),
-              _actionChip(context, 'Enter Marks', Icons.grade, '/teacher/marks'),
-              _actionChip(context, 'Leave Request', Icons.beach_access, '/teacher/leave'),
-              _actionChip(context, 'Study Materials', Icons.folder, '/teacher/materials'),
-              _actionChip(context, 'Online Class', Icons.videocam, '/teacher/online-class'),
-              _actionChip(context, 'Reports', Icons.assessment, '/teacher/reports'),
+              _actionChip(
+                context,
+                'Take Attendance',
+                Icons.fact_check,
+                '/teacher/attendance',
+              ),
+              _actionChip(
+                context,
+                'Assign Homework',
+                Icons.assignment,
+                '/teacher/homework',
+              ),
+              _actionChip(
+                context,
+                'Enter Marks',
+                Icons.grade,
+                '/teacher/marks',
+              ),
+              _actionChip(
+                context,
+                'Leave Request',
+                Icons.beach_access,
+                '/teacher/leave',
+              ),
+              _actionChip(
+                context,
+                'Study Materials',
+                Icons.folder,
+                '/teacher/materials',
+              ),
+              _actionChip(
+                context,
+                'Online Class',
+                Icons.videocam,
+                '/teacher/online-class',
+              ),
+              _actionChip(
+                context,
+                'Reports',
+                Icons.assessment,
+                '/teacher/reports',
+              ),
             ],
           ),
           const SizedBox(height: 24),
@@ -61,7 +96,10 @@ class TeacherDashboard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Today\'s Schedule', style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  'Today\'s Schedule',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 12),
                 _scheduleRow('9:00 AM', '10-A', 'Mathematics'),
                 _scheduleRow('10:30 AM', '10-B', 'Mathematics'),
@@ -74,7 +112,12 @@ class TeacherDashboard extends StatelessWidget {
     );
   }
 
-  Widget _actionChip(BuildContext context, String label, IconData icon, String path) {
+  Widget _actionChip(
+    BuildContext context,
+    String label,
+    IconData icon,
+    String path,
+  ) {
     return ActionChip(
       avatar: Icon(icon, size: 18, color: AppColors.primary),
       label: Text(label),
@@ -87,7 +130,13 @@ class TeacherDashboard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
-          SizedBox(width: 72, child: Text(time, style: const TextStyle(fontWeight: FontWeight.w600))),
+          SizedBox(
+            width: 72,
+            child: Text(
+              time,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
           Expanded(child: Text('$cls · $subject')),
         ],
       ),

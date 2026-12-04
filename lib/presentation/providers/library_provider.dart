@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final libraryBooksProvider =
     AsyncNotifierProvider<LibraryBooksNotifier, List<LibraryBookEntity>>(
-  LibraryBooksNotifier.new,
-);
+      LibraryBooksNotifier.new,
+    );
 
 class LibraryBooksNotifier extends AsyncNotifier<List<LibraryBookEntity>> {
   @override
@@ -25,8 +25,8 @@ class LibraryBooksNotifier extends AsyncNotifier<List<LibraryBookEntity>> {
 
 final issuedBooksProvider =
     AsyncNotifierProvider<IssuedBooksNotifier, List<IssuedBookEntity>>(
-  IssuedBooksNotifier.new,
-);
+      IssuedBooksNotifier.new,
+    );
 
 class IssuedBooksNotifier extends AsyncNotifier<List<IssuedBookEntity>> {
   @override

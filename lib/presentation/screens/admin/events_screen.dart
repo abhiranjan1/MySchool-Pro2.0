@@ -9,12 +9,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 IconData _iconForType(String type) => switch (type) {
-      'holiday' => Icons.flag,
-      'sports' => Icons.sports_soccer,
-      'cultural' => Icons.celebration,
-      'seminar' => Icons.groups,
-      _ => Icons.science,
-    };
+  'holiday' => Icons.flag,
+  'sports' => Icons.sports_soccer,
+  'cultural' => Icons.celebration,
+  'seminar' => Icons.groups,
+  _ => Icons.science,
+};
 
 class EventsScreen extends ConsumerWidget {
   const EventsScreen({super.key});
@@ -41,12 +41,16 @@ class EventsScreen extends ConsumerWidget {
 
         final now = DateTime.now();
         final thisMonth = events
-            .where((e) =>
-                e.startAt.year == now.year && e.startAt.month == now.month)
+            .where(
+              (e) => e.startAt.year == now.year && e.startAt.month == now.month,
+            )
             .length;
-        final totalRegistrations =
-            events.fold<int>(0, (sum, e) => sum + e.registrationCount);
-        final sorted = [...events]..sort((a, b) => a.startAt.compareTo(b.startAt));
+        final totalRegistrations = events.fold<int>(
+          0,
+          (sum, e) => sum + e.registrationCount,
+        );
+        final sorted = [...events]
+          ..sort((a, b) => a.startAt.compareTo(b.startAt));
 
         return RefreshIndicator(
           onRefresh: () => ref.read(eventListProvider.notifier).refresh(),
@@ -75,10 +79,9 @@ class EventsScreen extends ConsumerWidget {
               const SizedBox(height: 16),
               Text(
                 DateFormat('MMMM yyyy').format(now),
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               ...sorted.map((e) {
@@ -101,7 +104,9 @@ class EventsScreen extends ConsumerWidget {
                             Text(
                               DateFormat('d').format(e.startAt),
                               style: TextStyle(
-                                  fontWeight: FontWeight.bold, color: color),
+                                fontWeight: FontWeight.bold,
+                                color: color,
+                              ),
                             ),
                             Text(
                               DateFormat('MMM').format(e.startAt),
@@ -117,8 +122,9 @@ class EventsScreen extends ConsumerWidget {
                           children: [
                             Text(
                               e.title,
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w600),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                             Text(
                               isHoliday ? 'Holiday' : 'Event',

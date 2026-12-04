@@ -52,9 +52,9 @@ class AdminDashboard extends ConsumerWidget {
           const SizedBox(height: 24),
           Text(
             'Quick Modules',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
           _buildModulesGrid(context),
@@ -90,9 +90,12 @@ class AdminDashboard extends ConsumerWidget {
 
     final studentCount = studentsAsync.valueOrNull?.length;
     final teacherCount = teachersAsync.valueOrNull?.length;
-    final attendancePct = attendanceAsync.valueOrNull?.stats.attendancePercentage;
-    final totalCollected = feesAsync.valueOrNull
-        ?.fold<double>(0, (sum, f) => sum + f.paidAmount);
+    final attendancePct =
+        attendanceAsync.valueOrNull?.stats.attendancePercentage;
+    final totalCollected = feesAsync.valueOrNull?.fold<double>(
+      0,
+      (sum, f) => sum + f.paidAmount,
+    );
 
     final stats = [
       (
@@ -155,7 +158,11 @@ class AdminDashboard extends ConsumerWidget {
       (label: 'Attendance', icon: Icons.fact_check, path: '/admin/attendance'),
       (label: 'Fees', icon: Icons.payments, path: '/admin/fees'),
       (label: 'Exams', icon: Icons.quiz, path: '/admin/exams'),
-      (label: 'Transport', icon: Icons.directions_bus, path: '/admin/transport'),
+      (
+        label: 'Transport',
+        icon: Icons.directions_bus,
+        path: '/admin/transport',
+      ),
       (label: 'Library', icon: Icons.local_library, path: '/admin/library'),
       (label: 'Analytics', icon: Icons.insights, path: '/admin/analytics'),
     ];
@@ -183,9 +190,9 @@ class AdminDashboard extends ConsumerWidget {
               Text(
                 m.label,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -204,11 +211,13 @@ class AdminDashboard extends ConsumerWidget {
       for (var i = 6; i >= 0; i--) {
         final day = now.subtract(Duration(days: i));
         final collectedThatDay = fees
-            .where((f) =>
-                f.paidAt != null &&
-                f.paidAt!.year == day.year &&
-                f.paidAt!.month == day.month &&
-                f.paidAt!.day == day.day)
+            .where(
+              (f) =>
+                  f.paidAt != null &&
+                  f.paidAt!.year == day.year &&
+                  f.paidAt!.month == day.month &&
+                  f.paidAt!.day == day.day,
+            )
             .fold<double>(0, (sum, f) => sum + f.paidAmount);
         spots.add(FlSpot((6 - i).toDouble(), collectedThatDay));
       }
@@ -220,9 +229,9 @@ class AdminDashboard extends ConsumerWidget {
         children: [
           Text(
             'Fee Collection (7 days)',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           SizedBox(
@@ -264,24 +273,30 @@ class AdminDashboard extends ConsumerWidget {
 
     for (final f in feesAsync.valueOrNull ?? const []) {
       if (f.paidAt != null) {
-        final studentMatches =
-            MockData.students.where((s) => s.id == f.studentId);
-        final name =
-            studentMatches.isEmpty ? f.studentId : studentMatches.first.fullName;
-        items.add(_ActivityItem(
-          'Fee payment received',
-          '$name · ₹${f.paidAmount.toStringAsFixed(0)}',
-          f.paidAt!,
-        ));
+        final studentMatches = MockData.students.where(
+          (s) => s.id == f.studentId,
+        );
+        final name = studentMatches.isEmpty
+            ? f.studentId
+            : studentMatches.first.fullName;
+        items.add(
+          _ActivityItem(
+            'Fee payment received',
+            '$name · ₹${f.paidAmount.toStringAsFixed(0)}',
+            f.paidAt!,
+          ),
+        );
       }
     }
 
     for (final s in studentsAsync.valueOrNull ?? const []) {
-      items.add(_ActivityItem(
-        'New admission',
-        '${s.fullName} · ${s.classId}',
-        s.createdAt,
-      ));
+      items.add(
+        _ActivityItem(
+          'New admission',
+          '${s.fullName} · ${s.classId}',
+          s.createdAt,
+        ),
+      );
     }
 
     for (final n in noticesAsync.valueOrNull ?? const []) {
@@ -297,9 +312,9 @@ class AdminDashboard extends ConsumerWidget {
         children: [
           Text(
             'Recent Activity',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
           if (topItems.isEmpty)
@@ -313,8 +328,11 @@ class AdminDashboard extends ConsumerWidget {
                 contentPadding: EdgeInsets.zero,
                 leading: CircleAvatar(
                   backgroundColor: AppColors.primary.withValues(alpha: 0.12),
-                  child:
-                      const Icon(Icons.bolt, size: 18, color: AppColors.primary),
+                  child: const Icon(
+                    Icons.bolt,
+                    size: 18,
+                    color: AppColors.primary,
+                  ),
                 ),
                 title: Text(item.title, style: const TextStyle(fontSize: 14)),
                 subtitle: Text(item.subtitle),

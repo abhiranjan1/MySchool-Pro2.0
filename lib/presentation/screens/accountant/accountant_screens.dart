@@ -14,13 +14,30 @@ class AccountantDashboard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const StatCard(label: 'Collected Today', value: '₹1,24,500', icon: Icons.payments, trend: '+12% vs yesterday'),
+          const StatCard(
+            label: 'Collected Today',
+            value: '₹1,24,500',
+            icon: Icons.payments,
+            trend: '+12% vs yesterday',
+          ),
           const SizedBox(height: 12),
           const Row(
             children: [
-              Expanded(child: StatCard(label: 'Pending', value: '₹8.4L', icon: Icons.pending)),
+              Expanded(
+                child: StatCard(
+                  label: 'Pending',
+                  value: '₹8.4L',
+                  icon: Icons.pending,
+                ),
+              ),
               SizedBox(width: 12),
-              Expanded(child: StatCard(label: 'Receipts', value: '48', icon: Icons.receipt)),
+              Expanded(
+                child: StatCard(
+                  label: 'Receipts',
+                  value: '48',
+                  icon: Icons.receipt,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 24),
@@ -41,7 +58,10 @@ class AccountantDashboard extends StatelessWidget {
           const SizedBox(height: 24),
           GlassCard(
             child: ListTile(
-              leading: Icon(Icons.account_balance_wallet, color: AppColors.roleAccountant),
+              leading: Icon(
+                Icons.account_balance_wallet,
+                color: AppColors.roleAccountant,
+              ),
               title: const Text('Fee reconciliation'),
               subtitle: const Text('124 transactions pending review'),
               trailing: const Icon(Icons.chevron_right),
@@ -84,12 +104,21 @@ class _FeeCollectionScreenState extends State<FeeCollectionScreen> {
         GlassCard(
           child: Column(
             children: [
-              TextField(controller: _student, decoration: const InputDecoration(labelText: 'Student', border: OutlineInputBorder())),
+              TextField(
+                controller: _student,
+                decoration: const InputDecoration(
+                  labelText: 'Student',
+                  border: OutlineInputBorder(),
+                ),
+              ),
               const SizedBox(height: 12),
               TextField(
                 controller: _amount,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Amount (₹)', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                  labelText: 'Amount (₹)',
+                  border: OutlineInputBorder(),
+                ),
               ),
               const SizedBox(height: 12),
               DropdownMenu<String>(
@@ -105,7 +134,11 @@ class _FeeCollectionScreenState extends State<FeeCollectionScreen> {
               const SizedBox(height: 16),
               FilledButton.icon(
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Receipt #RCP-4821 generated')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Receipt #RCP-4821 generated'),
+                    ),
+                  );
                 },
                 icon: const Icon(Icons.receipt),
                 label: const Text('Record Payment'),
@@ -114,11 +147,24 @@ class _FeeCollectionScreenState extends State<FeeCollectionScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        Text('Recent Collections', style: Theme.of(context).textTheme.titleMedium),
-        ...['Ananya Patel · ₹12,500', 'Kabir Singh · ₹12,500', 'Isha Verma · ₹8,000'].map(
+        Text(
+          'Recent Collections',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        ...[
+          'Ananya Patel · ₹12,500',
+          'Kabir Singh · ₹12,500',
+          'Isha Verma · ₹8,000',
+        ].map(
           (t) => GlassCard(
             margin: const EdgeInsets.only(top: 8),
-            child: ListTile(title: Text(t), trailing: const Icon(Icons.check_circle, color: AppColors.success)),
+            child: ListTile(
+              title: Text(t),
+              trailing: const Icon(
+                Icons.check_circle,
+                color: AppColors.success,
+              ),
+            ),
           ),
         ),
       ],
@@ -134,20 +180,30 @@ class ExpensesScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const StatCard(label: 'This Month', value: '₹2.8L', icon: Icons.money_off, trend: '18 entries'),
+        const StatCard(
+          label: 'This Month',
+          value: '₹2.8L',
+          icon: Icons.money_off,
+          trend: '18 entries',
+        ),
         const SizedBox(height: 16),
         ...[
           ('Electricity Bill', '₹45,000', 'Utilities'),
           ('Lab Supplies', '₹28,500', 'Academic'),
           ('Bus Maintenance', '₹62,000', 'Transport'),
-        ].map((e) => GlassCard(
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                title: Text(e.$1),
-                subtitle: Text(e.$3),
-                trailing: Text(e.$2, style: const TextStyle(fontWeight: FontWeight.bold)),
+        ].map(
+          (e) => GlassCard(
+            margin: const EdgeInsets.only(bottom: 8),
+            child: ListTile(
+              title: Text(e.$1),
+              subtitle: Text(e.$3),
+              trailing: Text(
+                e.$2,
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
-            )),
+            ),
+          ),
+        ),
         FilledButton.tonalIcon(
           onPressed: () {},
           icon: const Icon(Icons.add),
@@ -168,9 +224,21 @@ class IncomeScreen extends StatelessWidget {
       children: [
         const Row(
           children: [
-            Expanded(child: StatCard(label: 'Fee Income', value: '₹42L', icon: Icons.school)),
+            Expanded(
+              child: StatCard(
+                label: 'Fee Income',
+                value: '₹42L',
+                icon: Icons.school,
+              ),
+            ),
             SizedBox(width: 12),
-            Expanded(child: StatCard(label: 'Other', value: '₹3.2L', icon: Icons.attach_money)),
+            Expanded(
+              child: StatCard(
+                label: 'Other',
+                value: '₹3.2L',
+                icon: Icons.attach_money,
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 16),
@@ -193,8 +261,16 @@ class IncomeScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [Expanded(child: Text(label)), Text(amount, style: const TextStyle(fontWeight: FontWeight.bold))]),
-          LinearProgressIndicator(value: share, color: AppColors.roleAccountant),
+          Row(
+            children: [
+              Expanded(child: Text(label)),
+              Text(amount, style: const TextStyle(fontWeight: FontWeight.bold)),
+            ],
+          ),
+          LinearProgressIndicator(
+            value: share,
+            color: AppColors.roleAccountant,
+          ),
         ],
       ),
     );
@@ -209,20 +285,29 @@ class InvoicesScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        FilledButton.tonalIcon(onPressed: () {}, icon: const Icon(Icons.add), label: const Text('Create Invoice')),
+        FilledButton.tonalIcon(
+          onPressed: () {},
+          icon: const Icon(Icons.add),
+          label: const Text('Create Invoice'),
+        ),
         const SizedBox(height: 16),
         ...[
           ('INV-2026-0842', 'Green Valley Pvt Ltd', '₹1,25,000', 'Paid'),
           ('INV-2026-0841', 'Tech Supplies Co.', '₹48,500', 'Pending'),
           ('INV-2026-0840', 'Stationery Mart', '₹12,800', 'Paid'),
-        ].map((i) => GlassCard(
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                title: Text(i.$1),
-                subtitle: Text('${i.$2} · ${i.$4}'),
-                trailing: Text(i.$3, style: const TextStyle(fontWeight: FontWeight.bold)),
+        ].map(
+          (i) => GlassCard(
+            margin: const EdgeInsets.only(bottom: 8),
+            child: ListTile(
+              title: Text(i.$1),
+              subtitle: Text('${i.$2} · ${i.$4}'),
+              trailing: Text(
+                i.$3,
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
-            )),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -236,23 +321,37 @@ class SalaryPayrollScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const StatCard(label: 'Payroll Due', value: '₹18.6L', icon: Icons.people, trend: '64 staff · Aug 2026'),
+        const StatCard(
+          label: 'Payroll Due',
+          value: '₹18.6L',
+          icon: Icons.people,
+          trend: '64 staff · Aug 2026',
+        ),
         const SizedBox(height: 16),
         ...[
           ('Teaching Staff', '42', '₹12,40,000'),
           ('Non-Teaching', '18', '₹4,20,000'),
           ('Transport', '4', '₹2,00,000'),
-        ].map((r) => GlassCard(
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                title: Text(r.$1),
-                subtitle: Text('${r.$2} employees'),
-                trailing: Text(r.$3, style: const TextStyle(fontWeight: FontWeight.bold)),
+        ].map(
+          (r) => GlassCard(
+            margin: const EdgeInsets.only(bottom: 8),
+            child: ListTile(
+              title: Text(r.$1),
+              subtitle: Text('${r.$2} employees'),
+              trailing: Text(
+                r.$3,
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
-            )),
+            ),
+          ),
+        ),
         FilledButton(
           onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Payroll processed for August 2026')));
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Payroll processed for August 2026'),
+              ),
+            );
           },
           child: const Text('Process Payroll'),
         ),
@@ -271,20 +370,38 @@ class GstReportsScreen extends StatelessWidget {
       children: [
         const Row(
           children: [
-            Expanded(child: StatCard(label: 'GST Collected', value: '₹4.2L', icon: Icons.account_balance)),
+            Expanded(
+              child: StatCard(
+                label: 'GST Collected',
+                value: '₹4.2L',
+                icon: Icons.account_balance,
+              ),
+            ),
             SizedBox(width: 12),
-            Expanded(child: StatCard(label: 'Payable', value: '₹3.8L', icon: Icons.payment)),
+            Expanded(
+              child: StatCard(
+                label: 'Payable',
+                value: '₹3.8L',
+                icon: Icons.payment,
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 16),
-        ...['GSTR-1 (Jul 2026)', 'GSTR-3B (Jul 2026)', 'Annual Return FY25'].map(
+        ...[
+          'GSTR-1 (Jul 2026)',
+          'GSTR-3B (Jul 2026)',
+          'Annual Return FY25',
+        ].map(
           (r) => GlassCard(
             margin: const EdgeInsets.only(bottom: 8),
             child: ListTile(
               title: Text(r),
               trailing: FilledButton.tonal(
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Downloading $r...')));
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text('Downloading $r...')));
                 },
                 child: const Text('Download'),
               ),
@@ -315,7 +432,10 @@ class _ExportScreenState extends State<ExportScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Export Data', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Export Data',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 12),
               ...['Fees', 'Expenses', 'Income', 'Payroll', 'GST'].map(
                 (item) => CheckboxListTile(
@@ -346,7 +466,9 @@ class _ExportScreenState extends State<ExportScreen> {
               FilledButton.icon(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Exporting ${_selected.join(', ')}...')),
+                    SnackBar(
+                      content: Text('Exporting ${_selected.join(', ')}...'),
+                    ),
                   );
                 },
                 icon: const Icon(Icons.download),

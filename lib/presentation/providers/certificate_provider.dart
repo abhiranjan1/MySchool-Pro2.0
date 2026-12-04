@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final certificateListProvider =
     AsyncNotifierProvider<CertificateListNotifier, List<CertificateEntity>>(
-  CertificateListNotifier.new,
-);
+      CertificateListNotifier.new,
+    );
 
 class CertificateListNotifier extends AsyncNotifier<List<CertificateEntity>> {
   @override

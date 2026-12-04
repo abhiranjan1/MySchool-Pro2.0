@@ -8,11 +8,9 @@ import 'package:edu_connect/domain/repositories/teacher_repository.dart';
 
 /// Firestore-backed teacher repository with demo-mode fallback.
 class TeacherRepositoryImpl implements TeacherRepository {
-  TeacherRepositoryImpl({
-    FirebaseFirestore? firestore,
-    bool? useDemoMode,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
+  TeacherRepositoryImpl({FirebaseFirestore? firestore, bool? useDemoMode})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _useDemoMode = useDemoMode ?? AppConstants.useDemoMode;
 
   final FirebaseFirestore _firestore;
   final bool _useDemoMode;
@@ -29,14 +27,16 @@ class TeacherRepositoryImpl implements TeacherRepository {
     String? startAfterId,
   }) async {
     if (_useDemoMode) {
-      var results =
-          MockData.teachers.where((t) => t.schoolId == schoolId).toList();
+      var results = MockData.teachers
+          .where((t) => t.schoolId == schoolId)
+          .toList();
       if (classId != null) {
         results = results.where((t) => t.classIds.contains(classId)).toList();
       }
       if (sectionId != null) {
-        results =
-            results.where((t) => t.sectionIds.contains(sectionId)).toList();
+        results = results
+            .where((t) => t.sectionIds.contains(sectionId))
+            .toList();
       }
       if (limit != null && results.length > limit) {
         results = results.take(limit).toList();
@@ -44,8 +44,10 @@ class TeacherRepositoryImpl implements TeacherRepository {
       return results;
     }
 
-    Query<Map<String, dynamic>> query =
-        _collection.where('schoolId', isEqualTo: schoolId);
+    Query<Map<String, dynamic>> query = _collection.where(
+      'schoolId',
+      isEqualTo: schoolId,
+    );
 
     if (classId != null) {
       query = query.where('classIds', arrayContains: classId);
@@ -87,8 +89,9 @@ class TeacherRepositoryImpl implements TeacherRepository {
     }
 
     final model = TeacherModel.fromEntity(teacher);
-    final docRef =
-        teacher.id.isEmpty ? _collection.doc() : _collection.doc(teacher.id);
+    final docRef = teacher.id.isEmpty
+        ? _collection.doc()
+        : _collection.doc(teacher.id);
     await docRef.set(model.toFirestore());
     final created = await docRef.get();
     return TeacherModel.fromFirestore(created);

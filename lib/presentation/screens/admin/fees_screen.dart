@@ -37,7 +37,9 @@ class FeesScreen extends ConsumerWidget {
       data: (fees) {
         final collected = fees.fold<double>(0, (sum, f) => sum + f.paidAmount);
         final pending = fees
-            .where((f) => f.status != FeeStatus.paid && f.status != FeeStatus.waived)
+            .where(
+              (f) => f.status != FeeStatus.paid && f.status != FeeStatus.waived,
+            )
             .fold<double>(0, (sum, f) => sum + f.balance);
         final overdue = fees
             .where((f) => f.status == FeeStatus.overdue)
@@ -115,7 +117,9 @@ class FeesScreen extends ConsumerWidget {
                             children: [
                               Text(
                                 namesById[fee.studentId] ?? 'Student',
-                                style: const TextStyle(fontWeight: FontWeight.w600),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                               Text(
                                 fee.feeType,

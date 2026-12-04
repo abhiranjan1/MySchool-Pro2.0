@@ -66,10 +66,7 @@ final class PermissionFailure extends Failure {
 
 /// Validation failed before reaching the data layer.
 final class ValidationFailure extends Failure {
-  const ValidationFailure({
-    required super.message,
-    super.code,
-  });
+  const ValidationFailure({required super.message, super.code});
 }
 
 /// Catch-all for unexpected failures.

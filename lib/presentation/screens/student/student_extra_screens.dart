@@ -20,7 +20,10 @@ class StudentProfileScreen extends StatelessWidget {
                 child: Icon(Icons.person, size: 48, color: Colors.white),
               ),
               const SizedBox(height: 16),
-              Text('Rohan Mehta', style: Theme.of(context).textTheme.headlineSmall),
+              Text(
+                'Rohan Mehta',
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
               const Text('Class 10-A · Roll 1042'),
               const SizedBox(height: 16),
               const Divider(),
@@ -78,19 +81,35 @@ class StudentLibraryBooksScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const StatCard(label: 'Books Issued', value: '2', icon: Icons.menu_book, trend: '1 due soon'),
+        const StatCard(
+          label: 'Books Issued',
+          value: '2',
+          icon: Icons.menu_book,
+          trend: '1 due soon',
+        ),
         const SizedBox(height: 16),
         ..._books.map((b) {
           final isIssued = b.$3 == 'Issued';
           return GlassCard(
             margin: const EdgeInsets.only(bottom: 8),
             child: ListTile(
-              leading: Icon(Icons.book, color: isIssued ? AppColors.warning : AppColors.success),
+              leading: Icon(
+                Icons.book,
+                color: isIssued ? AppColors.warning : AppColors.success,
+              ),
               title: Text(b.$1),
               subtitle: Text(b.$2),
               trailing: Chip(
-                label: Text(b.$3, style: TextStyle(fontSize: 11, color: isIssued ? AppColors.warning : AppColors.success)),
-                backgroundColor: (isIssued ? AppColors.warning : AppColors.success).withValues(alpha: 0.12),
+                label: Text(
+                  b.$3,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: isIssued ? AppColors.warning : AppColors.success,
+                  ),
+                ),
+                backgroundColor:
+                    (isIssued ? AppColors.warning : AppColors.success)
+                        .withValues(alpha: 0.12),
               ),
             ),
           );
@@ -126,7 +145,9 @@ class StudentCertificatesScreen extends StatelessWidget {
         trailing: IconButton(
           icon: const Icon(Icons.download),
           onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Downloading $title...')));
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text('Downloading $title...')));
           },
         ),
       ),
@@ -138,7 +159,8 @@ class StudentLeaveRequestScreen extends StatefulWidget {
   const StudentLeaveRequestScreen({super.key});
 
   @override
-  State<StudentLeaveRequestScreen> createState() => _StudentLeaveRequestScreenState();
+  State<StudentLeaveRequestScreen> createState() =>
+      _StudentLeaveRequestScreenState();
 }
 
 class _StudentLeaveRequestScreenState extends State<StudentLeaveRequestScreen> {
@@ -160,7 +182,10 @@ class _StudentLeaveRequestScreenState extends State<StudentLeaveRequestScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Apply for Leave', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Apply for Leave',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 16),
               OutlinedButton.icon(
                 onPressed: () async {
@@ -173,19 +198,28 @@ class _StudentLeaveRequestScreenState extends State<StudentLeaveRequestScreen> {
                   if (d != null) setState(() => _date = d);
                 },
                 icon: const Icon(Icons.calendar_today),
-                label: Text(_date == null ? 'Select Date' : '${_date!.day}/${_date!.month}/${_date!.year}'),
+                label: Text(
+                  _date == null
+                      ? 'Select Date'
+                      : '${_date!.day}/${_date!.month}/${_date!.year}',
+                ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: _reason,
                 maxLines: 3,
-                decoration: const InputDecoration(labelText: 'Reason', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                  labelText: 'Reason',
+                  border: OutlineInputBorder(),
+                ),
               ),
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Leave request sent to class teacher')),
+                    const SnackBar(
+                      content: Text('Leave request sent to class teacher'),
+                    ),
                   );
                 },
                 child: const Text('Submit'),
@@ -202,7 +236,8 @@ class StudentChatTeacherScreen extends StatefulWidget {
   const StudentChatTeacherScreen({super.key});
 
   @override
-  State<StudentChatTeacherScreen> createState() => _StudentChatTeacherScreenState();
+  State<StudentChatTeacherScreen> createState() =>
+      _StudentChatTeacherScreenState();
 }
 
 class _StudentChatTeacherScreenState extends State<StudentChatTeacherScreen> {
@@ -255,7 +290,10 @@ class _StudentChatTeacherScreenState extends State<StudentChatTeacherScreen> {
               Expanded(
                 child: TextField(
                   controller: _controller,
-                  decoration: const InputDecoration(hintText: 'Message...', border: OutlineInputBorder()),
+                  decoration: const InputDecoration(
+                    hintText: 'Message...',
+                    border: OutlineInputBorder(),
+                  ),
                 ),
               ),
               IconButton.filled(
@@ -288,23 +326,35 @@ class StudentCalendarScreen extends StatelessWidget {
         GlassCard(
           child: Column(
             children: [
-              Text('August 2026', style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                'August 2026',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               const SizedBox(height: 12),
-              const Icon(Icons.calendar_month, size: 64, color: AppColors.primary),
+              const Icon(
+                Icons.calendar_month,
+                size: 64,
+                color: AppColors.primary,
+              ),
             ],
           ),
         ),
         const SizedBox(height: 16),
         Text('Upcoming Events', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
-        ..._events.map((e) => GlassCard(
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                leading: CircleAvatar(backgroundColor: e.$3.withValues(alpha: 0.15), child: Text(e.$1.split(' ').first)),
-                title: Text(e.$2),
-                subtitle: Text(e.$1),
+        ..._events.map(
+          (e) => GlassCard(
+            margin: const EdgeInsets.only(bottom: 8),
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: e.$3.withValues(alpha: 0.15),
+                child: Text(e.$1.split(' ').first),
               ),
-            )),
+              title: Text(e.$2),
+              subtitle: Text(e.$1),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -318,7 +368,12 @@ class StudentDownloadReportCardScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const StatCard(label: 'Term 1 Average', value: '89%', icon: Icons.grade, trend: 'Rank 12/42'),
+        const StatCard(
+          label: 'Term 1 Average',
+          value: '89%',
+          icon: Icons.grade,
+          trend: 'Rank 12/42',
+        ),
         const SizedBox(height: 16),
         _reportCard(context, 'Term 1 Report Card', '2025–26', 'Published'),
         _reportCard(context, 'Term 2 Report Card', '2025–26', 'Pending'),
@@ -327,7 +382,12 @@ class StudentDownloadReportCardScreen extends StatelessWidget {
     );
   }
 
-  Widget _reportCard(BuildContext context, String title, String year, String status) {
+  Widget _reportCard(
+    BuildContext context,
+    String title,
+    String year,
+    String status,
+  ) {
     return GlassCard(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
@@ -337,7 +397,9 @@ class StudentDownloadReportCardScreen extends StatelessWidget {
         trailing: status != 'Pending'
             ? FilledButton.tonal(
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Downloading $title...')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Downloading $title...')),
+                  );
                 },
                 child: const Text('PDF'),
               )

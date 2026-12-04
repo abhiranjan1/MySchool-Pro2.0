@@ -38,10 +38,9 @@ class SchoolEventModel extends SchoolEventEntity {
       title: json['title'] as String? ?? '',
       description: json['description'] as String?,
       location: json['location'] as String?,
-      startAt: ModelSerialization.parseDateTime(json['startAt']) ??
-          DateTime.now(),
-      endAt: ModelSerialization.parseDateTime(json['endAt']) ??
-          DateTime.now(),
+      startAt:
+          ModelSerialization.parseDateTime(json['startAt']) ?? DateTime.now(),
+      endAt: ModelSerialization.parseDateTime(json['endAt']) ?? DateTime.now(),
       type: json['type'] as String? ?? 'event',
       registrationCount: (json['registrationCount'] as num?)?.toInt() ?? 0,
       metadata: ModelSerialization.parseMetadata(json['metadata']),

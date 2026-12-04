@@ -46,9 +46,7 @@ class BusModel extends BusEntity {
     );
   }
 
-  factory BusModel.fromFirestore(
-    DocumentSnapshot<Map<String, dynamic>> doc,
-  ) {
+  factory BusModel.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data() ?? {};
     return BusModel.fromJson({...data, 'id': doc.id});
   }

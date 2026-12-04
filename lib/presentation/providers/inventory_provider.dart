@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final inventoryItemListProvider =
     AsyncNotifierProvider<InventoryItemListNotifier, List<InventoryItemEntity>>(
-  InventoryItemListNotifier.new,
-);
+      InventoryItemListNotifier.new,
+    );
 
 class InventoryItemListNotifier
     extends AsyncNotifier<List<InventoryItemEntity>> {

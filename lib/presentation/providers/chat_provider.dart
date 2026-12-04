@@ -15,22 +15,22 @@ final myChatRoomsProvider = StreamProvider<List<ChatRoomEntity>>((ref) {
 /// Live message feed for one room.
 final roomMessagesProvider =
     StreamProvider.family<List<ChatMessageEntity>, String>((ref, roomId) {
-  final repo = ref.watch(chatRepositoryProvider);
-  return repo.watchMessages(roomId);
-});
+      final repo = ref.watch(chatRepositoryProvider);
+      return repo.watchMessages(roomId);
+    });
 
 /// Sends a message as the signed-in user into [roomId].
 final sendChatMessageProvider =
     Provider<Future<void> Function(String roomId, String text)>((ref) {
-  return (roomId, text) async {
-    final user = ref.read(currentUserProvider);
-    if (user == null) return;
-    final repo = ref.read(chatRepositoryProvider);
-    await repo.sendMessage(
-      roomId: roomId,
-      senderId: user.id,
-      senderName: user.displayName,
-      text: text,
-    );
-  };
-});
+      return (roomId, text) async {
+        final user = ref.read(currentUserProvider);
+        if (user == null) return;
+        final repo = ref.read(chatRepositoryProvider);
+        await repo.sendMessage(
+          roomId: roomId,
+          senderId: user.id,
+          senderName: user.displayName,
+          text: text,
+        );
+      };
+    });

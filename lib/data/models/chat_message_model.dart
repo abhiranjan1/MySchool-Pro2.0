@@ -30,7 +30,8 @@ class ChatMessageModel extends ChatMessageEntity {
       senderId: json['senderId'] as String? ?? '',
       senderName: json['senderName'] as String? ?? '',
       text: json['text'] as String? ?? '',
-      sentAt: ModelSerialization.parseDateTime(json['sentAt']) ?? DateTime.now(),
+      sentAt:
+          ModelSerialization.parseDateTime(json['sentAt']) ?? DateTime.now(),
     );
   }
 

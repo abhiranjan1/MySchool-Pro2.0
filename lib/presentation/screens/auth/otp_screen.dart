@@ -23,9 +23,9 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     if (next is AuthAuthenticated) {
       context.go(homeRouteForRole(next.user.role));
     } else if (next is AuthError) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(next.message)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(next.message)));
       ref.read(authProvider.notifier).clearError();
     }
   }
@@ -65,8 +65,8 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                       Text(
                         'Enter verification code',
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -92,14 +92,15 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                         onPressed: isLoading
                             ? null
                             : () => ref
-                                .read(authProvider.notifier)
-                                .verifyOtp(widget.phone, _otpController.text),
+                                  .read(authProvider.notifier)
+                                  .verifyOtp(widget.phone, _otpController.text),
                         child: isLoading
                             ? const SizedBox(
                                 width: 22,
                                 height: 22,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
                             : const Text('Verify & Continue'),
                       ),

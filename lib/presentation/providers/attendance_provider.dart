@@ -22,8 +22,8 @@ final attendanceDateProvider = StateProvider<DateTime>((ref) {
 
 final attendanceProvider =
     AsyncNotifierProvider<AttendanceNotifier, AttendanceDayState>(
-  AttendanceNotifier.new,
-);
+      AttendanceNotifier.new,
+    );
 
 class AttendanceNotifier extends AsyncNotifier<AttendanceDayState> {
   @override
@@ -48,11 +48,7 @@ class AttendanceNotifier extends AsyncNotifier<AttendanceDayState> {
       date: normalized,
     );
 
-    return AttendanceDayState(
-      date: normalized,
-      records: records,
-      stats: stats,
-    );
+    return AttendanceDayState(date: normalized, records: records, stats: stats);
   }
 
   Future<void> refresh() async {

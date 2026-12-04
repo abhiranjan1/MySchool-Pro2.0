@@ -4,7 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
 class PaymentResult {
-  const PaymentResult._({required this.isSuccess, this.paymentId, this.message});
+  const PaymentResult._({
+    required this.isSuccess,
+    this.paymentId,
+    this.message,
+  });
 
   factory PaymentResult.success({required String paymentId}) =>
       PaymentResult._(isSuccess: true, paymentId: paymentId);
@@ -53,7 +57,11 @@ class PaymentService {
       finish(PaymentResult.failure(message: r.message ?? 'Payment failed'));
     });
     razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, (ExternalWalletResponse r) {
-      finish(PaymentResult.failure(message: 'Opened external wallet: ${r.walletName}'));
+      finish(
+        PaymentResult.failure(
+          message: 'Opened external wallet: ${r.walletName}',
+        ),
+      );
     });
 
     try {

@@ -18,13 +18,11 @@ class LibraryAdminScreen extends ConsumerWidget {
     final booksAsync = ref.watch(libraryBooksProvider);
     final issuedAsync = ref.watch(issuedBooksProvider);
 
-    final totalBooks = booksAsync.valueOrNull
-            ?.fold<int>(0, (sum, b) => sum + b.totalCopies) ??
+    final totalBooks =
+        booksAsync.valueOrNull?.fold<int>(0, (sum, b) => sum + b.totalCopies) ??
         0;
-    final issuedCount = issuedAsync.valueOrNull
-            ?.where((i) => i.returnedAt == null)
-            .length ??
-        0;
+    final issuedCount =
+        issuedAsync.valueOrNull?.where((i) => i.returnedAt == null).length ?? 0;
 
     return DefaultTabController(
       length: 3,
@@ -104,7 +102,10 @@ class _BooksTab extends ConsumerWidget {
                 padding: const EdgeInsets.all(12),
                 child: ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.menu_book, color: AppColors.primary),
+                  leading: const Icon(
+                    Icons.menu_book,
+                    color: AppColors.primary,
+                  ),
                   title: Text(
                     b.title,
                     style: const TextStyle(fontWeight: FontWeight.w600),
@@ -155,10 +156,12 @@ class _IssuedTab extends ConsumerWidget {
           itemBuilder: (_, i) {
             final item = active[i];
             final overdue = item.dueDate.isBefore(DateTime.now());
-            final studentMatches =
-                MockData.students.where((s) => s.id == item.studentId);
-            final student =
-                studentMatches.isEmpty ? null : studentMatches.first;
+            final studentMatches = MockData.students.where(
+              (s) => s.id == item.studentId,
+            );
+            final student = studentMatches.isEmpty
+                ? null
+                : studentMatches.first;
             final bookMatches = books.where((b) => b.id == item.bookId);
             final book = bookMatches.isEmpty ? null : bookMatches.first;
             return GlassCard(
@@ -214,10 +217,12 @@ class _FinesTab extends ConsumerWidget {
           itemCount: fined.length,
           itemBuilder: (_, i) {
             final f = fined[i];
-            final studentMatches =
-                MockData.students.where((s) => s.id == f.studentId);
-            final student =
-                studentMatches.isEmpty ? null : studentMatches.first;
+            final studentMatches = MockData.students.where(
+              (s) => s.id == f.studentId,
+            );
+            final student = studentMatches.isEmpty
+                ? null
+                : studentMatches.first;
             final daysLate = DateTime.now().difference(f.dueDate).inDays;
             return GlassCard(
               margin: const EdgeInsets.only(bottom: 8),
