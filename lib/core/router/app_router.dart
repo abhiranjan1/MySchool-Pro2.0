@@ -2,6 +2,13 @@ import 'package:edu_connect/core/constants/app_roles.dart';
 import 'package:edu_connect/core/router/role_routes.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/screens/accountant/accountant_dashboard.dart';
+// `AccountantDashboard` is defined in both this file and
+// accountant_screens.dart; the dashboard import above wins, so the other
+// screens are pulled in with that one name hidden to avoid an ambiguous
+// import error.
+import 'package:edu_connect/presentation/screens/accountant/accountant_screens.dart'
+    hide AccountantDashboard;
+import 'package:edu_connect/presentation/screens/accountant/accountant_shell.dart';
 import 'package:edu_connect/presentation/screens/admin/admin_dashboard.dart';
 import 'package:edu_connect/presentation/screens/admin/admin_shell.dart';
 import 'package:edu_connect/presentation/screens/admin/admission_screen.dart';
@@ -15,6 +22,7 @@ import 'package:edu_connect/presentation/screens/admin/homework_admin_screen.dar
 import 'package:edu_connect/presentation/screens/admin/hostel_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/inventory_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/library_admin_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/module_placeholder_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/notices_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/parents_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/reports_screen.dart';
@@ -29,6 +37,11 @@ import 'package:edu_connect/presentation/screens/auth/login_screen.dart';
 import 'package:edu_connect/presentation/screens/auth/otp_screen.dart';
 import 'package:edu_connect/presentation/screens/auth/splash_screen.dart';
 import 'package:edu_connect/presentation/screens/librarian/librarian_dashboard.dart';
+// Same ambiguous-name situation as accountant: `LibrarianDashboard` is
+// defined in both this file and librarian_screens.dart.
+import 'package:edu_connect/presentation/screens/librarian/librarian_screens.dart'
+    hide LibrarianDashboard;
+import 'package:edu_connect/presentation/screens/librarian/librarian_shell.dart';
 import 'package:edu_connect/presentation/screens/parent/parent_dashboard.dart';
 import 'package:edu_connect/presentation/screens/parent/parent_shell.dart';
 import 'package:edu_connect/presentation/screens/parent/parent_sub_screens.dart';
@@ -37,11 +50,16 @@ import 'package:edu_connect/presentation/screens/student/student_dashboard.dart'
 import 'package:edu_connect/presentation/screens/student/student_shell.dart';
 import 'package:edu_connect/presentation/screens/student/student_sub_screens.dart';
 import 'package:edu_connect/presentation/screens/teacher/homework_screen.dart';
+import 'package:edu_connect/presentation/screens/teacher/leave_request_screen.dart';
+import 'package:edu_connect/presentation/screens/teacher/online_class_teacher_screen.dart';
+import 'package:edu_connect/presentation/screens/teacher/study_material_screen.dart';
 import 'package:edu_connect/presentation/screens/teacher/take_attendance_screen.dart';
 import 'package:edu_connect/presentation/screens/teacher/teacher_dashboard.dart';
 import 'package:edu_connect/presentation/screens/teacher/teacher_extra_screens.dart';
+import 'package:edu_connect/presentation/screens/teacher/teacher_reports_screen.dart';
 import 'package:edu_connect/presentation/screens/teacher/teacher_shell.dart';
 import 'package:edu_connect/presentation/screens/transport/transport_dashboard.dart';
+import 'package:edu_connect/presentation/screens/transport/transport_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -64,8 +82,7 @@ bool _canAccessRoute(UserRole role, String location) {
   if (location.startsWith('/parent')) return role == UserRole.parent;
   if (location.startsWith('/accountant')) return role == UserRole.accountant;
   if (location.startsWith('/librarian')) return role == UserRole.librarian;
-  if (location.startsWith('/transport'))
-    return role == UserRole.transportManager;
+  if (location.startsWith('/transport')) return role == UserRole.transportManager;
   return true;
 }
 
@@ -105,8 +122,9 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
       GoRoute(
         path: '/otp',
-        builder: (_, state) =>
-            OtpScreen(phone: state.uri.queryParameters['phone'] ?? ''),
+        builder: (_, state) => OtpScreen(
+          phone: state.uri.queryParameters['phone'] ?? '',
+        ),
       ),
       GoRoute(
         path: '/forgot-password',
@@ -116,112 +134,42 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, __, child) => AdminShell(child: child),
         routes: [
           GoRoute(path: '/admin', builder: (_, __) => const AdminDashboard()),
-          GoRoute(
-            path: '/admin/students',
-            builder: (_, __) => const StudentsScreen(),
-          ),
-          GoRoute(
-            path: '/admin/teachers',
-            builder: (_, __) => const TeachersScreen(),
-          ),
-          GoRoute(
-            path: '/admin/attendance',
-            builder: (_, __) => const AdminAttendanceScreen(),
-          ),
+          GoRoute(path: '/admin/students', builder: (_, __) => const StudentsScreen()),
+          GoRoute(path: '/admin/teachers', builder: (_, __) => const TeachersScreen()),
+          GoRoute(path: '/admin/attendance', builder: (_, __) => const AdminAttendanceScreen()),
           GoRoute(path: '/admin/fees', builder: (_, __) => const FeesScreen()),
-          GoRoute(
-            path: '/admin/notices',
-            builder: (_, __) => const NoticesScreen(),
-          ),
-          GoRoute(
-            path: '/admin/settings',
-            builder: (_, __) => const SettingsScreen(),
-          ),
-          GoRoute(
-            path: '/admin/reports',
-            builder: (_, __) => const ReportsScreen(),
-          ),
-          GoRoute(
-            path: '/admin/exams',
-            builder: (_, __) => const ExamsScreen(),
-          ),
-          GoRoute(
-            path: '/admin/transport',
-            builder: (_, __) => const TransportAdminScreen(),
-          ),
-          GoRoute(
-            path: '/admin/library',
-            builder: (_, __) => const LibraryAdminScreen(),
-          ),
-          GoRoute(
-            path: '/admin/hostel',
-            builder: (_, __) => const HostelScreen(),
-          ),
-          GoRoute(
-            path: '/admin/staff',
-            builder: (_, __) => const StaffScreen(),
-          ),
-          GoRoute(
-            path: '/admin/timetable',
-            builder: (_, __) => const TimetableScreen(),
-          ),
+          GoRoute(path: '/admin/notices', builder: (_, __) => const NoticesScreen()),
+          GoRoute(path: '/admin/settings', builder: (_, __) => const SettingsScreen()),
+          GoRoute(path: '/admin/reports', builder: (_, __) => const ReportsScreen()),
+          GoRoute(path: '/admin/exams', builder: (_, __) => const ExamsScreen()),
+          GoRoute(path: '/admin/transport', builder: (_, __) => const TransportAdminScreen()),
+          GoRoute(path: '/admin/library', builder: (_, __) => const LibraryAdminScreen()),
+          GoRoute(path: '/admin/hostel', builder: (_, __) => const HostelScreen()),
+          GoRoute(path: '/admin/staff', builder: (_, __) => const StaffScreen()),
+          GoRoute(path: '/admin/timetable', builder: (_, __) => const TimetableScreen()),
           GoRoute(
             path: '/admin/homework',
             builder: (_, __) => const HomeworkAdminScreen(),
           ),
-          GoRoute(
-            path: '/admin/events',
-            builder: (_, __) => const EventsScreen(),
-          ),
-          GoRoute(
-            path: '/admin/analytics',
-            builder: (_, __) => const AnalyticsScreen(),
-          ),
-          GoRoute(
-            path: '/admin/admission',
-            builder: (_, __) => const AdmissionScreen(),
-          ),
-          GoRoute(
-            path: '/admin/certificates',
-            builder: (_, __) => const CertificatesScreen(),
-          ),
-          GoRoute(
-            path: '/admin/parents',
-            builder: (_, __) => const ParentsScreen(),
-          ),
-          GoRoute(
-            path: '/admin/inventory',
-            builder: (_, __) => const InventoryScreen(),
-          ),
+          GoRoute(path: '/admin/events', builder: (_, __) => const EventsScreen()),
+          GoRoute(path: '/admin/analytics', builder: (_, __) => const AnalyticsScreen()),
+          GoRoute(path: '/admin/admission', builder: (_, __) => const AdmissionScreen()),
+          GoRoute(path: '/admin/certificates', builder: (_, __) => const CertificatesScreen()),
+          GoRoute(path: '/admin/parents', builder: (_, __) => const ParentsScreen()),
+          GoRoute(path: '/admin/inventory', builder: (_, __) => const InventoryScreen()),
         ],
       ),
       ShellRoute(
         builder: (_, __, child) => TeacherShell(child: child),
         routes: [
-          GoRoute(
-            path: '/teacher',
-            builder: (_, __) => const TeacherDashboard(),
-          ),
-          GoRoute(
-            path: '/teacher/attendance',
-            builder: (_, __) => const TakeAttendanceScreen(),
-          ),
-          GoRoute(
-            path: '/teacher/homework',
-            builder: (_, __) => const TeacherHomeworkScreen(),
-          ),
-          GoRoute(
-            path: '/teacher/marks',
-            builder: (_, __) => const TeacherMarksScreen(),
-          ),
-          GoRoute(
-            path: '/teacher/schedule',
-            builder: (_, __) => const TeacherScheduleScreen(),
-          ),
+          GoRoute(path: '/teacher', builder: (_, __) => const TeacherDashboard()),
+          GoRoute(path: '/teacher/attendance', builder: (_, __) => const TakeAttendanceScreen()),
+          GoRoute(path: '/teacher/homework', builder: (_, __) => const TeacherHomeworkScreen()),
+          GoRoute(path: '/teacher/marks', builder: (_, __) => const TeacherMarksScreen()),
+          GoRoute(path: '/teacher/schedule', builder: (_, __) => const TeacherScheduleScreen()),
           GoRoute(
             path: '/teacher/chat',
-            builder: (_, __) =>
-                const ChatListScreen(threadRoutePrefix: '/teacher/chat/thread'),
+            builder: (_, __) => const ChatListScreen(threadRoutePrefix: '/teacher/chat/thread'),
           ),
           GoRoute(
             path: '/teacher/chat/thread',
@@ -230,43 +178,37 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               title: state.uri.queryParameters['title'],
             ),
           ),
+          GoRoute(
+            path: '/teacher/leave',
+            builder: (_, __) => const TeacherLeaveRequestScreen(),
+          ),
+          GoRoute(
+            path: '/teacher/materials',
+            builder: (_, __) => const StudyMaterialScreen(),
+          ),
+          GoRoute(
+            path: '/teacher/online-class',
+            builder: (_, __) => const OnlineClassTeacherScreen(),
+          ),
+          GoRoute(
+            path: '/teacher/reports',
+            builder: (_, __) => const TeacherReportsScreen(),
+          ),
         ],
       ),
       ShellRoute(
         builder: (_, __, child) => StudentShell(child: child),
         routes: [
-          GoRoute(
-            path: '/student',
-            builder: (_, __) => const StudentDashboard(),
-          ),
-          GoRoute(
-            path: '/student/attendance',
-            builder: (_, __) => const StudentAttendanceScreen(),
-          ),
-          GoRoute(
-            path: '/student/homework',
-            builder: (_, __) => const StudentHomeworkScreen(),
-          ),
-          GoRoute(
-            path: '/student/fees',
-            builder: (_, __) => const StudentFeesScreen(),
-          ),
-          GoRoute(
-            path: '/student/results',
-            builder: (_, __) => const StudentResultsScreen(),
-          ),
-          GoRoute(
-            path: '/student/timetable',
-            builder: (_, __) => const StudentTimetableScreen(),
-          ),
-          GoRoute(
-            path: '/student/notices',
-            builder: (_, __) => const StudentNoticesScreen(),
-          ),
+          GoRoute(path: '/student', builder: (_, __) => const StudentDashboard()),
+          GoRoute(path: '/student/attendance', builder: (_, __) => const StudentAttendanceScreen()),
+          GoRoute(path: '/student/homework', builder: (_, __) => const StudentHomeworkScreen()),
+          GoRoute(path: '/student/fees', builder: (_, __) => const StudentFeesScreen()),
+          GoRoute(path: '/student/results', builder: (_, __) => const StudentResultsScreen()),
+          GoRoute(path: '/student/timetable', builder: (_, __) => const StudentTimetableScreen()),
+          GoRoute(path: '/student/notices', builder: (_, __) => const StudentNoticesScreen()),
           GoRoute(
             path: '/student/chat',
-            builder: (_, __) =>
-                const ChatListScreen(threadRoutePrefix: '/student/chat/thread'),
+            builder: (_, __) => const ChatListScreen(threadRoutePrefix: '/student/chat/thread'),
           ),
           GoRoute(
             path: '/student/chat/thread',
@@ -281,30 +223,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, __, child) => ParentShell(child: child),
         routes: [
           GoRoute(path: '/parent', builder: (_, __) => const ParentDashboard()),
-          GoRoute(
-            path: '/parent/attendance',
-            builder: (_, __) => const ParentAttendanceScreen(),
-          ),
-          GoRoute(
-            path: '/parent/fees',
-            builder: (_, __) => const ParentFeesScreen(),
-          ),
-          GoRoute(
-            path: '/parent/homework',
-            builder: (_, __) => const ParentHomeworkScreen(),
-          ),
-          GoRoute(
-            path: '/parent/results',
-            builder: (_, __) => const ParentResultsScreen(),
-          ),
-          GoRoute(
-            path: '/parent/bus',
-            builder: (_, __) => const ParentBusScreen(),
-          ),
+          GoRoute(path: '/parent/attendance', builder: (_, __) => const ParentAttendanceScreen()),
+          GoRoute(path: '/parent/fees', builder: (_, __) => const ParentFeesScreen()),
+          GoRoute(path: '/parent/homework', builder: (_, __) => const ParentHomeworkScreen()),
+          GoRoute(path: '/parent/results', builder: (_, __) => const ParentResultsScreen()),
+          GoRoute(path: '/parent/bus', builder: (_, __) => const ParentBusScreen()),
           GoRoute(
             path: '/parent/chat',
-            builder: (_, __) =>
-                const ChatListScreen(threadRoutePrefix: '/parent/chat/thread'),
+            builder: (_, __) => const ChatListScreen(threadRoutePrefix: '/parent/chat/thread'),
           ),
           GoRoute(
             path: '/parent/chat/thread',
@@ -315,17 +241,95 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
-      GoRoute(
-        path: '/accountant',
-        builder: (_, __) => const AccountantDashboard(),
+      ShellRoute(
+        builder: (_, __, child) => AccountantShell(child: child),
+        routes: [
+          GoRoute(path: '/accountant', builder: (_, __) => const AccountantDashboard()),
+          GoRoute(path: '/accountant/collection', builder: (_, __) => const FeeCollectionScreen()),
+          GoRoute(path: '/accountant/expenses', builder: (_, __) => const ExpensesScreen()),
+          GoRoute(path: '/accountant/income', builder: (_, __) => const IncomeScreen()),
+          GoRoute(path: '/accountant/invoices', builder: (_, __) => const InvoicesScreen()),
+          GoRoute(path: '/accountant/payroll', builder: (_, __) => const SalaryPayrollScreen()),
+          GoRoute(path: '/accountant/gst', builder: (_, __) => const GstReportsScreen()),
+          GoRoute(path: '/accountant/export', builder: (_, __) => const ExportScreen()),
+        ],
       ),
-      GoRoute(
-        path: '/librarian',
-        builder: (_, __) => const LibrarianDashboard(),
+      ShellRoute(
+        builder: (_, __, child) => LibrarianShell(child: child),
+        routes: [
+          GoRoute(path: '/librarian', builder: (_, __) => const LibrarianDashboard()),
+          GoRoute(path: '/librarian/books', builder: (_, __) => const BooksScreen()),
+          GoRoute(path: '/librarian/issue', builder: (_, __) => const IssueBookScreen()),
+          GoRoute(path: '/librarian/return', builder: (_, __) => const ReturnBookScreen()),
+          GoRoute(path: '/librarian/fines', builder: (_, __) => const FinesScreen()),
+          GoRoute(path: '/librarian/search', builder: (_, __) => const SearchBooksScreen()),
+        ],
       ),
-      GoRoute(
-        path: '/transport',
-        builder: (_, __) => const TransportDashboard(),
+      ShellRoute(
+        builder: (_, __, child) => TransportShell(child: child),
+        routes: [
+          GoRoute(path: '/transport', builder: (_, __) => const TransportDashboard()),
+          // These modules don't have dedicated screens yet; the same
+          // "coming in next phase" placeholder already used for not-yet-built
+          // admin modules keeps every nav destination navigable (no "no
+          // routes for location" crash) until each one gets its own screen.
+          GoRoute(
+            path: '/transport/vehicles',
+            builder: (_, __) => const ModulePlaceholderScreen(
+              title: 'Vehicles',
+              description: 'Manage the school bus fleet.',
+              icon: Icons.directions_bus_outlined,
+            ),
+          ),
+          GoRoute(
+            path: '/transport/drivers',
+            builder: (_, __) => const ModulePlaceholderScreen(
+              title: 'Drivers',
+              description: 'Manage driver records and assignments.',
+              icon: Icons.person_outlined,
+            ),
+          ),
+          GoRoute(
+            path: '/transport/routes',
+            builder: (_, __) => const ModulePlaceholderScreen(
+              title: 'Routes',
+              description: 'Plan and manage bus routes.',
+              icon: Icons.route_outlined,
+            ),
+          ),
+          GoRoute(
+            path: '/transport/gps',
+            builder: (_, __) => const ModulePlaceholderScreen(
+              title: 'GPS',
+              description: 'Live bus location tracking.',
+              icon: Icons.gps_fixed_outlined,
+            ),
+          ),
+          GoRoute(
+            path: '/transport/fuel',
+            builder: (_, __) => const ModulePlaceholderScreen(
+              title: 'Fuel',
+              description: 'Track fuel consumption and costs.',
+              icon: Icons.local_gas_station_outlined,
+            ),
+          ),
+          GoRoute(
+            path: '/transport/maintenance',
+            builder: (_, __) => const ModulePlaceholderScreen(
+              title: 'Maintenance',
+              description: 'Vehicle service and maintenance records.',
+              icon: Icons.build_outlined,
+            ),
+          ),
+          GoRoute(
+            path: '/transport/emergency',
+            builder: (_, __) => const ModulePlaceholderScreen(
+              title: 'Emergency',
+              description: 'Emergency contacts and alerts.',
+              icon: Icons.emergency_outlined,
+            ),
+          ),
+        ],
       ),
     ],
   );

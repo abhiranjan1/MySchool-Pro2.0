@@ -166,3 +166,39 @@ Compiling lib\main.dart for the Web...                            100.9s
 √ Built build\web
 build exit code 0 
 === git add/commit/push === 
+warning: in the working copy of 'lib/core/widgets/role_shell_scaffold.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/attendance_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/certificate_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/chat_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/event_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/exam_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/exam_result_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/fee_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/homework_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/hostel_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/inventory_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/library_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/notice_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/parent_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/staff_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/student_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/teacher_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/timetable_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/transport_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step18_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step19_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step20_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step20_run_chrome.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step21_analyze_build_push.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step22_analyze_build_push.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step22_log.txt', LF will be replaced by CRLF the next time Git touches it
+[main d92b51a] Fix [core/no-app] crash across the app: lazily resolve FirebaseFirestore.instance in all 18 repository implementations
+ 26 files changed, 5400 insertions(+), 61 deletions(-)
+ create mode 100644 step20_log.txt
+ create mode 100644 step20_run_chrome.bat
+ create mode 100644 step21_analyze_build_push.bat
+ create mode 100644 step22_analyze_build_push.bat
+ create mode 100644 step22_log.txt
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   f2f9a76..d92b51a  main -> main
+DONE 
