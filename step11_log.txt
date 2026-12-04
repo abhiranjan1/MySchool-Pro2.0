@@ -298,3 +298,83 @@ warning - Returning a 'Future' without 'await' inside a try block. Try adding an
 152 issues found. (ran in 23.5s)
 analyze exit code 1 
 === git add/commit/push === 
+warning: in the working copy of 'lib/core/services/notification_service.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/services/payment_service.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/models/bus_model.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/models/certificate_model.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/models/chat_message_model.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/models/chat_room_model.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/models/exam_model.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/models/library_book_model.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/models/school_event_model.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/models/staff_model.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/certificate_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/chat_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/event_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/exam_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/exam_result_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/hostel_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/inventory_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/library_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/parent_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/staff_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/teacher_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/timetable_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/transport_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/domain/entities/library_book_entity.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/domain/repositories/staff_repository.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/bus_tracking_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/certificate_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/chat_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/event_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/exam_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/exam_result_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/hostel_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/inventory_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/library_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/my_profile_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/parent_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/staff_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/teacher_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/timetable_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/transport_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/admin_dashboard.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/admission_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/attendance_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/certificates_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/events_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/exams_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/fees_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/homework_admin_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/hostel_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/inventory_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/library_admin_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/notices_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/parents_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/reports_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/staff_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/students_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/teachers_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/timetable_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/transport_admin_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/shared/academic_widgets.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/shared/chat_screens.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step8_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step10_ci_check.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step10_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step11_fix_ci_and_push.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step11_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step9_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step9_run_debug.bat', LF will be replaced by CRLF the next time Git touches it
+[main 59763c4] Fix CI: format all files and await fetchUserProfile
+ 145 files changed, 3159 insertions(+), 1333 deletions(-)
+ create mode 100644 step10_ci_check.bat
+ create mode 100644 step10_log.txt
+ create mode 100644 step11_fix_ci_and_push.bat
+ create mode 100644 step11_log.txt
+ create mode 100644 step9_log.txt
+ create mode 100644 step9_run_debug.bat
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   87261c7..59763c4  main -> main
+git exit code 0 
+DONE 

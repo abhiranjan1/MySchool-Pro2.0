@@ -24,7 +24,10 @@ abstract class AuthRemoteDataSource {
 
   Future<void> sendOtp({required String phone});
 
-  Future<UserModel> verifyOtp({required String phone, required String otp});
+  Future<UserModel> verifyOtp({
+    required String phone,
+    required String otp,
+  });
 
   Future<void> signOut();
 
@@ -43,8 +46,8 @@ class FirebaseAuthRemoteDataSource implements AuthRemoteDataSource {
   FirebaseAuthRemoteDataSource({
     FirebaseAuth? firebaseAuth,
     FirebaseFirestore? firestore,
-  }) : _injectedAuth = firebaseAuth,
-       _injectedFirestore = firestore;
+  })  : _injectedAuth = firebaseAuth,
+        _injectedFirestore = firestore;
 
   final FirebaseAuth? _injectedAuth;
   final FirebaseFirestore? _injectedFirestore;
@@ -82,7 +85,7 @@ class FirebaseAuthRemoteDataSource implements AuthRemoteDataSource {
       if (firebaseUser == null) {
         throw const AuthException('Sign-in failed: no user returned.');
       }
-      return _fetchUserProfile(firebaseUser);
+      return await _fetchUserProfile(firebaseUser);
     } on FirebaseAuthException catch (e) {
       throw AuthException(e.message ?? 'Authentication failed.', code: e.code);
     }
