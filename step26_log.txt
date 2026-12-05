@@ -207,3 +207,48 @@ Compiling lib\main.dart for the Web...                            121.9s
 √ Built build\web
 build exit code 0 
 === git add/commit/push === 
+warning: in the working copy of 'lib/presentation/providers/attendance_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/accountant/accountant_dashboard.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/accountant/accountant_screens.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/librarian/librarian_dashboard.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/librarian/librarian_screens.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/parent/parent_dashboard.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/parent/parent_sub_screens.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/student/student_dashboard.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/student/student_sub_screens.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/teacher/homework_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/teacher/leave_request_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/teacher/online_class_teacher_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/teacher/study_material_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/teacher/take_attendance_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/teacher/teacher_dashboard.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/teacher/teacher_extra_screens.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/teacher/teacher_reports_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/transport/transport_dashboard.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step20_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step24_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/leave_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/transport/drivers_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/transport/gps_tracking_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/transport/routes_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/transport/vehicles_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step25_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step25_run_chrome.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step26_analyze_build_push.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step26_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test/full_app_navigation_test.dart', LF will be replaced by CRLF the next time Git touches it
+[main 4c6c399] Wire Student/Parent/Teacher/Librarian/Transport/Accountant screens to real demo data, add leave-request board and per-student attendance history providers, add full-app E2E navigation test
+ 32 files changed, 3915 insertions(+), 1594 deletions(-)
+ create mode 100644 lib/presentation/providers/leave_provider.dart
+ create mode 100644 lib/presentation/screens/transport/drivers_screen.dart
+ create mode 100644 lib/presentation/screens/transport/gps_tracking_screen.dart
+ create mode 100644 lib/presentation/screens/transport/routes_screen.dart
+ create mode 100644 lib/presentation/screens/transport/vehicles_screen.dart
+ create mode 100644 step25_log.txt
+ create mode 100644 step25_run_chrome.bat
+ create mode 100644 step26_analyze_build_push.bat
+ create mode 100644 step26_log.txt
+ create mode 100644 test/full_app_navigation_test.dart
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   900a553..4c6c399  main -> main
+DONE 

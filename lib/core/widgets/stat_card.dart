@@ -58,13 +58,15 @@ class StatCard extends StatelessWidget {
                   ] else
                     const Spacer(),
                   if (trend != null)
-                    _TrendBadge(
-                      trend: trend!,
-                      isPositive: trendIsPositive ?? true,
+                    Flexible(
+                      child: _TrendBadge(
+                        trend: trend!,
+                        isPositive: trendIsPositive ?? true,
+                      ),
                     ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
               Text(
                 value,
                 maxLines: 1,
@@ -73,7 +75,6 @@ class StatCard extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 2),
               Text(
                 label,
                 maxLines: 1,
@@ -115,11 +116,15 @@ class _TrendBadge extends StatelessWidget {
             color: color,
           ),
           const SizedBox(width: 4),
-          Text(
-            trend,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              trend,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: color,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

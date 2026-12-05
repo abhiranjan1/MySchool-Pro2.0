@@ -44,7 +44,16 @@ class GlassCard extends StatelessWidget {
               ),
             ],
           ),
-          child: child,
+          // Wrap in a transparent Material so any ListTile (or other
+          // ink-consumer) placed directly inside the card has a Material
+          // ancestor with nothing (like this card's own background
+          // decoration) interposed between it and that Material - avoids
+          // the "ListTile background color or ink splashes may be
+          // invisible" debug assertion.
+          child: Material(
+            type: MaterialType.transparency,
+            child: child,
+          ),
         ),
       ),
     );

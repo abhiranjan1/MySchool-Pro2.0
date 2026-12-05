@@ -19,3 +19,4 @@ Got object store box in database user_box.
 Got object store box in database settings_box.
 Got object store box in database cache_box.
 NotificationService: Firebase not configured — FCM stays off, local notifications still work.
+^C

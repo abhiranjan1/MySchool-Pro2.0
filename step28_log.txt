@@ -1,0 +1,585 @@
+=== flutter test full_app_navigation_test === 
+00:00 +0: loading C:/MySchool-Pro/test/full_app_navigation_test.dart
+00:00 +0: Admin: every destination navigates without crashing
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 47 pixels on the right.
+
+The relevant error-causing widget was:
+  Row Row:file:///C:/MySchool-Pro/lib/core/widgets/stat_card.dart:40:15
+
+The overflowing RenderFlex has an orientation of Axis.horizontal.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#2deae relayoutBoundary=up1 OVERFLOWING:
+  creator: Row ← Column ← Padding ← Listener ← RawGestureDetector ← GestureDetector ← Semantics ←
+    DefaultSelectionStyle ← Builder ← MouseRegion ← Semantics ← _FocusInheritedScope ← ⋯
+  parentData: offset=Offset(0.0, 0.0); flex=null; fit=null (can use size)
+  constraints: BoxConstraints(0.0<=w<=161.0, 0.0<=h<=Infinity)
+  size: Size(161.0, 36.0)
+  direction: horizontal
+  mainAxisAlignment: start
+  mainAxisSize: max
+  crossAxisAlignment: center
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 5.4 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column Column:file:///C:/MySchool-Pro/lib/core/widgets/stat_card.dart:35:18
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#79893 OVERFLOWING:
+  creator: Column ← Padding ← Listener ← RawGestureDetector ← GestureDetector ← Semantics ←
+    DefaultSelectionStyle ← Builder ← MouseRegion ← Semantics ← _FocusInheritedScope ← Focus ← ⋯
+  parentData: offset=Offset(12.0, 12.0) (can use size)
+  constraints: BoxConstraints(w=161.0, h=88.6)
+  size: Size(161.0, 88.6)
+  direction: vertical
+  mainAxisAlignment: center
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 5.4 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column Column:file:///C:/MySchool-Pro/lib/core/widgets/stat_card.dart:35:18
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#d534a OVERFLOWING:
+  creator: Column ← Padding ← Listener ← RawGestureDetector ← GestureDetector ← Semantics ←
+    DefaultSelectionStyle ← Builder ← MouseRegion ← Semantics ← _FocusInheritedScope ← Focus ← ⋯
+  parentData: offset=Offset(12.0, 12.0) (can use size)
+  constraints: BoxConstraints(w=161.0, h=88.6)
+  size: Size(161.0, 88.6)
+  direction: vertical
+  mainAxisAlignment: center
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 5.4 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column Column:file:///C:/MySchool-Pro/lib/core/widgets/stat_card.dart:35:18
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#19c83 OVERFLOWING:
+  creator: Column ← Padding ← Listener ← RawGestureDetector ← GestureDetector ← Semantics ←
+    DefaultSelectionStyle ← Builder ← MouseRegion ← Semantics ← _FocusInheritedScope ← Focus ← ⋯
+  parentData: offset=Offset(12.0, 12.0) (can use size)
+  constraints: BoxConstraints(w=161.0, h=88.6)
+  size: Size(161.0, 88.6)
+  direction: vertical
+  mainAxisAlignment: center
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 5.4 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column Column:file:///C:/MySchool-Pro/lib/core/widgets/stat_card.dart:35:18
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#1d569 OVERFLOWING:
+  creator: Column ← Padding ← Listener ← RawGestureDetector ← GestureDetector ← Semantics ←
+    DefaultSelectionStyle ← Builder ← MouseRegion ← Semantics ← _FocusInheritedScope ← Focus ← ⋯
+  parentData: offset=Offset(12.0, 12.0) (can use size)
+  constraints: BoxConstraints(w=161.0, h=88.6)
+  size: Size(161.0, 88.6)
+  direction: vertical
+  mainAxisAlignment: center
+  mainAxisSize: min
+  crossAxisAlignment: start
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: 'Multiple exceptions (5) were detected during the running of the current test, and at
+least one was unexpected.'
+Navigating to "Reports" as Administrator threw.
+
+When the exception was thrown, this was the stack:
+#4      main.loginAndSweep (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:128:7)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:139:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/MySchool-Pro/test/full_app_navigation_test.dart line 128
+The test description was:
+  Admin: every destination navigates without crashing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:07 +0 -1: Admin: every destination navigates without crashing [E]
+  Test failed. See exception logs above.
+  The test description was: Admin: every destination navigates without crashing
+  
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
+10:00 +0 -1: Teacher: every destination navigates without crashing
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _WidgetPredicateWidgetFinder:<Found 0 widgets with widget matching predicate: []>
+   Which: means none were found but one was expected
+Could not find the Drawer-open button while trying to navigate to "Attendance" as Teacher — the
+shell may have crashed on the previous destination.
+
+When the exception was thrown, this was the stack:
+#4      main.loginAndSweep (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:100:7)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:170:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/MySchool-Pro/test/full_app_navigation_test.dart line 100
+The test description was:
+  Teacher: every destination navigates without crashing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+10:00 +0 -2: Teacher: every destination navigates without crashing [E]
+  Test failed. See exception logs above.
+  The test description was: Teacher: every destination navigates without crashing
+  
+10:00 +0 -2: Student: every destination navigates without crashing
+70:08 +0 -3: Student: every destination navigates without crashing [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
+70:08 +0 -3: Parent: every destination navigates without crashing
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _WidgetPredicateWidgetFinder:<Found 0 widgets with widget matching predicate: []>
+   Which: means none were found but one was expected
+Could not find the Drawer-open button while trying to navigate to "Attendance" as Parent — the shell
+may have crashed on the previous destination.
+
+When the exception was thrown, this was the stack:
+#4      main.loginAndSweep (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:100:7)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:208:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/MySchool-Pro/test/full_app_navigation_test.dart line 100
+The test description was:
+  Parent: every destination navigates without crashing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+70:09 +0 -4: Parent: every destination navigates without crashing [E]
+  Test failed. See exception logs above.
+  The test description was: Parent: every destination navigates without crashing
+  
+70:09 +0 -4: Accountant: every destination navigates without crashing
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 12 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///C:/MySchool-Pro/lib/presentation/screens/accountant/accountant_screens.dart:172:29
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#769bb relayoutBoundary=up21 OVERFLOWING:
+  creator: Column ← DefaultTextStyle ← AnimatedDefaultTextStyle ← _ListTile ← IconButtonTheme ←
+    IconTheme ← Builder ← MediaQuery ← Padding ← SafeArea ← Builder ← Padding-[GlobalKey#3d59b] ← ⋯
+  parentData: offset=Offset(201.3, 22.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=324.0, 0.0<=h<=56.0)
+  size: Size(122.7, 56.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: end
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 12 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///C:/MySchool-Pro/lib/presentation/screens/accountant/accountant_screens.dart:172:29
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#8f96f relayoutBoundary=up21 OVERFLOWING:
+  creator: Column ← DefaultTextStyle ← AnimatedDefaultTextStyle ← _ListTile ← IconButtonTheme ←
+    IconTheme ← Builder ← MediaQuery ← Padding ← SafeArea ← Builder ← Padding-[GlobalKey#5e385] ← ⋯
+  parentData: offset=Offset(201.3, 34.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=324.0, 0.0<=h<=56.0)
+  size: Size(122.7, 56.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: end
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 12 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///C:/MySchool-Pro/lib/presentation/screens/accountant/accountant_screens.dart:172:29
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#e9778 relayoutBoundary=up21 OVERFLOWING:
+  creator: Column ← DefaultTextStyle ← AnimatedDefaultTextStyle ← _ListTile ← IconButtonTheme ←
+    IconTheme ← Builder ← MediaQuery ← Padding ← SafeArea ← Builder ← Padding-[GlobalKey#f11aa] ← ⋯
+  parentData: offset=Offset(201.3, 12.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=324.0, 0.0<=h<=56.0)
+  size: Size(122.7, 56.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: end
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: 'Multiple exceptions (3) were detected during the running of the current test, and at
+least one was unexpected.'
+Navigating to "Collection" as Accountant threw.
+
+When the exception was thrown, this was the stack:
+#4      main.loginAndSweep (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:128:7)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:225:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/MySchool-Pro/test/full_app_navigation_test.dart line 128
+The test description was:
+  Accountant: every destination navigates without crashing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+70:10 +0 -5: Accountant: every destination navigates without crashing [E]
+  Test failed. See exception logs above.
+  The test description was: Accountant: every destination navigates without crashing
+  
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
+80:09 +0 -5: Librarian: every destination navigates without crashing
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _WidgetPredicateWidgetFinder:<Found 0 widgets with widget matching predicate: []>
+   Which: means none were found but one was expected
+Could not find the Drawer-open button while trying to navigate to "Books" as Librarian — the shell
+may have crashed on the previous destination.
+
+When the exception was thrown, this was the stack:
+#4      main.loginAndSweep (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:100:7)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:243:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/MySchool-Pro/test/full_app_navigation_test.dart line 100
+The test description was:
+  Librarian: every destination navigates without crashing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+80:10 +0 -6: Librarian: every destination navigates without crashing [E]
+  Test failed. See exception logs above.
+  The test description was: Librarian: every destination navigates without crashing
+  
+80:10 +0 -6: Transport: every destination navigates without crashing
+Pending timers:
+Timer (duration: 0:00:04.000000, periodic: true), created:
+#0      new FakeTimer._ (package:fake_async/fake_async.dart:342:62)
+#1      FakeAsync._createTimer (package:fake_async/fake_async.dart:260:29)
+#2      FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:187:15)
+#5      TransportRepositoryImpl._ensureTickerRunning (package:edu_connect/data/repositories/transport_repository_impl.dart:142:23)
+#6      TransportRepositoryImpl.watchBusLocation (package:edu_connect/data/repositories/transport_repository_impl.dart:197:5)
+#7      busLocationProvider.<anonymous closure> (package:edu_connect/presentation/providers/bus_tracking_provider.dart:21:15)
+#8      FamilyBase.call.<anonymous closure> (package:riverpod/src/framework/family.dart:150:27)
+#9      StreamProvider._create (package:riverpod/src/stream_provider/base.dart:125:63)
+#10     StreamProviderElement.create.<anonymous closure> (package:riverpod/src/stream_provider/base.dart:172:25)
+#11     FutureHandlerProviderElementMixin.handleStream.<anonymous closure> (package:riverpod/src/async_notifier/base.dart:309:31)
+#12     FutureHandlerProviderElementMixin._handleAsync (package:riverpod/src/async_notifier/base.dart:388:47)
+#13     FutureHandlerProviderElementMixin.handleStream (package:riverpod/src/async_notifier/base.dart:303:5)
+#14     StreamProviderElement.create (package:riverpod/src/stream_provider/base.dart:169:5)
+#15     ProviderElementBase.buildState (package:riverpod/src/framework/element.dart:426:7)
+#16     ProviderElementBase.mount (package:riverpod/src/framework/element.dart:228:5)
+#17     _StateReader._create (package:riverpod/src/framework/container.dart:47:11)
+#18     _StateReader.getElement (package:riverpod/src/framework/container.dart:35:52)
+#19     ProviderContainer.readProviderElement.<anonymous closure> (package:riverpod/src/framework/container.dart:440:40)
+#20     ProviderContainer.readProviderElement (package:riverpod/src/framework/container.dart:475:8)
+#21     ProviderBase.addListener (package:riverpod/src/framework/provider_base.dart:79:26)
+#22     ProviderContainer.listen (package:riverpod/src/framework/container.dart:280:21)
+#23     ConsumerStatefulElement.watch.<anonymous closure> (package:flutter_riverpod/src/consumer.dart:564:25)
+#24     _LinkedHashMapMixin.putIfAbsent (dart:_compact_hash:631:23)
+#25     ConsumerStatefulElement.watch (package:flutter_riverpod/src/consumer.dart:557:26)
+#26     _LiveBusTile.build (package:edu_connect/presentation/screens/transport/gps_tracking_screen.dart:60:31)
+#27     _ConsumerState.build (package:flutter_riverpod/src/consumer.dart:476:19)
+#28     StatefulElement.build (package:flutter/src/widgets/framework.dart:5949:27)
+#29     ConsumerStatefulElement.build (package:flutter_riverpod/src/consumer.dart:539:20)
+#30     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+#31     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:6000:11)
+#32     Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#33     ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5817:5)
+#34     StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5991:11)
+#35     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5811:5)
+...     Normal element mounting (41 frames)
+#76     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4605:20)
+#77     Element.updateChild (package:flutter/src/widgets/framework.dart:4077:18)
+#78     SliverMultiBoxAdaptorElement.updateChild (package:flutter/src/widgets/sliver.dart:1092:37)
+#79     SliverMultiBoxAdaptorElement.createChild.<anonymous closure> (package:flutter/src/widgets/sliver.dart:1077:20)
+#80     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3119:19)
+#81     SliverMultiBoxAdaptorElement.createChild (package:flutter/src/widgets/sliver.dart:1067:12)
+#82     RenderSliverMultiBoxAdaptor._createOrObtainChild.<anonymous closure> (package:flutter/src/rendering/sliver_multi_box_adaptor.dart:367:23)
+#83     RenderObject.invokeLayoutCallback.<anonymous closure> (package:flutter/src/rendering/object.dart:3048:17)
+#84     PipelineOwner._enableMutationsToDirtySubtrees (package:flutter/src/rendering/object.dart:1224:15)
+#85     RenderObject.invokeLayoutCallback (package:flutter/src/rendering/object.dart:3047:14)
+#86     RenderSliverMultiBoxAdaptor._createOrObtainChild (package:flutter/src/rendering/sliver_multi_box_adaptor.dart:356:5)
+#87     RenderSliverMultiBoxAdaptor.addInitialChild (package:flutter/src/rendering/sliver_multi_box_adaptor.dart:454:5)
+#88     RenderSliverList.performLayout (package:flutter/src/rendering/sliver_list.dart:79:12)
+#89     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#90     RenderSliverEdgeInsetsPadding.performLayout (package:flutter/src/rendering/sliver_padding.dart:133:12)
+#91     RenderSliverPadding.performLayout (package:flutter/src/rendering/sliver_padding.dart:367:11)
+#92     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#93     RenderViewportBase.layoutChildSequence (package:flutter/src/rendering/viewport.dart:818:13)
+#94     RenderViewport._attemptLayout (package:flutter/src/rendering/viewport.dart:1829:12)
+#95     RenderViewport.performLayout (package:flutter/src/rendering/viewport.dart:1722:20)
+#96     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#97     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#98     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#99     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#100    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#101    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#102    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#103    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#104    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#105    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#106    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#107    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#108    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#109    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#110    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#111    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#112    _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1554:11)
+#113    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#114    ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:65:11)
+#115    RenderStack._computeSize (package:flutter/src/rendering/stack.dart:644:43)
+#116    RenderStack.performLayout (package:flutter/src/rendering/stack.dart:679:12)
+#117    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#118    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#119    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#120    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#121    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#122    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#123    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#124    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#125    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#126    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#127    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#128    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#129    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#130    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#131    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#132    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#133    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#134    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#135    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#136    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#137    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#138    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#139    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#140    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#141    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#142    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#143    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#144    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#145    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#146    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#147    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#148    RenderOffstage.performLayout (package:flutter/src/rendering/proxy_box.dart:3858:14)
+#149    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#150    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#151    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#152    _RenderTheaterMixin.layoutChild (package:flutter/src/widgets/overlay.dart:1125:13)
+#153    _RenderTheater.performLayout (package:flutter/src/widgets/overlay.dart:1490:9)
+#154    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#155    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#156    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#157    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#158    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#159    MultiChildLayoutDelegate.layoutChild (package:flutter/src/rendering/custom_layout.dart:180:12)
+#160    _ScaffoldLayout.performLayout (package:flutter/src/material/scaffold.dart:1110:7)
+#161    MultiChildLayoutDelegate._callPerformLayout (package:flutter/src/rendering/custom_layout.dart:246:7)
+#162    RenderCustomMultiChildLayoutBox.performLayout (package:flutter/src/rendering/custom_layout.dart:414:14)
+#163    RenderObject._layoutWithoutResize (package:flutter/src/rendering/object.dart:2777:7)
+#164    PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1175:18)
+#165    PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1188:15)
+#166    AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2542:27)
+#167    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#168    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+#169    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+#170    AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:2369:9)
+#172    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#173    AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2358:27)
+#174    WidgetTester.pump.<anonymous closure> (package:flutter_test/src/widget_tester.dart:652:53)
+#176    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#177    WidgetTester.pump (package:flutter_test/src/widget_tester.dart:652:27)
+#178    _settle (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:28:18)
+#179    main.loginAndSweep (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:126:13)
+<asynchronous suspension>
+#180    main.<anonymous closure> (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:253:5)
+<asynchronous suspension>
+#181    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#182    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running invariant verifications after a test:
+A Timer is still pending even after the widget tree was disposed.
+'package:flutter_test/src/binding.dart':
+Failed assertion: line 2657 pos 12: '!timersPending'
+
+When the exception was thrown, this was the stack:
+#2      AutomatedTestWidgetsFlutterBinding._verifyInvariants (package:flutter_test/src/binding.dart:2657:12)
+#3      TestWidgetsFlutterBinding.postTest (package:flutter_test/src/binding.dart:2207:9)
+#4      AutomatedTestWidgetsFlutterBinding.postTest (package:flutter_test/src/binding.dart:2662:11)
+#6      Invoker.runTearDowns.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:296:18)
+#7      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
+#10     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
+#11     Invoker.runTearDowns.<anonymous closure> (package:test_api/src/backend/invoker.dart:295:9)
+<asynchronous suspension>
+#12     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+(elided 5 frames from class _AssertionError and dart:async)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+80:11 +0 -7: Transport: every destination navigates without crashing [E]
+  Test failed. See exception logs above.
+  The test description was: Transport: every destination navigates without crashing
+  
