@@ -191,3 +191,18 @@ Compiling lib\main.dart for the Web...                            123.1s
 √ Built build\web
 build exit code 0 
 === git add/commit/push === 
+warning: in the working copy of 'step20_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step22_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step23_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step23_run_chrome.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step24_analyze_build_push.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step24_log.txt', LF will be replaced by CRLF the next time Git touches it
+[main 900a553] Wire up all missing routes: Teacher leave/materials/online-class/reports, and full Accountant/Librarian/Transport shells with sub-navigation (previously only had a bare dashboard with no sidebar and most nav items crashed with no routes for location)
+ 7 files changed, 1375 insertions(+), 154 deletions(-)
+ create mode 100644 step23_log.txt
+ create mode 100644 step23_run_chrome.bat
+ create mode 100644 step24_analyze_build_push.bat
+ create mode 100644 step24_log.txt
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   d92b51a..900a553  main -> main
+DONE 

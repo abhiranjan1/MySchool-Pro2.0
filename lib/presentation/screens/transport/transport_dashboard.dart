@@ -1,7 +1,9 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
+import 'package:edu_connect/core/widgets/shimmer_loading.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
-import 'package:edu_connect/presentation/providers/auth_provider.dart';
+import 'package:edu_connect/presentation/providers/transport_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,60 +13,108 @@ class TransportDashboard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Transport'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () {
-              ref.read(authProvider.notifier).logout();
-              context.go('/login');
-            },
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            const StatCard(
-              label: 'Active Routes',
-              value: '12',
-              icon: Icons.route,
-            ),
-            SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: StatCard(
-                    label: 'Buses',
-                    value: '18',
-                    icon: Icons.directions_bus,
+    final busesAsync = ref.watch(busListProvider);
+
+    // No Scaffold/AppBar here: RoleShellScaffold (TransportShell's parent)
+    // already supplies the app bar, nav rail/drawer, and logout menu - an
+    // inner Scaffold would just nest a second, redundant one.
+    return busesAsync.when(
+        loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
+        error: (error, _) => EmptyState(
+          icon: Icons.error_outline,
+          title: 'Could not load fleet data',
+          message: '$error',
+          isError: true,
+          actionLabel: 'Retry',
+          onAction: () => ref.read(busListProvider.notifier).refresh(),
+        ),
+        data: (buses) {
+          final activeRoutes = buses.map((b) => b.routeName).toSet().length;
+          final activeBuses = buses.where((b) => b.isActive).length;
+          final inMaintenance =
+              buses.where((b) => b.status == 'maintenance').length;
+          final totalCapacity =
+              buses.fold<int>(0, (sum, b) => sum + b.capacity);
+          final totalOccupied =
+              buses.fold<int>(0, (sum, b) => sum + b.occupiedSeats);
+
+          return RefreshIndicator(
+            onRefresh: () => ref.read(busListProvider.notifier).refresh(),
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  StatCard(
+                    label: 'Active Routes',
+                    value: '$activeRoutes',
+                    icon: Icons.route,
                   ),
-                ),
-                SizedBox(width: 12),
-                Expanded(
-                  child: StatCard(
-                    label: 'On Trip',
-                    value: '9',
-                    icon: Icons.gps_fixed,
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: StatCard(
+                          label: 'Buses',
+                          value: '${buses.length}',
+                          icon: Icons.directions_bus,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: StatCard(
+                          label: 'Active',
+                          value: '$activeBuses',
+                          icon: Icons.gps_fixed,
+                          iconColor: AppColors.success,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
-            ),
-            SizedBox(height: 24),
-            GlassCard(
-              child: ListTile(
-                leading: Icon(Icons.map, color: AppColors.roleTransport),
-                title: const Text('Live fleet map'),
-                subtitle: const Text('Track all buses in real-time'),
-                trailing: const Icon(Icons.chevron_right),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: StatCard(
+                          label: 'In Maintenance',
+                          value: '$inMaintenance',
+                          icon: Icons.build,
+                          iconColor: AppColors.warning,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: StatCard(
+                          label: 'Seats Filled',
+                          value: '$totalOccupied/$totalCapacity',
+                          icon: Icons.event_seat,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  GlassCard(
+                    onTap: () => context.go('/transport/gps'),
+                    child: const ListTile(
+                      leading: Icon(Icons.map, color: AppColors.roleTransport),
+                      title: Text('Live fleet map'),
+                      subtitle: Text('Track all buses in real-time'),
+                      trailing: Icon(Icons.chevron_right),
+                    ),
+                  ),
+                  if (buses.isEmpty) ...[
+                    const SizedBox(height: 24),
+                    const EmptyState(
+                      icon: Icons.directions_bus_outlined,
+                      title: 'No buses registered',
+                      message: 'Add a vehicle to the fleet to get started.',
+                    ),
+                  ],
+                ],
               ),
             ),
-          ],
-        ),
-      ),
-    );
+          );
+        },
+      );
   }
 }

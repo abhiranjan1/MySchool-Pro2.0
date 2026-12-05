@@ -45,6 +45,12 @@ class StudentShell extends StatelessWidget {
       path: '/student/timetable',
     ),
     NavDestination(
+      label: 'Notices',
+      icon: Icons.campaign_outlined,
+      selectedIcon: Icons.campaign,
+      path: '/student/notices',
+    ),
+    NavDestination(
       label: 'Chat',
       icon: Icons.chat_outlined,
       selectedIcon: Icons.chat,

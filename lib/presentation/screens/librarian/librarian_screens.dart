@@ -1,9 +1,22 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/utils/extensions.dart';
+import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
+import 'package:edu_connect/core/widgets/shimmer_loading.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
+import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/domain/entities/library_book_entity.dart';
+import 'package:edu_connect/presentation/providers/library_provider.dart';
+import 'package:edu_connect/presentation/providers/repository_providers.dart';
+import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+/// Unused duplicate of the real [LibrarianDashboard] in
+/// librarian_dashboard.dart - app_router.dart imports this file with
+/// `hide LibrarianDashboard` specifically to avoid colliding with this one.
+/// Left untouched.
 class LibrarianDashboard extends StatelessWidget {
   const LibrarianDashboard({super.key});
 
@@ -75,94 +88,256 @@ class LibrarianDashboard extends StatelessWidget {
   }
 }
 
-class BooksScreen extends StatelessWidget {
+// ---------------------------------------------------------------------------
+// Books catalog
+// ---------------------------------------------------------------------------
+
+class BooksScreen extends ConsumerStatefulWidget {
   const BooksScreen({super.key});
 
-  static const _books = [
-    ('Physics Vol. 2', 'NCERT', '42 available', '530-PHY-02'),
-    ('The Alchemist', 'Paulo Coelho', '8 available', 'FIC-ALC-01'),
-    ('History of India', 'Bipan Chandra', '15 available', '930-HIS-04'),
-    ('Organic Chemistry', 'Morrison', '3 available', '547-ORG-12'),
-  ];
+  @override
+  ConsumerState<BooksScreen> createState() => _BooksScreenState();
+}
+
+class _BooksScreenState extends ConsumerState<BooksScreen> {
+  String _query = '';
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: _books.length,
-      itemBuilder: (context, i) {
-        final b = _books[i];
-        return GlassCard(
-          margin: const EdgeInsets.only(bottom: 8),
-          child: ListTile(
-            leading: const Icon(Icons.book, color: AppColors.roleLibrarian),
-            title: Text(b.$1),
-            subtitle: Text('${b.$2} · ${b.$3}'),
-            trailing: Text(b.$4, style: const TextStyle(fontSize: 11)),
+    final booksAsync = ref.watch(libraryBooksProvider);
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          child: TextField(
+            onChanged: (v) => setState(() => _query = v),
+            decoration: const InputDecoration(
+              hintText: 'Filter by title or author...',
+              prefixIcon: Icon(Icons.search),
+            ),
           ),
-        );
-      },
+        ),
+        Expanded(
+          child: booksAsync.when(
+            loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
+            error: (error, _) => EmptyState(
+              icon: Icons.error_outline,
+              title: 'Could not load books',
+              message: '$error',
+              isError: true,
+              actionLabel: 'Retry',
+              onAction: () => ref.read(libraryBooksProvider.notifier).refresh(),
+            ),
+            data: (books) {
+              final filtered = _query.isEmpty
+                  ? books
+                  : books
+                      .where(
+                        (b) =>
+                            b.title.toLowerCase().contains(_query.toLowerCase()) ||
+                            b.author.toLowerCase().contains(_query.toLowerCase()),
+                      )
+                      .toList();
+
+              if (filtered.isEmpty) {
+                return const EmptyState(
+                  icon: Icons.menu_book_outlined,
+                  title: 'No books found',
+                  message: 'Try a different search term.',
+                );
+              }
+
+              return RefreshIndicator(
+                onRefresh: () => ref.read(libraryBooksProvider.notifier).refresh(),
+                child: ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: filtered.length,
+                  itemBuilder: (context, i) => _BookTile(book: filtered[i]),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }
 
-class IssueBookScreen extends StatefulWidget {
+class _BookTile extends StatelessWidget {
+  const _BookTile({required this.book});
+
+  final LibraryBookEntity book;
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassCard(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: Icon(Icons.book, color: AppColors.roleLibrarian),
+        title: Text(book.title),
+        subtitle: Text('${book.author} · ${book.category}'),
+        trailing: Chip(
+          label: Text(
+            '${book.availableCopies} of ${book.totalCopies} available',
+            style: const TextStyle(fontSize: 11),
+          ),
+          backgroundColor: book.isAvailable
+              ? AppColors.success.withValues(alpha: 0.15)
+              : AppColors.error.withValues(alpha: 0.12),
+          labelStyle: TextStyle(
+            color: book.isAvailable ? AppColors.success : AppColors.error,
+          ),
+          padding: EdgeInsets.zero,
+          visualDensity: VisualDensity.compact,
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Issue book
+// ---------------------------------------------------------------------------
+
+class IssueBookScreen extends ConsumerStatefulWidget {
   const IssueBookScreen({super.key});
 
   @override
-  State<IssueBookScreen> createState() => _IssueBookScreenState();
+  ConsumerState<IssueBookScreen> createState() => _IssueBookScreenState();
 }
 
-class _IssueBookScreenState extends State<IssueBookScreen> {
-  final _student = TextEditingController();
-  final _bookId = TextEditingController();
+class _IssueBookScreenState extends ConsumerState<IssueBookScreen> {
+  String? _bookId;
+  String? _studentId;
+  DateTime _dueDate = DateTime.now().add(const Duration(days: 14));
+  bool _submitting = false;
 
-  @override
-  void dispose() {
-    _student.dispose();
-    _bookId.dispose();
-    super.dispose();
+  Future<void> _pickDueDate() async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _dueDate,
+      firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(const Duration(days: 90)),
+    );
+    if (picked != null) setState(() => _dueDate = picked);
+  }
+
+  Future<void> _submit() async {
+    final bookId = _bookId;
+    final studentId = _studentId;
+    if (bookId == null || studentId == null) {
+      context.showErrorSnackBar('Pick a book and a student first');
+      return;
+    }
+
+    setState(() => _submitting = true);
+    try {
+      await ref.read(libraryRepositoryProvider).issueBook(
+            schoolId: MockData.schoolId,
+            bookId: bookId,
+            studentId: studentId,
+            dueDate: _dueDate,
+          );
+      await ref.read(libraryBooksProvider.notifier).refresh();
+      await ref.read(issuedBooksProvider.notifier).refresh();
+      if (!mounted) return;
+      context.showSuccessSnackBar('Book issued successfully');
+      setState(() {
+        _bookId = null;
+        _studentId = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      context.showErrorSnackBar('Could not issue book: $e');
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final booksAsync = ref.watch(libraryBooksProvider);
+    final studentsAsync = ref.watch(studentListProvider);
+
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
         GlassCard(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TextField(
-                controller: _student,
-                decoration: const InputDecoration(
-                  labelText: 'Student ID / Name',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.person),
+              studentsAsync.when(
+                loading: () => const LinearProgressIndicator(),
+                error: (e, _) => Text('Could not load students: $e'),
+                data: (students) => DropdownButtonFormField<String>(
+                  initialValue: _studentId,
+                  decoration: const InputDecoration(
+                    labelText: 'Student',
+                    border: OutlineInputBorder(),
+                    prefixIcon: Icon(Icons.person),
+                  ),
+                  items: students
+                      .map(
+                        (s) => DropdownMenuItem(
+                          value: s.id,
+                          child: Text(s.fullName),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (v) => setState(() => _studentId = v),
                 ),
               ),
               const SizedBox(height: 12),
-              TextField(
-                controller: _bookId,
-                decoration: const InputDecoration(
-                  labelText: 'Book Barcode',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.qr_code_scanner),
-                ),
+              booksAsync.when(
+                loading: () => const LinearProgressIndicator(),
+                error: (e, _) => Text('Could not load books: $e'),
+                data: (books) {
+                  final available =
+                      books.where((b) => b.availableCopies > 0).toList();
+                  return DropdownButtonFormField<String>(
+                    initialValue: _bookId,
+                    decoration: const InputDecoration(
+                      labelText: 'Book',
+                      border: OutlineInputBorder(),
+                      prefixIcon: Icon(Icons.menu_book),
+                    ),
+                    items: available
+                        .map(
+                          (b) => DropdownMenuItem(
+                            value: b.id,
+                            child: Text(
+                              '${b.title} (${b.availableCopies} left)',
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (v) => setState(() => _bookId = v),
+                  );
+                },
               ),
               const SizedBox(height: 12),
-              const ListTile(
-                leading: Icon(Icons.calendar_today),
-                title: Text('Due Date'),
-                subtitle: Text('12 August 2026 (14 days)'),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.calendar_today),
+                title: const Text('Due Date'),
+                subtitle: Text(
+                  '${_dueDate.day}/${_dueDate.month}/${_dueDate.year}',
+                ),
+                trailing: const Icon(Icons.edit_calendar),
+                onTap: _pickDueDate,
               ),
               const SizedBox(height: 12),
               FilledButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Book issued successfully')),
-                  );
-                },
-                icon: const Icon(Icons.check),
+                onPressed: _submitting ? null : _submit,
+                icon: _submitting
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.check),
                 label: const Text('Issue Book'),
               ),
             ],
@@ -173,159 +348,258 @@ class _IssueBookScreenState extends State<IssueBookScreen> {
   }
 }
 
-class ReturnBookScreen extends StatefulWidget {
+// ---------------------------------------------------------------------------
+// Return book
+// ---------------------------------------------------------------------------
+
+class ReturnBookScreen extends ConsumerWidget {
   const ReturnBookScreen({super.key});
 
   @override
-  State<ReturnBookScreen> createState() => _ReturnBookScreenState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final issuedAsync = ref.watch(issuedBooksProvider);
+    final booksAsync = ref.watch(libraryBooksProvider);
+    final studentsAsync = ref.watch(studentListProvider);
 
-class _ReturnBookScreenState extends State<ReturnBookScreen> {
-  final _bookId = TextEditingController();
+    if (issuedAsync.isLoading || booksAsync.isLoading || studentsAsync.isLoading) {
+      return const ShimmerList(padding: EdgeInsets.all(16));
+    }
+    final error = issuedAsync.error ?? booksAsync.error ?? studentsAsync.error;
+    if (error != null) {
+      return EmptyState(
+        icon: Icons.error_outline,
+        title: 'Could not load pending returns',
+        message: '$error',
+        isError: true,
+        actionLabel: 'Retry',
+        onAction: () => ref.read(issuedBooksProvider.notifier).refresh(),
+      );
+    }
 
-  @override
-  void dispose() {
-    _bookId.dispose();
-    super.dispose();
-  }
+    final issued = issuedAsync.value!;
+    final books = {for (final b in booksAsync.value!) b.id: b};
+    final students = {for (final s in studentsAsync.value!) s.id: s};
+    final pending = issued.where((i) => !i.isReturned).toList()
+      ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
 
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        GlassCard(
-          child: Column(
-            children: [
-              TextField(
-                controller: _bookId,
-                decoration: const InputDecoration(
-                  labelText: 'Book Barcode',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.qr_code_scanner),
-                ),
+    if (pending.isEmpty) {
+      return const EmptyState(
+        icon: Icons.task_alt,
+        title: 'No books currently issued',
+      );
+    }
+
+    return RefreshIndicator(
+      onRefresh: () => ref.read(issuedBooksProvider.notifier).refresh(),
+      child: ListView.builder(
+        padding: const EdgeInsets.all(16),
+        itemCount: pending.length,
+        itemBuilder: (context, i) {
+          final issue = pending[i];
+          final book = books[issue.bookId];
+          final student = students[issue.studentId];
+          return GlassCard(
+            margin: const EdgeInsets.only(bottom: 8),
+            child: ListTile(
+              title: Text(book?.title ?? 'Unknown book'),
+              subtitle: Text(
+                '${student?.fullName ?? 'Unknown student'} · '
+                '${issue.isOverdue ? 'Overdue' : 'Due'} '
+                '${issue.dueDate.day}/${issue.dueDate.month}/${issue.dueDate.year}',
               ),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Book returned. No fine due.'),
-                    ),
-                  );
+              leading: issue.isOverdue
+                  ? const Icon(Icons.warning_amber, color: AppColors.warning)
+                  : const Icon(Icons.input),
+              trailing: FilledButton.tonal(
+                onPressed: () async {
+                  await ref
+                      .read(issuedBooksProvider.notifier)
+                      .returnBook(issue.id);
+                  if (context.mounted) {
+                    context.showSuccessSnackBar(
+                      '${book?.title ?? 'Book'} returned'
+                      '${issue.fineAmount > 0 ? ' — fine of ₹${issue.fineAmount.toStringAsFixed(0)} applies' : '. No fine due.'}',
+                    );
+                  }
                 },
-                icon: const Icon(Icons.input),
-                label: const Text('Process Return'),
+                child: const Text('Return'),
               ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        Text('Pending Returns', style: Theme.of(context).textTheme.titleMedium),
-        GlassCard(
-          margin: const EdgeInsets.only(top: 8),
-          child: const ListTile(
-            title: Text('Physics Vol. 2'),
-            subtitle: Text('Rohan Mehta · Due today'),
-            trailing: Icon(Icons.warning_amber, color: AppColors.warning),
-          ),
-        ),
-      ],
+            ),
+          );
+        },
+      ),
     );
   }
 }
 
-class FinesScreen extends StatelessWidget {
+// ---------------------------------------------------------------------------
+// Fines
+// ---------------------------------------------------------------------------
+
+class FinesScreen extends ConsumerWidget {
   const FinesScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final issuedAsync = ref.watch(issuedBooksProvider);
+    final booksAsync = ref.watch(libraryBooksProvider);
+    final studentsAsync = ref.watch(studentListProvider);
+
+    if (issuedAsync.isLoading || booksAsync.isLoading || studentsAsync.isLoading) {
+      return const ShimmerList(padding: EdgeInsets.all(16));
+    }
+    final error = issuedAsync.error ?? booksAsync.error ?? studentsAsync.error;
+    if (error != null) {
+      return EmptyState(
+        icon: Icons.error_outline,
+        title: 'Could not load fines',
+        message: '$error',
+        isError: true,
+        actionLabel: 'Retry',
+        onAction: () => ref.read(issuedBooksProvider.notifier).refresh(),
+      );
+    }
+
+    final issued = issuedAsync.value!;
+    final students = {for (final s in studentsAsync.value!) s.id: s};
+    final fined = issued.where((i) => i.fineAmount > 0).toList()
+      ..sort((a, b) => b.fineAmount.compareTo(a.fineAmount));
+    final total = fined.fold<double>(0, (sum, i) => sum + i.fineAmount);
+
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const StatCard(
+        StatCard(
           label: 'Outstanding Fines',
-          value: '₹2,840',
+          value: '₹${total.toStringAsFixed(0)}',
           icon: Icons.gavel,
-          trend: '18 students',
+          trend: '${fined.length} record${fined.length == 1 ? '' : 's'}',
         ),
         const SizedBox(height: 16),
-        ...[
-          ('Kabir Singh', '₹120', '3 days overdue'),
-          ('Priya Nair', '₹80', '2 days overdue'),
-          ('Arjun Das', '₹200', '5 days overdue'),
-        ].map(
-          (f) => GlassCard(
-            margin: const EdgeInsets.only(bottom: 8),
-            child: ListTile(
-              title: Text(f.$1),
-              subtitle: Text(f.$3),
-              trailing: FilledButton.tonal(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Fine ${f.$2} collected from ${f.$1}'),
-                    ),
-                  );
-                },
-                child: Text(f.$2),
-              ),
-            ),
+        if (fined.isEmpty)
+          const EmptyState(
+            icon: Icons.sentiment_satisfied_alt,
+            title: 'No outstanding fines',
+          )
+        else
+          ...fined.map(
+            (issue) {
+              final student = students[issue.studentId];
+              return GlassCard(
+                margin: const EdgeInsets.only(bottom: 8),
+                child: ListTile(
+                  title: Text(student?.fullName ?? 'Unknown student'),
+                  subtitle: Text(
+                    issue.isReturned
+                        ? 'Returned late'
+                        : '${issue.dueDate.isBefore(DateTime.now()) ? DateTime.now().difference(issue.dueDate).inDays : 0} days overdue',
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text('₹${issue.fineAmount.toStringAsFixed(0)}'),
+                      const SizedBox(width: 8),
+                      TextButton(
+                        onPressed: () async {
+                          await ref
+                              .read(issuedBooksProvider.notifier)
+                              .waiveFine(issue.id);
+                          if (context.mounted) {
+                            context.showSuccessSnackBar(
+                              'Fine waived for ${student?.fullName ?? 'student'}',
+                            );
+                          }
+                        },
+                        child: const Text('Waive'),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
           ),
-        ),
       ],
     );
   }
 }
 
-class SearchBooksScreen extends StatefulWidget {
+// ---------------------------------------------------------------------------
+// Search
+// ---------------------------------------------------------------------------
+
+class SearchBooksScreen extends ConsumerStatefulWidget {
   const SearchBooksScreen({super.key});
 
   @override
-  State<SearchBooksScreen> createState() => _SearchBooksScreenState();
+  ConsumerState<SearchBooksScreen> createState() => _SearchBooksScreenState();
 }
 
-class _SearchBooksScreenState extends State<SearchBooksScreen> {
+class _SearchBooksScreenState extends ConsumerState<SearchBooksScreen> {
   String _query = '';
-
-  static const _all = [
-    'Physics Vol. 2',
-    'The Alchemist',
-    'History of India',
-    'Organic Chemistry',
-    'Mathematics Part 1',
-  ];
 
   @override
   Widget build(BuildContext context) {
-    final results = _query.isEmpty
-        ? _all
-        : _all
-              .where((b) => b.toLowerCase().contains(_query.toLowerCase()))
-              .toList();
+    final booksAsync = ref.watch(libraryBooksProvider);
 
     return Column(
       children: [
         Padding(
           padding: const EdgeInsets.all(16),
           child: SearchBar(
-            hintText: 'Search by title, author, ISBN...',
+            hintText: 'Search by title, author, or category...',
             leading: const Icon(Icons.search),
             onChanged: (v) => setState(() => _query = v),
           ),
         ),
         Expanded(
-          child: ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: results.length,
-            itemBuilder: (context, i) => GlassCard(
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                leading: const Icon(Icons.menu_book),
-                title: Text(results[i]),
-                trailing: const Icon(Icons.chevron_right),
-              ),
+          child: booksAsync.when(
+            loading: () => const ShimmerList(
+              padding: EdgeInsets.symmetric(horizontal: 16),
             ),
+            error: (error, _) => EmptyState(
+              icon: Icons.error_outline,
+              title: 'Could not load books',
+              message: '$error',
+              isError: true,
+            ),
+            data: (books) {
+              final q = _query.trim().toLowerCase();
+              final results = q.isEmpty
+                  ? books
+                  : books
+                      .where(
+                        (b) =>
+                            b.title.toLowerCase().contains(q) ||
+                            b.author.toLowerCase().contains(q) ||
+                            b.category.toLowerCase().contains(q),
+                      )
+                      .toList();
+
+              if (results.isEmpty) {
+                return const EmptyState(
+                  icon: Icons.search_off,
+                  title: 'No matching books',
+                  message: 'Try a different title, author, or category.',
+                );
+              }
+
+              return ListView.builder(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemCount: results.length,
+                itemBuilder: (context, i) {
+                  final b = results[i];
+                  return GlassCard(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    child: ListTile(
+                      leading: const Icon(Icons.menu_book),
+                      title: Text(b.title),
+                      subtitle: Text('${b.author} · ${b.category}'),
+                      trailing: const Icon(Icons.chevron_right),
+                    ),
+                  );
+                },
+              );
+            },
           ),
         ),
       ],

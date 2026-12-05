@@ -58,8 +58,12 @@ import 'package:edu_connect/presentation/screens/teacher/teacher_dashboard.dart'
 import 'package:edu_connect/presentation/screens/teacher/teacher_extra_screens.dart';
 import 'package:edu_connect/presentation/screens/teacher/teacher_reports_screen.dart';
 import 'package:edu_connect/presentation/screens/teacher/teacher_shell.dart';
+import 'package:edu_connect/presentation/screens/transport/drivers_screen.dart';
+import 'package:edu_connect/presentation/screens/transport/gps_tracking_screen.dart';
+import 'package:edu_connect/presentation/screens/transport/routes_screen.dart';
 import 'package:edu_connect/presentation/screens/transport/transport_dashboard.dart';
 import 'package:edu_connect/presentation/screens/transport/transport_shell.dart';
+import 'package:edu_connect/presentation/screens/transport/vehicles_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -269,42 +273,27 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, __, child) => TransportShell(child: child),
         routes: [
           GoRoute(path: '/transport', builder: (_, __) => const TransportDashboard()),
-          // These modules don't have dedicated screens yet; the same
-          // "coming in next phase" placeholder already used for not-yet-built
-          // admin modules keeps every nav destination navigable (no "no
-          // routes for location" crash) until each one gets its own screen.
           GoRoute(
             path: '/transport/vehicles',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Vehicles',
-              description: 'Manage the school bus fleet.',
-              icon: Icons.directions_bus_outlined,
-            ),
+            builder: (_, __) => const VehiclesScreen(),
           ),
           GoRoute(
             path: '/transport/drivers',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Drivers',
-              description: 'Manage driver records and assignments.',
-              icon: Icons.person_outlined,
-            ),
+            builder: (_, __) => const DriversScreen(),
           ),
           GoRoute(
             path: '/transport/routes',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Routes',
-              description: 'Plan and manage bus routes.',
-              icon: Icons.route_outlined,
-            ),
+            builder: (_, __) => const RoutesScreen(),
           ),
           GoRoute(
             path: '/transport/gps',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'GPS',
-              description: 'Live bus location tracking.',
-              icon: Icons.gps_fixed_outlined,
-            ),
+            builder: (_, __) => const GpsTrackingScreen(),
           ),
+          // Fuel/Maintenance/Emergency have no backing entity or repository
+          // anywhere in this codebase yet, so the same "coming in next
+          // phase" placeholder already used for not-yet-built admin modules
+          // keeps these nav destinations navigable (no "no routes for
+          // location" crash) until each one gets its own data model.
           GoRoute(
             path: '/transport/fuel',
             builder: (_, __) => const ModulePlaceholderScreen(

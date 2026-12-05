@@ -1,9 +1,25 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/utils/extensions.dart';
+import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
+import 'package:edu_connect/core/widgets/shimmer_loading.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
+import 'package:edu_connect/domain/entities/fee_entity.dart';
+import 'package:edu_connect/domain/entities/staff_entity.dart';
+import 'package:edu_connect/domain/entities/student_entity.dart';
+import 'package:edu_connect/presentation/providers/fee_provider.dart';
+import 'package:edu_connect/presentation/providers/repository_providers.dart';
+import 'package:edu_connect/presentation/providers/staff_provider.dart';
+import 'package:edu_connect/presentation/providers/student_provider.dart';
+import 'package:edu_connect/presentation/screens/admin/module_placeholder_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+// NOTE: this class is unused — app_router.dart imports this file with
+// `hide AccountantDashboard` and uses the real, provider-wired dashboard from
+// accountant_dashboard.dart instead. Left in place untouched so the router's
+// import statement keeps resolving.
 class AccountantDashboard extends StatelessWidget {
   const AccountantDashboard({super.key});
 
@@ -78,138 +94,302 @@ class AccountantDashboard extends StatelessWidget {
   }
 }
 
-class FeeCollectionScreen extends StatefulWidget {
+String _statusLabel(FeeStatus status) => switch (status) {
+      FeeStatus.pending => 'Pending',
+      FeeStatus.partial => 'Partial',
+      FeeStatus.paid => 'Paid',
+      FeeStatus.overdue => 'Overdue',
+      FeeStatus.waived => 'Waived',
+    };
+
+Color _statusColor(FeeStatus status) => switch (status) {
+      FeeStatus.paid => AppColors.success,
+      FeeStatus.waived => AppColors.info,
+      FeeStatus.partial => AppColors.warning,
+      FeeStatus.overdue => AppColors.error,
+      FeeStatus.pending => AppColors.warning,
+    };
+
+/// Real student name for a fee record, falling back to its studentId when
+/// the roster hasn't loaded yet (keeps the UI usable instead of blocking on
+/// a second async source before anything renders).
+String _studentName(List<StudentEntity> students, String studentId) {
+  for (final s in students) {
+    if (s.id == studentId) return s.fullName;
+  }
+  return studentId;
+}
+
+// ---------------------------------------------------------------------------
+// Fee Collection
+// ---------------------------------------------------------------------------
+
+class FeeCollectionScreen extends ConsumerWidget {
   const FeeCollectionScreen({super.key});
 
   @override
-  State<FeeCollectionScreen> createState() => _FeeCollectionScreenState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final feesAsync = ref.watch(feeListProvider);
+    final studentsAsync = ref.watch(studentListProvider);
 
-class _FeeCollectionScreenState extends State<FeeCollectionScreen> {
-  final _student = TextEditingController(text: 'Rohan Mehta');
-  final _amount = TextEditingController(text: '12500');
+    return feesAsync.when(
+      loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
+      error: (error, _) => EmptyState(
+        icon: Icons.error_outline,
+        title: 'Could not load fees',
+        message: '$error',
+        isError: true,
+        actionLabel: 'Retry',
+        onAction: () => ref.read(feeListProvider.notifier).refresh(),
+      ),
+      data: (fees) {
+        final due = fees.where((f) => !f.isFullyPaid).toList()
+          ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
+        final students = studentsAsync.valueOrNull ?? const <StudentEntity>[];
 
-  @override
-  void dispose() {
-    _student.dispose();
-    _amount.dispose();
-    super.dispose();
-  }
+        if (due.isEmpty) {
+          return const EmptyState(
+            icon: Icons.task_alt,
+            title: 'All fees collected',
+            message: 'No pending balances right now.',
+          );
+        }
 
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        GlassCard(
-          child: Column(
-            children: [
-              TextField(
-                controller: _student,
-                decoration: const InputDecoration(
-                  labelText: 'Student',
-                  border: OutlineInputBorder(),
+        return RefreshIndicator(
+          onRefresh: () => ref.read(feeListProvider.notifier).refresh(),
+          child: ListView.separated(
+            padding: const EdgeInsets.all(16),
+            itemCount: due.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 8),
+            itemBuilder: (context, index) {
+              final fee = due[index];
+              return GlassCard(
+                child: ListTile(
+                  title: Text(_studentName(students, fee.studentId)),
+                  subtitle: Text(
+                    '${fee.feeType} · Due ${fee.dueDate.day}/${fee.dueDate.month}/${fee.dueDate.year}',
+                  ),
+                  trailing: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        '₹${fee.balance.toStringAsFixed(0)}',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 4),
+                      FilledButton(
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 4,
+                          ),
+                          minimumSize: const Size(0, 32),
+                        ),
+                        onPressed: () async {
+                          final repo = ref.read(feeRepositoryProvider);
+                          final receipt =
+                              'RCP-${DateTime.now().millisecondsSinceEpoch % 100000}';
+                          await repo.recordPayment(
+                            feeId: fee.id,
+                            amount: fee.balance,
+                            receiptNumber: receipt,
+                          );
+                          await ref.read(feeListProvider.notifier).refresh();
+                          if (context.mounted) {
+                            context.showSuccessSnackBar(
+                              'Receipt #$receipt generated',
+                            );
+                          }
+                        },
+                        child: const Text('Collect'),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _amount,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Amount (₹)',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: 12),
-              DropdownMenu<String>(
-                initialSelection: 'Cash',
-                label: const Text('Mode'),
-                dropdownMenuEntries: const [
-                  DropdownMenuEntry(value: 'Cash', label: 'Cash'),
-                  DropdownMenuEntry(value: 'UPI', label: 'UPI'),
-                  DropdownMenuEntry(value: 'Cheque', label: 'Cheque'),
-                ],
-                onSelected: (_) {},
-              ),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Receipt #RCP-4821 generated'),
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.receipt),
-                label: const Text('Record Payment'),
-              ),
-            ],
+              );
+            },
           ),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          'Recent Collections',
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        ...[
-          'Ananya Patel · ₹12,500',
-          'Kabir Singh · ₹12,500',
-          'Isha Verma · ₹8,000',
-        ].map(
-          (t) => GlassCard(
-            margin: const EdgeInsets.only(top: 8),
-            child: ListTile(
-              title: Text(t),
-              trailing: const Icon(
-                Icons.check_circle,
-                color: AppColors.success,
-              ),
-            ),
-          ),
-        ),
-      ],
+        );
+      },
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// Invoices (read-only ledger over every fee record)
+// ---------------------------------------------------------------------------
+
+class InvoicesScreen extends ConsumerWidget {
+  const InvoicesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final feesAsync = ref.watch(feeListProvider);
+    final studentsAsync = ref.watch(studentListProvider);
+
+    return feesAsync.when(
+      loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
+      error: (error, _) => EmptyState(
+        icon: Icons.error_outline,
+        title: 'Could not load invoices',
+        message: '$error',
+        isError: true,
+        actionLabel: 'Retry',
+        onAction: () => ref.read(feeListProvider.notifier).refresh(),
+      ),
+      data: (fees) {
+        if (fees.isEmpty) {
+          return const EmptyState(
+            icon: Icons.receipt_long_outlined,
+            title: 'No invoices yet',
+          );
+        }
+        final students = studentsAsync.valueOrNull ?? const <StudentEntity>[];
+
+        return RefreshIndicator(
+          onRefresh: () => ref.read(feeListProvider.notifier).refresh(),
+          child: ListView.separated(
+            padding: const EdgeInsets.all(16),
+            itemCount: fees.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 8),
+            itemBuilder: (context, index) {
+              final fee = fees[index];
+              return GlassCard(
+                child: ListTile(
+                  title: Text(
+                    '${fee.receiptNumber ?? fee.id} · ${_studentName(students, fee.studentId)}',
+                  ),
+                  subtitle: Text(
+                    '${fee.feeType} · ${fee.academicYear}${fee.term != null ? ' · ${fee.term}' : ''}',
+                  ),
+                  trailing: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        '₹${fee.amount.toStringAsFixed(0)}',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 4),
+                      Chip(
+                        label: Text(
+                          _statusLabel(fee.status),
+                          style: const TextStyle(fontSize: 11),
+                        ),
+                        backgroundColor:
+                            _statusColor(fee.status).withValues(alpha: 0.15),
+                        labelStyle: TextStyle(color: _statusColor(fee.status)),
+                        padding: EdgeInsets.zero,
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Payroll (real staff roster; no backing payroll-amount entity exists, so
+// this tracks a per-row "paid this month" toggle rather than inventing
+// salary figures)
+// ---------------------------------------------------------------------------
+
+class SalaryPayrollScreen extends ConsumerStatefulWidget {
+  const SalaryPayrollScreen({super.key});
+
+  @override
+  ConsumerState<SalaryPayrollScreen> createState() =>
+      _SalaryPayrollScreenState();
+}
+
+class _SalaryPayrollScreenState extends ConsumerState<SalaryPayrollScreen> {
+  final _paidThisMonth = <String>{};
+
+  @override
+  Widget build(BuildContext context) {
+    final staffAsync = ref.watch(staffListProvider);
+
+    return staffAsync.when(
+      loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
+      error: (error, _) => EmptyState(
+        icon: Icons.error_outline,
+        title: 'Could not load staff',
+        message: '$error',
+        isError: true,
+        actionLabel: 'Retry',
+        onAction: () => ref.read(staffListProvider.notifier).refresh(),
+      ),
+      data: (staff) {
+        final paidCount = _paidThisMonth.length;
+
+        return RefreshIndicator(
+          onRefresh: () => ref.read(staffListProvider.notifier).refresh(),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              StatCard(
+                label: 'Payroll Run',
+                value: '$paidCount / ${staff.length} paid',
+                icon: Icons.people,
+                trend: '${staff.where((s) => s.isActive).length} active staff',
+              ),
+              const SizedBox(height: 16),
+              ...staff.map((StaffEntity member) {
+                final isPaid = _paidThisMonth.contains(member.id);
+                return GlassCard(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  child: ListTile(
+                    title: Text(member.name),
+                    subtitle: Text(
+                      '${member.role} · ${member.department}'
+                      '${member.isOnLeave ? ' · On leave' : ''}',
+                    ),
+                    trailing: FilterChip(
+                      label: Text(isPaid ? 'Paid' : 'Mark Paid'),
+                      selected: isPaid,
+                      onSelected: (_) {
+                        setState(() {
+                          if (isPaid) {
+                            _paidThisMonth.remove(member.id);
+                          } else {
+                            _paidThisMonth.add(member.id);
+                          }
+                        });
+                      },
+                    ),
+                  ),
+                );
+              }),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Expenses / Income / GST / Export — no backing entity or repository exists
+// anywhere in this codebase for raw bookkeeping categories, so these stay as
+// honest "coming in next phase" placeholders rather than more fake numbers.
+// ---------------------------------------------------------------------------
 
 class ExpensesScreen extends StatelessWidget {
   const ExpensesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        const StatCard(
-          label: 'This Month',
-          value: '₹2.8L',
-          icon: Icons.money_off,
-          trend: '18 entries',
-        ),
-        const SizedBox(height: 16),
-        ...[
-          ('Electricity Bill', '₹45,000', 'Utilities'),
-          ('Lab Supplies', '₹28,500', 'Academic'),
-          ('Bus Maintenance', '₹62,000', 'Transport'),
-        ].map(
-          (e) => GlassCard(
-            margin: const EdgeInsets.only(bottom: 8),
-            child: ListTile(
-              title: Text(e.$1),
-              subtitle: Text(e.$3),
-              trailing: Text(
-                e.$2,
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ),
-          ),
-        ),
-        FilledButton.tonalIcon(
-          onPressed: () {},
-          icon: const Icon(Icons.add),
-          label: const Text('Add Expense'),
-        ),
-      ],
+    return const ModulePlaceholderScreen(
+      title: 'Expenses',
+      description: 'Track and categorize school operating expenses.',
+      icon: Icons.trending_down,
     );
   }
 }
@@ -219,143 +399,10 @@ class IncomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        const Row(
-          children: [
-            Expanded(
-              child: StatCard(
-                label: 'Fee Income',
-                value: '₹42L',
-                icon: Icons.school,
-              ),
-            ),
-            SizedBox(width: 12),
-            Expanded(
-              child: StatCard(
-                label: 'Other',
-                value: '₹3.2L',
-                icon: Icons.attach_money,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        GlassCard(
-          child: Column(
-            children: [
-              _incomeRow('Tuition Fees', '₹32,00,000', 0.76),
-              _incomeRow('Transport Fees', '₹6,50,000', 0.15),
-              _incomeRow('Lab & Misc', '₹3,50,000', 0.09),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _incomeRow(String label, String amount, double share) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(child: Text(label)),
-              Text(amount, style: const TextStyle(fontWeight: FontWeight.bold)),
-            ],
-          ),
-          LinearProgressIndicator(
-            value: share,
-            color: AppColors.roleAccountant,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class InvoicesScreen extends StatelessWidget {
-  const InvoicesScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        FilledButton.tonalIcon(
-          onPressed: () {},
-          icon: const Icon(Icons.add),
-          label: const Text('Create Invoice'),
-        ),
-        const SizedBox(height: 16),
-        ...[
-          ('INV-2026-0842', 'Green Valley Pvt Ltd', '₹1,25,000', 'Paid'),
-          ('INV-2026-0841', 'Tech Supplies Co.', '₹48,500', 'Pending'),
-          ('INV-2026-0840', 'Stationery Mart', '₹12,800', 'Paid'),
-        ].map(
-          (i) => GlassCard(
-            margin: const EdgeInsets.only(bottom: 8),
-            child: ListTile(
-              title: Text(i.$1),
-              subtitle: Text('${i.$2} · ${i.$4}'),
-              trailing: Text(
-                i.$3,
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class SalaryPayrollScreen extends StatelessWidget {
-  const SalaryPayrollScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        const StatCard(
-          label: 'Payroll Due',
-          value: '₹18.6L',
-          icon: Icons.people,
-          trend: '64 staff · Aug 2026',
-        ),
-        const SizedBox(height: 16),
-        ...[
-          ('Teaching Staff', '42', '₹12,40,000'),
-          ('Non-Teaching', '18', '₹4,20,000'),
-          ('Transport', '4', '₹2,00,000'),
-        ].map(
-          (r) => GlassCard(
-            margin: const EdgeInsets.only(bottom: 8),
-            child: ListTile(
-              title: Text(r.$1),
-              subtitle: Text('${r.$2} employees'),
-              trailing: Text(
-                r.$3,
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ),
-          ),
-        ),
-        FilledButton(
-          onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Payroll processed for August 2026'),
-              ),
-            );
-          },
-          child: const Text('Process Payroll'),
-        ),
-      ],
+    return const ModulePlaceholderScreen(
+      title: 'Income',
+      description: 'Break down revenue by fee type and other sources.',
+      icon: Icons.trending_up,
     );
   }
 }
@@ -365,119 +412,23 @@ class GstReportsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        const Row(
-          children: [
-            Expanded(
-              child: StatCard(
-                label: 'GST Collected',
-                value: '₹4.2L',
-                icon: Icons.account_balance,
-              ),
-            ),
-            SizedBox(width: 12),
-            Expanded(
-              child: StatCard(
-                label: 'Payable',
-                value: '₹3.8L',
-                icon: Icons.payment,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        ...[
-          'GSTR-1 (Jul 2026)',
-          'GSTR-3B (Jul 2026)',
-          'Annual Return FY25',
-        ].map(
-          (r) => GlassCard(
-            margin: const EdgeInsets.only(bottom: 8),
-            child: ListTile(
-              title: Text(r),
-              trailing: FilledButton.tonal(
-                onPressed: () {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text('Downloading $r...')));
-                },
-                child: const Text('Download'),
-              ),
-            ),
-          ),
-        ),
-      ],
+    return const ModulePlaceholderScreen(
+      title: 'GST Reports',
+      description: 'Generate and file GSTR returns for the school.',
+      icon: Icons.account_balance,
     );
   }
 }
 
-class ExportScreen extends StatefulWidget {
+class ExportScreen extends StatelessWidget {
   const ExportScreen({super.key});
 
   @override
-  State<ExportScreen> createState() => _ExportScreenState();
-}
-
-class _ExportScreenState extends State<ExportScreen> {
-  final _selected = <String>{'Fees', 'Expenses'};
-
-  @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        GlassCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Export Data',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 12),
-              ...['Fees', 'Expenses', 'Income', 'Payroll', 'GST'].map(
-                (item) => CheckboxListTile(
-                  title: Text(item),
-                  value: _selected.contains(item),
-                  onChanged: (v) {
-                    setState(() {
-                      if (v == true) {
-                        _selected.add(item);
-                      } else {
-                        _selected.remove(item);
-                      }
-                    });
-                  },
-                ),
-              ),
-              DropdownMenu<String>(
-                initialSelection: 'CSV',
-                label: const Text('Format'),
-                dropdownMenuEntries: const [
-                  DropdownMenuEntry(value: 'CSV', label: 'CSV'),
-                  DropdownMenuEntry(value: 'Excel', label: 'Excel'),
-                  DropdownMenuEntry(value: 'PDF', label: 'PDF'),
-                ],
-                onSelected: (_) {},
-              ),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Exporting ${_selected.join(', ')}...'),
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.download),
-                label: const Text('Export'),
-              ),
-            ],
-          ),
-        ),
-      ],
+    return const ModulePlaceholderScreen(
+      title: 'Export Data',
+      description: 'Export fees, expenses, income and payroll as CSV/Excel/PDF.',
+      icon: Icons.download,
     );
   }
 }

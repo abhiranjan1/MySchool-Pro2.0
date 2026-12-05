@@ -5850,3 +5850,9 @@ dart-sdk/lib/async/schedule_microtask.dart 40:34                                
 dart-sdk/lib/async/schedule_microtask.dart 49:5                                   _startMicrotaskLoop
 dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
 dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 183:69               <fn>
+AppInspector: Error calling Runtime.evaluate with params {expression: dartDevEmbedder.debugger.extensionNames, returnByValue: true, contextId: 1}Error: WipError -32000 Cannot find context with specified id
+
+Error calling Runtime.evaluate with params {expression: dartDevEmbedder.debugger.extensionNames, returnByValue: true, contextId: 1}
+AppInspector: Error calling Runtime.evaluate with params {expression: dartDevEmbedder.debugger.extensionNames, returnByValue: true, contextId: 1}Error: WipError -32000 Cannot find context with specified id
+
+Error calling Runtime.evaluate with params {expression: dartDevEmbedder.debugger.extensionNames, returnByValue: true, contextId: 1}
