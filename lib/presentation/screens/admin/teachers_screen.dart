@@ -3,6 +3,7 @@ import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
+import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/teacher_entity.dart';
 import 'package:edu_connect/presentation/providers/teacher_provider.dart';
 import 'package:flutter/material.dart';
@@ -24,15 +25,152 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
     super.dispose();
   }
 
+  Future<void> _openAddTeacherDialog() async {
+    final formKey = GlobalKey<FormState>();
+    final firstNameController = TextEditingController();
+    final lastNameController = TextEditingController();
+    final subjectController = TextEditingController();
+    final phoneController = TextEditingController();
+    final emailController = TextEditingController();
+    String department = 'General';
+    const departments = [
+      'General',
+      'Science',
+      'Mathematics',
+      'Languages',
+      'Social Studies',
+      'Arts & Sports',
+    ];
+
+    final created = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (dialogContext, setDialogState) {
+            return AlertDialog(
+              title: const Text('Add Teacher'),
+              content: SingleChildScrollView(
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TextFormField(
+                        controller: firstNameController,
+                        decoration: const InputDecoration(
+                          labelText: 'First name',
+                        ),
+                        validator: (v) => (v == null || v.trim().isEmpty)
+                            ? 'Required'
+                            : null,
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: lastNameController,
+                        decoration: const InputDecoration(
+                          labelText: 'Last name',
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: subjectController,
+                        decoration: const InputDecoration(
+                          labelText: 'Subjects (comma separated)',
+                          hintText: 'Mathematics, Physics',
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField<String>(
+                        initialValue: department,
+                        decoration: const InputDecoration(
+                          labelText: 'Department',
+                        ),
+                        items: departments
+                            .map(
+                              (d) => DropdownMenuItem(value: d, child: Text(d)),
+                            )
+                            .toList(),
+                        onChanged: (v) =>
+                            setDialogState(() => department = v ?? department),
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: phoneController,
+                        keyboardType: TextInputType.phone,
+                        decoration: const InputDecoration(labelText: 'Phone'),
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: const InputDecoration(labelText: 'Email'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(false),
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: () {
+                    if (formKey.currentState?.validate() ?? false) {
+                      Navigator.of(dialogContext).pop(true);
+                    }
+                  },
+                  child: const Text('Add'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+
+    if (created != true || !mounted) return;
+    final now = DateTime.now();
+    final newId = 'teacher_${now.microsecondsSinceEpoch}';
+    final subjects = subjectController.text
+        .split(',')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toList();
+
+    final teacher = TeacherEntity(
+      id: newId,
+      userId: 'user_$newId',
+      schoolId: MockData.schoolId,
+      employeeId: 'EMP${now.millisecondsSinceEpoch}',
+      firstName: firstNameController.text.trim(),
+      lastName: lastNameController.text.trim(),
+      subjects: subjects,
+      department: department,
+      phone: phoneController.text.trim().nullIfEmpty,
+      email: emailController.text.trim().nullIfEmpty,
+      isActive: true,
+      joiningDate: now,
+    );
+
+    try {
+      await ref.read(teacherListProvider.notifier).addTeacher(teacher);
+      if (!mounted) return;
+      context.showSuccessSnackBar('${teacher.fullName} added');
+    } catch (e) {
+      if (!mounted) return;
+      context.showErrorSnackBar('Could not add teacher: $e');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final teachersAsync = ref.watch(teacherListProvider);
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          context.showSnackBar('Add Teacher form coming soon');
-        },
+        onPressed: _openAddTeacherDialog,
         icon: const Icon(Icons.person_add),
         label: const Text('Add Teacher'),
       ),

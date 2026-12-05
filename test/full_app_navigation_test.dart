@@ -115,6 +115,22 @@ void main() {
         of: drawer,
         matching: find.text(label),
       );
+
+      // Some roles (Admin has 20 destinations) list more items than fit on
+      // one screen, so later ones aren't built/visible until the Drawer's
+      // internal list is scrolled down to them. scrollUntilVisible uses a
+      // bounded number of discrete pump()s (not pumpAndSettle), so it stays
+      // safe even with the Transport GPS screen's never-idle Timer-driven
+      // stream running underneath.
+      await tester.scrollUntilVisible(
+        destinationTile,
+        200.0,
+        scrollable: find
+            .descendant(of: drawer, matching: find.byType(Scrollable))
+            .first,
+      );
+      await _settle(tester);
+
       expect(
         destinationTile,
         findsOneWidget,
@@ -162,7 +178,7 @@ void main() {
         'Settings',
       ],
     );
-  });
+  }, timeout: const Timeout(Duration(seconds: 60)));
 
   testWidgets('Teacher: every destination navigates without crashing', (
     tester,
@@ -182,7 +198,7 @@ void main() {
         'Reports',
       ],
     );
-  });
+  }, timeout: const Timeout(Duration(seconds: 60)));
 
   testWidgets('Student: every destination navigates without crashing', (
     tester,
@@ -200,7 +216,7 @@ void main() {
         'Chat',
       ],
     );
-  });
+  }, timeout: const Timeout(Duration(seconds: 60)));
 
   testWidgets('Parent: every destination navigates without crashing', (
     tester,
@@ -217,7 +233,7 @@ void main() {
         'Chat',
       ],
     );
-  });
+  }, timeout: const Timeout(Duration(seconds: 60)));
 
   testWidgets('Accountant: every destination navigates without crashing', (
     tester,
@@ -235,7 +251,7 @@ void main() {
         'Export',
       ],
     );
-  });
+  }, timeout: const Timeout(Duration(seconds: 60)));
 
   testWidgets('Librarian: every destination navigates without crashing', (
     tester,
@@ -245,7 +261,7 @@ void main() {
       roleDisplayName: 'Librarian',
       destinations: const ['Books', 'Issue', 'Return', 'Fines', 'Search'],
     );
-  });
+  }, timeout: const Timeout(Duration(seconds: 60)));
 
   testWidgets('Transport: every destination navigates without crashing', (
     tester,
@@ -263,5 +279,5 @@ void main() {
         'Emergency',
       ],
     );
-  });
+  }, timeout: const Timeout(Duration(seconds: 60)));
 }

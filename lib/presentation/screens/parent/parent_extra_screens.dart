@@ -176,91 +176,12 @@ class _ParentPayFeesScreenState extends State<ParentPayFeesScreen> {
   }
 }
 
-class ParentLiveBusScreen extends StatelessWidget {
-  const ParentLiveBusScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        GlassCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.directions_bus, color: AppColors.roleTransport),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Bus Route 7',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const Spacer(),
-                  Chip(
-                    label: const Text(
-                      'On Route',
-                      style: TextStyle(fontSize: 11),
-                    ),
-                    backgroundColor: AppColors.success.withValues(alpha: 0.15),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              const Text('Driver: Rajesh Kumar · MH-04-AB-1234'),
-              const Text('Stop: Green Park Gate · +91 98765 43210'),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        GlassCard(
-          padding: EdgeInsets.zero,
-          child: Container(
-            height: 200,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              gradient: LinearGradient(
-                colors: [
-                  AppColors.primary.withValues(alpha: 0.1),
-                  AppColors.info.withValues(alpha: 0.1),
-                ],
-              ),
-            ),
-            child: const Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.map, size: 48, color: AppColors.primary),
-                  SizedBox(height: 8),
-                  Text('Live Map Placeholder'),
-                  Text(
-                    'Bus is 1.2 km away',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        const StatCard(
-          label: 'ETA to Stop',
-          value: '8 min',
-          icon: Icons.schedule,
-          trend: 'Arriving 7:42 AM',
-        ),
-        const SizedBox(height: 12),
-        LinearProgressIndicator(
-          value: 0.65,
-          color: AppColors.primary,
-          minHeight: 8,
-        ),
-        const SizedBox(height: 8),
-        const Text('Last updated: 2 min ago'),
-      ],
-    );
-  }
-}
+// NOTE: the real "live bus" screen the app routes to (/parent/bus) is
+// ParentBusScreen in parent_sub_screens.dart, which renders the shared
+// BusTrackingView backed by bus_tracking_provider's real stream — not this
+// file. A dead, hard-coded-fake-data StatelessWidget used to live here
+// unreferenced by any route; it has been removed rather than left as
+// unreachable but misleading placeholder code.
 
 class ParentPtmScheduleScreen extends StatelessWidget {
   const ParentPtmScheduleScreen({super.key});

@@ -3,13 +3,131 @@ import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
+import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
+import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/providers/notice_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class NoticesScreen extends ConsumerWidget {
   const NoticesScreen({super.key});
+
+  Future<void> _openNewNoticeDialog(BuildContext context, WidgetRef ref) async {
+    final formKey = GlobalKey<FormState>();
+    final titleController = TextEditingController();
+    final bodyController = TextEditingController();
+    NoticeType type = NoticeType.general;
+    NoticePriority priority = NoticePriority.normal;
+
+    final created = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (dialogContext, setDialogState) {
+            return AlertDialog(
+              title: const Text('New Notice'),
+              content: SingleChildScrollView(
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TextFormField(
+                        controller: titleController,
+                        decoration: const InputDecoration(labelText: 'Title'),
+                        validator: (v) => (v == null || v.trim().isEmpty)
+                            ? 'Required'
+                            : null,
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: bodyController,
+                        maxLines: 3,
+                        decoration: const InputDecoration(labelText: 'Message'),
+                        validator: (v) => (v == null || v.trim().isEmpty)
+                            ? 'Required'
+                            : null,
+                      ),
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField<NoticeType>(
+                        initialValue: type,
+                        decoration: const InputDecoration(labelText: 'Type'),
+                        items: NoticeType.values
+                            .map(
+                              (t) => DropdownMenuItem(
+                                value: t,
+                                child: Text(t.name.capitalize()),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (v) =>
+                            setDialogState(() => type = v ?? type),
+                      ),
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField<NoticePriority>(
+                        initialValue: priority,
+                        decoration: const InputDecoration(
+                          labelText: 'Priority',
+                        ),
+                        items: NoticePriority.values
+                            .map(
+                              (p) => DropdownMenuItem(
+                                value: p,
+                                child: Text(p.name.capitalize()),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (v) =>
+                            setDialogState(() => priority = v ?? priority),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(false),
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: () {
+                    if (formKey.currentState?.validate() ?? false) {
+                      Navigator.of(dialogContext).pop(true);
+                    }
+                  },
+                  child: const Text('Publish'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+
+    if (created != true || !context.mounted) return;
+    final currentUser = ref.read(currentUserProvider);
+    final notice = NoticeEntity(
+      id: 'notice_${DateTime.now().microsecondsSinceEpoch}',
+      schoolId: MockData.schoolId,
+      title: titleController.text.trim(),
+      body: bodyController.text.trim(),
+      type: type,
+      priority: priority,
+      publishedBy: currentUser?.id ?? 'admin',
+      publishedAt: DateTime.now(),
+    );
+
+    try {
+      await ref.read(noticeListProvider.notifier).addNotice(notice);
+      if (!context.mounted) return;
+      context.showSuccessSnackBar('Notice published');
+    } catch (e) {
+      if (!context.mounted) return;
+      context.showErrorSnackBar('Could not publish notice: $e');
+    }
+  }
 
   IconData _iconFor(NoticeType type) {
     switch (type) {
@@ -46,9 +164,7 @@ class NoticesScreen extends ConsumerWidget {
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          context.showSnackBar('New Notice form coming soon');
-        },
+        onPressed: () => _openNewNoticeDialog(context, ref),
         icon: const Icon(Icons.add),
         label: const Text('New Notice'),
       ),
@@ -99,10 +215,34 @@ class NoticesScreen extends ConsumerWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    trailing: notice.isPinned
-                        ? const Icon(Icons.push_pin, size: 16)
-                        : const Icon(Icons.chevron_right),
-                    onTap: () {},
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (notice.isPinned)
+                          const Padding(
+                            padding: EdgeInsets.only(right: 4),
+                            child: Icon(Icons.push_pin, size: 16),
+                          ),
+                        PopupMenuButton<String>(
+                          onSelected: (value) async {
+                            if (value == 'delete') {
+                              await ref
+                                  .read(noticeListProvider.notifier)
+                                  .deleteNotice(notice.id);
+                              if (context.mounted) {
+                                context.showSuccessSnackBar('Notice deleted');
+                              }
+                            }
+                          },
+                          itemBuilder: (context) => const [
+                            PopupMenuItem(
+                              value: 'delete',
+                              child: Text('Delete'),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 );
               },

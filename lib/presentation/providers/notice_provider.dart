@@ -35,4 +35,18 @@ class NoticeListNotifier extends AsyncNotifier<List<NoticeEntity>> {
     ref.read(noticeTypeFilterProvider.notifier).state = type;
     await refresh();
   }
+
+  /// Publishes a new notice via the repository and reloads the list.
+  Future<void> addNotice(NoticeEntity notice) async {
+    final repo = ref.read(noticeRepositoryProvider);
+    await repo.createNotice(notice);
+    await refresh();
+  }
+
+  /// Deletes a notice via the repository and reloads the list.
+  Future<void> deleteNotice(String noticeId) async {
+    final repo = ref.read(noticeRepositoryProvider);
+    await repo.deleteNotice(noticeId);
+    await refresh();
+  }
 }

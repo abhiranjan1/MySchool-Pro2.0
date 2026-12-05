@@ -77,3 +77,39 @@ The test description was:
   Test failed. See exception logs above.
   The test description was: Admin: every destination navigates without crashing
   
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
+10:20 +0 -1: Teacher: every destination navigates without crashing
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _WidgetPredicateWidgetFinder:<Found 0 widgets with widget matching predicate: []>
+   Which: means none were found but one was expected
+Could not find the Drawer-open button while trying to navigate to "Attendance" as Teacher — the
+shell may have crashed on the previous destination.
+
+When the exception was thrown, this was the stack:
+#4      main.loginAndSweep (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:100:7)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:170:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/MySchool-Pro/test/full_app_navigation_test.dart line 100
+The test description was:
+  Teacher: every destination navigates without crashing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+10:21 +0 -2: Teacher: every destination navigates without crashing [E]
+  Test failed. See exception logs above.
+  The test description was: Teacher: every destination navigates without crashing
+  
+10:21 +0 -2: Student: every destination navigates without crashing
+test exit code 1073807364 
+DONE 

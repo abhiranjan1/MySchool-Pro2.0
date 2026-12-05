@@ -7,6 +7,7 @@ import 'package:edu_connect/domain/entities/student_entity.dart';
 import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class StudentsScreen extends ConsumerStatefulWidget {
   const StudentsScreen({super.key});
@@ -30,8 +31,13 @@ class _StudentsScreenState extends ConsumerState<StudentsScreen> {
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          context.showSnackBar('Add Student form coming soon');
+        onPressed: () async {
+          await context.push('/admin/admission');
+          // The admission form adds the student via studentListProvider
+          // directly, so just make sure this list reflects it on return.
+          if (context.mounted) {
+            ref.read(studentListProvider.notifier).refresh();
+          }
         },
         icon: const Icon(Icons.person_add),
         label: const Text('Add Student'),
