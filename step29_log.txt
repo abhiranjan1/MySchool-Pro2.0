@@ -1,3 +1,79 @@
 === flutter test full_app_navigation_test === 
 00:00 +0: loading C:/MySchool-Pro/test/full_app_navigation_test.dart
 00:00 +0: Admin: every destination navigates without crashing
+
+Warning: A call to tap() with finder "Found 1 widget with text "Analytics" descending from widget with type "Drawer": [
+  Text("Analytics", dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(168.0, 948.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+Indeed, Offset(168.0, 948.0) is outside the bounds of the root of the render tree, Size(430.0, 932.0).
+The finder corresponds to this RenderBox: RenderParagraph#edb2f relayoutBoundary=up13
+The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#1ba3e(_ReusableRenderView#f2128), HitTestEntry<HitTestTarget>#ca2d3(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.loginAndSweep (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:125:20)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:139:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+
+Warning: A call to tap() with finder "Found 1 widget with widget matching predicate: [
+  RawTooltip-[LabeledGlobalKey<RawTooltipState>#66129]("Open navigation menu", hover delay: 0:00:00.000000, touch delay: 0:00:01.500000, dismiss delay: 0:00:00.100000, triggerMode: TooltipTriggerMode.longPress, enableFeedback: true, positionDelegate: Closure: (TooltipPositionContext) => Offset from Function '_getDefaultPositionDelegate@1301220820':., state: RawTooltipState#4167b(ticker inactive)),
+]" derived an Offset (Offset(28.0, 28.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: _RenderLayoutSurrogateProxyBox#58bf3 relayoutBoundary=up7
+The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#fac9c(TextSpan(inherit: false, color: Color(alpha: 1.0000, red: 1.0000, green: 1.0000, blue: 1.0000, colorSpace: ColorSpace.sRGB), family: MaterialIcons, size: 24.0, height: 1.0x, leadingDistribution: even, "")), RenderParagraph#ce483@Offset(0.0, 0.0), RenderPositionedBox#86165@Offset(12.0, 12.0), RenderConstrainedBox#d8114@Offset(12.0, 12.0), RenderExcludeSemantics#050f8@Offset(12.0, 12.0), RenderSemanticsAnnotations#3b1bc@Offset(12.0, 12.0), RenderPadding#bfe4a@Offset(12.0, 12.0), RenderDecoratedBox#66df0@Offset(12.0, 12.0), RenderConstrainedBox#974a4@Offset(12.0, 12.0), RenderFlex#65484@Offset(12.0, 12.0), RenderPadding#c7020@Offset(28.0, 28.0), RenderFlex#4ac82@Offset(28.0, 28.0), RenderPadding#72de0@Offset(28.0, 28.0), _RenderInkFeatures#96348@Offset(28.0, 28.0), RenderCustomPaint#f3712@Offset(28.0, 28.0), RenderPhysicalShape#5a57a@Offset(28.0, 28.0), RenderConstrainedBox#c78bb@Offset(28.0, 28.0), RenderSemanticsAnnotations#2d1d1@Offset(28.0, 28.0), RenderSemanticsAnnotations#e7e34@Offset(28.0, 28.0), RenderRepaintBoundary#6cd66@Offset(28.0, 28.0), RenderPositionedBox#01ddd@Offset(28.0, 28.0), RenderPositionedBox#3738f@Offset(28.0, 28.0), RenderStack#9c396@Offset(28.0, 28.0), RenderRepaintBoundary#2d528@Offset(28.0, 28.0), RenderPointerListener#89dce@Offset(28.0, 28.0), RenderCustomMultiChildLayoutBox#4ae77@Offset(28.0, 28.0), _RenderInkFeatures#80061@Offset(28.0, 28.0), RenderPhysicalModel#0a8e8@Offset(28.0, 28.0), RenderSemanticsAnnotations#eb9ba@Offset(28.0, 28.0), RenderRepaintBoundary#35416@Offset(28.0, 28.0), RenderIgnorePointer#3401c@Offset(28.0, 28.0), RenderAnimatedOpacity#cc354@Offset(28.0, 28.0), RenderAnimatedOpacity#fb900@Offset(28.0, 28.0), _RenderColoredBox#78a5e@Offset(28.0, 28.0), RenderAnimatedOpacity#4b4f7@Offset(28.0, 28.0), RenderIgnorePointer#4626d@Offset(28.0, 28.0), RenderAnimatedOpacity#95ae0@Offset(28.0, 28.0), RenderRepaintBoundary#ad1bb@Offset(28.0, 28.0), RenderSemanticsAnnotations#a8621@Offset(28.0, 28.0), RenderOffstage#78b3a@Offset(28.0, 28.0), RenderSemanticsAnnotations#1212f@Offset(28.0, 28.0), _RenderTheater#cccca@Offset(28.0, 28.0), RenderAbsorbPointer#c125d@Offset(28.0, 28.0), RenderPointerListener#c6206@Offset(28.0, 28.0), RenderSemanticsAnnotations#7fe7a@Offset(28.0, 28.0), RenderSemanticsAnnotations#2cf33@Offset(28.0, 28.0), RenderSemanticsAnnotations#a367f@Offset(28.0, 28.0), RenderSemanticsAnnotations#5894a@Offset(28.0, 28.0), RenderTapRegionSurface#66fe1@Offset(28.0, 28.0), RenderSemanticsAnnotations#e5d32@Offset(28.0, 28.0), RenderSemanticsAnnotations#f3d8f@Offset(28.0, 28.0), HitTestEntry<HitTestTarget>#57430(_ReusableRenderView#f2128), HitTestEntry<HitTestTarget>#1842f(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.loginAndSweep (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:108:20)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:139:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _DescendantWidgetFinder:<Found 0 widgets with text "Admission" descending from widgets
+with type "Drawer": []>
+   Which: means none were found but one was expected
+Expected a Drawer destination labeled "Admission" for Administrator.
+
+When the exception was thrown, this was the stack:
+#4      main.loginAndSweep (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:118:7)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/MySchool-Pro/test/full_app_navigation_test.dart:139:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/MySchool-Pro/test/full_app_navigation_test.dart line 118
+The test description was:
+  Admin: every destination navigates without crashing
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:13 +0 -1: Admin: every destination navigates without crashing [E]
+  Test failed. See exception logs above.
+  The test description was: Admin: every destination navigates without crashing
+  
