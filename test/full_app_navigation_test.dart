@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Full-app end-to-end navigation sweep.
 ///
@@ -44,6 +45,25 @@ void main() {
   // instead of ever touching the network.
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
+
+    // ThemeModeNotifier and LocaleNotifier both call
+    // SharedPreferences.getInstance() the moment the app's root providers
+    // are first read (their constructors call _load() synchronously). That
+    // call is memoized in a process-wide static field, so whichever test
+    // happens to trigger it first pays the cost once for the whole suite.
+    // Without a mock store, shared_preferences falls through to its real
+    // platform channel, which in this network/plugin-less `flutter test`
+    // sandbox on Windows hangs instead of failing fast — again landing on
+    // almost exactly the 60s per-test timeout (the same symptom previously
+    // misattributed to GoogleFonts' network font fetch, and before that to
+    // the Transport Timer leak). Only the FIRST test to touch it actually
+    // hangs; every later test then sees the already-resolved (or
+    // already-abandoned) singleton, which is why only some of the 7 roles
+    // showed the 60s timeout and the others failed fast instead with
+    // unrelated-looking errors. Seeding mock values makes
+    // SharedPreferences.getInstance() resolve synchronously from memory, so
+    // it can never block on real I/O here.
+    SharedPreferences.setMockInitialValues({});
   });
 
   late Directory tempDir;

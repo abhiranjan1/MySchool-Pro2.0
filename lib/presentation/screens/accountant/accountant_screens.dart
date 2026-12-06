@@ -270,27 +270,39 @@ class InvoicesScreen extends ConsumerWidget {
                   subtitle: Text(
                     '${fee.feeType} · ${fee.academicYear}${fee.term != null ? ' · ${fee.term}' : ''}',
                   ),
-                  trailing: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        '₹${fee.amount.toStringAsFixed(0)}',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 4),
-                      Chip(
-                        label: Text(
-                          _statusLabel(fee.status),
-                          style: const TextStyle(fontSize: 11),
+                  trailing: FittedBox(
+                    // A fixed-height ListTile caps trailing's height at 56
+                    // regardless of its content, so stacking two widgets
+                    // (amount + status chip) here can overflow by a few
+                    // pixels depending on the platform's font metrics.
+                    // FittedBox scales the whole column down just enough to
+                    // always fit the available box instead of relying on
+                    // exact padding/line-height arithmetic staying under the
+                    // limit on every platform.
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          '₹${fee.amount.toStringAsFixed(0)}',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
-                        backgroundColor:
-                            _statusColor(fee.status).withValues(alpha: 0.15),
-                        labelStyle: TextStyle(color: _statusColor(fee.status)),
-                        padding: EdgeInsets.zero,
-                        visualDensity: VisualDensity.compact,
-                      ),
-                    ],
+                        const SizedBox(height: 4),
+                        Chip(
+                          label: Text(
+                            _statusLabel(fee.status),
+                            style: const TextStyle(fontSize: 11),
+                          ),
+                          backgroundColor:
+                              _statusColor(fee.status).withValues(alpha: 0.15),
+                          labelStyle:
+                              TextStyle(color: _statusColor(fee.status)),
+                          padding: EdgeInsets.zero,
+                          visualDensity: VisualDensity.compact,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               );

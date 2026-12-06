@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// End-to-end regression test for the demo login flow.
 ///
@@ -28,6 +29,13 @@ void main() {
   // matching comment in full_app_navigation_test.dart for the full story.
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
+
+    // ThemeModeNotifier/LocaleNotifier call SharedPreferences.getInstance()
+    // as soon as the app's root providers are read. Without a seeded mock
+    // store that falls through to a real platform channel, which can hang
+    // instead of failing fast in this plugin-less sandbox. See the matching
+    // comment in full_app_navigation_test.dart for the full story.
+    SharedPreferences.setMockInitialValues({});
   });
 
   // The real app initializes Hive (local/offline storage) in main() before
