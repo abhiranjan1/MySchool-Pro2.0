@@ -6,6 +6,7 @@ import 'package:edu_connect/data/repositories/auth_repository_impl.dart';
 import 'package:edu_connect/data/repositories/certificate_repository_impl.dart';
 import 'package:edu_connect/data/repositories/chat_repository_impl.dart';
 import 'package:edu_connect/data/repositories/event_repository_impl.dart';
+import 'package:edu_connect/data/repositories/expense_repository_impl.dart';
 import 'package:edu_connect/data/repositories/exam_repository_impl.dart';
 import 'package:edu_connect/data/repositories/exam_result_repository_impl.dart';
 import 'package:edu_connect/data/repositories/fee_repository_impl.dart';
@@ -25,6 +26,7 @@ import 'package:edu_connect/domain/repositories/auth_repository.dart';
 import 'package:edu_connect/domain/repositories/certificate_repository.dart';
 import 'package:edu_connect/domain/repositories/chat_repository.dart';
 import 'package:edu_connect/domain/repositories/event_repository.dart';
+import 'package:edu_connect/domain/repositories/expense_repository.dart';
 import 'package:edu_connect/domain/repositories/exam_repository.dart';
 import 'package:edu_connect/domain/repositories/exam_result_repository.dart';
 import 'package:edu_connect/domain/repositories/fee_repository.dart';
@@ -133,4 +135,8 @@ final parentRepositoryProvider = Provider<ParentRepository>((ref) {
 
 final chatRepositoryProvider = Provider<ChatRepository>((ref) {
   return ChatRepositoryImpl();
+});
+
+final expenseRepositoryProvider = Provider<ExpenseRepository>((ref) {
+  return ExpenseRepositoryImpl();
 });

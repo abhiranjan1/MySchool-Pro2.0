@@ -5,6 +5,7 @@ import 'package:edu_connect/data/datasources/local/hive_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// End-to-end regression test for the demo login flow.
 ///
@@ -21,6 +22,14 @@ import 'package:flutter_test/flutter_test.dart';
 /// If either regresses, this test will hang/time out or throw, catching the
 /// bug before it reaches a real user.
 void main() {
+  // AppTheme's TextTheme uses GoogleFonts.interTextTheme(), which fetches
+  // font files over the network by default — and hangs rather than failing
+  // fast when there's no network access, as in this test sandbox. See the
+  // matching comment in full_app_navigation_test.dart for the full story.
+  setUpAll(() {
+    GoogleFonts.config.allowRuntimeFetching = false;
+  });
+
   // The real app initializes Hive (local/offline storage) in main() before
   // runApp(). Widget tests never run main(), so without this, every demo
   // login would silently fail inside AuthLocalDataSourceImpl.cacheUser()

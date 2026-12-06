@@ -1,20 +1,26 @@
+import 'dart:io';
+
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
+import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/domain/entities/expense_entity.dart';
 import 'package:edu_connect/domain/entities/fee_entity.dart';
 import 'package:edu_connect/domain/entities/staff_entity.dart';
 import 'package:edu_connect/domain/entities/student_entity.dart';
+import 'package:edu_connect/presentation/providers/expense_provider.dart';
 import 'package:edu_connect/presentation/providers/fee_provider.dart';
 import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:edu_connect/presentation/providers/staff_provider.dart';
 import 'package:edu_connect/presentation/providers/student_provider.dart';
-import 'package:edu_connect/presentation/screens/admin/module_placeholder_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:path_provider/path_provider.dart';
 
 // NOTE: this class is unused — app_router.dart imports this file with
 // `hide AccountantDashboard` and uses the real, provider-wired dashboard from
@@ -185,6 +191,7 @@ class FeeCollectionScreen extends ConsumerWidget {
                             vertical: 4,
                           ),
                           minimumSize: const Size(0, 32),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
                         onPressed: () async {
                           final repo = ref.read(feeRepositoryProvider);
@@ -376,59 +383,556 @@ class _SalaryPayrollScreenState extends ConsumerState<SalaryPayrollScreen> {
 }
 
 // ---------------------------------------------------------------------------
-// Expenses / Income / GST / Export — no backing entity or repository exists
-// anywhere in this codebase for raw bookkeeping categories, so these stay as
-// honest "coming in next phase" placeholders rather than more fake numbers.
+// Expenses — real ExpenseEntity-backed bookkeeping (categories, amounts,
+// paid-to, description) via expenseListProvider.
 // ---------------------------------------------------------------------------
 
-class ExpensesScreen extends StatelessWidget {
+IconData _expenseCategoryIcon(String category) => switch (category) {
+      'Utilities' => Icons.bolt,
+      'Maintenance' => Icons.build,
+      'Supplies' => Icons.inventory_2,
+      'Rent' => Icons.home_work,
+      'Salaries' => Icons.badge,
+      _ => Icons.receipt_long,
+    };
+
+class ExpensesScreen extends ConsumerWidget {
   const ExpensesScreen({super.key});
 
+  static const _categories = [
+    'Utilities',
+    'Maintenance',
+    'Supplies',
+    'Rent',
+    'Salaries',
+    'Other',
+  ];
+
+  Future<void> _openAddExpenseDialog(BuildContext context, WidgetRef ref) async {
+    final formKey = GlobalKey<FormState>();
+    String category = _categories.first;
+    final amountController = TextEditingController();
+    final paidToController = TextEditingController();
+    final descriptionController = TextEditingController();
+    DateTime date = DateTime.now();
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (dialogContext, setState) {
+            return AlertDialog(
+              title: const Text('Add Expense'),
+              content: Form(
+                key: formKey,
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      DropdownButtonFormField<String>(
+                        initialValue: category,
+                        decoration: const InputDecoration(labelText: 'Category'),
+                        items: _categories
+                            .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                            .toList(),
+                        onChanged: (v) => setState(() => category = v ?? category),
+                      ),
+                      TextFormField(
+                        controller: amountController,
+                        decoration: const InputDecoration(labelText: 'Amount (₹)'),
+                        keyboardType: TextInputType.number,
+                        validator: (v) => (v == null || double.tryParse(v) == null)
+                            ? 'Enter a valid amount'
+                            : null,
+                      ),
+                      TextFormField(
+                        controller: paidToController,
+                        decoration: const InputDecoration(labelText: 'Paid to'),
+                        validator: (v) =>
+                            v == null || v.trim().isEmpty ? 'Required' : null,
+                      ),
+                      TextFormField(
+                        controller: descriptionController,
+                        decoration: const InputDecoration(labelText: 'Description'),
+                        maxLines: 2,
+                      ),
+                      const SizedBox(height: 8),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          'Date: ${date.day}/${date.month}/${date.year}',
+                        ),
+                        trailing: const Icon(Icons.calendar_today),
+                        onTap: () async {
+                          final picked = await showDatePicker(
+                            context: dialogContext,
+                            initialDate: date,
+                            firstDate: DateTime(2020),
+                            lastDate: DateTime(2100),
+                          );
+                          if (picked != null) setState(() => date = picked);
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: () async {
+                    if (!(formKey.currentState?.validate() ?? false)) return;
+                    final expense = ExpenseEntity(
+                      id: 'expense_${DateTime.now().microsecondsSinceEpoch}',
+                      schoolId: MockData.schoolId,
+                      category: category,
+                      amount: double.parse(amountController.text.trim()),
+                      date: date,
+                      paidTo: paidToController.text.trim(),
+                      recordedBy: 'accountant',
+                      description: descriptionController.text.trim(),
+                    );
+                    await ref.read(expenseListProvider.notifier).addExpense(expense);
+                    if (dialogContext.mounted) Navigator.pop(dialogContext);
+                  },
+                  child: const Text('Save'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
-  Widget build(BuildContext context) {
-    return const ModulePlaceholderScreen(
-      title: 'Expenses',
-      description: 'Track and categorize school operating expenses.',
-      icon: Icons.trending_down,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final expensesAsync = ref.watch(expenseListProvider);
+
+    return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _openAddExpenseDialog(context, ref),
+        icon: const Icon(Icons.add),
+        label: const Text('Add Expense'),
+      ),
+      body: expensesAsync.when(
+        loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
+        error: (error, _) => EmptyState(
+          icon: Icons.error_outline,
+          title: 'Could not load expenses',
+          message: '$error',
+          isError: true,
+          actionLabel: 'Retry',
+          onAction: () => ref.read(expenseListProvider.notifier).refresh(),
+        ),
+        data: (expenses) {
+          final total = expenses.fold<double>(0, (sum, e) => sum + e.amount);
+          final byCategory = <String, double>{};
+          for (final e in expenses) {
+            byCategory[e.category] = (byCategory[e.category] ?? 0) + e.amount;
+          }
+          final sorted = [...expenses]..sort((a, b) => b.date.compareTo(a.date));
+
+          return RefreshIndicator(
+            onRefresh: () => ref.read(expenseListProvider.notifier).refresh(),
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                StatCard(
+                  label: 'Total Expenses',
+                  value: '₹${total.toStringAsFixed(0)}',
+                  icon: Icons.trending_down,
+                ),
+                const SizedBox(height: 16),
+                if (byCategory.isNotEmpty) ...[
+                  Text('By Category', style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 8),
+                  GlassCard(
+                    child: Column(
+                      children: byCategory.entries
+                          .map(
+                            (entry) => ListTile(
+                              dense: true,
+                              leading: Icon(_expenseCategoryIcon(entry.key)),
+                              title: Text(entry.key),
+                              trailing: Text('₹${entry.value.toStringAsFixed(0)}'),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                if (sorted.isEmpty)
+                  const EmptyState(
+                    icon: Icons.receipt_long_outlined,
+                    title: 'No expenses recorded yet',
+                  )
+                else
+                  ...sorted.map(
+                    (e) => GlassCard(
+                      margin: const EdgeInsets.only(bottom: 8),
+                      child: ListTile(
+                        leading: Icon(_expenseCategoryIcon(e.category)),
+                        title: Text('${e.category} · ${e.paidTo}'),
+                        subtitle: Text(
+                          '${(e.description == null || e.description!.isEmpty) ? 'No description' : e.description} · '
+                          '${e.date.day}/${e.date.month}/${e.date.year}',
+                        ),
+                        trailing: Text(
+                          '₹${e.amount.toStringAsFixed(0)}',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }
 
-class IncomeScreen extends StatelessWidget {
+// ---------------------------------------------------------------------------
+// Income — derived purely from real FeeEntity data (paidAmount/balance/
+// feeType); no fabricated numbers.
+// ---------------------------------------------------------------------------
+
+class IncomeScreen extends ConsumerWidget {
   const IncomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const ModulePlaceholderScreen(
-      title: 'Income',
-      description: 'Break down revenue by fee type and other sources.',
-      icon: Icons.trending_up,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final feesAsync = ref.watch(feeListProvider);
+
+    return feesAsync.when(
+      loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
+      error: (error, _) => EmptyState(
+        icon: Icons.error_outline,
+        title: 'Could not load income data',
+        message: '$error',
+        isError: true,
+        actionLabel: 'Retry',
+        onAction: () => ref.read(feeListProvider.notifier).refresh(),
+      ),
+      data: (fees) {
+        final totalCollected = fees.fold<double>(0, (sum, f) => sum + f.paidAmount);
+        final totalPending = fees.fold<double>(0, (sum, f) => sum + f.balance);
+        final byType = <String, double>{};
+        for (final f in fees) {
+          byType[f.feeType] = (byType[f.feeType] ?? 0) + f.paidAmount;
+        }
+        final maxByType = byType.values.isEmpty
+            ? 1.0
+            : byType.values.reduce((a, b) => a > b ? a : b);
+
+        return RefreshIndicator(
+          onRefresh: () => ref.read(feeListProvider.notifier).refresh(),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: StatCard(
+                      label: 'Collected',
+                      value: '₹${totalCollected.toStringAsFixed(0)}',
+                      icon: Icons.trending_up,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: StatCard(
+                      label: 'Pending',
+                      value: '₹${totalPending.toStringAsFixed(0)}',
+                      icon: Icons.pending,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              if (byType.isNotEmpty) ...[
+                Text('By Fee Type', style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 8),
+                GlassCard(
+                  child: Column(
+                    children: byType.entries
+                        .map(
+                          (entry) => Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 6),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(entry.key),
+                                    Text('₹${entry.value.toStringAsFixed(0)}'),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(4),
+                                  child: LinearProgressIndicator(
+                                    value: entry.value / maxByType,
+                                    minHeight: 6,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+              ] else
+                const EmptyState(
+                  icon: Icons.trending_up,
+                  title: 'No income recorded yet',
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
 
-class GstReportsScreen extends StatelessWidget {
+// ---------------------------------------------------------------------------
+// GST Reports — illustrative summary computed from real fee collections at a
+// flat configurable rate; clearly labeled as illustrative since no real GST
+// filing integration exists.
+// ---------------------------------------------------------------------------
+
+class GstReportsScreen extends ConsumerWidget {
   const GstReportsScreen({super.key});
 
+  static const double _gstRatePercent = 18;
+
+  Widget _gstRow(String label, double amount) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label),
+          Text('₹${amount.toStringAsFixed(0)}'),
+        ],
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context) {
-    return const ModulePlaceholderScreen(
-      title: 'GST Reports',
-      description: 'Generate and file GSTR returns for the school.',
-      icon: Icons.account_balance,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final feesAsync = ref.watch(feeListProvider);
+
+    return feesAsync.when(
+      loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
+      error: (error, _) => EmptyState(
+        icon: Icons.error_outline,
+        title: 'Could not load fee data',
+        message: '$error',
+        isError: true,
+        actionLabel: 'Retry',
+        onAction: () => ref.read(feeListProvider.notifier).refresh(),
+      ),
+      data: (fees) {
+        final taxableTurnover = fees.fold<double>(0, (sum, f) => sum + f.paidAmount);
+        final gstAmount = taxableTurnover * _gstRatePercent / 100;
+        final cgst = gstAmount / 2;
+        final sgst = gstAmount / 2;
+
+        return ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            GlassCard(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  children: [
+                    Icon(Icons.info_outline, color: AppColors.info),
+                    const SizedBox(width: 8),
+                    const Expanded(
+                      child: Text(
+                        'GST Summary (illustrative) — computed from recorded fee '
+                        'collections at a flat rate; not a filed return.',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: StatCard(
+                    label: 'Taxable Turnover',
+                    value: '₹${taxableTurnover.toStringAsFixed(0)}',
+                    icon: Icons.account_balance,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: StatCard(
+                    label: 'GST Payable',
+                    value: '₹${gstAmount.toStringAsFixed(0)}',
+                    icon: Icons.receipt_long,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Text('Breakdown', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            GlassCard(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Column(
+                  children: [
+                    _gstRow('CGST (9%)', cgst),
+                    const Divider(height: 1),
+                    _gstRow('SGST (9%)', sgst),
+                    const Divider(height: 1),
+                    _gstRow('Total GST', gstAmount),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
 
-class ExportScreen extends StatelessWidget {
+// ---------------------------------------------------------------------------
+// Export — real CSV export of fees + expenses to a file via path_provider.
+// ---------------------------------------------------------------------------
+
+class ExportScreen extends ConsumerStatefulWidget {
   const ExportScreen({super.key});
 
   @override
+  ConsumerState<ExportScreen> createState() => _ExportScreenState();
+}
+
+class _ExportScreenState extends ConsumerState<ExportScreen> {
+  bool _exporting = false;
+  String? _lastExportPath;
+
+  String _csvField(String value) {
+    if (value.contains(',') || value.contains('"') || value.contains('\n')) {
+      return '"${value.replaceAll('"', '""')}"';
+    }
+    return value;
+  }
+
+  Future<void> _export({
+    required List<FeeEntity> fees,
+    required List<ExpenseEntity> expenses,
+  }) async {
+    setState(() => _exporting = true);
+    try {
+      final buffer = StringBuffer();
+      buffer.writeln('Section,Date,Category/FeeType,Party,Amount,Status');
+      for (final f in fees) {
+        buffer.writeln([
+          'Fee',
+          '${f.dueDate.day}/${f.dueDate.month}/${f.dueDate.year}',
+          _csvField(f.feeType),
+          _csvField(f.studentId),
+          f.paidAmount.toStringAsFixed(2),
+          _statusLabel(f.status),
+        ].join(','));
+      }
+      for (final e in expenses) {
+        buffer.writeln([
+          'Expense',
+          '${e.date.day}/${e.date.month}/${e.date.year}',
+          _csvField(e.category),
+          _csvField(e.paidTo),
+          e.amount.toStringAsFixed(2),
+          '',
+        ].join(','));
+      }
+
+      final dir = await getApplicationDocumentsDirectory();
+      final path =
+          '${dir.path}${Platform.pathSeparator}school_export_${DateTime.now().millisecondsSinceEpoch}.csv';
+      final file = File(path);
+      await file.writeAsString(buffer.toString());
+
+      if (mounted) {
+        setState(() => _lastExportPath = path);
+        context.showSuccessSnackBar('Exported to $path');
+      }
+    } catch (error) {
+      if (mounted) {
+        context.showErrorSnackBar('Export failed: $error');
+      }
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const ModulePlaceholderScreen(
-      title: 'Export Data',
-      description: 'Export fees, expenses, income and payroll as CSV/Excel/PDF.',
-      icon: Icons.download,
+    final feesAsync = ref.watch(feeListProvider);
+    final expensesAsync = ref.watch(expenseListProvider);
+    final loading = feesAsync.isLoading || expensesAsync.isLoading;
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        const EmptyState(
+          icon: Icons.download,
+          title: 'Export school data',
+          message: 'Combines fee collections and expenses into one CSV file '
+              'saved to the app\'s documents folder.',
+        ),
+        const SizedBox(height: 16),
+        FilledButton.icon(
+          onPressed: (_exporting || loading)
+              ? null
+              : () => _export(
+                    fees: feesAsync.valueOrNull ?? const [],
+                    expenses: expensesAsync.valueOrNull ?? const [],
+                  ),
+          icon: _exporting
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.download),
+          label: Text(_exporting ? 'Exporting…' : 'Export as CSV'),
+        ),
+        if (_lastExportPath != null) ...[
+          const SizedBox(height: 16),
+          GlassCard(
+            child: ListTile(
+              leading: const Icon(Icons.insert_drive_file),
+              title: const Text('Last export'),
+              subtitle: Text(_lastExportPath!),
+              trailing: IconButton(
+                icon: const Icon(Icons.copy),
+                tooltip: 'Copy path',
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: _lastExportPath!));
+                  context.showSuccessSnackBar('Path copied');
+                },
+              ),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

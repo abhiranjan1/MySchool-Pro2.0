@@ -5,6 +5,7 @@ import 'package:edu_connect/data/datasources/local/hive_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// Full-app end-to-end navigation sweep.
 ///
@@ -30,6 +31,21 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
+  // AppTheme builds its TextTheme with GoogleFonts.interTextTheme(), which
+  // by default fetches font files over the network on first use. The test
+  // sandbox here has no network access, so that fetch doesn't fail fast —
+  // it hangs on the OS-level socket-connect timeout (~60s), which exactly
+  // matches this test's own per-test timeout and was the real cause of the
+  // "every role's first screen after login hangs for a full minute" bug
+  // (previously misdiagnosed as the Transport screen's bus-location Timer,
+  // which is a real leak but unrelated — see the fix in
+  // TransportRepositoryImpl.watchBusLocation). Disabling runtime fetching
+  // makes GoogleFonts fall back to the platform default font instantly
+  // instead of ever touching the network.
+  setUpAll(() {
+    GoogleFonts.config.allowRuntimeFetching = false;
+  });
+
   late Directory tempDir;
 
   setUp(() async {

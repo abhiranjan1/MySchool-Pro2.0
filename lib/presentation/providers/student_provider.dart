@@ -35,7 +35,8 @@ class StudentListNotifier extends AsyncNotifier<List<StudentEntity>> {
     await refresh();
   }
 
-  /// Stub for future create-student flow — persists via repository and reloads.
+  /// Creates a new student via the repository and reloads the list. Used by
+  /// both the Admission flow and the Students screen's "add" shortcut.
   Future<void> addStudent(StudentEntity student) async {
     final repo = ref.read(studentRepositoryProvider);
     await repo.createStudent(student);

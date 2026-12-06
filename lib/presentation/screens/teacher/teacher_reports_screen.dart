@@ -1,5 +1,4 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
-import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
 import 'package:edu_connect/presentation/providers/attendance_provider.dart';
@@ -9,6 +8,7 @@ import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 /// Average percentage across every published result of [examId], or null
 /// if there are no results yet. Local to this screen — reports are a
@@ -98,6 +98,7 @@ class TeacherReportsScreen extends ConsumerWidget {
               ? 'Loading…'
               : 'Today\'s class attendance: $attendancePercent%',
           Icons.fact_check,
+          onTap: () => context.push('/teacher/attendance'),
         ),
         _reportTile(
           context,
@@ -106,12 +107,14 @@ class TeacherReportsScreen extends ConsumerWidget {
               ? 'Loading…'
               : '$homeworkCount homework item(s) issued to this class',
           Icons.assignment_turned_in,
+          onTap: () => context.push('/teacher/homework'),
         ),
         _reportTile(
           context,
           'Student Progress',
           classSize == null ? 'Loading…' : '$classSize students on roster',
           Icons.trending_up,
+          onTap: () => context.push('/teacher/marks'),
         ),
       ],
     );
@@ -121,15 +124,17 @@ class TeacherReportsScreen extends ConsumerWidget {
     BuildContext context,
     String title,
     String sub,
-    IconData icon,
-  ) {
+    IconData icon, {
+    required VoidCallback onTap,
+  }) {
     return GlassCard(
       margin: const EdgeInsets.only(bottom: 8),
-      onTap: () => context.showSnackBar('$title details coming in next phase'),
+      onTap: onTap,
       child: ListTile(
         leading: Icon(icon, color: AppColors.primary),
         title: Text(title),
         subtitle: Text(sub),
+        trailing: const Icon(Icons.chevron_right),
       ),
     );
   }

@@ -23,6 +23,7 @@ import 'package:edu_connect/domain/entities/fee_entity.dart';
 import 'package:edu_connect/domain/entities/fuel_log_entity.dart';
 import 'package:edu_connect/domain/entities/homework_entity.dart';
 import 'package:edu_connect/domain/entities/exam_entity.dart';
+import 'package:edu_connect/domain/entities/expense_entity.dart';
 import 'package:edu_connect/domain/entities/maintenance_record_entity.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
 
@@ -957,6 +958,49 @@ abstract final class MockData {
       servicedBy: 'Pune Tyre Hub',
       description: 'All 6 tyres replaced.',
       nextServiceDue: _now.add(const Duration(days: 305)),
+    ),
+  ];
+
+  static final List<ExpenseEntity> expenses = [
+    ExpenseEntity(
+      id: 'expense_001',
+      schoolId: schoolId,
+      category: 'Utilities',
+      amount: 18500,
+      date: _now.subtract(const Duration(days: 4)),
+      paidTo: 'State Electricity Board',
+      recordedBy: 'accountant',
+      description: 'Monthly electricity bill.',
+    ),
+    ExpenseEntity(
+      id: 'expense_002',
+      schoolId: schoolId,
+      category: 'Maintenance',
+      amount: 7200,
+      date: _now.subtract(const Duration(days: 10)),
+      paidTo: 'City Facility Services',
+      recordedBy: 'accountant',
+      description: 'Plumbing repairs in the science block.',
+    ),
+    ExpenseEntity(
+      id: 'expense_003',
+      schoolId: schoolId,
+      category: 'Supplies',
+      amount: 12300,
+      date: _now.subtract(const Duration(days: 15)),
+      paidTo: 'Vidya Stationery Mart',
+      recordedBy: 'accountant',
+      description: 'Classroom stationery and lab supplies.',
+    ),
+    ExpenseEntity(
+      id: 'expense_004',
+      schoolId: schoolId,
+      category: 'Rent',
+      amount: 95000,
+      date: _now.subtract(const Duration(days: 1)),
+      paidTo: 'Property Owner',
+      recordedBy: 'accountant',
+      description: 'Monthly premises rent.',
     ),
   ];
 

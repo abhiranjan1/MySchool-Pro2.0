@@ -110,6 +110,7 @@ class TransportRepositoryImpl implements TransportRepository {
   static final StreamController<String> _demoBus =
       StreamController<String>.broadcast();
   static Timer? _ticker;
+  static int _activeWatchers = 0;
   static final _random = Random();
 
   static const _stopsByBus = <String, List<String>>{
@@ -197,13 +198,28 @@ class TransportRepositoryImpl implements TransportRepository {
       ),
     );
     _ensureTickerRunning();
+    _activeWatchers++;
 
     return Stream<void>.multi((controller) {
       controller.add(null);
       final sub = _demoBus.stream
           .where((updatedBusId) => updatedBusId == busId)
           .listen(controller.add);
-      controller.onCancel = sub.cancel;
+      controller.onCancel = () {
+        sub.cancel();
+        _activeWatchers--;
+        // Stop the shared ticker once nobody is watching any bus so demo
+        // mode never leaves a periodic Timer running in the background
+        // (this previously leaked forever — including across `flutter
+        // test` runs, where a lingering Timer fails the test-framework's
+        // post-test invariant check and can stall every later test case
+        // in the same process).
+        if (_activeWatchers <= 0) {
+          _activeWatchers = 0;
+          _ticker?.cancel();
+          _ticker = null;
+        }
+      };
     }).map((_) => _demoLocations[busId]!);
   }
 
