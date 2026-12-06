@@ -10,7 +10,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
 
 set "PATH=%PATH%;%FLUTTER_BIN%"
 
-cd /d C:\MySchool-Pro
+cd /d C:\MySchool-Pro2.0
 
 echo.
 echo ============================================
