@@ -1,4 +1,5 @@
 import 'package:edu_connect/presentation/providers/locale_provider.dart';
+import 'package:edu_connect/presentation/providers/settings_provider.dart';
 import 'package:edu_connect/presentation/providers/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,8 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
+    final pushNotifications = ref.watch(pushNotificationsEnabledProvider);
+    final biometricLogin = ref.watch(biometricLoginEnabledProvider);
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -54,14 +57,22 @@ class SettingsScreen extends ConsumerWidget {
         SwitchListTile(
           title: const Text('Push notifications'),
           subtitle: const Text('Receive alerts for notices and fees'),
-          value: true,
-          onChanged: (_) {},
+          value: pushNotifications.valueOrNull ?? true,
+          onChanged: pushNotifications.isLoading
+              ? null
+              : (value) => ref
+                    .read(pushNotificationsEnabledProvider.notifier)
+                    .setEnabled(value),
         ),
         SwitchListTile(
           title: const Text('Biometric login'),
           subtitle: const Text('Use fingerprint or face unlock'),
-          value: false,
-          onChanged: (_) {},
+          value: biometricLogin.valueOrNull ?? false,
+          onChanged: biometricLogin.isLoading
+              ? null
+              : (value) => ref
+                    .read(biometricLoginEnabledProvider.notifier)
+                    .setEnabled(value),
         ),
       ],
     );

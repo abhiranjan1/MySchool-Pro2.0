@@ -29,6 +29,9 @@ abstract class AuthRepository {
   /// Persists whether biometric login is enabled for this device.
   Future<void> enableBiometric({required bool enabled});
 
+  /// Whether biometric login was previously enabled on this device.
+  Future<bool> isBiometricEnabled();
+
   /// Signs in using device biometrics when previously enabled.
   Future<UserEntity> loginBiometric();
 }

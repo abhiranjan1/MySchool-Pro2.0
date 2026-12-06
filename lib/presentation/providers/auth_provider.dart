@@ -129,6 +129,26 @@ class AuthNotifier extends StateNotifier<AuthState> {
     await loginEmail(email, password);
   }
 
+  /// Sends (or re-sends) the OTP to [phone]. Demo mode always "succeeds"
+  /// (see [AuthRepositoryImpl.loginOtp]); production mode calls the real
+  /// SMS provider through [AuthRemoteDataSource.sendOtp].
+  ///
+  /// Deliberately returns the outcome instead of routing it through [state]:
+  /// this notifier's `state` already doubles as the OTP *verification*
+  /// result that `OtpScreen` listens to for navigation, so a resend failure
+  /// written there would be indistinguishable from (and could race with) a
+  /// verify failure. The caller shows its own snackbar from the return
+  /// value / caught exception.
+  Future<void> resendOtp(String phone) async {
+    await _repository.loginOtp(phone: phone);
+  }
+
+  Future<bool> isBiometricEnabled() => _repository.isBiometricEnabled();
+
+  Future<void> setBiometricEnabled(bool enabled) async {
+    await _repository.enableBiometric(enabled: enabled);
+  }
+
   Future<void> verifyOtp(String phone, String otp) async {
     state = const AuthLoading();
     try {

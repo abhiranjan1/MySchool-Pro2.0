@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:edu_connect/core/constants/app_constants.dart';
 import 'package:edu_connect/core/router/role_routes.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
@@ -18,6 +20,9 @@ class OtpScreen extends ConsumerStatefulWidget {
 
 class _OtpScreenState extends ConsumerState<OtpScreen> {
   final _otpController = TextEditingController();
+  Timer? _cooldownTimer;
+  int _resendCooldown = 0;
+  bool _resending = false;
 
   void _listenAuth(AuthState? prev, AuthState next) {
     if (next is AuthAuthenticated) {
@@ -33,7 +38,42 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
   @override
   void dispose() {
     _otpController.dispose();
+    _cooldownTimer?.cancel();
     super.dispose();
+  }
+
+  void _startCooldown() {
+    setState(() => _resendCooldown = 30);
+    _cooldownTimer?.cancel();
+    _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      setState(() {
+        _resendCooldown--;
+        if (_resendCooldown <= 0) timer.cancel();
+      });
+    });
+  }
+
+  Future<void> _resendOtp() async {
+    setState(() => _resending = true);
+    try {
+      await ref.read(authProvider.notifier).resendOtp(widget.phone);
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('OTP resent')));
+      _startCooldown();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not resend OTP: $e')));
+    } finally {
+      if (mounted) setState(() => _resending = false);
+    }
   }
 
   @override
@@ -105,8 +145,22 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                             : const Text('Verify & Continue'),
                       ),
                       TextButton(
-                        onPressed: () {},
-                        child: const Text('Resend OTP'),
+                        onPressed: (_resending || _resendCooldown > 0)
+                            ? null
+                            : _resendOtp,
+                        child: _resending
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Text(
+                                _resendCooldown > 0
+                                    ? 'Resend OTP in ${_resendCooldown}s'
+                                    : 'Resend OTP',
+                              ),
                       ),
                     ],
                   ),

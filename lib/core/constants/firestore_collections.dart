@@ -39,4 +39,6 @@ abstract final class FirestoreCollections {
   static const String expenses = 'expenses';
   static const String fuelLogs = 'fuel_logs';
   static const String maintenanceRecords = 'maintenance_records';
+  static const String studyMaterials = 'study_materials';
+  static const String onlineClasses = 'online_classes';
 }

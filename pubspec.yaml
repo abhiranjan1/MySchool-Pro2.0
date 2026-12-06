@@ -47,6 +47,13 @@ dependencies:
   # Payments
   razorpay_flutter: ^1.4.0
 
+  # Device integration
+  url_launcher: ^6.3.1
+
+  # Document export (certificates, reports)
+  pdf: ^3.11.1
+  printing: ^5.13.4
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

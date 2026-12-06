@@ -15,9 +15,11 @@ import 'package:edu_connect/data/repositories/hostel_repository_impl.dart';
 import 'package:edu_connect/data/repositories/inventory_repository_impl.dart';
 import 'package:edu_connect/data/repositories/library_repository_impl.dart';
 import 'package:edu_connect/data/repositories/notice_repository_impl.dart';
+import 'package:edu_connect/data/repositories/online_class_repository_impl.dart';
 import 'package:edu_connect/data/repositories/parent_repository_impl.dart';
 import 'package:edu_connect/data/repositories/staff_repository_impl.dart';
 import 'package:edu_connect/data/repositories/student_repository_impl.dart';
+import 'package:edu_connect/data/repositories/study_material_repository_impl.dart';
 import 'package:edu_connect/data/repositories/teacher_repository_impl.dart';
 import 'package:edu_connect/data/repositories/timetable_repository_impl.dart';
 import 'package:edu_connect/data/repositories/transport_repository_impl.dart';
@@ -35,9 +37,11 @@ import 'package:edu_connect/domain/repositories/hostel_repository.dart';
 import 'package:edu_connect/domain/repositories/inventory_repository.dart';
 import 'package:edu_connect/domain/repositories/library_repository.dart';
 import 'package:edu_connect/domain/repositories/notice_repository.dart';
+import 'package:edu_connect/domain/repositories/online_class_repository.dart';
 import 'package:edu_connect/domain/repositories/parent_repository.dart';
 import 'package:edu_connect/domain/repositories/staff_repository.dart';
 import 'package:edu_connect/domain/repositories/student_repository.dart';
+import 'package:edu_connect/domain/repositories/study_material_repository.dart';
 import 'package:edu_connect/domain/repositories/teacher_repository.dart';
 import 'package:edu_connect/domain/repositories/timetable_repository.dart';
 import 'package:edu_connect/domain/repositories/transport_repository.dart';
@@ -139,4 +143,14 @@ final chatRepositoryProvider = Provider<ChatRepository>((ref) {
 
 final expenseRepositoryProvider = Provider<ExpenseRepository>((ref) {
   return ExpenseRepositoryImpl();
+});
+
+final studyMaterialRepositoryProvider = Provider<StudyMaterialRepository>((
+  ref,
+) {
+  return StudyMaterialRepositoryImpl();
+});
+
+final onlineClassRepositoryProvider = Provider<OnlineClassRepository>((ref) {
+  return OnlineClassRepositoryImpl();
 });

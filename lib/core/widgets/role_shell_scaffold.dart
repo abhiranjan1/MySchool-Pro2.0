@@ -1,10 +1,14 @@
 import 'package:edu_connect/core/constants/app_constants.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/responsive_layout.dart';
+import 'package:edu_connect/domain/entities/notice_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
+import 'package:edu_connect/presentation/providers/notice_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 class NavDestination {
   const NavDestination({
@@ -129,7 +133,8 @@ class RoleShellScaffold extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.notifications_outlined),
-            onPressed: () {},
+            tooltip: 'Notifications',
+            onPressed: () => _showNotificationsSheet(context),
           ),
           _UserMenu(userName: user?.displayName),
         ],
@@ -178,6 +183,114 @@ class RoleShellScaffold extends ConsumerWidget {
               ),
             )
             .toList(),
+      ),
+    );
+  }
+}
+
+/// Opens the shared notifications panel (recent, non-expired notices) as a
+/// bottom sheet. Every role already has real, Firestore-backed notices via
+/// [noticeListProvider], so the bell icon reuses that instead of inventing a
+/// separate notification-feed entity/backend.
+void _showNotificationsSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (context) => const _NotificationsSheet(),
+  );
+}
+
+class _NotificationsSheet extends ConsumerWidget {
+  const _NotificationsSheet();
+
+  Color _priorityColor(NoticePriority priority) => switch (priority) {
+    NoticePriority.urgent => AppColors.error,
+    NoticePriority.high => AppColors.warning,
+    NoticePriority.normal => AppColors.primary,
+    NoticePriority.low => AppColors.lightOnSurfaceVariant,
+  };
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final noticesAsync = ref.watch(noticeListProvider);
+
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.75,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+              child: Text(
+                'Notifications',
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              ),
+            ),
+            Flexible(
+              child: noticesAsync.when(
+                loading: () => const Padding(
+                  padding: EdgeInsets.all(32),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+                error: (error, _) => Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: EmptyState(
+                    icon: Icons.error_outline,
+                    title: 'Could not load notifications',
+                    message: '$error',
+                    isError: true,
+                  ),
+                ),
+                data: (notices) {
+                  if (notices.isEmpty) {
+                    return const Padding(
+                      padding: EdgeInsets.all(32),
+                      child: EmptyState(
+                        icon: Icons.notifications_none,
+                        title: 'No notifications',
+                        message: "You're all caught up.",
+                      ),
+                    );
+                  }
+                  return ListView.separated(
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
+                    itemCount: notices.length,
+                    separatorBuilder: (_, __) => const Divider(height: 1),
+                    itemBuilder: (context, index) {
+                      final notice = notices[index];
+                      return ListTile(
+                        leading: Icon(
+                          notice.isPinned
+                              ? Icons.push_pin
+                              : Icons.notifications_outlined,
+                          color: _priorityColor(notice.priority),
+                        ),
+                        title: Text(
+                          notice.title,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        subtitle: Text(
+                          '${notice.body}\n${DateFormat('MMM d, yyyy · h:mm a').format(notice.publishedAt)}',
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        isThreeLine: true,
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

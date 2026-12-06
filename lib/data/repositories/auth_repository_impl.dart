@@ -144,6 +144,9 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<bool> isBiometricEnabled() => _local.isBiometricEnabled();
+
+  @override
   Future<UserEntity> loginBiometric() async {
     final isEnabled = await _local.isBiometricEnabled();
     if (!isEnabled) {

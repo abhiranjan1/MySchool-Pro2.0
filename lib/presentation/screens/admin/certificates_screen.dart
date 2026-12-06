@@ -3,6 +3,7 @@ import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/module_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
+import 'package:edu_connect/core/utils/pdf_export.dart';
 import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/certificate_entity.dart';
 import 'package:edu_connect/presentation/providers/certificate_provider.dart';
@@ -101,7 +102,11 @@ class CertificatesScreen extends ConsumerWidget {
                     ),
                     trailing: IconButton(
                       icon: const Icon(Icons.download),
-                      onPressed: () {},
+                      onPressed: () => PdfExport.present(
+                        fileName: '${c.type}_${c.studentName}'
+                            .replaceAll(' ', '_'),
+                        document: PdfExport.buildCertificate(c),
+                      ),
                     ),
                   ),
                 );

@@ -6,6 +6,7 @@ import 'package:edu_connect/domain/entities/bus_entity.dart';
 import 'package:edu_connect/presentation/providers/transport_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class DriversScreen extends ConsumerWidget {
   const DriversScreen({super.key});
@@ -67,9 +68,19 @@ class _DriverTile extends StatelessWidget {
         trailing: IconButton(
           icon: const Icon(Icons.call, color: AppColors.success),
           tooltip: bus.driverPhone,
-          onPressed: () {},
+          onPressed: () => _callDriver(context, bus.driverPhone),
         ),
       ),
     );
+  }
+
+  Future<void> _callDriver(BuildContext context, String phone) async {
+    final uri = Uri(scheme: 'tel', path: phone);
+    final launched = await launchUrl(uri);
+    if (!launched && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not start a call to $phone')),
+      );
+    }
   }
 }

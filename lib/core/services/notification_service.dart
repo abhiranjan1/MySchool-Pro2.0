@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// App-wide notification channel ids. Kept in one place so every call site
 /// (local notifications and FCM) agrees on the same channel.
@@ -27,6 +28,8 @@ class NotificationService {
   NotificationService._();
   static final NotificationService instance = NotificationService._();
 
+  static const _enabledPrefsKey = 'push_notifications_enabled';
+
   final FlutterLocalNotificationsPlugin _local =
       FlutterLocalNotificationsPlugin();
 
@@ -34,6 +37,23 @@ class NotificationService {
   bool _fcmActive = false;
 
   bool get isFcmActive => _fcmActive;
+
+  /// Whether the person has push notifications turned on in Settings.
+  /// Defaults to on, matching the toggle's previous hardcoded `value: true`.
+  Future<bool> isEnabled() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_enabledPrefsKey) ?? true;
+  }
+
+  /// Persists the Settings toggle. When turning notifications on, this also
+  /// runs [init] (which triggers the OS permission prompt on first call) so
+  /// flipping the switch has an immediate, real effect rather than only
+  /// changing a stored flag.
+  Future<void> setEnabled(bool enabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_enabledPrefsKey, enabled);
+    if (enabled) await init();
+  }
 
   Future<void> init() async {
     if (_initialized) return;
@@ -67,6 +87,7 @@ class NotificationService {
     required String body,
     String? payload,
   }) async {
+    if (!await isEnabled()) return;
     if (!_initialized) await init();
     try {
       await _local.show(

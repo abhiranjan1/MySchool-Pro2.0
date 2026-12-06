@@ -175,7 +175,7 @@ class _StudentTile extends StatelessWidget {
             ),
           ],
         ),
-        onTap: () {},
+        onTap: () => context.push('/admin/students/detail', extra: student),
       ),
     );
   }

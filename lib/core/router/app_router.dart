@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/constants/app_roles.dart';
 import 'package:edu_connect/core/router/role_routes.dart';
+import 'package:edu_connect/domain/entities/student_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/screens/accountant/accountant_dashboard.dart';
 // `AccountantDashboard` is defined in both this file and
@@ -27,6 +28,7 @@ import 'package:edu_connect/presentation/screens/admin/parents_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/reports_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/settings_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/staff_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/student_detail_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/students_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/teachers_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/timetable_screen.dart';
@@ -141,6 +143,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(path: '/admin', builder: (_, __) => const AdminDashboard()),
           GoRoute(path: '/admin/students', builder: (_, __) => const StudentsScreen()),
+          GoRoute(
+            path: '/admin/students/detail',
+            builder: (_, state) =>
+                StudentDetailScreen(student: state.extra! as StudentEntity),
+          ),
           GoRoute(path: '/admin/teachers', builder: (_, __) => const TeachersScreen()),
           GoRoute(path: '/admin/attendance', builder: (_, __) => const AdminAttendanceScreen()),
           GoRoute(path: '/admin/fees', builder: (_, __) => const FeesScreen()),

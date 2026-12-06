@@ -14,7 +14,9 @@ import 'package:edu_connect/data/models/notice_model.dart';
 import 'package:edu_connect/data/models/parent_model.dart';
 import 'package:edu_connect/data/models/school_event_model.dart';
 import 'package:edu_connect/data/models/staff_model.dart';
+import 'package:edu_connect/data/models/online_class_model.dart';
 import 'package:edu_connect/data/models/student_model.dart';
+import 'package:edu_connect/data/models/study_material_model.dart';
 import 'package:edu_connect/data/models/teacher_model.dart';
 import 'package:edu_connect/data/models/timetable_entry_model.dart';
 import 'package:edu_connect/data/models/user_model.dart';
@@ -26,6 +28,8 @@ import 'package:edu_connect/domain/entities/exam_entity.dart';
 import 'package:edu_connect/domain/entities/expense_entity.dart';
 import 'package:edu_connect/domain/entities/maintenance_record_entity.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
+import 'package:edu_connect/domain/entities/online_class_entity.dart';
+import 'package:edu_connect/domain/entities/study_material_entity.dart';
 
 /// Rich in-memory data for demo mode when Firebase is not configured.
 abstract final class MockData {
@@ -475,6 +479,85 @@ abstract final class MockData {
       dueDate: _now.add(const Duration(days: 1)),
       status: HomeworkStatus.active,
       attachments: const ['trigonometry_practice.pdf'],
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Study materials
+  // ---------------------------------------------------------------------------
+
+  static final List<StudyMaterialModel> studyMaterials = [
+    StudyMaterialModel(
+      id: 'material_001',
+      schoolId: schoolId,
+      classId: class10Id,
+      sectionId: sectionAId,
+      subjectId: 'subject_math',
+      title: 'Quadratic Equations — Revision Notes',
+      description: 'Summary notes covering all methods from Chapter 5.',
+      resourceUrl: 'https://drive.google.com/file/d/demo-quadratic-notes',
+      type: StudyMaterialType.document,
+      uploadedBy: 'teacher_001',
+      uploadedAt: _now.subtract(const Duration(days: 3)),
+    ),
+    StudyMaterialModel(
+      id: 'material_002',
+      schoolId: schoolId,
+      classId: class10Id,
+      sectionId: sectionAId,
+      subjectId: 'subject_science',
+      title: 'Acid-Base Titration — Lab Recording',
+      description: 'Recording of the demonstration for students who missed it.',
+      resourceUrl: 'https://youtube.com/watch?v=demo-titration',
+      type: StudyMaterialType.video,
+      uploadedBy: 'teacher_003',
+      uploadedAt: _now.subtract(const Duration(days: 1)),
+    ),
+    StudyMaterialModel(
+      id: 'material_003',
+      schoolId: schoolId,
+      classId: class10Id,
+      sectionId: sectionAId,
+      subjectId: 'subject_english',
+      title: 'Essay Writing Guide',
+      description: 'External reference on structuring a 500-word essay.',
+      resourceUrl: 'https://example.com/essay-writing-guide',
+      type: StudyMaterialType.link,
+      uploadedBy: 'teacher_002',
+      uploadedAt: _now.subtract(const Duration(hours: 12)),
+    ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Online classes
+  // ---------------------------------------------------------------------------
+
+  static final List<OnlineClassModel> onlineClasses = [
+    OnlineClassModel(
+      id: 'class_001',
+      schoolId: schoolId,
+      classId: class10Id,
+      sectionId: sectionAId,
+      subjectId: 'subject_math',
+      title: 'Trigonometry Doubt Session',
+      meetingUrl: 'https://meet.google.com/demo-trig-doubt',
+      scheduledAt: _now.add(const Duration(days: 1, hours: 2)),
+      durationMinutes: 45,
+      hostedBy: 'teacher_001',
+      status: OnlineClassStatus.scheduled,
+    ),
+    OnlineClassModel(
+      id: 'class_002',
+      schoolId: schoolId,
+      classId: class10Id,
+      sectionId: sectionAId,
+      subjectId: 'subject_science',
+      title: 'Acid-Base Titration — Live Demo',
+      meetingUrl: 'https://zoom.us/j/demo-titration',
+      scheduledAt: _now.subtract(const Duration(days: 2)),
+      durationMinutes: 60,
+      hostedBy: 'teacher_003',
+      status: OnlineClassStatus.ended,
     ),
   ];
 
