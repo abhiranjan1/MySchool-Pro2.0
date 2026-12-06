@@ -6,6 +6,8 @@ import 'package:edu_connect/core/constants/app_constants.dart';
 import 'package:edu_connect/core/constants/firestore_collections.dart';
 import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/data/models/bus_model.dart';
+import 'package:edu_connect/data/models/fuel_log_model.dart';
+import 'package:edu_connect/data/models/maintenance_record_model.dart';
 import 'package:edu_connect/domain/entities/bus_entity.dart';
 import 'package:edu_connect/domain/entities/bus_location_entity.dart';
 import 'package:edu_connect/domain/entities/fuel_log_entity.dart';
@@ -30,6 +32,12 @@ class TransportRepositoryImpl implements TransportRepository {
 
   CollectionReference<Map<String, dynamic>> get _collection =>
       _firestore.collection(FirestoreCollections.buses);
+
+  CollectionReference<Map<String, dynamic>> get _fuelLogsCollection =>
+      _firestore.collection(FirestoreCollections.fuelLogs);
+
+  CollectionReference<Map<String, dynamic>> get _maintenanceCollection =>
+      _firestore.collection(FirestoreCollections.maintenanceRecords);
 
   @override
   Future<List<BusEntity>> getBuses({required String schoolId}) async {
@@ -223,41 +231,73 @@ class TransportRepositoryImpl implements TransportRepository {
     }).map((_) => _demoLocations[busId]!);
   }
 
-  // Fuel and maintenance have no production Firestore schema yet, so these
-  // stay demo-mode-only (same honesty standard as getBusIdForStudent above)
-  // until a real backend for fleet bookkeeping is designed.
-
   @override
   Future<List<FuelLogEntity>> getFuelLogs({required String schoolId}) async {
-    final results = MockData.fuelLogs
-        .where((f) => f.schoolId == schoolId)
-        .toList();
-    results.sort((a, b) => b.date.compareTo(a.date));
-    return results;
+    if (_useDemoMode) {
+      final results = MockData.fuelLogs
+          .where((f) => f.schoolId == schoolId)
+          .toList();
+      results.sort((a, b) => b.date.compareTo(a.date));
+      return results;
+    }
+
+    final snapshot = await _fuelLogsCollection
+        .where('schoolId', isEqualTo: schoolId)
+        .orderBy('date', descending: true)
+        .get();
+    return snapshot.docs.map(FuelLogModel.fromFirestore).toList();
   }
 
   @override
   Future<FuelLogEntity> addFuelLog(FuelLogEntity log) async {
-    MockData.fuelLogs.add(log);
-    return log;
+    if (_useDemoMode) {
+      MockData.fuelLogs.add(log);
+      return log;
+    }
+
+    final model = FuelLogModel.fromEntity(log);
+    final docRef = log.id.isEmpty
+        ? _fuelLogsCollection.doc()
+        : _fuelLogsCollection.doc(log.id);
+    await docRef.set(model.toFirestore());
+    final created = await docRef.get();
+    return FuelLogModel.fromFirestore(created);
   }
 
   @override
   Future<List<MaintenanceRecordEntity>> getMaintenanceRecords({
     required String schoolId,
   }) async {
-    final results = MockData.maintenanceRecords
-        .where((m) => m.schoolId == schoolId)
-        .toList();
-    results.sort((a, b) => b.serviceDate.compareTo(a.serviceDate));
-    return results;
+    if (_useDemoMode) {
+      final results = MockData.maintenanceRecords
+          .where((m) => m.schoolId == schoolId)
+          .toList();
+      results.sort((a, b) => b.serviceDate.compareTo(a.serviceDate));
+      return results;
+    }
+
+    final snapshot = await _maintenanceCollection
+        .where('schoolId', isEqualTo: schoolId)
+        .orderBy('serviceDate', descending: true)
+        .get();
+    return snapshot.docs.map(MaintenanceRecordModel.fromFirestore).toList();
   }
 
   @override
   Future<MaintenanceRecordEntity> addMaintenanceRecord(
     MaintenanceRecordEntity record,
   ) async {
-    MockData.maintenanceRecords.add(record);
-    return record;
+    if (_useDemoMode) {
+      MockData.maintenanceRecords.add(record);
+      return record;
+    }
+
+    final model = MaintenanceRecordModel.fromEntity(record);
+    final docRef = record.id.isEmpty
+        ? _maintenanceCollection.doc()
+        : _maintenanceCollection.doc(record.id);
+    await docRef.set(model.toFirestore());
+    final created = await docRef.get();
+    return MaintenanceRecordModel.fromFirestore(created);
   }
 }

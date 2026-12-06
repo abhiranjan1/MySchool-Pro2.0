@@ -22,6 +22,18 @@ class BusListNotifier extends AsyncNotifier<List<BusEntity>> {
     state = const AsyncLoading();
     state = AsyncData(await _fetch());
   }
+
+  Future<void> addBus(BusEntity bus) async {
+    final repo = ref.read(transportRepositoryProvider);
+    await repo.createBus(bus);
+    await refresh();
+  }
+
+  Future<void> deleteBus(String busId) async {
+    final repo = ref.read(transportRepositoryProvider);
+    await repo.deleteBus(busId);
+    await refresh();
+  }
 }
 
 final fuelLogListProvider =
