@@ -1,0 +1,137 @@
+# Going live on real Firebase (step-by-step)
+
+The app's code already supports a real Firebase backend for every module —
+every repository in `lib/data/repositories/` has both a demo-mode path and a
+real Firestore path, switched by `AppConstants.useDemoMode`. What's missing is
+the actual Firebase project. These steps have to be done by you (they need
+your own Google login, which Claude cannot do on your behalf). Once done,
+tell Claude and the final code wiring (flipping the flag, deploying rules)
+can be finished for you.
+
+## 1. Create the Firebase project
+
+1. Go to <https://console.firebase.google.com/> and sign in with your Google
+   account.
+2. Click **Add project**. Name it (e.g. `educonnect-prod`). Accept defaults
+   for Google Analytics (you can disable it, it's optional).
+3. Wait for project creation to finish, then click **Continue**.
+
+## 2. Enable the services the app uses
+
+In the left sidebar of your new project:
+
+1. **Build → Authentication** → **Get started**.
+   - **Sign-in method** tab → enable **Email/Password**.
+   - Also enable **Phone** (needed for OTP login). You may need to add a
+     test phone number here while developing (Authentication → Sign-in
+     method → Phone → Phone numbers for testing) so you're not charged for
+     real SMS during development.
+2. **Build → Firestore Database** → **Create database** → start in
+   **Production mode** → pick a region close to your users (e.g.
+   `asia-south1` for India) → **Enable**.
+3. **Build → Storage** → **Get started** → **Production mode** → same
+   region → **Done**.
+4. **Build → Cloud Messaging** — no setup needed yet, it activates
+   automatically once the app is configured below.
+5. (Optional but recommended) **Analytics** and **Crashlytics** — enable
+   from **Project settings → Integrations**, or they'll prompt you the first
+   time the app tries to use them.
+6. **Project settings (gear icon) → General** — note your **Project ID**,
+   you'll want it handy.
+
+## 3. Install the FlutterFire CLI and connect the app
+
+Run these yourself in a terminal (Command Prompt) in `C:\MySchool-Pro2.0`,
+since the login step opens a browser window for your Google account:
+
+```bash
+dart pub global activate flutterfire_cli
+flutterfire configure
+```
+
+- It will ask you to pick the Firebase project you just created.
+- It will ask which platforms to configure — select **android**, **web**,
+  and **ios** (per what you told me you want supported).
+- This generates `lib/firebase_options.dart`, and platform config files
+  (`android/app/google-services.json`, `ios/Runner/GoogleService-Info.plist`,
+  and web config baked into `firebase_options.dart`).
+
+**Tell me once this is done** — I'll then:
+- Update `lib/main.dart` to pass `DefaultFirebaseOptions.currentPlatform`
+  into `Firebase.initializeApp()`.
+- Flip `AppConstants.useDemoMode` to `false`.
+- Deploy the security rules and indexes (step 4 below) if you give me the
+  Firebase CLI token, or you can run the one command yourself (also step 4).
+
+## 4. Deploy security rules & indexes
+
+Also from `C:\MySchool-Pro2.0` (requires `npm install -g firebase-tools` once,
+then `firebase login`):
+
+```bash
+firebase deploy --only firestore:rules,firestore:indexes,storage
+```
+
+This pushes `firebase/firestore.rules`, `firebase/firestore.indexes.json`,
+and `firebase/storage.rules` — already updated and ready to deploy as part
+of this session's changes.
+
+## 5. Create the first Admin account (bootstrap)
+
+There's no public sign-up screen (by design — schools shouldn't let anyone
+self-register as admin). Create the very first account manually:
+
+1. **Authentication → Users → Add user** — enter an email and password for
+   yourself (e.g. `admin@yourschool.com`). Click **Add user** and copy the
+   **User UID** it shows you.
+2. **Firestore Database → Start collection** (if `users` doesn't exist yet)
+   → Collection ID: `users` → **Document ID**: paste the UID you copied →
+   add these fields exactly (match the types shown):
+
+   | Field | Type | Value |
+   |---|---|---|
+   | `email` | string | the email you used above |
+   | `displayName` | string | your name, e.g. `School Admin` |
+   | `role` | string | `admin` |
+   | `schoolId` | string | `school_001` (pick any id, just reuse it everywhere) |
+   | `schoolName` | string | your school's name |
+   | `isActive` | boolean | `true` |
+   | `createdAt` | timestamp | now |
+
+3. Also create a matching school document: collection `schools`, document
+   ID `school_001` (same id you used above), with at least a `name` field.
+4. Log into the app with that email/password once `useDemoMode = false` is
+   set — you should land on the Admin dashboard, now backed by real data.
+5. From the Admin dashboard, use the in-app screens (Students, Teachers,
+   Classes, etc.) to create everyone else — no more manual Firestore editing
+   needed after this one bootstrap step.
+
+## 6. Native platform notes
+
+- **Android**: `flutterfire configure` already drops
+  `google-services.json` into `android/app/`. For phone-auth SMS
+  auto-retrieval to work smoothly, add your debug keystore's SHA-1 and
+  SHA-256 to the Firebase Android app (**Project settings → Your apps →
+  SHA certificate fingerprints**). Get them with:
+  ```bash
+  keytool -list -v -keystore %USERPROFILE%\.android\debug.keystore -alias androiddebugkey -storepass android -keypass android
+  ```
+- **iOS**: open `ios/Runner.xcworkspace` in Xcode (needs a Mac), confirm
+  `GoogleService-Info.plist` was added to the Runner target, and enable the
+  **Push Notifications** + **Background Modes → Remote notifications**
+  capabilities.
+- **Web**: phone-auth on web shows an invisible reCAPTCHA automatically;
+  no extra setup, but add your deployed domain under **Authentication →
+  Settings → Authorized domains** before going live.
+
+## 7. Payments & GPS (left as clean stubs this round)
+
+- `lib/core/services/payment_service.dart` uses Razorpay's published
+  **test** key (`rzp_test_...`, safe, processes no real money). Swap in your
+  own key from <https://dashboard.razorpay.com> → Settings → API Keys when
+  you're ready to take real payments — ideally fetched from a small backend
+  endpoint rather than hard-coded in the app bundle.
+- Live bus GPS (`TransportRepositoryImpl.watchBusLocation`) has no real
+  backend yet — demo mode simulates movement. Wiring a real driver-app →
+  Firestore → map pipeline is a separate, larger piece of work; happy to
+  scope it once you have GPS hardware/driver app requirements decided.

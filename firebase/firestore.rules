@@ -201,5 +201,40 @@ service cloud.firestore {
       allow create: if isSignedIn();
       allow update, delete: if false;
     }
+
+    match /hostel_rooms/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /timetables/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'teacher';
+    }
+
+    match /expenses/{docId} {
+      allow read: if isAdmin() || userRole() == 'accountant';
+      allow write: if isAdmin() || userRole() == 'accountant';
+    }
+
+    match /fuel_logs/{docId} {
+      allow read: if isAdmin() || userRole() == 'transportManager';
+      allow write: if isAdmin() || userRole() == 'transportManager';
+    }
+
+    match /maintenance_records/{docId} {
+      allow read: if isAdmin() || userRole() == 'transportManager';
+      allow write: if isAdmin() || userRole() == 'transportManager';
+    }
+
+    match /study_materials/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'teacher';
+    }
+
+    match /online_classes/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || userRole() == 'teacher';
+    }
   }
 }

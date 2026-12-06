@@ -5,7 +5,7 @@ Production-oriented **School Management System** for Android & iOS, built with F
 ## Features (Phase 1 foundation)
 
 - Role-based access: Admin, Principal, Teacher, Student, Parent, Accountant, Librarian, Transport Manager
-- Email login, OTP login UI, forgot password, demo credentials
+- Email login, phone OTP login (real Firebase Phone Auth once configured), forgot password, demo credentials
 - Material 3 theme with light/dark mode (teal / navy / amber)
 - English + Hindi locale plumbing
 - Responsive shells (phone bottom nav / tablet navigation rail)
@@ -59,7 +59,11 @@ lib/
 
 ## Firebase setup
 
-See [docs/SETUP.md](docs/SETUP.md). Set `AppConstants.useDemoMode = false` after configuring Firebase.
+See [docs/SETUP.md](docs/SETUP.md) for local dev setup, and
+[docs/FIREBASE_GO_LIVE.md](docs/FIREBASE_GO_LIVE.md) for the full
+click-by-click guide to creating a real Firebase project, deploying
+security rules, and bootstrapping the first admin account. Set
+`AppConstants.useDemoMode = false` after configuring Firebase.
 
 Security rules live in:
 
@@ -80,9 +84,11 @@ Security rules live in:
 
 ## Roadmap (next phases)
 
-1. Wire every admin module to Firestore repositories
-2. Payments (Razorpay / UPI), GPS bus tracking, library barcode
-3. Face / QR attendance, chat, push notifications
+1. ~~Wire every admin module to Firestore repositories~~ — done in code;
+   needs a live Firebase project, see [docs/FIREBASE_GO_LIVE.md](docs/FIREBASE_GO_LIVE.md)
+2. Real payment keys (Razorpay / UPI) and a real fleet-GPS backend for bus
+   tracking (currently clean stubs — see FIREBASE_GO_LIVE.md §7), library barcode
+3. Face / QR attendance
 4. Separate flavor apps (Admin / Teacher / Parent / Student)
 5. GitHub Actions + Fastlane CI/CD
 6. AI homework assistant & OCR scanner

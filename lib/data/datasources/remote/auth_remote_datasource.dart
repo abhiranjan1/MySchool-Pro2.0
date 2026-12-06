@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:edu_connect/core/constants/app_roles.dart';
 import 'package:edu_connect/core/constants/firestore_collections.dart';
@@ -52,6 +54,23 @@ class FirebaseAuthRemoteDataSource implements AuthRemoteDataSource {
   final FirebaseAuth? _injectedAuth;
   final FirebaseFirestore? _injectedFirestore;
 
+  // Set by sendOtp's codeSent callback, consumed by verifyOtp. Phone-auth is
+  // inherently a two-step flow (send → wait for the user to type the code →
+  // verify), but AuthRepository's interface keeps the same Future-based
+  // shape as email login, so the verificationId is threaded through here
+  // instead of a parameter, scoped to this datasource instance (one per
+  // AuthRepositoryImpl, created once by authRemoteDataSourceProvider — see
+  // repository_providers.dart — so it survives across the two calls of a
+  // single login attempt).
+  String? _pendingVerificationId;
+
+  // Populated by verificationCompleted on platforms that support SMS
+  // auto-retrieval/instant validation (mainly Android). When that fires
+  // before the user finishes typing the code, we sign in right away and
+  // verifyOtp just returns this instead of asking Firebase to check a code
+  // that was already consumed.
+  UserModel? _autoVerifiedUser;
+
   // Resolved lazily (not in the constructor) so that merely constructing
   // this class — which Riverpod does eagerly for authRepositoryProvider,
   // even while the app is only ever used in demo mode — never touches
@@ -93,10 +112,52 @@ class FirebaseAuthRemoteDataSource implements AuthRemoteDataSource {
 
   @override
   Future<void> sendOtp({required String phone}) async {
-    throw const AuthException(
-      'OTP login requires platform verification setup.',
-      code: 'otp-not-configured',
-    );
+    _pendingVerificationId = null;
+    _autoVerifiedUser = null;
+
+    final completer = Completer<void>();
+
+    try {
+      await _auth.verifyPhoneNumber(
+        phoneNumber: phone.trim(),
+        timeout: const Duration(seconds: 60),
+        verificationCompleted: (PhoneAuthCredential credential) async {
+          // Android-only instant verification / SMS auto-retrieval: a code
+          // never needs to be typed. Sign in immediately and stash the
+          // result so a verifyOtp call later just returns it.
+          try {
+            final result = await _auth.signInWithCredential(credential);
+            final firebaseUser = result.user;
+            if (firebaseUser != null) {
+              _autoVerifiedUser = await _fetchUserProfile(firebaseUser);
+            }
+          } on FirebaseAuthException {
+            // Fall through — the user can still enter the code manually if
+            // auto sign-in failed for some reason.
+          }
+          if (!completer.isCompleted) completer.complete();
+        },
+        verificationFailed: (FirebaseAuthException e) {
+          if (!completer.isCompleted) {
+            completer.completeError(
+              AuthException(e.message ?? 'Phone verification failed.', code: e.code),
+            );
+          }
+        },
+        codeSent: (String verificationId, int? resendToken) {
+          _pendingVerificationId = verificationId;
+          if (!completer.isCompleted) completer.complete();
+        },
+        codeAutoRetrievalTimeout: (String verificationId) {
+          // Only keep this as a fallback if codeSent hasn't already set one.
+          _pendingVerificationId ??= verificationId;
+        },
+      );
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(e.message ?? 'Failed to send OTP.', code: e.code);
+    }
+
+    return completer.future;
   }
 
   @override
@@ -104,10 +165,35 @@ class FirebaseAuthRemoteDataSource implements AuthRemoteDataSource {
     required String phone,
     required String otp,
   }) async {
-    throw const AuthException(
-      'OTP verification requires platform verification setup.',
-      code: 'otp-not-configured',
-    );
+    final autoVerified = _autoVerifiedUser;
+    if (autoVerified != null) {
+      _autoVerifiedUser = null;
+      return autoVerified;
+    }
+
+    final verificationId = _pendingVerificationId;
+    if (verificationId == null) {
+      throw const AuthException(
+        'No OTP request in progress for this phone number. Request a new code.',
+        code: 'no-pending-otp',
+      );
+    }
+
+    try {
+      final credential = PhoneAuthProvider.credential(
+        verificationId: verificationId,
+        smsCode: otp.trim(),
+      );
+      final result = await _auth.signInWithCredential(credential);
+      final firebaseUser = result.user;
+      if (firebaseUser == null) {
+        throw const AuthException('Sign-in failed: no user returned.');
+      }
+      _pendingVerificationId = null;
+      return await _fetchUserProfile(firebaseUser);
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(e.message ?? 'Invalid OTP.', code: e.code);
+    }
   }
 
   @override
