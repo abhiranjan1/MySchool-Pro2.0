@@ -22,7 +22,6 @@ import 'package:edu_connect/presentation/screens/admin/homework_admin_screen.dar
 import 'package:edu_connect/presentation/screens/admin/hostel_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/inventory_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/library_admin_screen.dart';
-import 'package:edu_connect/presentation/screens/admin/module_placeholder_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/notices_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/parents_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/reports_screen.dart';
@@ -59,7 +58,10 @@ import 'package:edu_connect/presentation/screens/teacher/teacher_extra_screens.d
 import 'package:edu_connect/presentation/screens/teacher/teacher_reports_screen.dart';
 import 'package:edu_connect/presentation/screens/teacher/teacher_shell.dart';
 import 'package:edu_connect/presentation/screens/transport/drivers_screen.dart';
+import 'package:edu_connect/presentation/screens/transport/emergency_screen.dart';
+import 'package:edu_connect/presentation/screens/transport/fuel_screen.dart';
 import 'package:edu_connect/presentation/screens/transport/gps_tracking_screen.dart';
+import 'package:edu_connect/presentation/screens/transport/maintenance_screen.dart';
 import 'package:edu_connect/presentation/screens/transport/routes_screen.dart';
 import 'package:edu_connect/presentation/screens/transport/transport_dashboard.dart';
 import 'package:edu_connect/presentation/screens/transport/transport_shell.dart';
@@ -289,34 +291,17 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             path: '/transport/gps',
             builder: (_, __) => const GpsTrackingScreen(),
           ),
-          // Fuel/Maintenance/Emergency have no backing entity or repository
-          // anywhere in this codebase yet, so the same "coming in next
-          // phase" placeholder already used for not-yet-built admin modules
-          // keeps these nav destinations navigable (no "no routes for
-          // location" crash) until each one gets its own data model.
           GoRoute(
             path: '/transport/fuel',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Fuel',
-              description: 'Track fuel consumption and costs.',
-              icon: Icons.local_gas_station_outlined,
-            ),
+            builder: (_, __) => const FuelScreen(),
           ),
           GoRoute(
             path: '/transport/maintenance',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Maintenance',
-              description: 'Vehicle service and maintenance records.',
-              icon: Icons.build_outlined,
-            ),
+            builder: (_, __) => const MaintenanceScreen(),
           ),
           GoRoute(
             path: '/transport/emergency',
-            builder: (_, __) => const ModulePlaceholderScreen(
-              title: 'Emergency',
-              description: 'Emergency contacts and alerts.',
-              icon: Icons.emergency_outlined,
-            ),
+            builder: (_, __) => const EmergencyScreen(),
           ),
         ],
       ),

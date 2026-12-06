@@ -8,6 +8,8 @@ import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/data/models/bus_model.dart';
 import 'package:edu_connect/domain/entities/bus_entity.dart';
 import 'package:edu_connect/domain/entities/bus_location_entity.dart';
+import 'package:edu_connect/domain/entities/fuel_log_entity.dart';
+import 'package:edu_connect/domain/entities/maintenance_record_entity.dart';
 import 'package:edu_connect/domain/repositories/transport_repository.dart';
 
 /// Firestore-backed transport repository with demo-mode fallback.
@@ -203,5 +205,43 @@ class TransportRepositoryImpl implements TransportRepository {
           .listen(controller.add);
       controller.onCancel = sub.cancel;
     }).map((_) => _demoLocations[busId]!);
+  }
+
+  // Fuel and maintenance have no production Firestore schema yet, so these
+  // stay demo-mode-only (same honesty standard as getBusIdForStudent above)
+  // until a real backend for fleet bookkeeping is designed.
+
+  @override
+  Future<List<FuelLogEntity>> getFuelLogs({required String schoolId}) async {
+    final results = MockData.fuelLogs
+        .where((f) => f.schoolId == schoolId)
+        .toList();
+    results.sort((a, b) => b.date.compareTo(a.date));
+    return results;
+  }
+
+  @override
+  Future<FuelLogEntity> addFuelLog(FuelLogEntity log) async {
+    MockData.fuelLogs.add(log);
+    return log;
+  }
+
+  @override
+  Future<List<MaintenanceRecordEntity>> getMaintenanceRecords({
+    required String schoolId,
+  }) async {
+    final results = MockData.maintenanceRecords
+        .where((m) => m.schoolId == schoolId)
+        .toList();
+    results.sort((a, b) => b.serviceDate.compareTo(a.serviceDate));
+    return results;
+  }
+
+  @override
+  Future<MaintenanceRecordEntity> addMaintenanceRecord(
+    MaintenanceRecordEntity record,
+  ) async {
+    MockData.maintenanceRecords.add(record);
+    return record;
   }
 }

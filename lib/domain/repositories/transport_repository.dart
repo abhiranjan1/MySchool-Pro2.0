@@ -1,5 +1,7 @@
 import 'package:edu_connect/domain/entities/bus_entity.dart';
 import 'package:edu_connect/domain/entities/bus_location_entity.dart';
+import 'package:edu_connect/domain/entities/fuel_log_entity.dart';
+import 'package:edu_connect/domain/entities/maintenance_record_entity.dart';
 
 /// Contract for transport fleet management.
 abstract class TransportRepository {
@@ -19,4 +21,18 @@ abstract class TransportRepository {
   /// Live position updates for one bus (see [BusLocationEntity] for why this
   /// is stop-progress rather than GPS coordinates in demo mode).
   Stream<BusLocationEntity> watchBusLocation(String busId);
+
+  /// Fuel fill-up history for the fleet, most recent first.
+  Future<List<FuelLogEntity>> getFuelLogs({required String schoolId});
+
+  Future<FuelLogEntity> addFuelLog(FuelLogEntity log);
+
+  /// Service/maintenance history for the fleet, most recent first.
+  Future<List<MaintenanceRecordEntity>> getMaintenanceRecords({
+    required String schoolId,
+  });
+
+  Future<MaintenanceRecordEntity> addMaintenanceRecord(
+    MaintenanceRecordEntity record,
+  );
 }

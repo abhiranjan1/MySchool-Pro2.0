@@ -20,8 +20,10 @@ import 'package:edu_connect/data/models/timetable_entry_model.dart';
 import 'package:edu_connect/data/models/user_model.dart';
 import 'package:edu_connect/domain/entities/attendance_entity.dart';
 import 'package:edu_connect/domain/entities/fee_entity.dart';
+import 'package:edu_connect/domain/entities/fuel_log_entity.dart';
 import 'package:edu_connect/domain/entities/homework_entity.dart';
 import 'package:edu_connect/domain/entities/exam_entity.dart';
+import 'package:edu_connect/domain/entities/maintenance_record_entity.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
 
 /// Rich in-memory data for demo mode when Firebase is not configured.
@@ -882,6 +884,81 @@ abstract final class MockData {
     'student_003': 'bus_001',
     'student_004': 'bus_003',
   };
+
+  static final List<FuelLogEntity> fuelLogs = [
+    FuelLogEntity(
+      id: 'fuel_001',
+      schoolId: schoolId,
+      busId: 'bus_001',
+      busNumber: 'GV-01',
+      date: _now.subtract(const Duration(days: 3)),
+      liters: 45.5,
+      costPerLiter: 94.2,
+      odometerReading: 52340,
+      filledBy: 'Suresh Patil',
+    ),
+    FuelLogEntity(
+      id: 'fuel_002',
+      schoolId: schoolId,
+      busId: 'bus_002',
+      busNumber: 'GV-02',
+      date: _now.subtract(const Duration(days: 5)),
+      liters: 50.0,
+      costPerLiter: 94.2,
+      odometerReading: 61820,
+      filledBy: 'Ramesh Yadav',
+    ),
+    FuelLogEntity(
+      id: 'fuel_003',
+      schoolId: schoolId,
+      busId: 'bus_003',
+      busNumber: 'GV-03',
+      date: _now.subtract(const Duration(days: 9)),
+      liters: 38.2,
+      costPerLiter: 93.8,
+      odometerReading: 47110,
+      filledBy: 'Dinesh More',
+    ),
+  ];
+
+  static final List<MaintenanceRecordEntity> maintenanceRecords = [
+    MaintenanceRecordEntity(
+      id: 'maint_001',
+      schoolId: schoolId,
+      busId: 'bus_004',
+      busNumber: 'GV-04',
+      serviceDate: _now.subtract(const Duration(days: 2)),
+      serviceType: 'Brake inspection',
+      cost: 4500,
+      servicedBy: 'Shivaji Auto Works',
+      description: 'Front brake pads replaced, full brake-line check.',
+      nextServiceDue: _now.add(const Duration(days: 88)),
+    ),
+    MaintenanceRecordEntity(
+      id: 'maint_002',
+      schoolId: schoolId,
+      busId: 'bus_001',
+      busNumber: 'GV-01',
+      serviceDate: _now.subtract(const Duration(days: 40)),
+      serviceType: 'Oil change',
+      cost: 2200,
+      servicedBy: 'Shivaji Auto Works',
+      description: 'Engine oil and filter change.',
+      nextServiceDue: _now.add(const Duration(days: 10)),
+    ),
+    MaintenanceRecordEntity(
+      id: 'maint_003',
+      schoolId: schoolId,
+      busId: 'bus_002',
+      busNumber: 'GV-02',
+      serviceDate: _now.subtract(const Duration(days: 60)),
+      serviceType: 'Tyre replacement',
+      cost: 18000,
+      servicedBy: 'Pune Tyre Hub',
+      description: 'All 6 tyres replaced.',
+      nextServiceDue: _now.add(const Duration(days: 305)),
+    ),
+  ];
 
   // ---------------------------------------------------------------------------
   // Events
