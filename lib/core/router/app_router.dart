@@ -313,5 +313,25 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
     ],
+    errorBuilder: (context, state) => Scaffold(
+      appBar: AppBar(title: const Text('Page Not Found')),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.search_off, size: 48),
+            const SizedBox(height: 12),
+            Text('No page found for "${state.uri}"'),
+            const SizedBox(height: 16),
+            FilledButton(
+              // '/splash' (not '/', which has no registered route) always
+              // redirects to the correct screen for the current auth state.
+              onPressed: () => context.go('/splash'),
+              child: const Text('Go to Home'),
+            ),
+          ],
+        ),
+      ),
+    ),
   );
 });

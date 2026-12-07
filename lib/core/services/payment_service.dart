@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
 class PaymentResult {
@@ -78,6 +78,24 @@ class PaymentService {
     String? orderId,
     String? keyId,
   }) {
+    if (kIsWeb) {
+      // razorpay_flutter wraps the native Android/iOS Razorpay SDKs and
+      // registers no web platform-channel implementation. Constructing
+      // Razorpay() or calling .open() on web throws an *asynchronous*
+      // MissingPluginException that the try/catch below can't catch
+      // (it surfaces later as an unhandled Future rejection), leaving the
+      // caller's "Pay" button stuck in a loading state forever with no
+      // error ever delivered. Short-circuit here with a clear, immediate
+      // failure instead.
+      return Future.value(
+        PaymentResult.failure(
+          message:
+              'Online payment isn\'t available in the web app yet. '
+              'Please use the EduConnect mobile app to pay fees.',
+        ),
+      );
+    }
+
     final completer = Completer<PaymentResult>();
     final razorpay = Razorpay();
 

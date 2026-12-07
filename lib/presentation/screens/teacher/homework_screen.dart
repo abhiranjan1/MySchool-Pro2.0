@@ -182,7 +182,7 @@ class TeacherHomeworkScreen extends ConsumerWidget {
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     subtitle: Text(
-                      '${item.subjectId} · Due ${item.dueDate.day}/${item.dueDate.month}/${item.dueDate.year}'
+                      '${item.subjectId.prettifySubject} · Due ${item.dueDate.day}/${item.dueDate.month}/${item.dueDate.year}'
                       '${item.isOverdue ? ' · Overdue' : ''}',
                     ),
                     trailing: Chip(

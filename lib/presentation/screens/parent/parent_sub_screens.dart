@@ -1,4 +1,5 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
@@ -217,7 +218,7 @@ class ParentHomeworkScreen extends ConsumerWidget {
                 child: ListTile(
                   title: Text(hw.title),
                   subtitle: Text(
-                    '${hw.subjectId} · $childName · '
+                    '${hw.subjectId.prettifySubject} · $childName · '
                     'Due ${DateFormat('d MMM').format(hw.dueDate)}',
                   ),
                   trailing: Icon(

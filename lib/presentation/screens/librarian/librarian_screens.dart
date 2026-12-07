@@ -272,6 +272,7 @@ class _IssueBookScreenState extends ConsumerState<IssueBookScreen> {
                 error: (e, _) => Text('Could not load students: $e'),
                 data: (students) => DropdownButtonFormField<String>(
                   initialValue: _studentId,
+                  isExpanded: true,
                   decoration: const InputDecoration(
                     labelText: 'Student',
                     border: OutlineInputBorder(),
@@ -281,7 +282,10 @@ class _IssueBookScreenState extends ConsumerState<IssueBookScreen> {
                       .map(
                         (s) => DropdownMenuItem(
                           value: s.id,
-                          child: Text(s.fullName),
+                          child: Text(
+                            s.fullName,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       )
                       .toList(),
@@ -297,6 +301,11 @@ class _IssueBookScreenState extends ConsumerState<IssueBookScreen> {
                       books.where((b) => b.availableCopies > 0).toList();
                   return DropdownButtonFormField<String>(
                     initialValue: _bookId,
+                    // Without this, the button sizes itself to its widest
+                    // item's natural width instead of the available space —
+                    // a long "<title> (<n> left)" label then overflows past
+                    // the right edge of the field instead of being ellipsized.
+                    isExpanded: true,
                     decoration: const InputDecoration(
                       labelText: 'Book',
                       border: OutlineInputBorder(),

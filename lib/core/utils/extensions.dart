@@ -72,6 +72,15 @@ extension StringX on String {
     final trimmed = trim();
     return trimmed.isEmpty ? null : trimmed;
   }
+
+  /// Turns a `subject_...` id (e.g. `subject_social_studies`) into a
+  /// display label ("Social Studies"). Falls back to the original string,
+  /// title-cased, if it doesn't have the `subject_` prefix.
+  String get prettifySubject {
+    final parts = split('_');
+    final label = parts.length > 1 ? parts.sublist(1).join(' ') : this;
+    return label.capitalizeWords();
+  }
 }
 
 extension NullableStringX on String? {

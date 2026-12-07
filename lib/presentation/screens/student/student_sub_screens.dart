@@ -1,4 +1,5 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
@@ -197,7 +198,7 @@ class StudentHomeworkScreen extends ConsumerWidget {
                   onTap: () => showHomeworkHelperSheet(context, homework: hw),
                   title: Text(hw.title),
                   subtitle: Text(
-                    '${hw.subjectId} · Due ${_dateFormat.format(hw.dueDate)}',
+                    '${hw.subjectId.prettifySubject} · Due ${_dateFormat.format(hw.dueDate)}',
                   ),
                   trailing: Chip(
                     label: Text(
