@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -143,6 +144,66 @@ class NotificationService {
       _fcmActive = true;
     } catch (e) {
       debugPrint('NotificationService: FCM init failed — $e');
+    }
+  }
+
+  String? _tokenListenerUserId;
+
+  /// Saves this device's FCM token onto `users/{uid}.fcmTokens` (an array,
+  /// since one person may be signed in on several devices) so the
+  /// `functions/` Cloud Functions (onNoticeCreated, onHomeworkCreated,
+  /// onExamResultCreated) know where to push to. Call this once right
+  /// after a successful login/session-restore.
+  ///
+  /// Safe to call unconditionally: a no-op in demo mode or before Firebase
+  /// has initialized, exactly like [initFirebaseMessaging]. Also sets up a
+  /// listener so a token rotation (which does happen — tokens aren't
+  /// permanent) keeps the stored value current instead of silently going
+  /// stale.
+  Future<void> syncTokenForUser(String userId) async {
+    if (Firebase.apps.isEmpty) return;
+
+    try {
+      final token = await FirebaseMessaging.instance.getToken();
+      if (token != null) {
+        await _saveToken(userId, token);
+      }
+    } catch (e) {
+      debugPrint('NotificationService: could not read FCM token — $e');
+    }
+
+    if (_tokenListenerUserId == userId) return;
+    _tokenListenerUserId = userId;
+    FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
+      if (_tokenListenerUserId == userId) _saveToken(userId, newToken);
+    });
+  }
+
+  Future<void> _saveToken(String userId, String token) async {
+    try {
+      await FirebaseFirestore.instance.collection('users').doc(userId).set({
+        'fcmTokens': FieldValue.arrayUnion([token]),
+      }, SetOptions(merge: true));
+    } catch (e) {
+      debugPrint('NotificationService: could not save FCM token — $e');
+    }
+  }
+
+  /// Removes this device's current token from the signed-out user's doc,
+  /// so a shared/handed-down device doesn't keep receiving their pushes
+  /// after they log out. Best-effort — failures are swallowed since a
+  /// stale token is pruned automatically anyway once FCM reports it dead.
+  Future<void> clearTokenForUser(String userId) async {
+    if (Firebase.apps.isEmpty) return;
+    _tokenListenerUserId = null;
+    try {
+      final token = await FirebaseMessaging.instance.getToken();
+      if (token == null) return;
+      await FirebaseFirestore.instance.collection('users').doc(userId).set({
+        'fcmTokens': FieldValue.arrayRemove([token]),
+      }, SetOptions(merge: true));
+    } catch (e) {
+      debugPrint('NotificationService: could not clear FCM token — $e');
     }
   }
 }

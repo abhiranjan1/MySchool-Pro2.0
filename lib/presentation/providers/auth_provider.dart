@@ -1,4 +1,5 @@
 import 'package:edu_connect/core/constants/app_roles.dart';
+import 'package:edu_connect/core/services/notification_service.dart';
 import 'package:edu_connect/data/datasources/remote/auth_remote_datasource.dart';
 import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/user_entity.dart';
@@ -94,6 +95,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       final user = await _repository.getCurrentUser();
       if (user != null) {
         state = AuthAuthenticated(user);
+        _syncPushToken(user);
       } else {
         state = const AuthUnauthenticated();
       }
@@ -112,6 +114,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         password: password,
       );
       state = AuthAuthenticated(user);
+      _syncPushToken(user);
     } on AuthException catch (e) {
       state = AuthError(e.message);
     } catch (e) {
@@ -154,6 +157,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     try {
       final user = await _repository.verifyOtp(phone: phone, otp: otp);
       state = AuthAuthenticated(user);
+      _syncPushToken(user);
     } on AuthException catch (e) {
       state = AuthError(e.message);
     } catch (e) {
@@ -174,6 +178,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   Future<void> logout() async {
+    final signedOutUser = currentUser;
     try {
       await _repository.logout();
     } on AuthException catch (e) {
@@ -181,6 +186,28 @@ class AuthNotifier extends StateNotifier<AuthState> {
       return;
     }
     state = const AuthUnauthenticated();
+    if (signedOutUser != null) {
+      // Best-effort, fire-and-forget: never block logout on it.
+      NotificationService.instance.clearTokenForUser(signedOutUser.id);
+    }
+  }
+
+  /// Fire-and-forget: registering a push token is never allowed to affect
+  /// the auth flow's own success/failure state.
+  void _syncPushToken(UserEntity user) {
+    NotificationService.instance.syncTokenForUser(user.id);
+  }
+
+  /// Reflects a freshly-uploaded avatar URL into the in-memory auth state
+  /// immediately, so the UI updates without waiting for a full profile
+  /// refetch. The write to Firestore itself already happened in
+  /// [StorageService.pickAndUploadAvatar] — this just keeps this session's
+  /// cached [UserEntity] in sync with it.
+  void updatePhotoUrl(String url) {
+    final current = state;
+    if (current is AuthAuthenticated) {
+      state = AuthAuthenticated(current.user.copyWith(photoUrl: url));
+    }
   }
 
   void clearError() {

@@ -63,18 +63,30 @@ flutterfire configure
 - Deploy the security rules and indexes (step 4 below) if you give me the
   Firebase CLI token, or you can run the one command yourself (also step 4).
 
-## 4. Deploy security rules & indexes
+## 4. Deploy security rules, indexes & Cloud Functions
 
 Also from `C:\MySchool-Pro2.0` (requires `npm install -g firebase-tools` once,
-then `firebase login`):
+then `firebase login`). Your Firebase project needs to be on the **Blaze
+(pay-as-you-go)** plan for Cloud Functions to deploy at all — Firebase will
+prompt you for this when you try; it has a generous free tier, and a small
+school's traffic (a few thousand pushes/payments a month) will likely cost
+nothing or close to it.
 
 ```bash
 firebase deploy --only firestore:rules,firestore:indexes,storage
 ```
 
+```bash
+cd functions
+npm install
+cd ..
+firebase deploy --only functions
+```
+
 This pushes `firebase/firestore.rules`, `firebase/firestore.indexes.json`,
-and `firebase/storage.rules` — already updated and ready to deploy as part
-of this session's changes.
+`firebase/storage.rules`, and the `functions/` Cloud Functions (push
+notifications + server-verified payments — see §8 below) — all already
+written and ready to deploy as part of this session's changes.
 
 ## 5. Create the first Admin account (bootstrap)
 
@@ -124,14 +136,64 @@ self-register as admin). Create the very first account manually:
   no extra setup, but add your deployed domain under **Authentication →
   Settings → Authorized domains** before going live.
 
-## 7. Payments & GPS (left as clean stubs this round)
+## 7. GPS (left as a clean stub this round)
 
-- `lib/core/services/payment_service.dart` uses Razorpay's published
-  **test** key (`rzp_test_...`, safe, processes no real money). Swap in your
-  own key from <https://dashboard.razorpay.com> → Settings → API Keys when
-  you're ready to take real payments — ideally fetched from a small backend
-  endpoint rather than hard-coded in the app bundle.
-- Live bus GPS (`TransportRepositoryImpl.watchBusLocation`) has no real
-  backend yet — demo mode simulates movement. Wiring a real driver-app →
-  Firestore → map pipeline is a separate, larger piece of work; happy to
-  scope it once you have GPS hardware/driver app requirements decided.
+Live bus GPS (`TransportRepositoryImpl.watchBusLocation`) has no real
+backend yet — demo mode simulates movement with a client-side timer.
+Wiring a real driver-app → Firestore → map pipeline is a separate, larger
+piece of work; happy to scope it once you have GPS hardware/driver app
+requirements decided.
+
+## 8. Push notifications (server-side) & verified payments
+
+Two things that used to be gaps are now real, but both need one-time
+backend setup once you're on a live project:
+
+### Push notifications
+
+`functions/src/notifications.ts` sends a push automatically whenever a
+notice, homework item, or published exam result is created — no extra
+config needed beyond deploying `functions/` (step 4). The client
+(`NotificationService.syncTokenForUser`) already saves each signed-in
+device's FCM token onto its `users/{uid}` doc on login, which is how the
+functions know where to send.
+
+### Payments — Razorpay server verification
+
+Before this session, the app trusted whatever the Razorpay Checkout SDK
+told the *client* — no backend ever confirmed a payment actually happened,
+which means a modified app build could have marked any fee "paid" for
+free. `functions/src/payments.ts` fixes this with the standard
+create-order → checkout → verify-signature flow Razorpay's own docs
+describe. You need your own Razorpay key **and secret** (the secret never
+ships in the app — only Cloud Functions ever see it):
+
+1. Sign up at <https://dashboard.razorpay.com> (a free account is enough
+   to get test-mode keys with no business verification needed yet).
+2. **Settings → API Keys → Generate Test Key** — copy both the **Key Id**
+   (starts `rzp_test_`) and **Key Secret**.
+3. Set them as Cloud Functions secrets (prompts you to paste the value,
+   keeps it out of your source tree and git history):
+   ```bash
+   firebase functions:secrets:set RAZORPAY_KEY_ID
+   firebase functions:secrets:set RAZORPAY_KEY_SECRET
+   ```
+4. Redeploy functions so they pick up the secrets:
+   ```bash
+   firebase deploy --only functions
+   ```
+5. That's it — `academic_widgets.dart`'s fee payment button already calls
+   `createRazorpayOrder` → opens Checkout → calls `verifyRazorpayPayment`
+   automatically whenever `AppConstants.useDemoMode` is `false`; nothing
+   else to wire up.
+6. When you're ready for real money: generate **Live** keys instead (same
+   two commands, same secret names) once Razorpay finishes your business
+   KYC — the app code doesn't change either way.
+
+### Profile photo upload
+
+`lib/core/services/storage_service.dart` now actually uses the
+`schools/{schoolId}/avatars/{userId}/` Storage path that
+`firebase/storage.rules` already had rules for — "Change photo" in the
+account menu (top-right avatar, every role) picks an image and uploads it.
+Needs nothing beyond the Storage rules already being deployed (step 4).

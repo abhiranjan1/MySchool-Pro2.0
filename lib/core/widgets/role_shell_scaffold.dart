@@ -1,8 +1,10 @@
 import 'package:edu_connect/core/constants/app_constants.dart';
+import 'package:edu_connect/core/services/storage_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/responsive_layout.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
+import 'package:edu_connect/domain/entities/user_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/providers/notice_provider.dart';
 import 'package:flutter/material.dart';
@@ -99,7 +101,7 @@ class RoleShellScaffold extends ConsumerWidget {
                             alignment: Alignment.bottomCenter,
                             child: Padding(
                               padding: const EdgeInsets.only(bottom: 16),
-                              child: _UserMenu(userName: user?.displayName),
+                              child: _UserMenu(user: user),
                             ),
                           ),
                         ),
@@ -136,7 +138,7 @@ class RoleShellScaffold extends ConsumerWidget {
             tooltip: 'Notifications',
             onPressed: () => _showNotificationsSheet(context),
           ),
-          _UserMenu(userName: user?.displayName),
+          _UserMenu(user: user),
         ],
       ),
       drawer: Drawer(
@@ -386,32 +388,94 @@ class _BrandHeader extends StatelessWidget {
   }
 }
 
-class _UserMenu extends ConsumerWidget {
-  const _UserMenu({this.userName});
+class _UserMenu extends ConsumerStatefulWidget {
+  const _UserMenu({this.user});
 
-  final String? userName;
+  final UserEntity? user;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_UserMenu> createState() => _UserMenuState();
+}
+
+class _UserMenuState extends ConsumerState<_UserMenu> {
+  bool _uploadingPhoto = false;
+
+  Future<void> _changePhoto() async {
+    final user = widget.user;
+    if (user == null) return;
+
+    if (AppConstants.useDemoMode || !StorageService.instance.isAvailable) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Profile photo upload needs a configured Firebase project — '
+            'not available in demo mode.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    setState(() => _uploadingPhoto = true);
+    final url = await StorageService.instance.pickAndUploadAvatar(
+      schoolId: user.schoolId ?? 'school_001',
+      userId: user.id,
+    );
+    if (!mounted) return;
+    setState(() => _uploadingPhoto = false);
+
+    if (url != null) {
+      ref.read(authProvider.notifier).updatePhotoUrl(url);
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Profile photo updated')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final user = widget.user;
+    final photoUrl = user?.photoUrl;
+
     return PopupMenuButton<String>(
       icon: CircleAvatar(
         backgroundColor: AppColors.primary.withValues(alpha: 0.15),
-        child: Text(
-          (userName ?? 'U').substring(0, 1).toUpperCase(),
-          style: const TextStyle(
-            color: AppColors.primary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        backgroundImage: (photoUrl != null && photoUrl.isNotEmpty)
+            ? NetworkImage(photoUrl)
+            : null,
+        child: _uploadingPhoto
+            ? const SizedBox(
+                width: 14,
+                height: 14,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : (photoUrl == null || photoUrl.isEmpty)
+            ? Text(
+                (user?.displayName ?? 'U').substring(0, 1).toUpperCase(),
+                style: const TextStyle(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              )
+            : null,
       ),
       onSelected: (value) {
         if (value == 'logout') {
           ref.read(authProvider.notifier).logout();
           context.go('/login');
+        } else if (value == 'photo') {
+          _changePhoto();
         }
       },
       itemBuilder: (context) => [
-        PopupMenuItem(enabled: false, child: Text(userName ?? 'User')),
+        PopupMenuItem(
+          enabled: false,
+          child: Text(user?.displayName ?? 'User'),
+        ),
+        const PopupMenuItem(
+          value: 'photo',
+          child: Text('Change photo'),
+        ),
         const PopupMenuItem(value: 'logout', child: Text('Sign out')),
       ],
     );

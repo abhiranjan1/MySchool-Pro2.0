@@ -13,6 +13,8 @@ Production-oriented **School Management System** for Android & iOS, built with F
 - Teacher / Student / Parent dashboards and key flows
 - Accountant, Librarian, Transport dashboards
 - Firestore & Storage security rules
+- Server-side push notifications (Cloud Functions trigger on new notices/homework/results) and server-verified Razorpay payments — see `functions/`
+- Profile photo upload (Firebase Storage)
 - Demo mode (runs without Firebase configuration)
 
 ## Quick start
@@ -44,12 +46,13 @@ Or tap a role chip on the login screen and use **Continue as …**.
 
 ```
 lib/
-  core/           # theme, router, constants, widgets, errors, utils
+  core/           # theme, router, constants, widgets, errors, utils, services
   domain/         # entities, repository contracts, use cases
   data/           # models, datasources, repository impls, mock data
   presentation/   # Riverpod providers, screens
   app.dart
   main.dart
+functions/        # Cloud Functions: push notifications, payment verification
 ```
 
 - **Clean Architecture** boundaries between domain / data / presentation
@@ -86,12 +89,15 @@ Security rules live in:
 
 1. ~~Wire every admin module to Firestore repositories~~ — done in code;
    needs a live Firebase project, see [docs/FIREBASE_GO_LIVE.md](docs/FIREBASE_GO_LIVE.md)
-2. Real payment keys (Razorpay / UPI) and a real fleet-GPS backend for bus
-   tracking (currently clean stubs — see FIREBASE_GO_LIVE.md §7), library barcode
-3. Face / QR attendance
-4. Separate flavor apps (Admin / Teacher / Parent / Student)
-5. GitHub Actions + Fastlane CI/CD
-6. AI homework assistant & OCR scanner
+2. ~~Server-verified payments, server-triggered push notifications, profile
+   photo upload~~ — done in code; needs your own Razorpay test/live keys,
+   see [docs/FIREBASE_GO_LIVE.md §8](docs/FIREBASE_GO_LIVE.md)
+3. Real fleet-GPS backend for live bus tracking (currently a client-side
+   simulated stub — see FIREBASE_GO_LIVE.md §7), library barcode scanning
+4. Face / QR attendance
+5. Separate flavor apps (Admin / Teacher / Parent / Student)
+6. GitHub Actions + Fastlane CI/CD
+7. AI homework assistant & OCR scanner
 
 ## License
 

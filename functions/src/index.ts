@@ -1,0 +1,6 @@
+import * as admin from "firebase-admin";
+
+admin.initializeApp();
+
+export { onNoticeCreated, onHomeworkCreated, onExamResultCreated } from "./notifications";
+export { createRazorpayOrder, verifyRazorpayPayment } from "./payments";

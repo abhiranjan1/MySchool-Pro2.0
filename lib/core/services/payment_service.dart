@@ -7,17 +7,37 @@ class PaymentResult {
   const PaymentResult._({
     required this.isSuccess,
     this.paymentId,
+    this.orderId,
+    this.signature,
     this.message,
   });
 
-  factory PaymentResult.success({required String paymentId}) =>
-      PaymentResult._(isSuccess: true, paymentId: paymentId);
+  factory PaymentResult.success({
+    required String paymentId,
+    String? orderId,
+    String? signature,
+  }) => PaymentResult._(
+    isSuccess: true,
+    paymentId: paymentId,
+    orderId: orderId,
+    signature: signature,
+  );
 
   factory PaymentResult.failure({required String message}) =>
       PaymentResult._(isSuccess: false, message: message);
 
   final bool isSuccess;
   final String? paymentId;
+
+  /// Only set when [PaymentService.checkout] was called with an [orderId]
+  /// (the real, server-verified flow) — Razorpay echoes it back on
+  /// success so the caller can hand it to `verifyRazorpayPayment` along
+  /// with [signature].
+  final String? orderId;
+
+  /// HMAC signature Razorpay returns alongside a server-order payment.
+  /// Only present in the server-verified flow (see [orderId]).
+  final String? signature;
   final String? message;
 }
 
@@ -36,11 +56,27 @@ class PaymentService {
 
   static const String testKeyId = 'rzp_test_1DP5mmOlF5G5ag';
 
+  /// Opens Razorpay Checkout.
+  ///
+  /// Two modes:
+  ///  - Demo / quick-test mode (the original behaviour): no [orderId],
+  ///    uses the hard-coded published [testKeyId]. Razorpay's own test
+  ///    cards "succeed" locally with nothing checked server-side — fine
+  ///    for a demo, not for a real fee ledger.
+  ///  - Server-verified mode: pass [orderId] and [keyId] from a prior
+  ///    `createRazorpayOrder` Cloud Function call (see
+  ///    CloudFunctionsService.createRazorpayOrder). Razorpay then returns
+  ///    [PaymentResult.orderId]/[PaymentResult.signature] on success, which
+  ///    the caller MUST send to `verifyRazorpayPayment` before treating the
+  ///    fee as paid — this method only confirms the checkout UI completed,
+  ///    not that the signature is genuine.
   Future<PaymentResult> checkout({
     required double amountInRupees,
     required String description,
     String? contact,
     String? email,
+    String? orderId,
+    String? keyId,
   }) {
     final completer = Completer<PaymentResult>();
     final razorpay = Razorpay();
@@ -51,7 +87,13 @@ class PaymentService {
     }
 
     razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, (PaymentSuccessResponse r) {
-      finish(PaymentResult.success(paymentId: r.paymentId ?? ''));
+      finish(
+        PaymentResult.success(
+          paymentId: r.paymentId ?? '',
+          orderId: r.orderId,
+          signature: r.signature,
+        ),
+      );
     });
     razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, (PaymentFailureResponse r) {
       finish(PaymentResult.failure(message: r.message ?? 'Payment failed'));
@@ -66,11 +108,12 @@ class PaymentService {
 
     try {
       razorpay.open({
-        'key': testKeyId,
+        'key': keyId ?? testKeyId,
         'amount': (amountInRupees * 100).round(), // paise
         'name': 'EduConnect School Fees',
         'description': description,
         'currency': 'INR',
+        if (orderId != null) 'order_id': orderId,
         if (contact != null || email != null)
           'prefill': {
             if (contact != null) 'contact': contact,

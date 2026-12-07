@@ -1,3 +1,5 @@
+import 'package:edu_connect/core/constants/app_constants.dart';
+import 'package:edu_connect/core/services/cloud_functions_service.dart';
 import 'package:edu_connect/core/services/payment_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
@@ -148,34 +150,104 @@ class _FeeTileState extends ConsumerState<_FeeTile> {
     final fee = widget.fee;
     setState(() => _paying = true);
     try {
+      if (AppConstants.useDemoMode) {
+        await _payDemo(fee);
+      } else {
+        await _payVerified(fee);
+      }
+    } finally {
+      if (mounted) setState(() => _paying = false);
+    }
+  }
+
+  /// Demo mode: no backend exists to verify against, so this stays the
+  /// original client-trusts-itself flow — acceptable here only because
+  /// demo mode never touches real money or a real fee ledger.
+  Future<void> _payDemo(FeeEntity fee) async {
+    final result = await PaymentService.instance.checkout(
+      amountInRupees: fee.balance,
+      description: '${fee.feeType} (${fee.academicYear})',
+    );
+    if (!mounted) return;
+
+    if (result.isSuccess) {
+      final feeRepo = ref.read(feeRepositoryProvider);
+      await feeRepo.recordPayment(
+        feeId: fee.id,
+        amount: fee.balance,
+        receiptNumber: 'RZP-${result.paymentId}',
+      );
+      ref.invalidate(studentFeesProvider(widget.studentId));
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Payment successful')));
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(result.message ?? 'Payment was not completed')),
+      );
+    }
+  }
+
+  /// Real mode: creates a Razorpay Order server-side first (so the amount
+  /// can't be tampered with), opens Checkout against that order, then
+  /// verifies the resulting signature server-side before the fee is ever
+  /// marked paid — the Cloud Function itself updates Firestore, so there
+  /// is no `feeRepo.recordPayment` call on this path at all; the client
+  /// only ever reports what the (already-verified) new status is.
+  Future<void> _payVerified(FeeEntity fee) async {
+    try {
+      final order = await CloudFunctionsService.instance.createRazorpayOrder(
+        feeId: fee.id,
+        amountInRupees: fee.balance,
+      );
+
       final result = await PaymentService.instance.checkout(
         amountInRupees: fee.balance,
         description: '${fee.feeType} (${fee.academicYear})',
+        orderId: order.orderId,
+        keyId: order.keyId,
       );
-
       if (!mounted) return;
 
-      if (result.isSuccess) {
-        final feeRepo = ref.read(feeRepositoryProvider);
-        await feeRepo.recordPayment(
-          feeId: fee.id,
-          amount: fee.balance,
-          receiptNumber: 'RZP-${result.paymentId}',
-        );
-        ref.invalidate(studentFeesProvider(widget.studentId));
-        if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Payment successful')));
-      } else {
+      if (!result.isSuccess) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(result.message ?? 'Payment was not completed'),
           ),
         );
+        return;
       }
-    } finally {
-      if (mounted) setState(() => _paying = false);
+
+      if (result.orderId == null ||
+          result.signature == null ||
+          result.paymentId == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Payment completed but could not be verified — contact the '
+              'school office with your payment ID before retrying.',
+            ),
+          ),
+        );
+        return;
+      }
+
+      await CloudFunctionsService.instance.verifyRazorpayPayment(
+        feeId: fee.id,
+        razorpayOrderId: result.orderId!,
+        razorpayPaymentId: result.paymentId!,
+        razorpaySignature: result.signature!,
+      );
+
+      ref.invalidate(studentFeesProvider(widget.studentId));
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Payment successful')));
+    } on CloudFunctionsUnavailable catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
     }
   }
 

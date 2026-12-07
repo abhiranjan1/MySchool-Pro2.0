@@ -103,9 +103,13 @@ service cloud.firestore {
     }
 
     match /payments/{docId} {
+      // Owned entirely by Cloud Functions (createRazorpayOrder /
+      // verifyRazorpayPayment), which use the Admin SDK and bypass these
+      // rules anyway. No client — not even an admin — writes here
+      // directly: a payment record's whole point is to be something the
+      // app itself cannot forge.
       allow read: if isSignedIn();
-      allow create: if isSignedIn();
-      allow update, delete: if isAdmin() || userRole() == 'accountant';
+      allow write: if false;
     }
 
     match /transport/{docId} {
