@@ -41,6 +41,16 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
+    // Tenant isolation: a document belongs to exactly one school
+    // (its `schoolId` field). Every read below is gated on either the
+    // caller's own school matching it, or the caller being the Super
+    // Admin (platform-wide oversight, read-only everywhere but
+    // /schools itself). Without this, any signed-in user from School A
+    // could read School B's students, fees, etc. by role alone.
+    function canReadSchoolDoc(schoolId) {
+      return sameSchool(schoolId) || isSuperAdmin();
+    }
+
     match /users/{userId} {
       allow read: if isSignedIn() && (isOwner(userId) || isStaff());
       allow create: if isAdmin();
@@ -61,79 +71,107 @@ service cloud.firestore {
     }
 
     match /students/{docId} {
-      allow read: if isSignedIn() && sameSchool(resource.data.schoolId);
-      allow write: if isAdmin() || userRole() == 'teacher';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /parents/{docId} {
       allow read: if isSignedIn() && (
-        isOwner(resource.data.userId) || isStaff()
+        isOwner(resource.data.userId) || canReadSchoolDoc(resource.data.schoolId)
       );
-      allow write: if isAdmin();
+      allow create: if isAdmin() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /teachers/{docId} {
-      allow read: if isSignedIn() && sameSchool(resource.data.schoolId);
-      allow write: if isAdmin();
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isAdmin() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /classes/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin();
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isAdmin() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /sections/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin();
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isAdmin() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /attendance/{docId} {
-      allow read: if isSignedIn();
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
       // A student's own QR scan never lands here directly — the
       // markAttendanceByQr Cloud Function writes it via the Admin SDK
       // after verifying the session and the student's class match.
-      allow create, update: if isAdmin() || userRole() == 'teacher';
-      allow delete: if isAdmin();
+      allow create: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(request.resource.data.schoolId);
+      allow update: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(resource.data.schoolId);
+      allow delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /attendance_sessions/{docId} {
       // Just a short-lived "this QR code is live" marker, not an
       // attendance record itself, so a direct teacher write is fine —
       // it can't be used to forge anyone's attendance on its own.
-      allow read: if isSignedIn();
-      allow create, update: if isAdmin() || userRole() == 'teacher';
-      allow delete: if isAdmin() || userRole() == 'teacher';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /homework/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'teacher';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /homework_helper_logs/{docId} {
       // Written only by the askHomeworkHelper Cloud Function (Admin SDK).
-      allow read: if isAdmin() || userRole() == 'teacher';
+      allow read: if (isAdmin() || userRole() == 'teacher')
+        && canReadSchoolDoc(resource.data.schoolId);
       allow write: if false;
     }
 
     match /assignments/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'teacher';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /exams/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'teacher';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /results/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'teacher';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /fees/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'accountant';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'accountant')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'accountant')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /payments/{docId} {
@@ -141,70 +179,102 @@ service cloud.firestore {
       // verifyRazorpayPayment), which use the Admin SDK and bypass these
       // rules anyway. No client — not even an admin — writes here
       // directly: a payment record's whole point is to be something the
-      // app itself cannot forge.
-      allow read: if isSignedIn();
+      // app itself cannot forge. Read is still tenant-scoped so one
+      // school can't browse another's payment history.
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
       allow write: if false;
     }
 
     match /transport/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'transportManager';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'transportManager')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'transportManager')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /buses/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'transportManager';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'transportManager')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'transportManager')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /routes/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'transportManager';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'transportManager')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'transportManager')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /library_books/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'librarian';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'librarian')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'librarian')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /issued_books/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'librarian';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'librarian')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'librarian')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /notices/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isStaff();
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isStaff() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isStaff() && sameSchool(resource.data.schoolId);
     }
 
     match /events/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin();
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isAdmin() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /holidays/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin();
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isAdmin() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /leaves/{docId} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn();
-      allow update, delete: if isAdmin() || isOwner(resource.data.userId);
+      // Leave requests are owned by the person who filed them, in
+      // addition to being tenant-scoped — a request.create must still
+      // carry the requester's own schoolId so it can't be filed against
+      // a different school.
+      allow read: if canReadSchoolDoc(resource.data.schoolId)
+        || isOwner(resource.data.userId);
+      allow create: if isSignedIn()
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || isOwner(resource.data.userId))
+        && sameSchool(resource.data.schoolId);
     }
 
     match /staff/{docId} {
-      allow read: if isStaff();
-      allow write: if isAdmin();
+      allow read: if isStaff() && canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isAdmin() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /payroll/{docId} {
-      allow read: if isAdmin() || userRole() == 'accountant';
-      allow write: if isAdmin() || userRole() == 'accountant';
+      allow read: if (isAdmin() || userRole() == 'accountant')
+        && canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'accountant')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'accountant')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /inventory/{docId} {
-      allow read: if isStaff();
-      allow write: if isAdmin();
+      allow read: if isStaff() && canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isAdmin() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /chat_rooms/{roomId} {
@@ -225,54 +295,84 @@ service cloud.firestore {
     }
 
     match /certificates/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin();
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isAdmin() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /settings/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin();
+      // Per-school app settings — scoped the same way as any other
+      // tenant document (the doc id itself is conventionally the
+      // schoolId, but the schoolId field is what rules check).
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isAdmin() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /audit_logs/{docId} {
-      allow read: if isAdmin();
-      allow create: if isSignedIn();
+      // A school's own Admin can see their school's audit trail; the
+      // Super Admin can see every school's, for support/oversight.
+      allow read: if isAdmin() && canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isSignedIn()
+        && sameSchool(request.resource.data.schoolId);
       allow update, delete: if false;
     }
 
     match /hostel_rooms/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin();
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if isAdmin() && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if isAdmin() && sameSchool(resource.data.schoolId);
     }
 
     match /timetables/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'teacher';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /expenses/{docId} {
-      allow read: if isAdmin() || userRole() == 'accountant';
-      allow write: if isAdmin() || userRole() == 'accountant';
+      allow read: if (isAdmin() || userRole() == 'accountant')
+        && canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'accountant')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'accountant')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /fuel_logs/{docId} {
-      allow read: if isAdmin() || userRole() == 'transportManager';
-      allow write: if isAdmin() || userRole() == 'transportManager';
+      allow read: if (isAdmin() || userRole() == 'transportManager')
+        && canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'transportManager')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'transportManager')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /maintenance_records/{docId} {
-      allow read: if isAdmin() || userRole() == 'transportManager';
-      allow write: if isAdmin() || userRole() == 'transportManager';
+      allow read: if (isAdmin() || userRole() == 'transportManager')
+        && canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'transportManager')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'transportManager')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /study_materials/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'teacher';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(resource.data.schoolId);
     }
 
     match /online_classes/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin() || userRole() == 'teacher';
+      allow read: if canReadSchoolDoc(resource.data.schoolId);
+      allow create: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(request.resource.data.schoolId);
+      allow update, delete: if (isAdmin() || userRole() == 'teacher')
+        && sameSchool(resource.data.schoolId);
     }
   }
 }
