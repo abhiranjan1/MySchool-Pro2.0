@@ -1,0 +1,7 @@
+=== npm run build === 
+
+> build
+> tsc
+
+=== build exit 0 === 
+=== DONE === 
