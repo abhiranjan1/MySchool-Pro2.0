@@ -4,3 +4,5 @@ admin.initializeApp();
 
 export { onNoticeCreated, onHomeworkCreated, onExamResultCreated } from "./notifications";
 export { createRazorpayOrder, verifyRazorpayPayment } from "./payments";
+export { markAttendanceByQr } from "./attendance";
+export { askHomeworkHelper } from "./homeworkHelper";

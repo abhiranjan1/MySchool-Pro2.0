@@ -9,6 +9,7 @@ import 'package:edu_connect/domain/entities/student_entity.dart';
 import 'package:edu_connect/presentation/providers/attendance_provider.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/providers/student_provider.dart';
+import 'package:edu_connect/presentation/screens/teacher/attendance_qr_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -88,6 +89,18 @@ class _TakeAttendanceScreenState extends ConsumerState<TakeAttendanceScreen> {
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
               ),
+              IconButton.filledTonal(
+                onPressed: () => showAttendanceQrDialog(
+                  context: context,
+                  schoolId: MockData.schoolId,
+                  classId: MockData.class10Id,
+                  sectionId: MockData.sectionAId,
+                  createdBy: ref.read(currentUserProvider)?.id ?? 'teacher',
+                ),
+                icon: const Icon(Icons.qr_code_2),
+                tooltip: 'Generate scan-in QR',
+              ),
+              const SizedBox(width: 8),
               IconButton.filledTonal(
                 onPressed: _pickDate,
                 icon: const Icon(Icons.calendar_today),

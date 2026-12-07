@@ -83,6 +83,60 @@ class CloudFunctionsService {
       );
     }
   }
+
+  /// Verifies the scanned QR session server-side and marks the CALLING
+  /// student present (see functions/src/attendance.ts) — a student can
+  /// never claim attendance for anyone but themselves this way.
+  Future<String> markAttendanceByQr({required String sessionId}) async {
+    if (!isAvailable) {
+      throw const CloudFunctionsUnavailable(
+        'QR attendance needs a configured Firebase project.',
+      );
+    }
+    try {
+      final callable = FirebaseFunctions.instance.httpsCallable(
+        'markAttendanceByQr',
+      );
+      final response = await callable.call<Map<String, dynamic>>({
+        'sessionId': sessionId,
+      });
+      return response.data['date'] as String? ?? '';
+    } on FirebaseFunctionsException catch (e) {
+      debugPrint('CloudFunctionsService: markAttendanceByQr failed — $e');
+      throw CloudFunctionsUnavailable(
+        e.message ?? 'Could not mark attendance from this QR code.',
+      );
+    }
+  }
+
+  /// Asks the AI homework helper a question about a specific homework item
+  /// (see functions/src/homeworkHelper.ts for the guardrails: it explains
+  /// and gives worked examples, it does not hand over the graded answer).
+  Future<String> askHomeworkHelper({
+    required String homeworkId,
+    required String question,
+  }) async {
+    if (!isAvailable) {
+      throw const CloudFunctionsUnavailable(
+        'The homework helper needs a configured Firebase project.',
+      );
+    }
+    try {
+      final callable = FirebaseFunctions.instance.httpsCallable(
+        'askHomeworkHelper',
+      );
+      final response = await callable.call<Map<String, dynamic>>({
+        'homeworkId': homeworkId,
+        'question': question,
+      });
+      return response.data['answer'] as String? ?? '';
+    } on FirebaseFunctionsException catch (e) {
+      debugPrint('CloudFunctionsService: askHomeworkHelper failed — $e');
+      throw CloudFunctionsUnavailable(
+        e.message ?? 'The homework helper could not answer that just now.',
+      );
+    }
+  }
 }
 
 class CreateOrderResult {

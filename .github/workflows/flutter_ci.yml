@@ -1,5 +1,10 @@
 name: Flutter CI
 
+# Pipeline skeleton: everything below runs with zero configuration (no
+# secrets needed) except the two jobs explicitly marked "needs secrets".
+# Those are skipped automatically until you add the secrets they check
+# for — see docs/CI_CD.md for exactly which ones and how to generate them.
+
 on:
   push:
     branches: [main]
@@ -42,7 +47,7 @@ jobs:
           path: coverage/
           if-no-files-found: ignore
 
-  build_android:
+  build_android_debug:
     name: Build Android debug APK
     needs: analyze_and_test
     runs-on: ubuntu-latest
@@ -73,3 +78,96 @@ jobs:
         with:
           name: app-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
+
+  functions_build:
+    name: Cloud Functions — install & type-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: functions/package-lock.json
+
+      - name: Install dependencies
+        working-directory: functions
+        run: npm ci
+
+      - name: Type-check / build
+        working-directory: functions
+        run: npm run build
+
+  # --- Everything below here needs secrets: it no-ops until you add them ---
+
+  build_android_release:
+    name: Build signed Android release (needs secrets)
+    needs: analyze_and_test
+    runs-on: ubuntu-latest
+    if: ${{ github.ref == 'refs/heads/main' && vars.ANDROID_RELEASE_READY == 'true' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Decode signing keystore
+        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-keystore.jks
+
+      - name: Write key.properties
+        run: |
+          cat > android/key.properties <<EOF
+          storePassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}
+          keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}
+          storeFile=upload-keystore.jks
+          EOF
+
+      - name: Build release App Bundle
+        run: flutter build appbundle --release
+
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+
+  deploy_firebase:
+    name: Deploy Firestore rules, indexes & Cloud Functions (needs secrets)
+    needs: [analyze_and_test, functions_build]
+    runs-on: ubuntu-latest
+    if: ${{ github.ref == 'refs/heads/main' && vars.FIREBASE_DEPLOY_READY == 'true' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools
+
+      - name: Install functions dependencies
+        working-directory: functions
+        run: npm ci
+
+      - name: Deploy
+        run: firebase deploy --only firestore:rules,firestore:indexes,storage,functions --non-interactive --token "${{ secrets.FIREBASE_TOKEN }}"

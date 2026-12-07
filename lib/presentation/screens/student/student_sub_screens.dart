@@ -10,6 +10,8 @@ import 'package:edu_connect/presentation/providers/homework_provider.dart';
 import 'package:edu_connect/presentation/providers/my_profile_provider.dart';
 import 'package:edu_connect/presentation/providers/notice_provider.dart';
 import 'package:edu_connect/presentation/screens/shared/academic_widgets.dart';
+import 'package:edu_connect/presentation/screens/student/attendance_qr_scan_screen.dart';
+import 'package:edu_connect/presentation/screens/student/homework_helper_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -61,11 +63,26 @@ class _AttendanceHistory extends ConsumerWidget {
 
   final String studentId;
 
+  Future<void> _scan(BuildContext context, WidgetRef ref) async {
+    final scanned = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => const AttendanceQrScanScreen()),
+    );
+    if (scanned == true) {
+      await ref.read(studentAttendanceProvider(studentId).notifier).refresh();
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final recordsAsync = ref.watch(studentAttendanceProvider(studentId));
 
-    return recordsAsync.when(
+    return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _scan(context, ref),
+        icon: const Icon(Icons.qr_code_scanner),
+        label: const Text('Scan to mark present'),
+      ),
+      body: recordsAsync.when(
       loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
       error: (error, _) => EmptyState(
         icon: Icons.error_outline,
@@ -133,6 +150,7 @@ class _AttendanceHistory extends ConsumerWidget {
           ),
         );
       },
+      ),
     );
   }
 }
@@ -176,6 +194,7 @@ class StudentHomeworkScreen extends ConsumerWidget {
 
               return GlassCard(
                 child: ListTile(
+                  onTap: () => showHomeworkHelperSheet(context, homework: hw),
                   title: Text(hw.title),
                   subtitle: Text(
                     '${hw.subjectId} · Due ${_dateFormat.format(hw.dueDate)}',

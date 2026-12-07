@@ -197,3 +197,50 @@ ships in the app — only Cloud Functions ever see it):
 `firebase/storage.rules` already had rules for — "Change photo" in the
 account menu (top-right avatar, every role) picks an image and uploads it.
 Needs nothing beyond the Storage rules already being deployed (step 4).
+
+## 9. QR-code attendance & the AI homework helper
+
+### QR-code attendance
+
+Needs nothing beyond `functions/` being deployed (step 4) — there's no
+separate key or account to set up. The teacher's "Generate scan-in QR"
+button (`lib/presentation/screens/teacher/attendance_qr_dialog.dart`)
+writes a short-lived `attendance_sessions` doc directly (teachers can
+already write attendance under `firebase/firestore.rules`); the student's
+scan screen calls the `markAttendanceByQr` function
+(`functions/src/attendance.ts`), which is what actually re-checks the
+session is live, matches the student's own class, and writes the
+`attendance` record — a direct client write there was never possible,
+since `firestore.rules` only lets admins/teachers write that collection.
+
+A code expires 10 minutes after the teacher generates it, or sooner if
+they tap "Close session" — either way, the teacher just generates a fresh
+one for the next period.
+
+### AI homework helper
+
+Student taps a homework item → "Ask for help" and the question goes to
+`askHomeworkHelper` (`functions/src/homeworkHelper.ts`), which calls the
+Anthropic API with the assignment's own title/description as context, and
+an instruction to explain + give a similar worked example rather than
+hand over the graded answer. You need your own Anthropic API key (the key
+never ships in the app — only this Cloud Function ever sees it):
+
+1. Create a key at <https://console.anthropic.com/settings/keys> (needs
+   an Anthropic account with billing set up — usage is pay-as-you-go).
+2. Set it as a Cloud Functions secret:
+   ```bash
+   firebase functions:secrets:set ANTHROPIC_API_KEY
+   ```
+3. Redeploy functions so they pick it up:
+   ```bash
+   firebase deploy --only functions
+   ```
+4. (Optional) The model is a plain config value, not a secret, so you can
+   change it without touching code — set a Firebase config/params value
+   for `ANTHROPIC_MODEL` if you'd rather default to a different Claude
+   model than the one `homeworkHelper.ts` ships with.
+5. Every question asked is logged (question + a short excerpt of the
+   answer, not full homework content) to `homework_helper_logs`, readable
+   by teachers/admins — not to police students, just so a teacher can see
+   the tool is actually helping rather than being copy-pasted blind.

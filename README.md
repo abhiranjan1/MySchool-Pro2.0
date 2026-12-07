@@ -15,6 +15,9 @@ Production-oriented **School Management System** for Android & iOS, built with F
 - Firestore & Storage security rules
 - Server-side push notifications (Cloud Functions trigger on new notices/homework/results) and server-verified Razorpay payments — see `functions/`
 - Profile photo upload (Firebase Storage)
+- QR-code attendance: teacher generates a short-lived scan-in code, student scans it, a Cloud Function verifies the session and the student's own class before writing the record — see `functions/src/attendance.ts`
+- AI homework helper: student asks a question about a specific assignment and a Cloud Function proxies it to an LLM with assignment context and a guardrail against just handing over the final answer — see `functions/src/homeworkHelper.ts`
+- CI/CD pipeline (`.github/workflows/flutter_ci.yml`): analyze/test + debug APK build run with zero setup; signed release build and automatic Firebase deploy are there too, gated behind secrets you add when ready — see [docs/CI_CD.md](docs/CI_CD.md)
 - Demo mode (runs without Firebase configuration)
 
 ## Quick start
@@ -52,7 +55,8 @@ lib/
   presentation/   # Riverpod providers, screens
   app.dart
   main.dart
-functions/        # Cloud Functions: push notifications, payment verification
+functions/        # Cloud Functions: push notifications, payment verification,
+                  # QR attendance verification, AI homework helper
 ```
 
 - **Clean Architecture** boundaries between domain / data / presentation
@@ -92,12 +96,18 @@ Security rules live in:
 2. ~~Server-verified payments, server-triggered push notifications, profile
    photo upload~~ — done in code; needs your own Razorpay test/live keys,
    see [docs/FIREBASE_GO_LIVE.md §8](docs/FIREBASE_GO_LIVE.md)
-3. Real fleet-GPS backend for live bus tracking (currently a client-side
+3. ~~QR-code attendance~~ — done in code, needs the Cloud Functions deploy
+   (same as everything else in `functions/`)
+4. ~~AI homework assistant~~ — done in code; needs your own Anthropic API
+   key, see [docs/FIREBASE_GO_LIVE.md §9](docs/FIREBASE_GO_LIVE.md)
+5. ~~GitHub Actions CI/CD~~ — done; signed release build + auto-deploy are
+   gated behind secrets, see [docs/CI_CD.md](docs/CI_CD.md)
+6. Real fleet-GPS backend for live bus tracking (currently a client-side
    simulated stub — see FIREBASE_GO_LIVE.md §7), library barcode scanning
-4. Face / QR attendance
-5. Separate flavor apps (Admin / Teacher / Parent / Student)
-6. GitHub Actions + Fastlane CI/CD
-7. AI homework assistant & OCR scanner
+7. Face recognition attendance (deliberately out of scope for now — a
+   biometric feature needs its own consent/privacy design pass)
+8. Separate flavor apps (Admin / Teacher / Parent / Student)
+9. OCR document scanner, Fastlane store publishing
 
 ## License
 

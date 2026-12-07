@@ -52,6 +52,10 @@ dependencies:
   url_launcher: ^6.3.1
   image_picker: ^1.1.2
 
+  # QR-code attendance
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^6.0.2
+
   # Document export (certificates, reports)
   pdf: ^3.11.1
   printing: ^5.13.4

@@ -73,13 +73,31 @@ service cloud.firestore {
 
     match /attendance/{docId} {
       allow read: if isSignedIn();
+      // A student's own QR scan never lands here directly — the
+      // markAttendanceByQr Cloud Function writes it via the Admin SDK
+      // after verifying the session and the student's class match.
       allow create, update: if isAdmin() || userRole() == 'teacher';
       allow delete: if isAdmin();
+    }
+
+    match /attendance_sessions/{docId} {
+      // Just a short-lived "this QR code is live" marker, not an
+      // attendance record itself, so a direct teacher write is fine —
+      // it can't be used to forge anyone's attendance on its own.
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() || userRole() == 'teacher';
+      allow delete: if isAdmin() || userRole() == 'teacher';
     }
 
     match /homework/{docId} {
       allow read: if isSignedIn();
       allow write: if isAdmin() || userRole() == 'teacher';
+    }
+
+    match /homework_helper_logs/{docId} {
+      // Written only by the askHomeworkHelper Cloud Function (Admin SDK).
+      allow read: if isAdmin() || userRole() == 'teacher';
+      allow write: if false;
     }
 
     match /assignments/{docId} {
