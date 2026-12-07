@@ -21,6 +21,15 @@ service cloud.firestore {
       return isSignedIn() && userRole() in ['admin', 'principal'];
     }
 
+    // The platform owner — manages every school's subscription, active
+    // status, and billing from the Super Admin panel. Deliberately separate
+    // from isAdmin(): a school's own Admin/Principal must never be able to
+    // reactivate or edit their own tenant record (that would defeat the
+    // suspension this role exists to enforce).
+    function isSuperAdmin() {
+      return isSignedIn() && userRole() == 'superAdmin';
+    }
+
     function isStaff() {
       return isSignedIn() && userRole() in [
         'admin', 'principal', 'teacher', 'accountant',
@@ -40,8 +49,15 @@ service cloud.firestore {
     }
 
     match /schools/{schoolId} {
-      allow read: if sameSchool(schoolId);
-      allow write: if isAdmin() && sameSchool(schoolId);
+      // A school's own staff can read their tenant record (for branding and
+      // the isAccessible check at login); the Super Admin can read every
+      // school, to populate the platform-wide schools list.
+      allow read: if sameSchool(schoolId) || isSuperAdmin();
+      // Only the Super Admin creates/edits/deletes tenant records — active
+      // status, subscription plan, expiry, and billing history are theirs
+      // alone to change. A school's own Admin/Principal has read-only
+      // access to their own record so they can never self-reactivate.
+      allow write: if isSuperAdmin();
     }
 
     match /students/{docId} {

@@ -269,3 +269,78 @@ Analyzing MySchool-Pro2.0...
 
 215 issues found. (ran in 8.8s)
 === git add/commit/push === 
+warning: in the working copy of 'android/app/build.gradle.kts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'android/settings.gradle.kts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firebase/storage.rules', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/constants/app_roles.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/router/app_router.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/router/role_routes.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/services/storage_service.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/theme/app_colors.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/widgets/role_badge.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/widgets/role_shell_scaffold.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/mock/mock_data.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/auth_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/auth_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/repository_providers.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/auth/login_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'push_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'android/app/google-services.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/models/school_model.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/school_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/domain/entities/school_entity.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/domain/repositories/school_repository.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/firebase_options.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/school_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/superadmin/school_form_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/superadmin/school_tile.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/superadmin/schools_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/superadmin/super_admin_dashboard.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/superadmin/super_admin_shell.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step42_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step42_run_chrome.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step43_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step43_restart_web.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step44_analyze.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step44_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step45_commit_push.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step45_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step46_firebase_login.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step46_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step47_flutterfire_configure.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step47_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step48_analyze_push.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step48_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'web/firebase-messaging-sw.js', LF will be replaced by CRLF the next time Git touches it
+[main 9ab1787] Add Super Admin multi-tenant SaaS panel: school management, subscription/billing, branding, and school-active login enforcement
+ 45 files changed, 3013 insertions(+), 39 deletions(-)
+ create mode 100644 android/app/google-services.json
+ create mode 100644 lib/data/models/school_model.dart
+ create mode 100644 lib/data/repositories/school_repository_impl.dart
+ create mode 100644 lib/domain/entities/school_entity.dart
+ create mode 100644 lib/domain/repositories/school_repository.dart
+ create mode 100644 lib/firebase_options.dart
+ create mode 100644 lib/presentation/providers/school_provider.dart
+ create mode 100644 lib/presentation/screens/superadmin/school_form_screen.dart
+ create mode 100644 lib/presentation/screens/superadmin/school_tile.dart
+ create mode 100644 lib/presentation/screens/superadmin/schools_screen.dart
+ create mode 100644 lib/presentation/screens/superadmin/super_admin_dashboard.dart
+ create mode 100644 lib/presentation/screens/superadmin/super_admin_shell.dart
+ create mode 100644 step42_log.txt
+ create mode 100644 step42_run_chrome.bat
+ create mode 100644 step43_log.txt
+ create mode 100644 step43_restart_web.bat
+ create mode 100644 step44_analyze.bat
+ create mode 100644 step44_log.txt
+ create mode 100644 step45_commit_push.bat
+ create mode 100644 step45_log.txt
+ create mode 100644 step46_firebase_login.bat
+ create mode 100644 step46_log.txt
+ create mode 100644 step47_flutterfire_configure.bat
+ create mode 100644 step47_log.txt
+ create mode 100644 step48_analyze_push.bat
+ create mode 100644 step48_log.txt
+ create mode 100644 web/firebase-messaging-sw.js
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   511ec1b..9ab1787  main -> main
+=== DONE === 
