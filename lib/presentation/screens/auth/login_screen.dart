@@ -66,6 +66,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
 
   void _fillDemoForRole() {
     final creds = switch (_selectedRole) {
+      UserRole.superAdmin => (
+        DemoCredentials.superAdminEmail,
+        DemoCredentials.superAdminPassword,
+      ),
       UserRole.admin || UserRole.principal => (
         DemoCredentials.adminEmail,
         DemoCredentials.adminPassword,

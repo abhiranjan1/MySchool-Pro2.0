@@ -36,6 +36,9 @@ class AuthError extends AuthState {
 
 /// Demo credential catalog for development and QA UI helpers.
 abstract final class DemoCredentials {
+  static const superAdminEmail = 'superadmin@educonnect.demo';
+  static const superAdminPassword = 'superadmin123';
+
   static const adminEmail = 'admin@educonnect.demo';
   static const adminPassword = 'admin123';
 

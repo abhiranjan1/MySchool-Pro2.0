@@ -7,6 +7,7 @@ import 'package:edu_connect/domain/entities/notice_entity.dart';
 import 'package:edu_connect/domain/entities/user_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/providers/notice_provider.dart';
+import 'package:edu_connect/presentation/providers/school_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -324,14 +325,22 @@ class _ShellBody extends StatelessWidget {
   }
 }
 
-class _BrandHeader extends StatelessWidget {
+/// Shows the signed-in user's own school branding (logo + name) once a
+/// school is resolved for them, falling back to the default EduConnect mark
+/// for the Super Admin (no single school) or while it loads/fails.
+class _BrandHeader extends ConsumerWidget {
   const _BrandHeader({this.compact = false, this.subtitle});
 
   final bool compact;
   final String? subtitle;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final schoolAsync = ref.watch(currentSchoolProvider);
+    final school = schoolAsync.asData?.value;
+    final hasLogo = school?.logoUrl != null && school!.logoUrl!.isNotEmpty;
+    final brandName = school?.name ?? AppConstants.appName;
+
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Row(
@@ -339,13 +348,30 @@ class _BrandHeader extends StatelessWidget {
           Container(
             width: compact ? 40 : 48,
             height: compact ? 40 : 48,
+            clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.primary, AppColors.primaryLight],
-              ),
+              gradient: hasLogo
+                  ? null
+                  : const LinearGradient(
+                      colors: [AppColors.primary, AppColors.primaryLight],
+                    ),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.school, color: Colors.white, size: 24),
+            child: hasLogo
+                ? Image.network(
+                    school.logoUrl!,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const Icon(
+                      Icons.school,
+                      color: Colors.white,
+                      size: 24,
+                    ),
+                  )
+                : Icon(
+                    school == null ? Icons.school : Icons.apartment,
+                    color: Colors.white,
+                    size: 24,
+                  ),
           ),
           if (!compact) ...[
             const SizedBox(width: 12),
@@ -366,7 +392,7 @@ class _BrandHeader extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    AppConstants.appName,
+                    brandName,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,

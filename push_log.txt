@@ -1,1 +1,12 @@
 === add === 
+warning: in the working copy of 'step41_log.txt', LF will be replaced by CRLF the next time Git touches it
+=== commit === 
+[main eb77481] Update EduConnect implementation
+ 1 file changed, 7 insertions(+)
+ create mode 100644 step41_log.txt
+=== remote === 
+=== push === 
+branch 'main' set up to track 'origin/main'.
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   85c663e..eb77481  main -> main
+=== DONE === 

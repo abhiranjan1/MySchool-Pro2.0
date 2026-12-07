@@ -1,0 +1,39 @@
+=== git commit and push (QA fixes) === 
+--- git status --- 
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   lib/core/router/app_router.dart
+	modified:   lib/core/services/payment_service.dart
+	modified:   lib/core/utils/extensions.dart
+	modified:   lib/core/widgets/stat_card.dart
+	modified:   lib/presentation/screens/librarian/librarian_screens.dart
+	modified:   lib/presentation/screens/parent/parent_sub_screens.dart
+	modified:   lib/presentation/screens/student/student_sub_screens.dart
+	modified:   lib/presentation/screens/teacher/homework_screen.dart
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   push_log.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	step42_log.txt
+	step42_run_chrome.bat
+	step43_log.txt
+	step43_restart_web.bat
+	step44_analyze.bat
+	step44_log.txt
+	step45_commit_push.bat
+	step45_log.txt
+
+--- git commit --- 
+[main 511ec1b] Fix E2E QA issues: StatCard overflow, 404 dead-end, web payment hang, raw subject IDs, dropdown overflow
+ 8 files changed, 110 insertions(+), 50 deletions(-)
+--- git push --- 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   eb77481..511ec1b  main -> main
+=== DONE === 

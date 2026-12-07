@@ -17,6 +17,7 @@ import 'package:edu_connect/data/repositories/library_repository_impl.dart';
 import 'package:edu_connect/data/repositories/notice_repository_impl.dart';
 import 'package:edu_connect/data/repositories/online_class_repository_impl.dart';
 import 'package:edu_connect/data/repositories/parent_repository_impl.dart';
+import 'package:edu_connect/data/repositories/school_repository_impl.dart';
 import 'package:edu_connect/data/repositories/staff_repository_impl.dart';
 import 'package:edu_connect/data/repositories/student_repository_impl.dart';
 import 'package:edu_connect/data/repositories/study_material_repository_impl.dart';
@@ -39,6 +40,7 @@ import 'package:edu_connect/domain/repositories/library_repository.dart';
 import 'package:edu_connect/domain/repositories/notice_repository.dart';
 import 'package:edu_connect/domain/repositories/online_class_repository.dart';
 import 'package:edu_connect/domain/repositories/parent_repository.dart';
+import 'package:edu_connect/domain/repositories/school_repository.dart';
 import 'package:edu_connect/domain/repositories/staff_repository.dart';
 import 'package:edu_connect/domain/repositories/student_repository.dart';
 import 'package:edu_connect/domain/repositories/study_material_repository.dart';
@@ -71,6 +73,10 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 
 final studentRepositoryProvider = Provider<StudentRepository>((ref) {
   return StudentRepositoryImpl();
+});
+
+final schoolRepositoryProvider = Provider<SchoolRepository>((ref) {
+  return SchoolRepositoryImpl();
 });
 
 final teacherRepositoryProvider = Provider<TeacherRepository>((ref) {

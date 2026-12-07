@@ -1,0 +1,75 @@
+=== Installing Firebase CLI === 
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn deprecated json-ptr@3.1.1: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+
+added 626 packages in 2m
+
+101 packages are looking for funding
+  run `npm fund` for details
+--- Installing FlutterFire CLI --- 
+Downloading packages...
++ ansi_styles 0.3.2+1
++ args 2.7.0
++ async 2.13.1
++ characters 1.4.1
++ checked_yaml 2.0.4
++ ci 0.1.0
++ cli_util 0.4.2 (0.6.2 available)
++ clock 1.1.3
++ collection 1.19.1
++ dart_console 1.2.0 (5.1.2 available)
++ deep_pick 1.4.0
++ ffi 2.2.0
++ file 7.0.1
++ flutterfire_cli 1.5.0
++ http 1.6.0
++ http_parser 4.1.2
++ interact 2.2.0
++ intl 0.18.1 (0.20.3 available)
++ json_annotation 4.12.0
++ meta 1.19.0
++ path 1.9.1
++ petitparser 7.3.0
++ platform 3.1.6 (3.2.0 available)
++ process 5.0.6
++ pub_semver 2.2.1
++ pub_updater 0.5.0 (0.6.0 available)
++ pubspec_parse 1.7.0
++ source_span 1.10.2
++ string_scanner 1.4.1
++ term_glyph 1.2.2
++ tint 2.0.1
++ typed_data 1.4.0
++ web 1.1.2
++ win32 5.15.0 (6.4.0 available)
++ xml 6.6.1 (7.2.0 available)
++ yaml 3.1.4
+Building package executables...
+Built flutterfire_cli:flutterfire.
+Installed executable flutterfire.
+Warning: Pub installs executables into C:\Users\Abhiranjan\AppData\Local\Pub\Cache\bin, which is not on your path.
+You can fix that by adding that directory to your system's "Path" environment variable.
+A web search for "configure windows path" will show you how.
+Activated flutterfire_cli 1.5.0.
+--- firebase login (browser window will open for you to approve) --- 
+(node:1252) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[36m[1mi [22m[39m The Firebase CLI’s MCP server feature can optionally make use of Gemini in Firebase. Learn more about Gemini in Firebase and how it uses your data: https://firebase.google.com/docs/gemini-in-firebase#how-gemini-in-firebase-uses-your-data
+[34m?[39m [1mEnable Gemini in Firebase features?[22m [2m(Y/n)[22m[45G[2K[G[32m√[39m [1mEnable Gemini in Firebase features?[22m [36mYes[39m[42G
+[?25h
+[36m[1mi [22m[39m Firebase optionally collects CLI and Emulator Suite usage and error reporting information to help improve our products. Data is collected in accordance with Google's privacy policy (https://policies.google.com/privacy) and is not used to identify you.
+[34m?[39m [1mAllow Firebase to collect CLI and Emulator Suite usage and error reporting [22m
+[1minformation?[22m [2m(Y/n)[22m[1A[97G[1B[2K[1A[2K[G[32m√[39m [1mAllow Firebase to collect CLI and Emulator Suite usage and error reporting [22m
+[1minformation?[22m [36mYes[39m[1A[94G[1B
+[?25h
+[36m[1mi [22m[39m To change your preferences at any time, run `firebase logout` and `firebase login` again.
+
+Visit this URL on this device to log in:
+[1m[4mhttps://accounts.google.com/o/oauth2/auth?client_id=563584335869-fgrhgmd47bqnekij5i8b5pr03ho849e6.apps.googleusercontent.com&scope=email%20openid%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloudplatformprojects.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Ffirebase%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&response_type=code&state=979690193&redirect_uri=http%3A%2F%2Flocalhost%3A9005[24m[22m
+
+Waiting for authentication...
+
+[32m[1m+ [22m[39m Success! Logged in as [1mabhiranjantiwari3983@gmail.com[22m
+=== DONE === 

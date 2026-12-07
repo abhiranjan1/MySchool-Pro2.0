@@ -1,11 +1,14 @@
 import 'dart:async';
 
 import 'package:edu_connect/core/constants/app_constants.dart';
+import 'package:edu_connect/core/constants/app_roles.dart';
 import 'package:edu_connect/data/datasources/local/auth_local_datasource.dart';
 import 'package:edu_connect/data/datasources/remote/auth_remote_datasource.dart';
 import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/data/repositories/school_repository_impl.dart';
 import 'package:edu_connect/domain/entities/user_entity.dart';
 import 'package:edu_connect/domain/repositories/auth_repository.dart';
+import 'package:edu_connect/domain/repositories/school_repository.dart';
 
 /// Auth repository with demo-mode support and Firebase fallback.
 class AuthRepositoryImpl implements AuthRepository {
@@ -24,9 +27,29 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _remote;
   final AuthLocalDataSource _local;
   final bool _useDemoMode;
+  final SchoolRepository _schoolRepository = SchoolRepositoryImpl();
 
   UserEntity? _demoCurrentUser;
   StreamController<UserEntity?>? _demoAuthController;
+
+  /// Blocks sign-in/session-restore for a school the Super Admin has
+  /// deactivated or whose subscription has lapsed. The Super Admin itself
+  /// belongs to no single school, so it is never gated here.
+  Future<void> _assertSchoolAccessible(UserEntity user) async {
+    if (user.role == UserRole.superAdmin) return;
+    final schoolId = user.schoolId;
+    if (schoolId == null) return;
+
+    final school = await _schoolRepository.getSchoolById(schoolId);
+    if (school == null || school.isAccessible) return;
+
+    throw AuthException(
+      school.isActive
+          ? "Your school's subscription has expired. Please contact support to renew."
+          : "Your school's access has been suspended. Please contact your administrator.",
+      code: 'school-inactive',
+    );
+  }
 
   @override
   Future<UserEntity> loginEmail({
@@ -41,6 +64,7 @@ class AuthRepositoryImpl implements AuthRepository {
       email: email,
       password: password,
     );
+    await _assertSchoolAccessible(user);
     await _local.cacheUser(user);
     await _local.saveTokens(authToken: user.id);
     return user;
@@ -59,6 +83,7 @@ class AuthRepositoryImpl implements AuthRepository {
     }
 
     final user = MockData.userForEmail(normalizedEmail);
+    await _assertSchoolAccessible(user);
     _demoCurrentUser = user;
     await _local.cacheUser(user);
     await _local.saveTokens(authToken: 'demo_token_${user.id}');
@@ -83,6 +108,7 @@ class AuthRepositoryImpl implements AuthRepository {
     if (_useDemoMode) {
       if (otp == '123456') {
         final user = MockData.userForEmail('student@educonnect.demo');
+        await _assertSchoolAccessible(user);
         _demoCurrentUser = user;
         await _local.cacheUser(user);
         _demoAuthController?.add(user);
@@ -92,6 +118,7 @@ class AuthRepositoryImpl implements AuthRepository {
     }
 
     final user = await _remote.verifyOtp(phone: phone, otp: otp);
+    await _assertSchoolAccessible(user);
     await _local.cacheUser(user);
     return user;
   }
@@ -120,10 +147,14 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<UserEntity?> getCurrentUser() async {
-    if (_useDemoMode) {
-      return _demoCurrentUser ?? await _local.getCachedUser();
-    }
-    return _remote.getCurrentUser();
+    final user = _useDemoMode
+        ? (_demoCurrentUser ?? await _local.getCachedUser())
+        : await _remote.getCurrentUser();
+    // Re-checked on every session restore (not just at login) so a school
+    // deactivated — or whose plan lapses — mid-session is caught the next
+    // time the app opens, not just on the next fresh sign-in.
+    if (user != null) await _assertSchoolAccessible(user);
+    return user;
   }
 
   @override
@@ -163,6 +194,7 @@ class AuthRepositoryImpl implements AuthRepository {
         code: 'no-cached-session',
       );
     }
+    await _assertSchoolAccessible(cached);
 
     if (_useDemoMode) {
       _demoCurrentUser = cached;

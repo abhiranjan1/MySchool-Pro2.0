@@ -20,6 +20,12 @@ service firebase.storage {
       return request.resource.size < maxMb * 1024 * 1024;
     }
 
+    match /schools/{schoolId}/logo/{fileName} {
+      // Written only from the Super Admin panel's school branding flow.
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImage() && underSize(2);
+    }
+
     match /schools/{schoolId}/avatars/{userId}/{fileName} {
       allow read: if isSignedIn();
       allow write: if isSignedIn()

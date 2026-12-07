@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "304130825879",
+    "project_id": "educonnect-pro-8e4ce",
+    "storage_bucket": "educonnect-pro-8e4ce.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:304130825879:android:f634b4d00f6b659cd313d2",
+        "android_client_info": {
+          "package_name": "com.educonnect.edu_connect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyrPtN9Sph_0ozI4gcbCEua0mc5xs7V1w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

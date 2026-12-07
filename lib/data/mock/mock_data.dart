@@ -13,6 +13,7 @@ import 'package:edu_connect/data/models/library_book_model.dart';
 import 'package:edu_connect/data/models/notice_model.dart';
 import 'package:edu_connect/data/models/parent_model.dart';
 import 'package:edu_connect/data/models/school_event_model.dart';
+import 'package:edu_connect/data/models/school_model.dart';
 import 'package:edu_connect/data/models/staff_model.dart';
 import 'package:edu_connect/data/models/online_class_model.dart';
 import 'package:edu_connect/data/models/student_model.dart';
@@ -29,6 +30,7 @@ import 'package:edu_connect/domain/entities/expense_entity.dart';
 import 'package:edu_connect/domain/entities/maintenance_record_entity.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
 import 'package:edu_connect/domain/entities/online_class_entity.dart';
+import 'package:edu_connect/domain/entities/school_entity.dart';
 import 'package:edu_connect/domain/entities/study_material_entity.dart';
 
 /// Rich in-memory data for demo mode when Firebase is not configured.
@@ -45,6 +47,7 @@ abstract final class MockData {
   // ---------------------------------------------------------------------------
 
   static const Map<String, String> demoCredentials = {
+    'superadmin@educonnect.demo': 'superadmin123',
     'admin@educonnect.demo': 'admin123',
     'teacher@educonnect.demo': 'teacher123',
     'student@educonnect.demo': 'student123',
@@ -56,6 +59,7 @@ abstract final class MockData {
   };
 
   static const Map<String, String> displayNames = {
+    'superadmin@educonnect.demo': 'Platform Owner',
     'admin@educonnect.demo': 'Aarav Sharma',
     'teacher@educonnect.demo': 'Priya Nair',
     'student@educonnect.demo': 'Rohan Mehta',
@@ -68,6 +72,7 @@ abstract final class MockData {
 
   static UserRole roleForEmail(String email) {
     return switch (email.toLowerCase()) {
+      'superadmin@educonnect.demo' => UserRole.superAdmin,
       'admin@educonnect.demo' => UserRole.admin,
       'principal@educonnect.demo' => UserRole.principal,
       'teacher@educonnect.demo' => UserRole.teacher,
@@ -84,14 +89,18 @@ abstract final class MockData {
     final normalized = email.toLowerCase();
     final role = roleForEmail(normalized);
     final id = 'user_${role.name}';
+    // The Super Admin runs the whole platform, not any one school — it has
+    // no schoolId/schoolName of its own and sees every school's record
+    // through the Super Admin panel instead of a single tenant's data.
+    final isPlatformOwner = role == UserRole.superAdmin;
     return UserModel(
       id: id,
       email: normalized,
       phone: '+91-98765${role.index.toString().padLeft(5, '0')}',
       displayName: displayNames[normalized] ?? role.displayName,
       role: role,
-      schoolId: schoolId,
-      schoolName: 'Green Valley International School',
+      schoolId: isPlatformOwner ? null : schoolId,
+      schoolName: isPlatformOwner ? null : 'Green Valley International School',
       photoUrl: null,
       isActive: true,
       createdAt: _schoolYearStart,
@@ -119,6 +128,73 @@ abstract final class MockData {
     }
     return userForEmail(email);
   }
+
+  // ---------------------------------------------------------------------------
+  // Schools (tenants) — managed from the Super Admin panel
+  // ---------------------------------------------------------------------------
+
+  /// Mutable so the Super Admin panel can add/edit/activate/deactivate
+  /// schools in demo mode, same as every other mutable mock list here.
+  static final List<SchoolModel> schools = [
+    SchoolModel(
+      id: schoolId,
+      name: 'Green Valley International School',
+      isActive: true,
+      createdAt: _schoolYearStart,
+      subscriptionPlan: SubscriptionPlan.pro,
+      subscriptionExpiry: _now.add(const Duration(days: 245)),
+      contactEmail: 'admin@educonnect.demo',
+      contactPhone: '+91-9876500000',
+      address: 'Sector 21, Rohini, New Delhi',
+      billingHistory: [
+        SchoolPaymentRecord(
+          id: 'pay_demo_001',
+          amount: 24999,
+          currency: 'INR',
+          paidAt: _schoolYearStart,
+          plan: SubscriptionPlan.pro,
+          note: 'Annual Pro plan subscription',
+          recordedBy: 'Platform Owner',
+        ),
+      ],
+    ),
+    SchoolModel(
+      id: 'school_demo_002',
+      name: 'Sunrise Public School',
+      isActive: true,
+      createdAt: _now.subtract(const Duration(days: 30)),
+      subscriptionPlan: SubscriptionPlan.basic,
+      subscriptionExpiry: _now.add(const Duration(days: 5)),
+      contactEmail: 'principal@sunrisepublic.demo',
+      contactPhone: '+91-9876511111',
+      address: 'MG Road, Pune, Maharashtra',
+      billingHistory: [
+        SchoolPaymentRecord(
+          id: 'pay_demo_002',
+          amount: 9999,
+          currency: 'INR',
+          paidAt: _now.subtract(const Duration(days: 30)),
+          plan: SubscriptionPlan.basic,
+          note: 'Monthly Basic plan subscription',
+          recordedBy: 'Platform Owner',
+        ),
+      ],
+    ),
+    SchoolModel(
+      id: 'school_demo_003',
+      name: 'Oakridge Academy',
+      isActive: false,
+      createdAt: _now.subtract(const Duration(days: 400)),
+      subscriptionPlan: SubscriptionPlan.trial,
+      subscriptionExpiry: _now.subtract(const Duration(days: 60)),
+      contactEmail: 'office@oakridge.demo',
+      contactPhone: '+91-9876522222',
+      address: 'Banjara Hills, Hyderabad',
+      metadata: const {
+        'deactivatedReason': 'Subscription lapsed, payment not renewed',
+      },
+    ),
+  ];
 
   // ---------------------------------------------------------------------------
   // Students

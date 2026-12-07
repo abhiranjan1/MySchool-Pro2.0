@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/constants/app_roles.dart';
 import 'package:edu_connect/core/router/role_routes.dart';
+import 'package:edu_connect/domain/entities/school_entity.dart';
 import 'package:edu_connect/domain/entities/student_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/screens/accountant/accountant_dashboard.dart';
@@ -50,6 +51,10 @@ import 'package:edu_connect/presentation/screens/shared/chat_screens.dart';
 import 'package:edu_connect/presentation/screens/student/student_dashboard.dart';
 import 'package:edu_connect/presentation/screens/student/student_shell.dart';
 import 'package:edu_connect/presentation/screens/student/student_sub_screens.dart';
+import 'package:edu_connect/presentation/screens/superadmin/school_form_screen.dart';
+import 'package:edu_connect/presentation/screens/superadmin/schools_screen.dart';
+import 'package:edu_connect/presentation/screens/superadmin/super_admin_dashboard.dart';
+import 'package:edu_connect/presentation/screens/superadmin/super_admin_shell.dart';
 import 'package:edu_connect/presentation/screens/teacher/homework_screen.dart';
 import 'package:edu_connect/presentation/screens/teacher/leave_request_screen.dart';
 import 'package:edu_connect/presentation/screens/teacher/online_class_teacher_screen.dart';
@@ -82,6 +87,9 @@ class _RouterRefresh extends ChangeNotifier {
 }
 
 bool _canAccessRoute(UserRole role, String location) {
+  if (location.startsWith('/super-admin')) {
+    return role == UserRole.superAdmin;
+  }
   if (location.startsWith('/admin')) {
     return role.isAdminLevel;
   }
@@ -137,6 +145,28 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/forgot-password',
         builder: (_, __) => const ForgotPasswordScreen(),
+      ),
+      ShellRoute(
+        builder: (_, __, child) => SuperAdminShell(child: child),
+        routes: [
+          GoRoute(
+            path: '/super-admin',
+            builder: (_, __) => const SuperAdminDashboard(),
+          ),
+          GoRoute(
+            path: '/super-admin/schools',
+            builder: (_, __) => const SchoolsScreen(),
+          ),
+          GoRoute(
+            path: '/super-admin/schools/new',
+            builder: (_, __) => const SchoolFormScreen(),
+          ),
+          GoRoute(
+            path: '/super-admin/schools/detail',
+            builder: (_, state) =>
+                SchoolFormScreen(school: state.extra as SchoolEntity?),
+          ),
+        ],
       ),
       ShellRoute(
         builder: (_, __, child) => AdminShell(child: child),

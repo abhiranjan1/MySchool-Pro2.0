@@ -81,4 +81,47 @@ class StorageService {
       return null;
     }
   }
+
+  /// Opens the OS image picker and, if a photo is picked, uploads it to
+  /// `schools/{schoolId}/logo/logo.jpg` and returns its download URL. Used
+  /// only by the Super Admin panel when branding a school. Returns null on
+  /// cancel, when Firebase isn't configured, or on upload failure — the
+  /// caller falls back to letting the admin paste a logo URL instead.
+  Future<String?> pickAndUploadSchoolLogo({required String schoolId}) async {
+    if (!isAvailable) return null;
+
+    final XFile? picked = await _picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 512,
+      maxHeight: 512,
+      imageQuality: 90,
+    );
+    if (picked == null) return null;
+
+    try {
+      final ref = FirebaseStorage.instance
+          .ref()
+          .child('schools')
+          .child(schoolId)
+          .child('logo')
+          .child('logo.jpg');
+
+      if (kIsWeb) {
+        await ref.putData(
+          await picked.readAsBytes(),
+          SettableMetadata(contentType: 'image/jpeg'),
+        );
+      } else {
+        await ref.putFile(
+          File(picked.path),
+          SettableMetadata(contentType: 'image/jpeg'),
+        );
+      }
+
+      return await ref.getDownloadURL();
+    } catch (e) {
+      debugPrint('StorageService: school logo upload failed — $e');
+      return null;
+    }
+  }
 }

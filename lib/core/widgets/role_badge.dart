@@ -42,6 +42,7 @@ class RoleBadge extends StatelessWidget {
   }
 
   static Color _colorForRole(UserRole role) => switch (role) {
+    UserRole.superAdmin => AppColors.roleSuperAdmin,
     UserRole.admin => AppColors.roleAdmin,
     UserRole.principal => AppColors.rolePrincipal,
     UserRole.teacher => AppColors.roleTeacher,
@@ -53,6 +54,7 @@ class RoleBadge extends StatelessWidget {
   };
 
   static IconData _iconForRole(UserRole role) => switch (role) {
+    UserRole.superAdmin => Icons.shield_outlined,
     UserRole.admin => Icons.admin_panel_settings_outlined,
     UserRole.principal => Icons.school_outlined,
     UserRole.teacher => Icons.cast_for_education_outlined,

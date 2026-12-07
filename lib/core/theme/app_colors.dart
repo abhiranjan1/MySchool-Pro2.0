@@ -71,6 +71,7 @@ abstract final class AppColors {
   // Role badge colors
   // ---------------------------------------------------------------------------
 
+  static const Color roleSuperAdmin = Color(0xFF111827);
   static const Color roleAdmin = Color(0xFF7C3AED);
   static const Color rolePrincipal = Color(0xFF2563EB);
   static const Color roleTeacher = Color(0xFF0D9488);

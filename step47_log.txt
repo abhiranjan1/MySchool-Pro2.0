@@ -1,0 +1,564 @@
+=== flutterfire configure === 
+[?25l⠋ Fetching available Firebase projects...                                       
+[A[2K⠙ Fetching available Firebase projects...                                       
+[A[2K⠹ Fetching available Firebase projects...                                       
+[A[2K⠸ Fetching available Firebase projects...                                       
+[A[2K⠼ Fetching available Firebase projects...                                       
+[A[2K⠴ Fetching available Firebase projects...                                       
+[A[2K⠦ Fetching available Firebase projects...                                       
+[A[2K⠧ Fetching available Firebase projects...                                       
+[A[2K⠇ Fetching available Firebase projects...                                       
+[A[2K⠏ Fetching available Firebase projects...                                       
+[A[2K⠋ Fetching available Firebase projects...                                       
+[A[2K⠙ Fetching available Firebase projects...                                       
+[A[2K⠹ Fetching available Firebase projects...                                       
+[A[2K⠸ Fetching available Firebase projects...                                       
+[A[2K⠼ Fetching available Firebase projects...                                       
+[A[2K⠴ Fetching available Firebase projects...                                       
+[A[2K⠦ Fetching available Firebase projects...                                       
+[A[2K⠧ Fetching available Firebase projects...                                       
+[A[2K⠇ Fetching available Firebase projects...                                       
+[A[2K⠏ Fetching available Firebase projects...                                       
+[A[2K⠋ Fetching available Firebase projects...                                       
+[A[2K⠙ Fetching available Firebase projects...                                       
+[A[2K⠹ Fetching available Firebase projects...                                       
+[A[2K⠸ Fetching available Firebase projects...                                       
+[A[2K⠼ Fetching available Firebase projects...                                       
+[A[2K⠴ Fetching available Firebase projects...                                       
+[A[2K⠦ Fetching available Firebase projects...                                       
+[A[2K⠧ Fetching available Firebase projects...                                       
+[A[2K⠇ Fetching available Firebase projects...                                       
+[A[2K⠏ Fetching available Firebase projects...                                       
+[A[2K⠋ Fetching available Firebase projects...                                       
+[A[2K⠙ Fetching available Firebase projects...                                       
+[A[2K⠹ Fetching available Firebase projects...                                       
+[A[2K⠸ Fetching available Firebase projects...                                       
+[A[2K⠼ Fetching available Firebase projects...                                       
+[A[2K⠴ Fetching available Firebase projects...                                       
+[A[2K⠦ Fetching available Firebase projects...                                       
+[A[2K⠧ Fetching available Firebase projects...                                       
+[A[2K⠇ Fetching available Firebase projects...                                       
+[A[2K⠏ Fetching available Firebase projects...                                       
+[A[2K⠋ Fetching available Firebase projects...                                       
+[A[2K⠙ Fetching available Firebase projects...                                       
+[A[2K⠹ Fetching available Firebase projects...                                       
+[A[2K⠸ Fetching available Firebase projects...                                       
+[A[2K⠼ Fetching available Firebase projects...                                       
+[A[2K⠴ Fetching available Firebase projects...                                       
+[A[2K⠦ Fetching available Firebase projects...                                       
+[A[2K⠧ Fetching available Firebase projects...                                       
+[A[2K⠇ Fetching available Firebase projects...                                       
+[A[2K⠏ Fetching available Firebase projects...                                       
+[A[2K⠋ Fetching available Firebase projects...                                       
+[A[2K⠙ Fetching available Firebase projects...                                       
+[A[2K⠹ Fetching available Firebase projects...                                       
+[A[2K⠸ Fetching available Firebase projects...                                       
+[A[2K⠼ Fetching available Firebase projects...                                       
+[A[2K⠴ Fetching available Firebase projects...                                       
+[A[2K⠦ Fetching available Firebase projects...                                       
+[A[2K⠧ Fetching available Firebase projects...                                       
+[A[2K⠇ Fetching available Firebase projects...                                       
+[A[2K⠏ Fetching available Firebase projects...                                       
+[A[2K⠋ Fetching available Firebase projects...                                       
+[A[2K⠙ Fetching available Firebase projects...                                       
+[A[2K⠹ Fetching available Firebase projects...                                       
+[A[2K⠸ Fetching available Firebase projects...                                       
+[A[2K⠼ Fetching available Firebase projects...                                       
+[A[2K⠴ Fetching available Firebase projects...                                       
+[A[2K⠦ Fetching available Firebase projects...                                       
+[A[2K⠧ Fetching available Firebase projects...                                       
+[A[2K⠇ Fetching available Firebase projects...                                       
+[A[2K⠏ Fetching available Firebase projects...                                       
+[A[2K⠋ Fetching available Firebase projects...                                       
+[A[2K⠙ Fetching available Firebase projects...                                       
+[A[2Ki Found 2 Firebase projects. Selecting project educonnect-pro-8e4ce.            
+[?25hi Selected platforms: android,ios,web
+[?25l⠋ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠙ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠹ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠸ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠼ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠴ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠦ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠧ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠇ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠏ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠋ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠙ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠹ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠸ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠼ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠴ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠦ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠧ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠇ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠏ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠋ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠙ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠹ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠸ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠼ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠴ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠦ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠧ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠇ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠏ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠋ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠙ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠹ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠸ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠼ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠴ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠦ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠧ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠇ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠏ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠋ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠙ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠹ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2K⠸ Fetching registered android Firebase apps for project educonnect-pro-8e4ce    
+[A[2Ki Firebase android app com.educonnect.edu_connect is not registered on Firebase project educonnect-pro-8e4ce.
+[?25h[?25l⠋ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠙ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠹ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠸ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠼ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠴ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠦ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠧ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠇ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠏ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠋ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠙ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠹ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠸ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠼ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠴ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠦ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠧ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠇ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠏ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠋ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠙ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠹ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠸ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠼ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠴ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠦ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠧ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠇ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠏ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠋ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠙ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠹ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠸ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠼ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠴ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠦ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠧ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠇ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠏ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠋ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠙ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠹ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠸ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠼ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠴ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠦ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠧ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠇ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠏ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠋ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠙ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠹ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠸ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠼ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠴ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠦ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠧ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠇ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠏ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠋ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠙ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠹ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠸ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠼ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠴ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠦ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠧ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠇ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠏ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠋ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠙ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠹ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠸ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠼ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠴ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠦ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠧ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠇ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠏ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠋ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠙ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠹ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠸ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠼ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠴ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠦ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠧ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠇ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠏ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠋ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠙ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠹ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠸ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠼ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠴ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠦ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠧ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠇ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠏ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠋ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠙ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠹ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠸ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠼ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠴ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠦ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠧ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2K⠇ Registering new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[A[2Ki Registered a new Firebase android app on Firebase project educonnect-pro-8e4ce.
+[?25h[?25l⠋ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠙ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠹ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠸ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠼ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠴ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠦ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠧ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠇ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠏ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠋ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠙ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠹ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠸ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠼ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠴ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠦ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠧ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠇ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠏ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠋ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠙ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠹ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠸ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠼ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠴ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠦ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠧ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠇ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠏ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠋ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠙ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠹ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠸ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠼ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠴ Fetching registered ios Firebase apps for project educonnect-pro-8e4ce        
+[A[2Ki Firebase ios app com.educonnect.eduConnect is not registered on Firebase project educonnect-pro-8e4ce.
+[?25h[?25l⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase ios app on Firebase project educonnect-pro-8e4ce.    
+[A[2Ki Registered a new Firebase ios app on Firebase project educonnect-pro-8e4ce.   
+[?25h[?25l⠋ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠙ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠹ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠸ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠼ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠴ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠦ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠧ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠇ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠏ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠋ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠙ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠹ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠸ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠼ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠴ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠦ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠧ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠇ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠏ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠋ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠙ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠹ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠸ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠼ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠴ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠦ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠧ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠇ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠏ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠋ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠙ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠹ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠸ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠼ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠴ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠦ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠧ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2K⠇ Fetching registered web Firebase apps for project educonnect-pro-8e4ce        
+[A[2Ki Firebase web app edu_connect (web) is not registered on Firebase project educonnect-pro-8e4ce.
+[?25h[?25l⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠸ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠼ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠴ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠦ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠧ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠇ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠏ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠋ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠙ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2K⠹ Registering new Firebase web app on Firebase project educonnect-pro-8e4ce.    
+[A[2Ki Registered a new Firebase web app on Firebase project educonnect-pro-8e4ce.   
+[?25hFirebase Cloud Messaging service worker web\firebase-messaging-sw.js generated successfully.
+
+Firebase configuration file lib\firebase_options.dart generated successfully with the following Firebase apps:
+
+Platform  Firebase App Id
+web       1:304130825879:web:1d4a504eed32207ed313d2
+android   1:304130825879:android:f634b4d00f6b659cd313d2
+ios       1:304130825879:ios:cb807dbdecfaf69ed313d2
+
+Learn more about using this file and next steps from the documentation:
+ > https://firebase.google.com/docs/flutter/setup
+=== DONE === 

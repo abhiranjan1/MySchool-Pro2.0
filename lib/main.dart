@@ -1,6 +1,7 @@
 import 'package:edu_connect/app.dart';
 import 'package:edu_connect/core/services/notification_service.dart';
 import 'package:edu_connect/data/datasources/local/hive_service.dart';
+import 'package:edu_connect/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,7 +16,9 @@ Future<void> main() async {
   }
 
   try {
-    await Firebase.initializeApp();
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
   } catch (_) {
     // Firebase optional for demo / offline development.
   }

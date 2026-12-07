@@ -1,5 +1,6 @@
 /// Application user roles with display metadata and dashboard routing helpers.
 enum UserRole {
+  superAdmin,
   admin,
   principal,
   teacher,
@@ -11,6 +12,7 @@ enum UserRole {
 
   /// Human-readable label for UI display.
   String get displayName => switch (this) {
+    UserRole.superAdmin => 'Super Admin',
     UserRole.admin => 'Administrator',
     UserRole.principal => 'Principal',
     UserRole.teacher => 'Teacher',
@@ -23,6 +25,7 @@ enum UserRole {
 
   /// Suggested [Icons] name (Material) for role badges and navigation.
   String get iconName => switch (this) {
+    UserRole.superAdmin => 'shield',
     UserRole.admin => 'admin_panel_settings',
     UserRole.principal => 'school',
     UserRole.teacher => 'cast_for_education',
@@ -35,6 +38,7 @@ enum UserRole {
 
   /// Base dashboard route for this role.
   String get dashboardRoute => switch (this) {
+    UserRole.superAdmin => '/super-admin',
     UserRole.admin || UserRole.principal => '/admin',
     UserRole.teacher => '/teacher',
     UserRole.student => '/student',
