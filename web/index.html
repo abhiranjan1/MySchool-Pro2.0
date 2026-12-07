@@ -43,6 +43,12 @@
 
   <title>edu_connect</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Razorpay's web Checkout widget — lets fee payment work in the web
+       build too, not just Android/iOS (razorpay_flutter has no web
+       implementation of its own). Loaded once here; PaymentService calls
+       into it via dart:js_interop. See lib/core/services/razorpay_web_checkout_web.dart. -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
 <body>
   <!--

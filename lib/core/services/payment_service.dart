@@ -3,43 +3,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
-class PaymentResult {
-  const PaymentResult._({
-    required this.isSuccess,
-    this.paymentId,
-    this.orderId,
-    this.signature,
-    this.message,
-  });
+import 'payment_result.dart';
+import 'razorpay_web_checkout.dart';
 
-  factory PaymentResult.success({
-    required String paymentId,
-    String? orderId,
-    String? signature,
-  }) => PaymentResult._(
-    isSuccess: true,
-    paymentId: paymentId,
-    orderId: orderId,
-    signature: signature,
-  );
-
-  factory PaymentResult.failure({required String message}) =>
-      PaymentResult._(isSuccess: false, message: message);
-
-  final bool isSuccess;
-  final String? paymentId;
-
-  /// Only set when [PaymentService.checkout] was called with an [orderId]
-  /// (the real, server-verified flow) — Razorpay echoes it back on
-  /// success so the caller can hand it to `verifyRazorpayPayment` along
-  /// with [signature].
-  final String? orderId;
-
-  /// HMAC signature Razorpay returns alongside a server-order payment.
-  /// Only present in the server-verified flow (see [orderId]).
-  final String? signature;
-  final String? message;
-}
+export 'payment_result.dart';
 
 /// Wraps Razorpay Checkout behind a single `Future`-based call so the rest
 /// of the app never touches the plugin's event-emitter API directly.
@@ -80,19 +47,21 @@ class PaymentService {
   }) {
     if (kIsWeb) {
       // razorpay_flutter wraps the native Android/iOS Razorpay SDKs and
-      // registers no web platform-channel implementation. Constructing
-      // Razorpay() or calling .open() on web throws an *asynchronous*
-      // MissingPluginException that the try/catch below can't catch
-      // (it surfaces later as an unhandled Future rejection), leaving the
-      // caller's "Pay" button stuck in a loading state forever with no
-      // error ever delivered. Short-circuit here with a clear, immediate
-      // failure instead.
-      return Future.value(
-        PaymentResult.failure(
-          message:
-              'Online payment isn\'t available in the web app yet. '
-              'Please use the EduConnect mobile app to pay fees.',
-        ),
+      // registers no web platform-channel implementation — constructing
+      // Razorpay() or calling .open() here throws an *asynchronous*
+      // MissingPluginException no try/catch can catch, leaving the
+      // caller's "Pay" button stuck in a loading state forever. So on web
+      // this goes through Razorpay's own `checkout.js` widget instead
+      // (loaded in web/index.html), via dart:js_interop — see
+      // razorpay_web_checkout_web.dart.
+      return openRazorpayWebCheckout(
+        keyId: keyId ?? testKeyId,
+        amountPaise: (amountInRupees * 100).round(),
+        name: 'EduConnect School Fees',
+        description: description,
+        orderId: orderId,
+        contact: contact,
+        email: email,
       );
     }
 

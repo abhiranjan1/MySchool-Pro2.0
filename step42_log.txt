@@ -15,3 +15,4 @@ q Quit (terminate the application on the device).
 Debug service listening on ws://127.0.0.1:56810/ZJeFbkGXYok=/ws
 A Dart VM Service on Web Server is available at: http://127.0.0.1:56810/ZJeFbkGXYok=
 The Flutter DevTools debugger and profiler on Web Server is available at: http://127.0.0.1:56810/ZJeFbkGXYok=/devtools/?uri=ws://127.0.0.1:56810/ZJeFbkGXYok=/ws
+^C

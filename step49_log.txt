@@ -21,3 +21,12 @@
 
 [1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
 === git add/commit/push === 
+warning: in the working copy of 'firebase/firestore.rules', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step49_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step50_deploy_rules_push.bat', LF will be replaced by CRLF the next time Git touches it
+[main 51929ca] Lock schools collection to Super Admin writes only in Firestore rules
+ 3 files changed, 186 insertions(+), 78 deletions(-)
+ create mode 100644 step50_deploy_rules_push.bat
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   5eedd4c..51929ca  main -> main
+=== DONE === 
