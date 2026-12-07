@@ -9,7 +9,7 @@ Production-oriented **School Management System** for Android & iOS, built with F
 - Material 3 theme with light/dark mode (teal / navy / amber)
 - English + Hindi locale plumbing
 - Responsive shells (phone bottom nav / tablet navigation rail)
-- Admin ERP modules (students, teachers, attendance, fees, notices, settings + placeholders)
+- Admin ERP modules — students, teachers, attendance, fees, notices, exams, transport, library, hostel, staff, timetable, homework, events, analytics, admission, certificates, parents, inventory, settings and reports are all fully built screens, every one routed in `app_router.dart`
 - Teacher / Student / Parent dashboards and key flows
 - Accountant, Librarian, Transport dashboards
 - Firestore & Storage security rules
