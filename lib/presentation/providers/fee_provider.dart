@@ -24,6 +24,7 @@ class FeeListNotifier extends AsyncNotifier<List<FeeEntity>> {
     for (final student in students) {
       final fees = await feeRepo.getFeesByStudent(
         studentId: student.id,
+        schoolId: MockData.schoolId,
         status: statusFilter,
       );
       allFees.addAll(fees);
@@ -56,7 +57,20 @@ class StudentFeesNotifier extends FamilyAsyncNotifier<List<FeeEntity>, String> {
 
   Future<List<FeeEntity>> _fetch(String studentId) async {
     final feeRepo = ref.read(feeRepositoryProvider);
-    final fees = await feeRepo.getFeesByStudent(studentId: studentId);
+    final studentRepo = ref.read(studentRepositoryProvider);
+
+    // getFeesByStudent needs the student's schoolId as well as their id
+    // (see the comment on FeeRepository.getFeesByStudent): a single-doc
+    // get() by id is always allowed, so this extra lookup doesn't hit the
+    // same list-query rule restriction the fees query itself is subject
+    // to.
+    final student = await studentRepo.getStudentById(studentId);
+    if (student == null) return const [];
+
+    final fees = await feeRepo.getFeesByStudent(
+      studentId: studentId,
+      schoolId: student.schoolId,
+    );
     fees.sort((a, b) => a.dueDate.compareTo(b.dueDate));
     return fees;
   }

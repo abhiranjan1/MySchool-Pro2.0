@@ -28,12 +28,13 @@ class FeeRepositoryImpl implements FeeRepository {
   @override
   Future<List<FeeEntity>> getFeesByStudent({
     required String studentId,
+    required String schoolId,
     String? academicYear,
     FeeStatus? status,
   }) async {
     if (_useDemoMode) {
       var results = MockData.fees
-          .where((f) => f.studentId == studentId)
+          .where((f) => f.studentId == studentId && f.schoolId == schoolId)
           .toList();
       if (academicYear != null) {
         results = results.where((f) => f.academicYear == academicYear).toList();
@@ -44,10 +45,19 @@ class FeeRepositoryImpl implements FeeRepository {
       return results;
     }
 
-    Query<Map<String, dynamic>> query = _collection.where(
-      'studentId',
-      isEqualTo: studentId,
-    );
+    // `schoolId` must be an equality filter here (not just studentId):
+    // the /fees security rule reads resource.data.schoolId, and Firestore
+    // rejects a list query with permission-denied unless every field the
+    // rule reads from the document is also constrained by the query.
+    //
+    // No `.orderBy('dueDate')` here, deliberately: adding it back would
+    // turn this into a 3-field composite query (schoolId + studentId +
+    // dueDate) that doesn't match any deployed index. A per-student fee
+    // list is small, so it's sorted client-side below instead of asking
+    // for another composite index + index-build wait.
+    Query<Map<String, dynamic>> query = _collection
+        .where('schoolId', isEqualTo: schoolId)
+        .where('studentId', isEqualTo: studentId);
 
     if (academicYear != null) {
       query = query.where('academicYear', isEqualTo: academicYear);
@@ -56,8 +66,10 @@ class FeeRepositoryImpl implements FeeRepository {
       query = query.where('status', isEqualTo: status.name);
     }
 
-    final snapshot = await query.orderBy('dueDate').get();
-    return snapshot.docs.map(FeeModel.fromFirestore).toList();
+    final snapshot = await query.get();
+    final results = snapshot.docs.map(FeeModel.fromFirestore).toList();
+    results.sort((a, b) => a.dueDate.compareTo(b.dueDate));
+    return results;
   }
 
   @override
