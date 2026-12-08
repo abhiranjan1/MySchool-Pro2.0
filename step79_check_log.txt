@@ -1,0 +1,33 @@
+=== git log --oneline -10 === 
+5fc24a4 Remove accidentally committed build tools/binaries that exceeded GitHub's size limit; bump Cloud Functions runtime to Node 22 (Node 20 was decommissioned)
+6ae97bf Add Firestore-backed leave requests module and school-admin login creation
+8552f8e Fix fee queries to satisfy Firestore tenant-isolation rules
+2b59d8a Add real Razorpay checkout for the web build via checkout.js + dart:js_interop
+51929ca Lock schools collection to Super Admin writes only in Firestore rules
+5eedd4c Lock schools collection to Super Admin writes only in Firestore rules
+9ab1787 Add Super Admin multi-tenant SaaS panel: school management, subscription/billing, branding, and school-active login enforcement
+511ec1b Fix E2E QA issues: StatCard overflow, 404 dead-end, web payment hang, raw subject IDs, dropdown overflow
+eb77481 Update EduConnect implementation
+85c663e Update EduConnect implementation
+=== git log --oneline origin/main..HEAD === 
+5fc24a4 Remove accidentally committed build tools/binaries that exceeded GitHub's size limit; bump Cloud Functions runtime to Node 22 (Node 20 was decommissioned)
+6ae97bf Add Firestore-backed leave requests module and school-admin login creation
+=== git status === 
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   step77_log.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	step78_fix_repo_and_push.bat
+	step78_log.txt
+	step79_check_history.bat
+	step79_check_log.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+=== DONE === 

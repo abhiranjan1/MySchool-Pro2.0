@@ -3,9 +3,9 @@ import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/hostel_room_entity.dart';
 import 'package:edu_connect/presentation/providers/hostel_provider.dart';
+import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,6 +15,7 @@ class HostelScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final roomsAsync = ref.watch(hostelRoomListProvider);
+    final students = ref.watch(studentListProvider).valueOrNull ?? const [];
 
     return roomsAsync.when(
       loading: () => const ShimmerList(itemCount: 6),
@@ -137,7 +138,7 @@ class HostelScreen extends ConsumerWidget {
                 )
               else
                 ...allocations.map((entry) {
-                  final studentMatches = MockData.students.where(
+                  final studentMatches = students.where(
                     (s) => s.id == entry.key,
                   );
                   final name = studentMatches.isEmpty

@@ -3,7 +3,6 @@ import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/parent_entity.dart';
 import 'package:edu_connect/domain/entities/student_entity.dart';
 import 'package:edu_connect/presentation/providers/current_school_provider.dart';
@@ -30,8 +29,9 @@ class _ParentsScreenState extends ConsumerState<ParentsScreen> {
   }
 
   List<String> _childLabels(List<String> childrenIds) {
+    final students = ref.read(studentListProvider).valueOrNull ?? const [];
     return childrenIds.map((id) {
-      final matches = MockData.students.where((s) => s.id == id);
+      final matches = students.where((s) => s.id == id);
       if (matches.isEmpty) return id;
       final s = matches.first;
       return '${s.fullName} · ${s.classId}';

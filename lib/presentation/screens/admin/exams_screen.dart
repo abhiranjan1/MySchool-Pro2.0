@@ -3,9 +3,11 @@ import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/core/utils/class_section_ids.dart';
 import 'package:edu_connect/domain/entities/exam_entity.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/presentation/providers/exam_provider.dart';
+import 'package:edu_connect/presentation/providers/school_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -15,7 +17,11 @@ class ExamsScreen extends ConsumerWidget {
 
   void _showCreateDialog(BuildContext context, WidgetRef ref) {
     final nameController = TextEditingController();
-    final classController = TextEditingController(text: MockData.class10Id);
+    final school = ref.read(currentSchoolProvider).valueOrNull;
+    final defaultClassId = (school?.classes.isNotEmpty ?? false)
+        ? classIdFor(school!.classes.first)
+        : '';
+    final classController = TextEditingController(text: defaultClassId);
     DateTime startDate = DateTime.now().add(const Duration(days: 7));
 
     showDialog(
@@ -68,7 +74,7 @@ class ExamsScreen extends ConsumerWidget {
                     .addExam(
                       ExamEntity(
                         id: '',
-                        schoolId: MockData.schoolId,
+                        schoolId: ref.read(currentSchoolIdProvider),
                         name: nameController.text.trim(),
                         type: 'unit_test',
                         classId: classController.text.trim(),

@@ -1,0 +1,94 @@
+=== copying functions\.env with ANTHROPIC_MODEL default === 
+        1 file(s) copied.
+ANTHROPIC_MODEL=claude-3-5-sonnet-latest
+=== firebase deploy --only firestore:rules,functions === 
+(node:15976) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mfirestore, functions[22m
+Running command: npm --prefix "$RESOURCE_DIR" run build
+
+> build
+> tsc
+
+[32m[1m+ [22m[39m [32m[1mfunctions:[22m[39m Finished running [1mpredeploy[22m script.
+[36m[1mi  firestore:[22m[39m ensuring required API [1mfirestore.googleapis.com[22m is enabled...
+[36m[1mi  firestore:[22m[39m ensuring required API [1mfirestore.googleapis.com[22m is enabled...
+[36m[1mi  cloud.firestore:[22m[39m checking [1mfirebase/firestore.rules[22m for compilation errors...
+[32m[1m+  cloud.firestore:[22m[39m rules file [1mfirebase/firestore.rules[22m compiled successfully
+[36m[1mi  functions:[22m[39m preparing codebase [1mdefault[22m for deployment
+[36m[1mi  functions:[22m[39m ensuring required API [1mcloudfunctions.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1mcloudbuild.googleapis.com[22m is enabled...
+[36m[1mi  artifactregistry:[22m[39m ensuring required API [1martifactregistry.googleapis.com[22m is enabled...
+[33m[1m! [22m[39m [1m[33mfunctions: [39m[22mpackage.json indicates an outdated version of firebase-functions. Please upgrade using [1mnpm install --save firebase-functions@latest[22m in your functions directory.
+[33m[1m! [22m[39m [1m[33mfunctions: [39m[22mPlease note that there will be breaking changes when you upgrade.
+[36m[1mi [22m[39m [36m[1mfunctions: [22m[39mLoaded environment variables from functions\.env
+[36m[1mi  functions:[22m[39m Loading and analyzing source code for codebase default to determine what to deploy
+Serving at port 8312
+
+[36m[1mi  extensions:[22m[39m ensuring required API [1mfirebaseextensions.googleapis.com[22m is enabled...
+[36m[1mi [22m[39m [36m[1mfunctions: [22m[39mLoaded environment variables from functions\.env
+[36m[1mi  functions:[22m[39m preparing [1mfunctions[22m directory for uploading...
+[36m[1mi [22m[39m [36m[1mfunctions:[22m[39m packaged [1mC:\MySchool-Pro2.0\functions[22m (77.58 KB) for uploading
+[36m[1mi  functions:[22m[39m ensuring required API [1mrun.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1meventarc.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1mpubsub.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1mstorage.googleapis.com[22m is enabled...
+[32m[1m+  functions:[22m[39m required API [1mpubsub.googleapis.com[22m is enabled
+[33m[1m!  functions:[22m[39m missing required API [1meventarc.googleapis.com[22m. Enabling now...
+[33m[1m!  functions:[22m[39m missing required API [1mrun.googleapis.com[22m. Enabling now...
+[32m[1m+  functions:[22m[39m required API [1mstorage.googleapis.com[22m is enabled
+[36m[1mi  functions:[22m[39m generating the service identity for [1mpubsub.googleapis.com[22m...
+[36m[1mi  functions:[22m[39m generating the service identity for [1meventarc.googleapis.com[22m...
+[36m[1mi  functions:[22m[39m ensuring required API [1msecretmanager.googleapis.com[22m is enabled...
+[32m[1m+  functions:[22m[39m required API [1msecretmanager.googleapis.com[22m is enabled
+[36m[1mi  firestore:[22m[39m uploading rules [1mfirebase/firestore.rules[22m...
+[32m[1m+  functions:[22m[39m [1mfunctions[22m source uploaded successfully
+[32m[1m+  firestore:[22m[39m released rules [1mfirebase/firestore.rules[22m to [1mcloud.firestore[22m
+[36m[1mi  functions:[22m[39m ensuring [1m304130825879-compute@developer.gserviceaccount.com[22m access to secret [1mRAZORPAY_KEY_ID[22m.
+[36m[1mi  functions:[22m[39m ensuring [1m304130825879-compute@developer.gserviceaccount.com[22m access to secret [1mRAZORPAY_KEY_SECRET[22m.
+[36m[1mi  functions:[22m[39m ensuring [1m304130825879-compute@developer.gserviceaccount.com[22m access to secret [1mANTHROPIC_API_KEY[22m.
+[32m[1m+  secretmanager:[22m[39m Granted roles/secretmanager.secretAccessor on projects/educonnect-pro-8e4ce/secrets/RAZORPAY_KEY_ID to 304130825879-compute@developer.gserviceaccount.com
+[32m[1m+  functions:[22m[39m ensured [1m304130825879-compute@developer.gserviceaccount.com[22m access to [1mRAZORPAY_KEY_ID[22m.
+[32m[1m+  secretmanager:[22m[39m Granted roles/secretmanager.secretAccessor on projects/educonnect-pro-8e4ce/secrets/RAZORPAY_KEY_SECRET to 304130825879-compute@developer.gserviceaccount.com
+[32m[1m+  functions:[22m[39m ensured [1m304130825879-compute@developer.gserviceaccount.com[22m access to [1mRAZORPAY_KEY_SECRET[22m.
+[32m[1m+  secretmanager:[22m[39m Granted roles/secretmanager.secretAccessor on projects/educonnect-pro-8e4ce/secrets/ANTHROPIC_API_KEY to 304130825879-compute@developer.gserviceaccount.com
+[32m[1m+  functions:[22m[39m ensured [1m304130825879-compute@developer.gserviceaccount.com[22m access to [1mANTHROPIC_API_KEY[22m.
+[36m[1mi  functions:[22m[39m creating Node.js 22 (2nd Gen) function [1monNoticeCreated(asia-south1)[22m...
+[36m[1mi  functions:[22m[39m creating Node.js 22 (2nd Gen) function [1monHomeworkCreated(asia-south1)[22m...
+[36m[1mi  functions:[22m[39m creating Node.js 22 (2nd Gen) function [1monExamResultCreated(asia-south1)[22m...
+[36m[1mi  functions:[22m[39m creating Node.js 22 (2nd Gen) function [1mcreateRazorpayOrder(us-central1)[22m...
+[36m[1mi  functions:[22m[39m creating Node.js 22 (2nd Gen) function [1mverifyRazorpayPayment(us-central1)[22m...
+[36m[1mi  functions:[22m[39m creating Node.js 22 (2nd Gen) function [1mmarkAttendanceByQr(us-central1)[22m...
+[36m[1mi  functions:[22m[39m creating Node.js 22 (2nd Gen) function [1maskHomeworkHelper(us-central1)[22m...
+[36m[1mi  functions:[22m[39m creating Node.js 22 (2nd Gen) function [1mcreateSchoolAdmin(us-central1)[22m...
+[36m[1mi  functions:[22m[39m creating Node.js 22 (2nd Gen) function [1mcreateSchoolUser(us-central1)[22m...
+[33m[1m!  functions:[22m[39m Request to https://cloudfunctions.googleapis.com/v2/projects/educonnect-pro-8e4ce/locations/asia-south1/functions?functionId=onNoticeCreated had HTTP Error: 400, Validation failed for trigger projects/educonnect-pro-8e4ce/locations/asia-south1/triggers/onnoticecreated-826299: Invalid resource state for "": Permission denied while using the Eventarc Service Agent. If you recently started to use Eventarc, it may take a few minutes before all necessary permissions are propagated to the Service Agent. Otherwise, verify that it has Eventarc Service Agent role.
+[33m[1m!  functions:[22m[39m Since this is your first time using 2nd gen functions, we need a little bit longer to finish setting everything up. Retry the deployment in a few minutes.
+[33m[1m!  functions:[22m[39m  failed to create function projects/educonnect-pro-8e4ce/locations/asia-south1/functions/onNoticeCreated
+Failed to create function projects/educonnect-pro-8e4ce/locations/asia-south1/functions/onNoticeCreated
+[33m[1m!  functions:[22m[39m Request to https://cloudfunctions.googleapis.com/v2/projects/educonnect-pro-8e4ce/locations/asia-south1/functions?functionId=onExamResultCreated had HTTP Error: 400, Validation failed for trigger projects/educonnect-pro-8e4ce/locations/asia-south1/triggers/onexamresultcreated-812492: Invalid resource state for "": Permission denied while using the Eventarc Service Agent. If you recently started to use Eventarc, it may take a few minutes before all necessary permissions are propagated to the Service Agent. Otherwise, verify that it has Eventarc Service Agent role.
+[33m[1m!  functions:[22m[39m Since this is your first time using 2nd gen functions, we need a little bit longer to finish setting everything up. Retry the deployment in a few minutes.
+[33m[1m!  functions:[22m[39m  failed to create function projects/educonnect-pro-8e4ce/locations/asia-south1/functions/onExamResultCreated
+Failed to create function projects/educonnect-pro-8e4ce/locations/asia-south1/functions/onExamResultCreated
+[33m[1m!  functions:[22m[39m Request to https://cloudfunctions.googleapis.com/v2/projects/educonnect-pro-8e4ce/locations/asia-south1/functions?functionId=onHomeworkCreated had HTTP Error: 400, Validation failed for trigger projects/educonnect-pro-8e4ce/locations/asia-south1/triggers/onhomeworkcreated-951623: Invalid resource state for "": Permission denied while using the Eventarc Service Agent. If you recently started to use Eventarc, it may take a few minutes before all necessary permissions are propagated to the Service Agent. Otherwise, verify that it has Eventarc Service Agent role.
+[33m[1m!  functions:[22m[39m Since this is your first time using 2nd gen functions, we need a little bit longer to finish setting everything up. Retry the deployment in a few minutes.
+[33m[1m!  functions:[22m[39m  failed to create function projects/educonnect-pro-8e4ce/locations/asia-south1/functions/onHomeworkCreated
+Failed to create function projects/educonnect-pro-8e4ce/locations/asia-south1/functions/onHomeworkCreated
+[32m[1m+ [22m[39m [1m[32mfunctions[createRazorpayOrder(us-central1)][39m[22m Successful create operation.
+[32m[1m+ [22m[39m [1m[32mfunctions[createSchoolUser(us-central1)][39m[22m Successful create operation.
+[32m[1m+ [22m[39m [1m[32mfunctions[createSchoolAdmin(us-central1)][39m[22m Successful create operation.
+[32m[1m+ [22m[39m [1m[32mfunctions[askHomeworkHelper(us-central1)][39m[22m Successful create operation.
+[32m[1m+ [22m[39m [1m[32mfunctions[markAttendanceByQr(us-central1)][39m[22m Successful create operation.
+[32m[1m+ [22m[39m [1m[32mfunctions[verifyRazorpayPayment(us-central1)][39m[22m Successful create operation.
+[33m[1m!  functions:[22m[39m Deploys failed. Skipping deletes.
+
+Functions deploy had errors with the following functions:
+	onExamResultCreated(asia-south1)
+	onHomeworkCreated(asia-south1)
+	onNoticeCreated(asia-south1)
+[33m[1m!  functions:[22m[39m No cleanup policy detected for repositories in us-central1. This may result in a small monthly bill as container images accumulate over time.
+[34m?[39m [1mHow many days do you want to keep container images before they're deleted?[22m [2m(1)[22m
+[1A[82G

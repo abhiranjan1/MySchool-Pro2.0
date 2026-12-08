@@ -4,10 +4,10 @@ import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/bus_entity.dart';
 import 'package:edu_connect/domain/entities/fuel_log_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/presentation/providers/transport_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -121,7 +121,7 @@ class FuelScreen extends ConsumerWidget {
     final currentUser = ref.read(currentUserProvider);
     final log = FuelLogEntity(
       id: 'fuel_${DateTime.now().microsecondsSinceEpoch}',
-      schoolId: MockData.schoolId,
+      schoolId: ref.read(currentSchoolIdProvider),
       busId: selectedBus.id,
       busNumber: selectedBus.number,
       date: DateTime.now(),

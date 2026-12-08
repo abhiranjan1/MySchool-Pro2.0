@@ -4,9 +4,12 @@ import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/module_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
 import 'package:edu_connect/core/utils/pdf_export.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/certificate_entity.dart';
+import 'package:edu_connect/domain/entities/student_entity.dart';
+import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/providers/certificate_provider.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
+import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -26,6 +29,7 @@ class CertificatesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final certsAsync = ref.watch(certificateListProvider);
+    final studentsAsync = ref.watch(studentListProvider);
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -59,7 +63,12 @@ class CertificatesScreen extends ConsumerWidget {
               title: t.$2,
               subtitle: t.$3,
               iconColor: AppColors.primary,
-              onTap: () => _showGenerateDialog(context, ref, t.$2),
+              onTap: () => _showGenerateDialog(
+                context,
+                ref,
+                t.$2,
+                studentsAsync.valueOrNull ?? const [],
+              ),
             );
           },
         ),
@@ -118,10 +127,25 @@ class CertificatesScreen extends ConsumerWidget {
     );
   }
 
-  void _showGenerateDialog(BuildContext context, WidgetRef ref, String type) {
-    String? selectedStudentId = MockData.students.isNotEmpty
-        ? MockData.students.first.id
-        : null;
+  void _showGenerateDialog(
+    BuildContext context,
+    WidgetRef ref,
+    String type,
+    List<StudentEntity> students,
+  ) {
+    if (students.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'No enrolled students yet — admit a student first from the '
+            'Admission screen.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    String? selectedStudentId = students.first.id;
 
     showDialog(
       context: context,
@@ -134,7 +158,7 @@ class CertificatesScreen extends ConsumerWidget {
               DropdownButtonFormField<String>(
                 value: selectedStudentId,
                 decoration: const InputDecoration(labelText: 'Student'),
-                items: MockData.students
+                items: students
                     .map(
                       (s) => DropdownMenuItem(
                         value: s.id,
@@ -156,24 +180,25 @@ class CertificatesScreen extends ConsumerWidget {
               onPressed: selectedStudentId == null
                   ? null
                   : () {
-                      final studentMatches = MockData.students.where(
+                      final studentMatches = students.where(
                         (s) => s.id == selectedStudentId,
                       );
                       final student = studentMatches.isEmpty
                           ? null
                           : studentMatches.first;
                       final now = DateTime.now();
+                      final currentUser = ref.read(currentUserProvider);
                       ref
                           .read(certificateListProvider.notifier)
                           .generate(
                             CertificateEntity(
                               id: '',
-                              schoolId: MockData.schoolId,
+                              schoolId: ref.read(currentSchoolIdProvider),
                               studentId: selectedStudentId!,
                               studentName: student?.fullName ?? '',
                               type: type,
                               generatedAt: now,
-                              generatedBy: 'user_admin',
+                              generatedBy: currentUser?.id ?? 'unknown',
                             ),
                           );
                       Navigator.pop(ctx);

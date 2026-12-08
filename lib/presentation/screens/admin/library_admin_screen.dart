@@ -3,9 +3,9 @@ import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/library_book_entity.dart';
 import 'package:edu_connect/presentation/providers/library_provider.dart';
+import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -156,7 +156,9 @@ class _IssuedTab extends ConsumerWidget {
           itemBuilder: (_, i) {
             final item = active[i];
             final overdue = item.dueDate.isBefore(DateTime.now());
-            final studentMatches = MockData.students.where(
+            final students = ref.watch(studentListProvider).valueOrNull ??
+                const [];
+            final studentMatches = students.where(
               (s) => s.id == item.studentId,
             );
             final student = studentMatches.isEmpty
@@ -217,7 +219,9 @@ class _FinesTab extends ConsumerWidget {
           itemCount: fined.length,
           itemBuilder: (_, i) {
             final f = fined[i];
-            final studentMatches = MockData.students.where(
+            final students = ref.watch(studentListProvider).valueOrNull ??
+                const [];
+            final studentMatches = students.where(
               (s) => s.id == f.studentId,
             );
             final student = studentMatches.isEmpty

@@ -3,9 +3,9 @@ import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/presentation/providers/notice_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -110,7 +110,7 @@ class NoticesScreen extends ConsumerWidget {
     final currentUser = ref.read(currentUserProvider);
     final notice = NoticeEntity(
       id: 'notice_${DateTime.now().microsecondsSinceEpoch}',
-      schoolId: MockData.schoolId,
+      schoolId: ref.read(currentSchoolIdProvider),
       title: titleController.text.trim(),
       body: bodyController.text.trim(),
       type: type,

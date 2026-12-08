@@ -1,11 +1,25 @@
+import 'package:edu_connect/core/services/cloud_functions_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
+import 'package:edu_connect/domain/entities/staff_entity.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/presentation/providers/staff_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// Non-teaching staff who need their own login (an accountant, librarian or
+/// transport manager, each with their own dashboard) all map onto one of
+/// these three — the backend's createSchoolUser accepts a generic 'staff'
+/// role too, but nothing in the app routes a plain 'staff' login anywhere,
+/// so this screen only ever creates one of these three concrete logins.
+const _staffLoginRoles = <(String loginRole, String label)>[
+  ('accountant', 'Accountant'),
+  ('librarian', 'Librarian'),
+  ('transportManager', 'Transport Manager'),
+];
 
 class StaffScreen extends ConsumerStatefulWidget {
   const StaffScreen({super.key});
@@ -17,18 +31,182 @@ class StaffScreen extends ConsumerStatefulWidget {
 class _StaffScreenState extends ConsumerState<StaffScreen> {
   String _roleFilter = 'All';
 
+  Future<void> _openAddStaffDialog() async {
+    final formKey = GlobalKey<FormState>();
+    final nameController = TextEditingController();
+    final departmentController = TextEditingController();
+    final phoneController = TextEditingController();
+    final emailController = TextEditingController();
+    final passwordController = TextEditingController();
+    String loginRole = _staffLoginRoles.first.$1;
+
+    final created = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (dialogContext, setDialogState) {
+            return AlertDialog(
+              title: const Text('Add Staff'),
+              content: SingleChildScrollView(
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TextFormField(
+                        controller: nameController,
+                        decoration: const InputDecoration(labelText: 'Full name'),
+                        validator: (v) => (v == null || v.trim().isEmpty)
+                            ? 'Required'
+                            : null,
+                      ),
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField<String>(
+                        initialValue: loginRole,
+                        decoration: const InputDecoration(labelText: 'Role'),
+                        items: _staffLoginRoles
+                            .map(
+                              (r) => DropdownMenuItem(
+                                value: r.$1,
+                                child: Text(r.$2),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (v) =>
+                            setDialogState(() => loginRole = v ?? loginRole),
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: departmentController,
+                        decoration: const InputDecoration(
+                          labelText: 'Department (optional)',
+                          hintText: 'e.g. Front Office, Finance',
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: phoneController,
+                        keyboardType: TextInputType.phone,
+                        decoration: const InputDecoration(labelText: 'Phone'),
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: const InputDecoration(labelText: 'Email'),
+                        validator: (v) {
+                          final value = v?.trim() ?? '';
+                          if (value.isEmpty) return 'Email is required for login';
+                          if (!value.contains('@') || !value.contains('.')) {
+                            return 'Enter a valid email address';
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: passwordController,
+                        obscureText: true,
+                        decoration: const InputDecoration(
+                          labelText: 'Temporary password',
+                          helperText: 'At least 6 characters.',
+                        ),
+                        validator: (v) => (v == null || v.length < 6)
+                            ? 'Password must be at least 6 characters'
+                            : null,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(false),
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: () {
+                    if (formKey.currentState?.validate() ?? false) {
+                      Navigator.of(dialogContext).pop(true);
+                    }
+                  },
+                  child: const Text('Add'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+
+    if (created != true || !mounted) return;
+    final roleLabel = _staffLoginRoles
+        .firstWhere((r) => r.$1 == loginRole)
+        .$2;
+
+    try {
+      await CloudFunctionsService.instance.createSchoolUser(
+        role: loginRole,
+        name: nameController.text.trim(),
+        email: emailController.text.trim(),
+        password: passwordController.text,
+        phone: phoneController.text.trim().isEmpty
+            ? null
+            : phoneController.text.trim(),
+      );
+
+      final now = DateTime.now();
+      final staff = StaffEntity(
+        id: 'staff_${now.microsecondsSinceEpoch}',
+        schoolId: ref.read(currentSchoolIdProvider),
+        name: nameController.text.trim(),
+        role: roleLabel,
+        department: departmentController.text.trim().isEmpty
+            ? roleLabel
+            : departmentController.text.trim(),
+        isActive: true,
+        phone: phoneController.text.trim().isEmpty
+            ? null
+            : phoneController.text.trim(),
+        email: emailController.text.trim(),
+      );
+      await ref.read(staffListProvider.notifier).addStaff(staff);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${staff.name} added — login created')),
+      );
+    } on CloudFunctionsUnavailable catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not create login: $e')));
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not add staff: $e')));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final staffAsync = ref.watch(staffListProvider);
 
-    return staffAsync.when(
-      loading: () => const ShimmerList(itemCount: 5),
-      error: (err, _) => EmptyState(
-        icon: Icons.error_outline,
-        title: 'Could not load staff',
-        message: '$err',
+    return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _openAddStaffDialog,
+        icon: const Icon(Icons.person_add),
+        label: const Text('Add Staff'),
       ),
-      data: (staff) {
+      body: staffAsync.when(
+        loading: () => const ShimmerList(itemCount: 5),
+        error: (err, _) => EmptyState(
+          icon: Icons.error_outline,
+          title: 'Could not load staff',
+          message: '$err',
+        ),
+        data: (staff) {
         if (staff.isEmpty) {
           return const EmptyState(
             icon: Icons.badge,
@@ -135,7 +313,8 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
             ],
           ),
         );
-      },
+        },
+      ),
     );
   }
 }

@@ -1,0 +1,1086 @@
+=== git rm --cached tools (large JDK binaries that broke the push) === 
+rm 'tools/jdk21.zip'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-console-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-console-l1-2-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-datetime-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-debug-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-errorhandling-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-fibers-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-file-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-file-l1-2-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-file-l2-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-handle-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-heap-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-interlocked-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-libraryloader-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-localization-l1-2-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-memory-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-namedpipe-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-processenvironment-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-processthreads-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-processthreads-l1-1-1.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-profile-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-rtlsupport-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-string-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-synch-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-synch-l1-2-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-sysinfo-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-timezone-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-util-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-conio-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-convert-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-environment-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-filesystem-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-heap-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-locale-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-math-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-multibyte-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-private-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-process-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-runtime-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-stdio-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-string-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-time-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-utility-l1-1-0.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/attach.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/awt.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/dt_shmem.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/dt_socket.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/extnet.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/fontmanager.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/freetype.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/instrument.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/j2gss.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/j2pcsc.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/j2pkcs11.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jaas.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jabswitch.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jaccessinspector.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jaccesswalker.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jar.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jarsigner.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/java.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/java.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/javaaccessbridge.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/javac.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/javadoc.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/javajpeg.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/javap.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/javaw.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jawt.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jcmd.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jconsole.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdb.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdeprscan.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdeps.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdwp.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jfr.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jhsdb.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jimage.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jimage.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jinfo.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jli.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jlink.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jmap.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jmod.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jpackage.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jpackage.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jps.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jrunscript.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jshell.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jsound.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jstack.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jstat.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jstatd.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jsvml.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/jwebserver.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/keytool.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/kinit.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/klist.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/ktab.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/lcms.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/le.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/management.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/management_agent.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/management_ext.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/mlib_image.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/msvcp140.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/net.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/nio.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/prefs.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/rmi.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/rmiregistry.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/saproc.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/serialver.exe'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/server/classes.jsa'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/server/classes_nocoops.jsa'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/server/jvm.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/splashscreen.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/sspi_bridge.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/sunmscapi.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/syslookup.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/ucrtbase.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/vcruntime140.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/vcruntime140_1.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/verify.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/w2k_lsa_auth.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/windowsaccessbridge-64.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/bin/zip.dll'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/jaxp.properties'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/logging.properties'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/jmxremote.access'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/jmxremote.password.template'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/management.properties'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/net.properties'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/java.policy'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/java.security'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/README.txt'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/default_US_export.policy'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/default_local.policy'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/exempt_local.policy'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/unlimited/default_US_export.policy'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/unlimited/default_local.policy'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/sound.properties'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/include/classfile_constants.h'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/include/jawt.h'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/include/jdwpTransport.h'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/include/jni.h'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/include/jvmti.h'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/include/jvmticmlr.h'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgeCallbacks.h'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgeCalls.h'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgePackages.h'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/jawt_md.h'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/jni_md.h'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.base.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.compiler.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.datatransfer.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.desktop.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.instrument.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.logging.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.management.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.management.rmi.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.naming.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.net.http.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.prefs.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.rmi.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.scripting.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.se.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.security.jgss.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.security.sasl.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.smartcardio.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.sql.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.sql.rowset.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.transaction.xa.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.xml.crypto.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.xml.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.accessibility.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.attach.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.charsets.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.compiler.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.crypto.cryptoki.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.crypto.ec.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.crypto.mscapi.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.dynalink.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.editpad.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.hotspot.agent.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.httpserver.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.incubator.vector.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.ed.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.jvmstat.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.le.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.opt.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.vm.ci.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.vm.compiler.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.vm.compiler.management.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jartool.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.javadoc.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jcmd.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jconsole.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jdeps.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jdi.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jdwp.agent.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jfr.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jlink.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jpackage.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jshell.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jsobject.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jstatd.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.localedata.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.management.agent.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.management.jfr.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.management.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.naming.dns.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.naming.rmi.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.net.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.nio.mapmode.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.random.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.sctp.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.security.auth.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.security.jgss.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.unsupported.desktop.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.unsupported.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.xml.dom.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.zipfs.jmod'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/aes.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/asm.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/c-libutl.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/cldr.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/icu.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/public_suffix.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/siphash.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/unicode.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/wepoll.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/zlib.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.compiler/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.compiler/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.compiler/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.datatransfer/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.datatransfer/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.datatransfer/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/colorimaging.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/freetype.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/giflib.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/harfbuzz.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/jpeg.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/lcms.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/libpng.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/mesa3d.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.instrument/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.instrument/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.instrument/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.logging/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.logging/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.logging/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management.rmi/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management.rmi/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management.rmi/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.naming/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.naming/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.naming/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.net.http/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.net.http/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.net.http/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.prefs/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.prefs/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.prefs/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.rmi/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.rmi/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.rmi/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.scripting/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.scripting/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.scripting/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.se/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.se/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.se/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.jgss/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.jgss/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.jgss/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.sasl/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.sasl/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.sasl/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.smartcardio/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.smartcardio/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.smartcardio/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql.rowset/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql.rowset/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql.rowset/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.transaction.xa/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.transaction.xa/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.transaction.xa/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/santuario.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/bcel.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/dom.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/jcup.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/xalan.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/xerces.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.accessibility/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.accessibility/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.accessibility/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.attach/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.attach/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.attach/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.charsets/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.charsets/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.charsets/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.compiler/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.compiler/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.compiler/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/pkcs11cryptotoken.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/pkcs11wrapper.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.ec/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.ec/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.ec/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.mscapi/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.mscapi/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.mscapi/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/dynalink.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.editpad/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.editpad/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.editpad/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.hotspot.agent/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.hotspot.agent/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.hotspot.agent/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.httpserver/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.httpserver/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.httpserver/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.incubator.vector/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.incubator.vector/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.incubator.vector/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.ed/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.ed/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.ed/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.jvmstat/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.jvmstat/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.jvmstat/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/jline.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/jopt-simple.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.ci/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.ci/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.ci/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler.management/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler.management/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler.management/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jartool/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jartool/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jartool/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/jquery.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/jqueryUI.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jcmd/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jcmd/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jcmd/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jconsole/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jconsole/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jconsole/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdeps/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdeps/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdeps/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdi/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdi/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdi/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdwp.agent/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdwp.agent/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdwp.agent/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jfr/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jfr/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jfr/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jlink/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jlink/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jlink/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jpackage/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jpackage/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jpackage/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jshell/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jshell/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jshell/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jsobject/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jsobject/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jsobject/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jstatd/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jstatd/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jstatd/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/cldr.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/thaidict.md'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.agent/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.agent/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.agent/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.jfr/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.jfr/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.jfr/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.dns/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.dns/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.dns/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.rmi/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.rmi/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.rmi/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.net/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.net/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.net/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.nio.mapmode/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.nio.mapmode/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.nio.mapmode/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.random/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.random/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.random/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.sctp/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.sctp/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.sctp/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.auth/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.auth/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.auth/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.jgss/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.jgss/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.jgss/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported.desktop/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported.desktop/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported.desktop/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.xml.dom/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.xml.dom/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.xml.dom/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.zipfs/ADDITIONAL_LICENSE_INFO'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.zipfs/ASSEMBLY_EXCEPTION'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.zipfs/LICENSE'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/classlist'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/ct.sym'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/fontconfig.bfc'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/fontconfig.properties.src'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/jawt.lib'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/jfr/default.jfc'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/jfr/profile.jfc'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/jrt-fs.jar'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/jvm.cfg'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/jvm.lib'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/modules'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/psfont.properties.ja'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/psfontj2d.properties'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/blocked.certs'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/cacerts'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/default.policy'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/public_suffix_list.dat'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/src.zip'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/tzdb.dat'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/tzmappings'
+rm 'tools/jdk21_extract/jdk-21.0.13.1+2/release'
+rm 'tools/jdk21b.zip'
+=== git rm --cached .firebase === 
+rm '.firebase/hosting.YnVpbGRcd2Vi.cache'
+=== git rm --cached android/build === 
+rm 'android/build/reports/problems/problems-report.html'
+=== git add .gitignore and functions/package.json === 
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'functions/package.json', LF will be replaced by CRLF the next time Git touches it
+=== git commit === 
+[main 5fc24a4] Remove accidentally committed build tools/binaries that exceeded GitHub's size limit; bump Cloud Functions runtime to Node 22 (Node 20 was decommissioned)
+ 492 files changed, 9 insertions(+), 22779 deletions(-)
+ delete mode 100644 .firebase/hosting.YnVpbGRcd2Vi.cache
+ delete mode 100644 android/build/reports/problems/problems-report.html
+ delete mode 100644 tools/jdk21.zip
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-console-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-console-l1-2-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-datetime-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-debug-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-errorhandling-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-fibers-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-file-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-file-l1-2-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-file-l2-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-handle-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-heap-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-interlocked-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-libraryloader-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-localization-l1-2-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-memory-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-namedpipe-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-processenvironment-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-processthreads-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-processthreads-l1-1-1.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-profile-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-rtlsupport-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-string-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-synch-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-synch-l1-2-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-sysinfo-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-timezone-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-util-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-conio-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-convert-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-environment-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-filesystem-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-heap-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-locale-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-math-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-multibyte-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-private-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-process-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-runtime-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-stdio-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-string-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-time-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-utility-l1-1-0.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/attach.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/awt.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/dt_shmem.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/dt_socket.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/extnet.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/fontmanager.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/freetype.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/instrument.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/j2gss.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/j2pcsc.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/j2pkcs11.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jaas.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jabswitch.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jaccessinspector.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jaccesswalker.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jar.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jarsigner.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/java.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/java.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javaaccessbridge.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javac.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javadoc.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javajpeg.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javap.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javaw.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jawt.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jcmd.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jconsole.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdb.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdeprscan.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdeps.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdwp.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jfr.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jhsdb.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jimage.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jimage.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jinfo.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jli.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jlink.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jmap.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jmod.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jpackage.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jpackage.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jps.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jrunscript.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jshell.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jsound.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jstack.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jstat.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jstatd.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jsvml.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jwebserver.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/keytool.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/kinit.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/klist.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/ktab.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/lcms.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/le.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/management.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/management_agent.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/management_ext.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/mlib_image.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/msvcp140.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/net.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/nio.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/prefs.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/rmi.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/rmiregistry.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/saproc.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/serialver.exe
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/server/classes.jsa
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/server/classes_nocoops.jsa
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/server/jvm.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/splashscreen.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/sspi_bridge.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/sunmscapi.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/syslookup.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/ucrtbase.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/vcruntime140.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/vcruntime140_1.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/verify.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/w2k_lsa_auth.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/windowsaccessbridge-64.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/zip.dll
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/jaxp.properties
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/logging.properties
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/jmxremote.access
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/jmxremote.password.template
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/management.properties
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/net.properties
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/java.policy
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/java.security
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/README.txt
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/default_US_export.policy
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/default_local.policy
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/exempt_local.policy
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/unlimited/default_US_export.policy
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/unlimited/default_local.policy
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/sound.properties
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/classfile_constants.h
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/jawt.h
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/jdwpTransport.h
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/jni.h
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/jvmti.h
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/jvmticmlr.h
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgeCallbacks.h
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgeCalls.h
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgePackages.h
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/jawt_md.h
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/jni_md.h
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.base.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.compiler.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.datatransfer.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.desktop.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.instrument.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.logging.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.management.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.management.rmi.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.naming.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.net.http.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.prefs.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.rmi.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.scripting.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.se.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.security.jgss.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.security.sasl.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.smartcardio.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.sql.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.sql.rowset.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.transaction.xa.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.xml.crypto.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.xml.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.accessibility.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.attach.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.charsets.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.compiler.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.crypto.cryptoki.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.crypto.ec.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.crypto.mscapi.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.dynalink.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.editpad.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.hotspot.agent.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.httpserver.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.incubator.vector.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.ed.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.jvmstat.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.le.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.opt.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.vm.ci.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.vm.compiler.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.vm.compiler.management.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jartool.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.javadoc.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jcmd.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jconsole.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jdeps.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jdi.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jdwp.agent.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jfr.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jlink.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jpackage.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jshell.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jsobject.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jstatd.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.localedata.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.management.agent.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.management.jfr.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.management.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.naming.dns.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.naming.rmi.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.net.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.nio.mapmode.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.random.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.sctp.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.security.auth.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.security.jgss.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.unsupported.desktop.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.unsupported.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.xml.dom.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.zipfs.jmod
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/aes.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/asm.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/c-libutl.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/cldr.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/icu.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/public_suffix.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/siphash.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/unicode.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/wepoll.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/zlib.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.compiler/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.compiler/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.compiler/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.datatransfer/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.datatransfer/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.datatransfer/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/colorimaging.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/freetype.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/giflib.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/harfbuzz.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/jpeg.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/lcms.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/libpng.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/mesa3d.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.instrument/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.instrument/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.instrument/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.logging/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.logging/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.logging/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management.rmi/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management.rmi/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management.rmi/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.naming/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.naming/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.naming/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.net.http/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.net.http/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.net.http/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.prefs/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.prefs/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.prefs/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.rmi/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.rmi/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.rmi/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.scripting/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.scripting/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.scripting/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.se/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.se/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.se/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.jgss/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.jgss/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.jgss/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.sasl/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.sasl/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.sasl/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.smartcardio/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.smartcardio/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.smartcardio/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql.rowset/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql.rowset/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql.rowset/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.transaction.xa/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.transaction.xa/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.transaction.xa/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/santuario.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/bcel.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/dom.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/jcup.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/xalan.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/xerces.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.accessibility/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.accessibility/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.accessibility/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.attach/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.attach/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.attach/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.charsets/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.charsets/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.charsets/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.compiler/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.compiler/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.compiler/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/pkcs11cryptotoken.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/pkcs11wrapper.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.ec/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.ec/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.ec/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.mscapi/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.mscapi/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.mscapi/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/dynalink.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.editpad/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.editpad/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.editpad/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.hotspot.agent/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.hotspot.agent/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.hotspot.agent/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.httpserver/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.httpserver/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.httpserver/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.incubator.vector/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.incubator.vector/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.incubator.vector/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.ed/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.ed/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.ed/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.jvmstat/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.jvmstat/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.jvmstat/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/jline.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/jopt-simple.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.ci/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.ci/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.ci/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler.management/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler.management/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler.management/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jartool/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jartool/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jartool/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/jquery.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/jqueryUI.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jcmd/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jcmd/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jcmd/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jconsole/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jconsole/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jconsole/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdeps/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdeps/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdeps/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdi/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdi/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdi/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdwp.agent/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdwp.agent/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdwp.agent/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jfr/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jfr/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jfr/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jlink/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jlink/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jlink/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jpackage/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jpackage/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jpackage/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jshell/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jshell/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jshell/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jsobject/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jsobject/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jsobject/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jstatd/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jstatd/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jstatd/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/cldr.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/thaidict.md
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.agent/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.agent/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.agent/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.jfr/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.jfr/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.jfr/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.dns/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.dns/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.dns/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.rmi/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.rmi/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.rmi/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.net/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.net/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.net/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.nio.mapmode/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.nio.mapmode/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.nio.mapmode/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.random/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.random/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.random/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.sctp/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.sctp/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.sctp/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.auth/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.auth/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.auth/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.jgss/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.jgss/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.jgss/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported.desktop/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported.desktop/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported.desktop/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.xml.dom/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.xml.dom/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.xml.dom/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.zipfs/ADDITIONAL_LICENSE_INFO
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.zipfs/ASSEMBLY_EXCEPTION
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.zipfs/LICENSE
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/classlist
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/ct.sym
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/fontconfig.bfc
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/fontconfig.properties.src
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jawt.lib
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jfr/default.jfc
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jfr/profile.jfc
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jrt-fs.jar
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jvm.cfg
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jvm.lib
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/modules
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/psfont.properties.ja
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/psfontj2d.properties
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/blocked.certs
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/cacerts
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/default.policy
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/public_suffix_list.dat
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/src.zip
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/tzdb.dat
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/tzmappings
+ delete mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/release
+ delete mode 100644 tools/jdk21b.zip
+=== git commit exit code: 0 === 
+=== git push === 
+remote: warning: File tools/jdk21_extract/jdk-21.0.13.1+2/lib/src.zip is 50.63 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: error: Trace: f28d6718ef279b04bafc3435d04444e21fe4ba3b6a098322d86b33e30018549d        
+remote: error: See https://gh.io/lfs for more information.        
+remote: error: File tools/jdk21_extract/jdk-21.0.13.1+2/lib/modules is 134.71 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File tools/jdk21b.zip is 192.70 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
+remote: pre-receive hook declined
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+ ! [remote rejected] main -> main (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/abhiranjan1/MySchool-Pro2.0.git'
+=== git push exit code: 1 === 
+=== firebase deploy --only firestore:rules,functions (retry with Node 22) === 
+(node:2504) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[31mError:[39m[22m No currently active project.
+To run this command, you need to specify a project. You have two options:
+- Run this command with [1m--project <alias_or_project_id>[22m.
+- Set an active project by running [1mfirebase use --add[22m, then rerun this command.
+To list all the Firebase projects to which you have access, run [1mfirebase projects:list[22m.
+To learn about active projects for the CLI, visit https://firebase.google.com/docs/cli#project_aliases
+
+
+=== rules/functions deploy exit code: 1 === 
+=== JAVA_HOME set to C:\MySchool-Pro2.0\tools\jdk21_extract\jdk-21.0.13.1+2 === 
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Microsoft-16142612 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Microsoft-16142612 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+=== flutter build appbundle --release === 
+Running Gradle task 'bundleRelease'...                          
+Warning: Flutter support for your project's Gradle version (9.3.1) will soon be dropped. Please upgrade your Gradle version to a version of at least 9.5.0 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at C:\MySchool-Pro2.0\android/gradle/wrapper/gradle-wrapper.properties. 
+For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+
+Warning: Flutter support for your project's Android Gradle Plugin version (Android Gradle Plugin version 9.1.1) will soon be dropped. Please upgrade your Android Gradle Plugin version to a version of at least Android Gradle Plugin version 9.3.1 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's AGP version is typically defined in the plugins block of the `settings.gradle` file (C:\MySchool-Pro2.0\android/settings.gradle), by a plugin with the id of com.android.application. 
+If you don't see a plugins block, your project was likely created with an older template version. In this case it is most likely defined in the top-level build.gradle file (C:\MySchool-Pro2.0\android/build.gradle) by the following line in the dependencies block of the buildscript: "classpath 'com.android.tools.build:gradle:<version>'".
+
+Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (C:\MySchool-Pro2.0\android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (C:\MySchool-Pro2.0\android/build.gradle) by the ext.kotlin_version property.
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): cloud_functions, firebase_analytics, mobile_scanner
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 848 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 29184 bytes (98.2% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'bundleRelease'...                            280.9s
+√ Built build\app\outputs\bundle\release\app-release.aab (74.6MB)
+=== appbundle exit code: 0 === 
+=== flutter build apk --release === 
+Running Gradle task 'assembleRelease'...                        
+Warning: Flutter support for your project's Gradle version (9.3.1) will soon be dropped. Please upgrade your Gradle version to a version of at least 9.5.0 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at C:\MySchool-Pro2.0\android/gradle/wrapper/gradle-wrapper.properties. 
+For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+
+Warning: Flutter support for your project's Android Gradle Plugin version (Android Gradle Plugin version 9.1.1) will soon be dropped. Please upgrade your Android Gradle Plugin version to a version of at least Android Gradle Plugin version 9.3.1 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's AGP version is typically defined in the plugins block of the `settings.gradle` file (C:\MySchool-Pro2.0\android/settings.gradle), by a plugin with the id of com.android.application. 
+If you don't see a plugins block, your project was likely created with an older template version. In this case it is most likely defined in the top-level build.gradle file (C:\MySchool-Pro2.0\android/build.gradle) by the following line in the dependencies block of the buildscript: "classpath 'com.android.tools.build:gradle:<version>'".
+
+Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (C:\MySchool-Pro2.0\android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (C:\MySchool-Pro2.0\android/build.gradle) by the ext.kotlin_version property.
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): cloud_functions, firebase_analytics, mobile_scanner
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 848 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 29184 bytes (98.2% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'assembleRelease'...                           70.7s
+√ Built build\app\outputs\flutter-apk\app-release.apk (81.5MB)
+=== apk exit code: 0 === 
+=== DONE === 

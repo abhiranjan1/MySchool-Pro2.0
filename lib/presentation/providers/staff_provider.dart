@@ -22,4 +22,16 @@ class StaffListNotifier extends AsyncNotifier<List<StaffEntity>> {
     state = const AsyncLoading();
     state = AsyncData(await _fetch());
   }
+
+  Future<void> addStaff(StaffEntity staff) async {
+    final repo = ref.read(staffRepositoryProvider);
+    await repo.createStaff(staff);
+    await refresh();
+  }
+
+  Future<void> deleteStaff(String staffId) async {
+    final repo = ref.read(staffRepositoryProvider);
+    await repo.deleteStaff(staffId);
+    await refresh();
+  }
 }

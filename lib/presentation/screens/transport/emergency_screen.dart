@@ -1,10 +1,10 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/bus_entity.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/presentation/providers/notice_provider.dart';
 import 'package:edu_connect/presentation/providers/transport_provider.dart';
 import 'package:flutter/material.dart';
@@ -119,7 +119,7 @@ class EmergencyScreen extends ConsumerWidget {
         : '';
     final notice = NoticeEntity(
       id: 'notice_${DateTime.now().microsecondsSinceEpoch}',
-      schoolId: MockData.schoolId,
+      schoolId: ref.read(currentSchoolIdProvider),
       title: 'Transport Emergency Alert$vehiclePart',
       body: descriptionController.text.trim(),
       type: NoticeType.emergency,

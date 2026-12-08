@@ -3,8 +3,8 @@ import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/bus_entity.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/presentation/providers/transport_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -135,7 +135,7 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
     final now = DateTime.now();
     final bus = BusEntity(
       id: 'bus_${now.microsecondsSinceEpoch}',
-      schoolId: MockData.schoolId,
+      schoolId: ref.read(currentSchoolIdProvider),
       number: numberController.text.trim(),
       routeName: routeController.text.trim(),
       driverName: driverNameController.text.trim(),

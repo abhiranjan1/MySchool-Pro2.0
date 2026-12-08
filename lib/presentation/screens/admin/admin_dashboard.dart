@@ -2,7 +2,6 @@ import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/responsive_layout.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/presentation/providers/attendance_provider.dart';
 import 'package:edu_connect/presentation/providers/fee_provider.dart';
 import 'package:edu_connect/presentation/providers/notice_provider.dart';
@@ -281,9 +280,10 @@ class AdminDashboard extends ConsumerWidget {
 
     final items = <_ActivityItem>[];
 
+    final students = studentsAsync.valueOrNull ?? const [];
     for (final f in feesAsync.valueOrNull ?? const []) {
       if (f.paidAt != null) {
-        final studentMatches = MockData.students.where(
+        final studentMatches = students.where(
           (s) => s.id == f.studentId,
         );
         final name = studentMatches.isEmpty

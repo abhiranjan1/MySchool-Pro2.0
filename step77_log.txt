@@ -330,3 +330,788 @@ Running command: npm --prefix "$RESOURCE_DIR" run build
 [1m[31mError:[39m[22m Runtime Node.js 20 was decommissioned on 2026-10-30. To deploy you must first upgrade your runtime version.
 === rules/functions deploy exit code: 1 === 
 === git add/commit/push === 
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'android/app/build.gradle.kts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'android/gradle/wrapper/gradle-wrapper.properties', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'android/settings.gradle.kts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firebase.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firebase/firestore.rules', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'functions/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/router/app_router.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/services/cloud_functions_service.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/models/school_model.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/domain/entities/school_entity.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/attendance_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/certificate_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/event_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/exam_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/expense_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/fee_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/homework_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/hostel_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/inventory_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/leave_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/library_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/my_profile_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/notice_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/online_class_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/parent_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/repository_providers.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/school_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/staff_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/student_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/study_material_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/teacher_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/timetable_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/transport_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/admission_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/parents_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/timetable_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/superadmin/school_form_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/teacher/homework_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/teacher/take_attendance_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step42_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step52_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.firebase/hosting.YnVpbGRcd2Vi.cache', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'android/build/reports/problems/problems-report.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'functions/seed.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'functions/src/schoolAdmin.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'functions/src/schoolUser.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/utils/class_section_ids.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/models/leave_request_model.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/leave_request_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/domain/entities/leave_request_entity.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/domain/repositories/leave_request_repository.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/class_section_defaults.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/current_school_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/class_section_setup_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/leave_approvals_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'static_server.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step53_export_seed.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step54_export_seed.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step54_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step55_deploy_temp_rules.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step56_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step56_run_seed.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step57_build_web.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step57_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step58_serve_web.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step59_serve_web_node.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step60_build_web_debug.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step60_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step61_deploy_indexes.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step61_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step62_build_web_debug.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step62_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step63_commit_push_feefix.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step63_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step64_build_web_release.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step64_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step65_android_release.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step65b_find_java.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step65b_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step66_setup_android_sdk.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step67_install_jdk.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step68_jdk_zip.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step68b_jdk_zip.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step69_android_sdk.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step70_android_sdk.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step71_sdk_packages.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step72_android_build.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step72_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step73_build_only.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step73_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step74_build_only.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step74_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step75_deploy_hosting.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step75_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step76_analyze_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step77_full_pipeline.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step77_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test/export_mock_data_test.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21.zip', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/jaxp.properties', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/logging.properties', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/jmxremote.access', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/jmxremote.password.template', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/management.properties', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/net.properties', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/java.policy', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/README.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/default_US_export.policy', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/default_local.policy', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/exempt_local.policy', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/unlimited/default_US_export.policy', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/unlimited/default_local.policy', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/conf/sound.properties', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/include/classfile_constants.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/include/jawt.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/include/jdwpTransport.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/include/jni.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/include/jvmticmlr.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgeCallbacks.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgeCalls.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgePackages.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/jawt_md.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/jni_md.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/ADDITIONAL_LICENSE_INFO', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/ASSEMBLY_EXCEPTION', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/LICENSE', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/aes.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/asm.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/c-libutl.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/cldr.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/icu.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/public_suffix.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/siphash.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/unicode.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/wepoll.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/zlib.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/colorimaging.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/freetype.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/giflib.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/harfbuzz.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/jpeg.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/lcms.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/libpng.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/mesa3d.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/santuario.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/bcel.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/dom.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/jcup.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/xalan.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/xerces.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/pkcs11cryptotoken.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/pkcs11wrapper.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/dynalink.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/jline.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/jopt-simple.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/jquery.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/jqueryUI.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/thaidict.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/fontconfig.properties.src', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/jfr/default.jfc', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/jfr/profile.jfc', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/jvm.cfg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/psfont.properties.ja', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/psfontj2d.properties', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/default.policy', LF will be replaced by CRLF the next time Git touches it
+[main 6ae97bf] Add Firestore-backed leave requests module and school-admin login creation
+ 607 files changed, 198020 insertions(+), 426 deletions(-)
+ create mode 100644 .firebase/hosting.YnVpbGRcd2Vi.cache
+ create mode 100644 android/build/reports/problems/problems-report.html
+ create mode 100644 functions/seed.js
+ create mode 100644 functions/src/schoolAdmin.ts
+ create mode 100644 functions/src/schoolUser.ts
+ create mode 100644 lib/core/utils/class_section_ids.dart
+ create mode 100644 lib/data/models/leave_request_model.dart
+ create mode 100644 lib/data/repositories/leave_request_repository_impl.dart
+ create mode 100644 lib/domain/entities/leave_request_entity.dart
+ create mode 100644 lib/domain/repositories/leave_request_repository.dart
+ create mode 100644 lib/presentation/providers/class_section_defaults.dart
+ create mode 100644 lib/presentation/providers/current_school_provider.dart
+ create mode 100644 lib/presentation/screens/admin/class_section_setup_screen.dart
+ create mode 100644 lib/presentation/screens/admin/leave_approvals_screen.dart
+ create mode 100644 static_server.js
+ create mode 100644 step53_export_seed.bat
+ create mode 100644 step53_log.txt
+ create mode 100644 step54_export_seed.bat
+ create mode 100644 step54_log.txt
+ create mode 100644 step55_deploy_temp_rules.bat
+ create mode 100644 step56_log.txt
+ create mode 100644 step56_run_seed.bat
+ create mode 100644 step57_build_web.bat
+ create mode 100644 step57_log.txt
+ create mode 100644 step58_log.txt
+ create mode 100644 step58_serve_web.bat
+ create mode 100644 step59_log.txt
+ create mode 100644 step59_serve_web_node.bat
+ create mode 100644 step60_build_web_debug.bat
+ create mode 100644 step60_log.txt
+ create mode 100644 step61_deploy_indexes.bat
+ create mode 100644 step61_log.txt
+ create mode 100644 step62_build_web_debug.bat
+ create mode 100644 step62_log.txt
+ create mode 100644 step63_commit_push_feefix.bat
+ create mode 100644 step63_log.txt
+ create mode 100644 step64_build_web_release.bat
+ create mode 100644 step64_log.txt
+ create mode 100644 step65_android_release.bat
+ create mode 100644 step65_log.txt
+ create mode 100644 step65b_find_java.bat
+ create mode 100644 step65b_log.txt
+ create mode 100644 step66_log.txt
+ create mode 100644 step66_setup_android_sdk.bat
+ create mode 100644 step67_install_jdk.bat
+ create mode 100644 step67_log.txt
+ create mode 100644 step68_jdk_zip.bat
+ create mode 100644 step68_log.txt
+ create mode 100644 step68b_jdk_zip.bat
+ create mode 100644 step68b_log.txt
+ create mode 100644 step69_android_sdk.bat
+ create mode 100644 step69_log.txt
+ create mode 100644 step70_android_sdk.bat
+ create mode 100644 step70_log.txt
+ create mode 100644 step71_log.txt
+ create mode 100644 step71_sdk_packages.bat
+ create mode 100644 step72_android_build.bat
+ create mode 100644 step72_log.txt
+ create mode 100644 step73_build_only.bat
+ create mode 100644 step73_log.txt
+ create mode 100644 step74_build_only.bat
+ create mode 100644 step74_log.txt
+ create mode 100644 step75_deploy_hosting.bat
+ create mode 100644 step75_log.txt
+ create mode 100644 step76_analyze_deploy.bat
+ create mode 100644 step77_full_pipeline.bat
+ create mode 100644 step77_log.txt
+ create mode 100644 test/export_mock_data_test.dart
+ create mode 100644 tools/jdk21.zip
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-console-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-console-l1-2-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-datetime-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-debug-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-errorhandling-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-fibers-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-file-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-file-l1-2-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-file-l2-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-handle-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-heap-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-interlocked-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-libraryloader-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-localization-l1-2-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-memory-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-namedpipe-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-processenvironment-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-processthreads-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-processthreads-l1-1-1.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-profile-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-rtlsupport-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-string-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-synch-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-synch-l1-2-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-sysinfo-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-timezone-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-core-util-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-conio-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-convert-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-environment-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-filesystem-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-heap-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-locale-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-math-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-multibyte-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-private-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-process-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-runtime-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-stdio-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-string-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-time-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/api-ms-win-crt-utility-l1-1-0.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/attach.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/awt.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/dt_shmem.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/dt_socket.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/extnet.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/fontmanager.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/freetype.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/instrument.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/j2gss.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/j2pcsc.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/j2pkcs11.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jaas.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jabswitch.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jaccessinspector.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jaccesswalker.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jar.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jarsigner.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/java.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/java.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javaaccessbridge.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javac.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javadoc.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javajpeg.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javap.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/javaw.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jawt.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jcmd.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jconsole.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdb.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdeprscan.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdeps.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jdwp.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jfr.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jhsdb.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jimage.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jimage.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jinfo.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jli.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jlink.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jmap.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jmod.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jpackage.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jpackage.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jps.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jrunscript.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jshell.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jsound.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jstack.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jstat.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jstatd.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jsvml.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/jwebserver.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/keytool.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/kinit.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/klist.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/ktab.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/lcms.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/le.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/management.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/management_agent.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/management_ext.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/mlib_image.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/msvcp140.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/net.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/nio.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/prefs.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/rmi.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/rmiregistry.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/saproc.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/serialver.exe
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/server/classes.jsa
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/server/classes_nocoops.jsa
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/server/jvm.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/splashscreen.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/sspi_bridge.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/sunmscapi.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/syslookup.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/ucrtbase.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/vcruntime140.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/vcruntime140_1.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/verify.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/w2k_lsa_auth.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/windowsaccessbridge-64.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/bin/zip.dll
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/jaxp.properties
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/logging.properties
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/jmxremote.access
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/jmxremote.password.template
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/management/management.properties
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/net.properties
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/java.policy
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/java.security
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/README.txt
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/default_US_export.policy
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/default_local.policy
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/limited/exempt_local.policy
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/unlimited/default_US_export.policy
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/security/policy/unlimited/default_local.policy
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/conf/sound.properties
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/classfile_constants.h
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/jawt.h
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/jdwpTransport.h
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/jni.h
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/jvmti.h
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/jvmticmlr.h
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgeCallbacks.h
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgeCalls.h
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/bridge/AccessBridgePackages.h
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/jawt_md.h
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/include/win32/jni_md.h
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.base.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.compiler.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.datatransfer.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.desktop.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.instrument.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.logging.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.management.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.management.rmi.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.naming.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.net.http.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.prefs.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.rmi.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.scripting.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.se.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.security.jgss.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.security.sasl.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.smartcardio.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.sql.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.sql.rowset.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.transaction.xa.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.xml.crypto.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/java.xml.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.accessibility.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.attach.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.charsets.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.compiler.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.crypto.cryptoki.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.crypto.ec.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.crypto.mscapi.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.dynalink.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.editpad.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.hotspot.agent.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.httpserver.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.incubator.vector.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.ed.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.jvmstat.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.le.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.opt.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.vm.ci.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.vm.compiler.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.internal.vm.compiler.management.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jartool.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.javadoc.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jcmd.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jconsole.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jdeps.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jdi.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jdwp.agent.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jfr.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jlink.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jpackage.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jshell.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jsobject.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.jstatd.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.localedata.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.management.agent.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.management.jfr.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.management.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.naming.dns.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.naming.rmi.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.net.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.nio.mapmode.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.random.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.sctp.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.security.auth.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.security.jgss.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.unsupported.desktop.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.unsupported.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.xml.dom.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/jmods/jdk.zipfs.jmod
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/aes.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/asm.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/c-libutl.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/cldr.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/icu.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/public_suffix.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/siphash.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/unicode.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/wepoll.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.base/zlib.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.compiler/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.compiler/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.compiler/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.datatransfer/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.datatransfer/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.datatransfer/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/colorimaging.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/freetype.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/giflib.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/harfbuzz.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/jpeg.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/lcms.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/libpng.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.desktop/mesa3d.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.instrument/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.instrument/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.instrument/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.logging/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.logging/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.logging/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management.rmi/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management.rmi/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management.rmi/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.management/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.naming/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.naming/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.naming/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.net.http/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.net.http/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.net.http/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.prefs/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.prefs/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.prefs/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.rmi/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.rmi/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.rmi/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.scripting/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.scripting/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.scripting/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.se/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.se/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.se/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.jgss/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.jgss/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.jgss/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.sasl/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.sasl/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.security.sasl/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.smartcardio/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.smartcardio/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.smartcardio/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql.rowset/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql.rowset/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql.rowset/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.sql/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.transaction.xa/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.transaction.xa/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.transaction.xa/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml.crypto/santuario.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/bcel.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/dom.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/jcup.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/xalan.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/java.xml/xerces.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.accessibility/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.accessibility/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.accessibility/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.attach/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.attach/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.attach/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.charsets/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.charsets/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.charsets/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.compiler/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.compiler/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.compiler/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/pkcs11cryptotoken.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.cryptoki/pkcs11wrapper.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.ec/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.ec/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.ec/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.mscapi/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.mscapi/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.crypto.mscapi/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.dynalink/dynalink.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.editpad/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.editpad/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.editpad/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.hotspot.agent/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.hotspot.agent/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.hotspot.agent/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.httpserver/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.httpserver/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.httpserver/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.incubator.vector/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.incubator.vector/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.incubator.vector/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.ed/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.ed/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.ed/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.jvmstat/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.jvmstat/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.jvmstat/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.le/jline.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.opt/jopt-simple.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.ci/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.ci/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.ci/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler.management/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler.management/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler.management/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.internal.vm.compiler/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jartool/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jartool/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jartool/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/jquery.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.javadoc/jqueryUI.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jcmd/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jcmd/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jcmd/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jconsole/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jconsole/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jconsole/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdeps/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdeps/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdeps/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdi/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdi/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdi/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdwp.agent/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdwp.agent/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jdwp.agent/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jfr/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jfr/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jfr/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jlink/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jlink/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jlink/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jpackage/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jpackage/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jpackage/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jshell/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jshell/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jshell/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jsobject/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jsobject/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jsobject/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jstatd/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jstatd/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.jstatd/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/cldr.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.localedata/thaidict.md
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.agent/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.agent/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.agent/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.jfr/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.jfr/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management.jfr/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.management/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.dns/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.dns/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.dns/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.rmi/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.rmi/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.naming.rmi/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.net/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.net/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.net/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.nio.mapmode/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.nio.mapmode/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.nio.mapmode/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.random/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.random/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.random/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.sctp/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.sctp/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.sctp/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.auth/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.auth/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.auth/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.jgss/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.jgss/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.security.jgss/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported.desktop/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported.desktop/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported.desktop/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.unsupported/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.xml.dom/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.xml.dom/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.xml.dom/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.zipfs/ADDITIONAL_LICENSE_INFO
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.zipfs/ASSEMBLY_EXCEPTION
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/legal/jdk.zipfs/LICENSE
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/classlist
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/ct.sym
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/fontconfig.bfc
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/fontconfig.properties.src
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jawt.lib
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jfr/default.jfc
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jfr/profile.jfc
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jrt-fs.jar
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jvm.cfg
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/jvm.lib
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/modules
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/psfont.properties.ja
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/psfontj2d.properties
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/blocked.certs
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/cacerts
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/default.policy
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/security/public_suffix_list.dat
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/src.zip
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/tzdb.dat
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/lib/tzmappings
+ create mode 100644 tools/jdk21_extract/jdk-21.0.13.1+2/release
+ create mode 100644 tools/jdk21b.zip
+remote: warning: File tools/jdk21_extract/jdk-21.0.13.1+2/lib/src.zip is 50.63 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: error: Trace: c1e7ed82b0c8e20d4d50da5dbe9834c2fcf71ce5f6e798764e9bfe5ac4152a17        
+remote: error: See https://gh.io/lfs for more information.        
+remote: error: File tools/jdk21_extract/jdk-21.0.13.1+2/lib/modules is 134.71 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File tools/jdk21b.zip is 192.70 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
+remote: pre-receive hook declined
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+ ! [remote rejected] main -> main (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/abhiranjan1/MySchool-Pro2.0.git'
+=== git push exit code: 1 === 
+=== flutter build web --release === 
+Compiling lib\main.dart for the Web...                          
+Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
+Use --no-wasm-dry-run to disable these warnings.
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 844 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 28924 bytes (98.2% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib\main.dart for the Web...                            140.5s
+√ Built build\web
+=== web build exit code: 0 === 
+=== firebase deploy --only hosting === 
+(node:22500) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mhosting[22m
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m beginning deploy...
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m found 40 files in [1mbuild/web[22m
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m file upload complete
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m finalizing version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m version finalized
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m releasing new version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m release complete
+
+[32m[1m+ [22m[39m [1m[4mDeploy complete![24m[22m
+
+[1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
+[1mHosting URL:[22m https://educonnect-pro-8e4ce.web.app
+=== hosting deploy exit code: 0 === 
+=== flutter build appbundle --release === 
+Running Gradle task 'bundleRelease'...                          
+
+ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+
+Please set the JAVA_HOME variable in your environment to match the
+location of your Java installation.
+Running Gradle task 'bundleRelease'...                             118ms
+Gradle task bundleRelease failed with exit code 1
+=== appbundle exit code: 1 === 
+=== flutter build apk --release === 
+Running Gradle task 'assembleRelease'...                        
+
+ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+
+Please set the JAVA_HOME variable in your environment to match the
+location of your Java installation.
+Running Gradle task 'assembleRelease'...                           114ms
+Gradle task assembleRelease failed with exit code 1
+=== apk exit code: 1 === 
+=== DONE === 

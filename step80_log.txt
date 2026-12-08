@@ -1,0 +1,113 @@
+=== git reset --soft HEAD~2 (squash the 2 unpushed commits so the large JDK blobs never existed in pushed history) === 
+=== reset exit code: 0 === 
+=== git add .firebaserc (restore missing project alias file) === 
+warning: in the working copy of '.firebaserc', LF will be replaced by CRLF the next time Git touches it
+=== git commit (single clean commit) === 
+[main be2e416] Add Firestore-backed leave requests module, school-admin/teacher login creation, class/section dropdowns across Attendance/Timetable/Homework/Online Classes/Study Materials, and restore .firebaserc
+ 119 files changed, 175256 insertions(+), 427 deletions(-)
+ create mode 100644 .firebaserc
+ create mode 100644 functions/seed.js
+ create mode 100644 functions/src/schoolAdmin.ts
+ create mode 100644 functions/src/schoolUser.ts
+ create mode 100644 lib/core/utils/class_section_ids.dart
+ create mode 100644 lib/data/models/leave_request_model.dart
+ create mode 100644 lib/data/repositories/leave_request_repository_impl.dart
+ create mode 100644 lib/domain/entities/leave_request_entity.dart
+ create mode 100644 lib/domain/repositories/leave_request_repository.dart
+ create mode 100644 lib/presentation/providers/class_section_defaults.dart
+ create mode 100644 lib/presentation/providers/current_school_provider.dart
+ create mode 100644 lib/presentation/screens/admin/class_section_setup_screen.dart
+ create mode 100644 lib/presentation/screens/admin/leave_approvals_screen.dart
+ create mode 100644 static_server.js
+ create mode 100644 step53_export_seed.bat
+ create mode 100644 step53_log.txt
+ create mode 100644 step54_export_seed.bat
+ create mode 100644 step54_log.txt
+ create mode 100644 step55_deploy_temp_rules.bat
+ create mode 100644 step56_log.txt
+ create mode 100644 step56_run_seed.bat
+ create mode 100644 step57_build_web.bat
+ create mode 100644 step57_log.txt
+ create mode 100644 step58_log.txt
+ create mode 100644 step58_serve_web.bat
+ create mode 100644 step59_log.txt
+ create mode 100644 step59_serve_web_node.bat
+ create mode 100644 step60_build_web_debug.bat
+ create mode 100644 step60_log.txt
+ create mode 100644 step61_deploy_indexes.bat
+ create mode 100644 step61_log.txt
+ create mode 100644 step62_build_web_debug.bat
+ create mode 100644 step62_log.txt
+ create mode 100644 step63_commit_push_feefix.bat
+ create mode 100644 step63_log.txt
+ create mode 100644 step64_build_web_release.bat
+ create mode 100644 step64_log.txt
+ create mode 100644 step65_android_release.bat
+ create mode 100644 step65_log.txt
+ create mode 100644 step65b_find_java.bat
+ create mode 100644 step65b_log.txt
+ create mode 100644 step66_log.txt
+ create mode 100644 step66_setup_android_sdk.bat
+ create mode 100644 step67_install_jdk.bat
+ create mode 100644 step67_log.txt
+ create mode 100644 step68_jdk_zip.bat
+ create mode 100644 step68_log.txt
+ create mode 100644 step68b_jdk_zip.bat
+ create mode 100644 step68b_log.txt
+ create mode 100644 step69_android_sdk.bat
+ create mode 100644 step69_log.txt
+ create mode 100644 step70_android_sdk.bat
+ create mode 100644 step70_log.txt
+ create mode 100644 step71_log.txt
+ create mode 100644 step71_sdk_packages.bat
+ create mode 100644 step72_android_build.bat
+ create mode 100644 step72_log.txt
+ create mode 100644 step73_build_only.bat
+ create mode 100644 step73_log.txt
+ create mode 100644 step74_build_only.bat
+ create mode 100644 step74_log.txt
+ create mode 100644 step75_deploy_hosting.bat
+ create mode 100644 step75_log.txt
+ create mode 100644 step76_analyze_deploy.bat
+ create mode 100644 step77_full_pipeline.bat
+ create mode 100644 step77_log.txt
+ create mode 100644 test/export_mock_data_test.dart
+=== commit exit code: 0 === 
+=== git log --oneline -5 === 
+be2e416 Add Firestore-backed leave requests module, school-admin/teacher login creation, class/section dropdowns across Attendance/Timetable/Homework/Online Classes/Study Materials, and restore .firebaserc
+8552f8e Fix fee queries to satisfy Firestore tenant-isolation rules
+2b59d8a Add real Razorpay checkout for the web build via checkout.js + dart:js_interop
+51929ca Lock schools collection to Super Admin writes only in Firestore rules
+5eedd4c Lock schools collection to Super Admin writes only in Firestore rules
+=== git push === 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   8552f8e..be2e416  main -> main
+=== git push exit code: 0 === 
+=== firebase deploy --only firestore:rules,functions === 
+(node:16268) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mfirestore, functions[22m
+Running command: npm --prefix "$RESOURCE_DIR" run build
+
+> build
+> tsc
+
+[32m[1m+ [22m[39m [32m[1mfunctions:[22m[39m Finished running [1mpredeploy[22m script.
+[36m[1mi  firestore:[22m[39m ensuring required API [1mfirestore.googleapis.com[22m is enabled...
+[36m[1mi  firestore:[22m[39m ensuring required API [1mfirestore.googleapis.com[22m is enabled...
+[36m[1mi  cloud.firestore:[22m[39m checking [1mfirebase/firestore.rules[22m for compilation errors...
+[32m[1m+  cloud.firestore:[22m[39m rules file [1mfirebase/firestore.rules[22m compiled successfully
+[36m[1mi  functions:[22m[39m preparing codebase [1mdefault[22m for deployment
+[36m[1mi  functions:[22m[39m ensuring required API [1mcloudfunctions.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1mcloudbuild.googleapis.com[22m is enabled...
+[36m[1mi  artifactregistry:[22m[39m ensuring required API [1martifactregistry.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m Loading and analyzing source code for codebase default to determine what to deploy
+Serving at port 8449
+
+
+[1m[31mError:[39m[22m User code failed to load. Cannot determine backend specification. Timeout after 10000. See https://firebase.google.com/docs/functions/tips#avoid_deployment_timeouts_during_initialization'
+=== rules/functions deploy exit code: 1 === 
+=== DONE === 
