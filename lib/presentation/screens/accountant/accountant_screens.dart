@@ -1,5 +1,4 @@
-import 'dart:io';
-
+import 'package:edu_connect/core/services/csv_export.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
@@ -21,7 +20,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:path_provider/path_provider.dart';
 
 // NOTE: this class is unused — app_router.dart imports this file with
 // `hide AccountantDashboard` and uses the real, provider-wired dashboard from
@@ -827,7 +825,8 @@ class GstReportsScreen extends ConsumerWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Export — real CSV export of fees + expenses to a file via path_provider.
+// Export — real CSV export of fees + expenses, saved via csv_export.dart
+// (a file on mobile, a browser download on web).
 // ---------------------------------------------------------------------------
 
 class ExportScreen extends ConsumerStatefulWidget {
@@ -877,15 +876,15 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         ].join(','));
       }
 
-      final dir = await getApplicationDocumentsDirectory();
-      final path =
-          '${dir.path}${Platform.pathSeparator}school_export_${DateTime.now().millisecondsSinceEpoch}.csv';
-      final file = File(path);
-      await file.writeAsString(buffer.toString());
+      final fileName = 'school_export_${DateTime.now().millisecondsSinceEpoch}.csv';
+      final result = await saveCsvExport(
+        csvContent: buffer.toString(),
+        fileName: fileName,
+      );
 
       if (mounted) {
-        setState(() => _lastExportPath = path);
-        context.showSuccessSnackBar('Exported to $path');
+        setState(() => _lastExportPath = result);
+        context.showSuccessSnackBar(result);
       }
     } catch (error) {
       if (mounted) {
