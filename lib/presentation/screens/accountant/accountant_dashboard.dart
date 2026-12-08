@@ -23,7 +23,7 @@ class AccountantDashboard extends ConsumerWidget {
         title: const Text('Accountant'),
         actions: [
           IconButton(
-            icon: const Icon(FontAwesomeIcons.rightFromBracket),
+            icon: const Icon(FontAwesomeIcons.rightFromBracket.data),
             onPressed: () {
               ref.read(authProvider.notifier).logout();
               context.go('/login');
@@ -34,7 +34,7 @@ class AccountantDashboard extends ConsumerWidget {
       body: feesAsync.when(
         loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
         error: (error, _) => EmptyState(
-          icon: FontAwesomeIcons.circleExclamation,
+          icon: FontAwesomeIcons.circleExclamation.data,
           title: 'Could not load fee records',
           message: '$error',
           isError: true,
@@ -61,7 +61,7 @@ class AccountantDashboard extends ConsumerWidget {
                   StatCard(
                     label: 'Collected',
                     value: '₹${collected.toStringAsFixed(0)}',
-                    icon: FontAwesomeIcons.moneyBillWave,
+                    icon: FontAwesomeIcons.moneyBillWave.data,
                   ),
                   const SizedBox(height: 12),
                   Row(
@@ -70,7 +70,7 @@ class AccountantDashboard extends ConsumerWidget {
                         child: StatCard(
                           label: 'Outstanding',
                           value: '₹${outstanding.toStringAsFixed(0)}',
-                          icon: FontAwesomeIcons.hourglassHalf,
+                          icon: FontAwesomeIcons.hourglassHalf.data,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -78,7 +78,7 @@ class AccountantDashboard extends ConsumerWidget {
                         child: StatCard(
                           label: 'Receipts',
                           value: '$receiptCount',
-                          icon: FontAwesomeIcons.fileInvoice,
+                          icon: FontAwesomeIcons.fileInvoice.data,
                         ),
                       ),
                     ],
@@ -87,14 +87,14 @@ class AccountantDashboard extends ConsumerWidget {
                   GlassCard(
                     child: ListTile(
                       leading: Icon(
-                        FontAwesomeIcons.wallet,
+                        FontAwesomeIcons.wallet.data,
                         color: AppColors.roleAccountant,
                       ),
                       title: const Text('Fee reconciliation'),
                       subtitle: Text(
                         '$overdueCount overdue · ${fees.length} total records',
                       ),
-                      trailing: const Icon(FontAwesomeIcons.chevronRight),
+                      trailing: const Icon(FontAwesomeIcons.chevronRight.data),
                       onTap: () => context.go('/accountant/collection'),
                     ),
                   ),

@@ -26,7 +26,7 @@ class StudentDashboard extends ConsumerWidget {
     return studentAsync.when(
       loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
       error: (error, _) => EmptyState(
-        icon: FontAwesomeIcons.circleExclamation,
+        icon: FontAwesomeIcons.circleExclamation.data,
         title: 'Could not load your profile',
         message: '$error',
         isError: true,
@@ -34,7 +34,7 @@ class StudentDashboard extends ConsumerWidget {
       data: (student) {
         if (student == null) {
           return const EmptyState(
-            icon: FontAwesomeIcons.userXmark,
+            icon: FontAwesomeIcons.userXmark.data,
             title: 'No linked student record',
             message: 'This account is not linked to a student profile yet.',
           );
@@ -114,7 +114,7 @@ class _DashboardBody extends ConsumerWidget {
                   const CircleAvatar(
                     radius: 28,
                     backgroundColor: AppColors.primary,
-                    child: Icon(FontAwesomeIcons.userGraduate, color: Colors.white),
+                    child: Icon(FontAwesomeIcons.userGraduate.data, color: Colors.white),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -145,7 +145,7 @@ class _DashboardBody extends ConsumerWidget {
                     value: attendancePct == null
                         ? '—'
                         : '${attendancePct.toStringAsFixed(0)}%',
-                    icon: FontAwesomeIcons.clipboardCheck,
+                    icon: FontAwesomeIcons.clipboardCheck.data,
                     onTap: () => context.go('/student/attendance'),
                   ),
                 ),
@@ -156,7 +156,7 @@ class _DashboardBody extends ConsumerWidget {
                     value: avgScore == null
                         ? '—'
                         : '${avgScore.toStringAsFixed(0)}%',
-                    icon: FontAwesomeIcons.award,
+                    icon: FontAwesomeIcons.award.data,
                     onTap: () => context.go('/student/results'),
                   ),
                 ),
@@ -169,7 +169,7 @@ class _DashboardBody extends ConsumerWidget {
                   child: StatCard(
                     label: 'Pending Homework',
                     value: pendingHomework == null ? '—' : '$pendingHomework',
-                    icon: FontAwesomeIcons.clipboardList,
+                    icon: FontAwesomeIcons.clipboardList.data,
                     onTap: () => context.go('/student/homework'),
                   ),
                 ),
@@ -180,7 +180,7 @@ class _DashboardBody extends ConsumerWidget {
                     value: feeBalance == null
                         ? '—'
                         : '₹${feeBalance.toStringAsFixed(0)}',
-                    icon: FontAwesomeIcons.wallet,
+                    icon: FontAwesomeIcons.wallet.data,
                     iconColor:
                         (feeBalance ?? 0) > 0 ? AppColors.warning : AppColors.success,
                     onTap: () => context.go('/student/fees'),
@@ -194,26 +194,26 @@ class _DashboardBody extends ConsumerWidget {
             GlassCard(
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
-                leading: const Icon(FontAwesomeIcons.calendarDays, color: AppColors.primary),
+                leading: const Icon(FontAwesomeIcons.calendarDays.data, color: AppColors.primary),
                 title: const Text('View timetable'),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                trailing: const Icon(FontAwesomeIcons.chevronRight.data),
                 onTap: () => context.go('/student/timetable'),
               ),
             ),
             GlassCard(
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
-                leading: const Icon(FontAwesomeIcons.bullhorn, color: AppColors.primary),
+                leading: const Icon(FontAwesomeIcons.bullhorn.data, color: AppColors.primary),
                 title: const Text('School notices'),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                trailing: const Icon(FontAwesomeIcons.chevronRight.data),
                 onTap: () => context.go('/student/notices'),
               ),
             ),
             GlassCard(
               child: ListTile(
-                leading: const Icon(FontAwesomeIcons.umbrellaBeach, color: AppColors.primary),
+                leading: const Icon(FontAwesomeIcons.umbrellaBeach.data, color: AppColors.primary),
                 title: const Text('Apply for leave'),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                trailing: const Icon(FontAwesomeIcons.chevronRight.data),
                 onTap: () => context.go('/student/leave'),
               ),
             ),

@@ -101,13 +101,13 @@ class AdminDashboard extends ConsumerWidget {
       (
         label: 'Students',
         value: studentCount == null ? '—' : '$studentCount',
-        icon: FontAwesomeIcons.userGraduate,
+        icon: FontAwesomeIcons.userGraduate.data,
         trend: null as String?,
       ),
       (
         label: 'Teachers',
         value: teacherCount == null ? '—' : '$teacherCount',
-        icon: FontAwesomeIcons.chalkboardUser,
+        icon: FontAwesomeIcons.chalkboardUser.data,
         trend: null as String?,
       ),
       (
@@ -115,13 +115,13 @@ class AdminDashboard extends ConsumerWidget {
         value: attendancePct == null
             ? '—'
             : '${attendancePct.toStringAsFixed(1)}%',
-        icon: FontAwesomeIcons.clipboardCheck,
+        icon: FontAwesomeIcons.clipboardCheck.data,
         trend: 'Today',
       ),
       (
         label: 'Fee Collection',
         value: totalCollected == null ? '—' : _formatLakhs(totalCollected),
-        icon: FontAwesomeIcons.moneyBillWave,
+        icon: FontAwesomeIcons.moneyBillWave.data,
         trend: null as String?,
       ),
     ];
@@ -153,26 +153,26 @@ class AdminDashboard extends ConsumerWidget {
 
   Widget _buildModulesGrid(BuildContext context) {
     final modules = [
-      (label: 'Students', icon: FontAwesomeIcons.userGraduate, path: '/admin/students'),
-      (label: 'Teachers', icon: FontAwesomeIcons.chalkboardUser, path: '/admin/teachers'),
-      (label: 'Attendance', icon: FontAwesomeIcons.clipboardCheck, path: '/admin/attendance'),
-      (label: 'Fees', icon: FontAwesomeIcons.moneyBillWave, path: '/admin/fees'),
-      (label: 'Exams', icon: FontAwesomeIcons.fileLines, path: '/admin/exams'),
+      (label: 'Students', icon: FontAwesomeIcons.userGraduate.data, path: '/admin/students'),
+      (label: 'Teachers', icon: FontAwesomeIcons.chalkboardUser.data, path: '/admin/teachers'),
+      (label: 'Attendance', icon: FontAwesomeIcons.clipboardCheck.data, path: '/admin/attendance'),
+      (label: 'Fees', icon: FontAwesomeIcons.moneyBillWave.data, path: '/admin/fees'),
+      (label: 'Exams', icon: FontAwesomeIcons.fileLines.data, path: '/admin/exams'),
       (
         label: 'Transport',
-        icon: FontAwesomeIcons.busSimple,
+        icon: FontAwesomeIcons.busSimple.data,
         path: '/admin/transport',
       ),
-      (label: 'Library', icon: FontAwesomeIcons.bookOpen, path: '/admin/library'),
-      (label: 'Analytics', icon: FontAwesomeIcons.chartLine, path: '/admin/analytics'),
+      (label: 'Library', icon: FontAwesomeIcons.bookOpen.data, path: '/admin/library'),
+      (label: 'Analytics', icon: FontAwesomeIcons.chartLine.data, path: '/admin/analytics'),
       (
         label: 'Leave Requests',
-        icon: FontAwesomeIcons.calendarXmark,
+        icon: FontAwesomeIcons.calendarXmark.data,
         path: '/admin/leave',
       ),
       (
         label: 'Classes & Sections',
-        icon: FontAwesomeIcons.sitemap,
+        icon: FontAwesomeIcons.sitemap.data,
         path: '/admin/classes',
       ),
     ];
@@ -340,7 +340,7 @@ class AdminDashboard extends ConsumerWidget {
                 leading: CircleAvatar(
                   backgroundColor: AppColors.primary.withValues(alpha: 0.12),
                   child: const Icon(
-                    FontAwesomeIcons.bolt,
+                    FontAwesomeIcons.bolt.data,
                     size: 18,
                     color: AppColors.primary,
                   ),

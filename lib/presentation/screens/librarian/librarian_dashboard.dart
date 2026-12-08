@@ -22,7 +22,7 @@ class LibrarianDashboard extends ConsumerWidget {
         title: const Text('Library'),
         actions: [
           IconButton(
-            icon: const Icon(FontAwesomeIcons.rightFromBracket),
+            icon: const Icon(FontAwesomeIcons.rightFromBracket.data),
             onPressed: () {
               ref.read(authProvider.notifier).logout();
               context.go('/login');
@@ -38,10 +38,10 @@ class LibrarianDashboard extends ConsumerWidget {
               loading: () => const StatCard(
                 label: 'Books Issued',
                 value: '…',
-                icon: FontAwesomeIcons.bookOpen,
+                icon: FontAwesomeIcons.bookOpen.data,
               ),
               error: (error, _) => EmptyState(
-                icon: FontAwesomeIcons.circleExclamation,
+                icon: FontAwesomeIcons.circleExclamation.data,
                 title: 'Could not load library stats',
                 message: '$error',
                 isError: true,
@@ -59,7 +59,7 @@ class LibrarianDashboard extends ConsumerWidget {
                     StatCard(
                       label: 'Books Issued',
                       value: '$outstanding',
-                      icon: FontAwesomeIcons.bookOpen,
+                      icon: FontAwesomeIcons.bookOpen.data,
                       trend: overdue > 0 ? '$overdue overdue' : null,
                       trendIsPositive: overdue == 0,
                     ),
@@ -70,7 +70,7 @@ class LibrarianDashboard extends ConsumerWidget {
                           child: StatCard(
                             label: 'Overdue',
                             value: '$overdue',
-                            icon: FontAwesomeIcons.triangleExclamation,
+                            icon: FontAwesomeIcons.triangleExclamation.data,
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -79,12 +79,12 @@ class LibrarianDashboard extends ConsumerWidget {
                             loading: () => const StatCard(
                               label: 'Available',
                               value: '…',
-                              icon: FontAwesomeIcons.bookBookmark,
+                              icon: FontAwesomeIcons.bookBookmark.data,
                             ),
                             error: (_, __) => const StatCard(
                               label: 'Available',
                               value: '—',
-                              icon: FontAwesomeIcons.bookBookmark,
+                              icon: FontAwesomeIcons.bookBookmark.data,
                             ),
                             data: (books) {
                               final available = books.fold<int>(
@@ -94,7 +94,7 @@ class LibrarianDashboard extends ConsumerWidget {
                               return StatCard(
                                 label: 'Available',
                                 value: '$available',
-                                icon: FontAwesomeIcons.bookBookmark,
+                                icon: FontAwesomeIcons.bookBookmark.data,
                               );
                             },
                           ),
@@ -109,12 +109,12 @@ class LibrarianDashboard extends ConsumerWidget {
             GlassCard(
               child: ListTile(
                 leading: Icon(
-                  FontAwesomeIcons.bookOpen,
+                  FontAwesomeIcons.bookOpen.data,
                   color: AppColors.roleLibrarian,
                 ),
                 title: const Text('Issue / Return'),
                 subtitle: const Text('Scan barcode to process'),
-                trailing: const Icon(FontAwesomeIcons.qrcode),
+                trailing: const Icon(FontAwesomeIcons.qrcode.data),
                 onTap: () => context.go('/librarian/issue'),
               ),
             ),

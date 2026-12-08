@@ -112,7 +112,7 @@ class TeacherDashboard extends ConsumerWidget {
           StatCard(
             label: "Today's Classes",
             value: '${todaysClasses.length}',
-            icon: FontAwesomeIcons.chalkboardUser,
+            icon: FontAwesomeIcons.chalkboardUser.data,
             trend: todaysClasses.isEmpty
                 ? 'No periods today'
                 : 'Next: Period ${todaysClasses.first.period} · ${todaysClasses.first.subject}',
@@ -124,7 +124,7 @@ class TeacherDashboard extends ConsumerWidget {
                 child: StatCard(
                   label: "Today's Attendance",
                   value: attendancePercent == null ? '—' : '$attendancePercent%',
-                  icon: FontAwesomeIcons.clipboardCheck,
+                  icon: FontAwesomeIcons.clipboardCheck.data,
                 ),
               ),
               const SizedBox(width: 12),
@@ -134,7 +134,7 @@ class TeacherDashboard extends ConsumerWidget {
                   value: activeHomeworkCount == null
                       ? '—'
                       : '$activeHomeworkCount',
-                  icon: FontAwesomeIcons.clipboardList,
+                  icon: FontAwesomeIcons.clipboardList.data,
                 ),
               ),
             ],
@@ -146,13 +146,13 @@ class TeacherDashboard extends ConsumerWidget {
             spacing: 12,
             runSpacing: 12,
             children: [
-              _actionChip(context, 'Take Attendance', FontAwesomeIcons.clipboardCheck, '/teacher/attendance'),
-              _actionChip(context, 'Assign Homework', FontAwesomeIcons.clipboardList, '/teacher/homework'),
-              _actionChip(context, 'Enter Marks', FontAwesomeIcons.star, '/teacher/marks'),
-              _actionChip(context, 'Leave Request', FontAwesomeIcons.umbrellaBeach, '/teacher/leave'),
-              _actionChip(context, 'Study Materials', FontAwesomeIcons.folderOpen, '/teacher/materials'),
-              _actionChip(context, 'Online Class', FontAwesomeIcons.video, '/teacher/online-class'),
-              _actionChip(context, 'Reports', FontAwesomeIcons.chartColumn, '/teacher/reports'),
+              _actionChip(context, 'Take Attendance', FontAwesomeIcons.clipboardCheck.data, '/teacher/attendance'),
+              _actionChip(context, 'Assign Homework', FontAwesomeIcons.clipboardList.data, '/teacher/homework'),
+              _actionChip(context, 'Enter Marks', FontAwesomeIcons.star.data, '/teacher/marks'),
+              _actionChip(context, 'Leave Request', FontAwesomeIcons.umbrellaBeach.data, '/teacher/leave'),
+              _actionChip(context, 'Study Materials', FontAwesomeIcons.folderOpen.data, '/teacher/materials'),
+              _actionChip(context, 'Online Class', FontAwesomeIcons.video.data, '/teacher/online-class'),
+              _actionChip(context, 'Reports', FontAwesomeIcons.chartColumn.data, '/teacher/reports'),
             ],
           ),
           const SizedBox(height: 24),

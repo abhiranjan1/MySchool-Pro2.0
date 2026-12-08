@@ -61,7 +61,7 @@ dependencies:
   printing: ^5.13.4
 
   # Icons
-  font_awesome_flutter: ^10.8.0
+  font_awesome_flutter: ^11.0.0
 
 dev_dependencies:
   flutter_test:

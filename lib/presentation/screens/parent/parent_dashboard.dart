@@ -28,7 +28,7 @@ class ParentDashboard extends ConsumerWidget {
     return studentAsync.when(
       loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
       error: (error, _) => EmptyState(
-        icon: FontAwesomeIcons.circleExclamation,
+        icon: FontAwesomeIcons.circleExclamation.data,
         title: 'Could not load your child\'s profile',
         message: '$error',
         isError: true,
@@ -36,7 +36,7 @@ class ParentDashboard extends ConsumerWidget {
       data: (student) {
         if (student == null) {
           return const EmptyState(
-            icon: FontAwesomeIcons.userXmark,
+            icon: FontAwesomeIcons.userXmark.data,
             title: 'No linked student record',
             message: 'This account is not linked to a student profile yet.',
           );
@@ -103,7 +103,7 @@ class ParentDashboard extends ConsumerWidget {
                       backgroundColor:
                           AppColors.roleParent.withValues(alpha: 0.15),
                       child: const Icon(
-                        FontAwesomeIcons.child,
+                        FontAwesomeIcons.child.data,
                         color: AppColors.roleParent,
                       ),
                     ),
@@ -136,7 +136,7 @@ class ParentDashboard extends ConsumerWidget {
                     child: StatCard(
                       label: 'Attendance',
                       value: attendanceValue,
-                      icon: FontAwesomeIcons.clipboardCheck,
+                      icon: FontAwesomeIcons.clipboardCheck.data,
                       onTap: () => context.go('/parent/attendance'),
                     ),
                   ),
@@ -145,7 +145,7 @@ class ParentDashboard extends ConsumerWidget {
                     child: StatCard(
                       label: 'Fees Due',
                       value: feesValue,
-                      icon: FontAwesomeIcons.moneyBillWave,
+                      icon: FontAwesomeIcons.moneyBillWave.data,
                       onTap: () => context.go('/parent/fees'),
                     ),
                   ),
@@ -158,7 +158,7 @@ class ParentDashboard extends ConsumerWidget {
                     child: StatCard(
                       label: 'Avg. marks',
                       value: resultsValue,
-                      icon: FontAwesomeIcons.award,
+                      icon: FontAwesomeIcons.award.data,
                       onTap: () => context.go('/parent/results'),
                     ),
                   ),
@@ -167,7 +167,7 @@ class ParentDashboard extends ConsumerWidget {
                     child: StatCard(
                       label: 'Pending homework',
                       value: homeworkValue,
-                      icon: FontAwesomeIcons.clipboardList,
+                      icon: FontAwesomeIcons.clipboardList.data,
                       onTap: () => context.go('/parent/homework'),
                     ),
                   ),

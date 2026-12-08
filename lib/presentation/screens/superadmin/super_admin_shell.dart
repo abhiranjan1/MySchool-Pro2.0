@@ -11,14 +11,14 @@ class SuperAdminShell extends StatelessWidget {
   static const destinations = <NavDestination>[
     NavDestination(
       label: 'Dashboard',
-      icon: FontAwesomeIcons.gaugeHigh,
-      selectedIcon: FontAwesomeIcons.gaugeHigh,
+      icon: FontAwesomeIcons.gaugeHigh.data,
+      selectedIcon: FontAwesomeIcons.gaugeHigh.data,
       path: '/super-admin',
     ),
     NavDestination(
       label: 'Schools',
-      icon: FontAwesomeIcons.city,
-      selectedIcon: FontAwesomeIcons.city,
+      icon: FontAwesomeIcons.city.data,
+      selectedIcon: FontAwesomeIcons.city.data,
       path: '/super-admin/schools',
     ),
   ];
