@@ -53,7 +53,14 @@ service cloud.firestore {
 
     match /users/{userId} {
       allow read: if isSignedIn() && (isOwner(userId) || isStaff());
-      allow create: if isAdmin();
+      // TEMP-SEED-BOOTSTRAP: isOwner(userId) is added here only to let the
+      // very first live accounts self-write their own profile doc, since
+      // isAdmin() alone can never be true before any /users doc exists at
+      // all. Revert this to `allow create: if isAdmin();` once the initial
+      // seed is done — letting any signed-up user self-assign their own
+      // role/schoolId on create is a real privilege-escalation hole if left
+      // in place permanently.
+      allow create: if isAdmin() || isOwner(userId);
       allow update: if isOwner(userId) || isAdmin();
       allow delete: if isAdmin();
     }
@@ -63,11 +70,17 @@ service cloud.firestore {
       // the isAccessible check at login); the Super Admin can read every
       // school, to populate the platform-wide schools list.
       allow read: if sameSchool(schoolId) || isSuperAdmin();
-      // Only the Super Admin creates/edits/deletes tenant records — active
-      // status, subscription plan, expiry, and billing history are theirs
-      // alone to change. A school's own Admin/Principal has read-only
-      // access to their own record so they can never self-reactivate.
-      allow write: if isSuperAdmin();
+      // Only the Super Admin creates or deletes tenant records, and only
+      // the Super Admin may change active status, subscription plan,
+      // expiry, or billing history. The one exception: a school's own
+      // Admin/Principal may update just `classes`/`sections` (their class
+      // & section master data) on their own school — nothing else, so
+      // they still can never touch billing/active-status fields this way.
+      allow create, delete: if isSuperAdmin();
+      allow update: if isSuperAdmin()
+        || (isAdmin() && sameSchool(schoolId)
+            && request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(['classes', 'sections']));
     }
 
     match /students/{docId} {
@@ -247,12 +260,15 @@ service cloud.firestore {
       // Leave requests are owned by the person who filed them, in
       // addition to being tenant-scoped — a request.create must still
       // carry the requester's own schoolId so it can't be filed against
-      // a different school.
+      // a different school. The app's LeaveRequestModel stores the
+      // requester's uid as `requesterId` (not `userId`).
       allow read: if canReadSchoolDoc(resource.data.schoolId)
-        || isOwner(resource.data.userId);
+        || isOwner(resource.data.requesterId);
       allow create: if isSignedIn()
-        && sameSchool(request.resource.data.schoolId);
-      allow update, delete: if (isAdmin() || isOwner(resource.data.userId))
+        && sameSchool(request.resource.data.schoolId)
+        && request.resource.data.requesterId == request.auth.uid;
+      allow update: if isAdmin() && sameSchool(resource.data.schoolId);
+      allow delete: if (isAdmin() || isOwner(resource.data.requesterId))
         && sameSchool(resource.data.schoolId);
     }
 

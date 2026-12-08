@@ -66,5 +66,5 @@ abstract final class AppConstants {
   // ---------------------------------------------------------------------------
 
   /// When true, auth and data layers use in-memory mock data instead of Firebase.
-  static const bool useDemoMode = true;
+  static const bool useDemoMode = false;
 }

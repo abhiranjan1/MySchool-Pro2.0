@@ -1,0 +1,95 @@
+=== node seed.js === 
+
+--- Auth + /users (9 demo accounts) ---
+  exists:  superadmin@educonnect.demo (7gxkXgBkO2SrpvuvN0HfP49a1d03)
+(node:22344) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  exists:  admin@educonnect.demo (HK5JrZKZQ6b3Lpb3HdjzMq4vm2i1)
+  exists:  teacher@educonnect.demo (xApq7oei1cYF6XQ0qgA8z8ExIYX2)
+  exists:  student@educonnect.demo (UFZ8ijlavpbPbScTLoGLHJAbF9G2)
+  exists:  parent@educonnect.demo (srLK7NAx64hTDgVnx0jfQhJVEbm1)
+  exists:  accountant@educonnect.demo (1104X8AuJeUYMLBcBRgldbo1aX03)
+  exists:  librarian@educonnect.demo (vmjaESntakMEMryGcXcJBXwPM5w2)
+  exists:  transport@educonnect.demo (ObddIhPueMWBAJIUv7affzZYzBq1)
+  exists:  principal@educonnect.demo (khJBDGxPGTQe4k64tTSQ52QoHNa2)
+
+--- schools (3 docs) ---
+  wrote 3 docs (offset 0)
+
+--- students (5 docs) ---
+  wrote 5 docs (offset 0)
+
+--- teachers (3 docs) ---
+  wrote 3 docs (offset 0)
+
+--- parents (5 docs) ---
+  wrote 5 docs (offset 0)
+
+--- staff (5 docs) ---
+  wrote 5 docs (offset 0)
+
+--- fees (5 docs) ---
+  wrote 5 docs (offset 0)
+
+--- homework (5 docs) ---
+  wrote 5 docs (offset 0)
+
+--- study_materials (3 docs) ---
+  wrote 3 docs (offset 0)
+
+--- online_classes (2 docs) ---
+  wrote 2 docs (offset 0)
+
+--- notices (8 docs) ---
+  wrote 8 docs (offset 0)
+
+--- exams (4 docs) ---
+  wrote 4 docs (offset 0)
+
+--- results (5 docs) ---
+  wrote 5 docs (offset 0)
+
+--- library_books (5 docs) ---
+  wrote 5 docs (offset 0)
+
+--- issued_books (4 docs) ---
+  wrote 4 docs (offset 0)
+
+--- buses (4 docs) ---
+  wrote 4 docs (offset 0)
+
+--- fuel_logs (3 docs) ---
+  wrote 3 docs (offset 0)
+
+--- maintenance_records (3 docs) ---
+  wrote 3 docs (offset 0)
+
+--- expenses (4 docs) ---
+  wrote 4 docs (offset 0)
+
+--- events (5 docs) ---
+  wrote 5 docs (offset 0)
+
+--- hostel_rooms (4 docs) ---
+  wrote 4 docs (offset 0)
+
+--- inventory (5 docs) ---
+  wrote 5 docs (offset 0)
+
+--- certificates (3 docs) ---
+  wrote 3 docs (offset 0)
+
+--- timetables (30 docs) ---
+  wrote 30 docs (offset 0)
+
+--- chat_rooms (3 docs) ---
+  wrote 3 docs (offset 0)
+
+--- messages (6 docs) ---
+  wrote 6 docs (offset 0)
+
+--- attendance (25 docs) ---
+  wrote 25 docs (offset 0)
+
+=== seed complete ===
+=== DONE === 

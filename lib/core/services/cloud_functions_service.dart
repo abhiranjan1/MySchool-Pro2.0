@@ -137,6 +137,84 @@ class CloudFunctionsService {
       );
     }
   }
+
+  /// Creates a school's first Admin login (see
+  /// functions/src/schoolAdmin.ts): until this existed, the Super Admin's
+  /// "Add School" screen only ever wrote a `schools/{id}` document — there
+  /// was no way for anyone to actually log into a newly added school.
+  /// Only callable while signed in as Super Admin; the function itself
+  /// re-checks this server-side.
+  Future<String> createSchoolAdmin({
+    required String schoolId,
+    required String schoolName,
+    required String adminName,
+    required String adminEmail,
+    required String adminPassword,
+    String? adminPhone,
+  }) async {
+    if (!isAvailable) {
+      throw const CloudFunctionsUnavailable(
+        'Creating a school login needs a configured Firebase project.',
+      );
+    }
+    try {
+      final callable = FirebaseFunctions.instance.httpsCallable(
+        'createSchoolAdmin',
+      );
+      final response = await callable.call<Map<String, dynamic>>({
+        'schoolId': schoolId,
+        'schoolName': schoolName,
+        'adminName': adminName,
+        'adminEmail': adminEmail,
+        'adminPassword': adminPassword,
+        if (adminPhone != null && adminPhone.isNotEmpty) 'adminPhone': adminPhone,
+      });
+      return response.data['email'] as String? ?? adminEmail;
+    } on FirebaseFunctionsException catch (e) {
+      debugPrint('CloudFunctionsService: createSchoolAdmin failed — $e');
+      throw CloudFunctionsUnavailable(
+        e.message ?? 'Could not create the admin login for this school.',
+      );
+    }
+  }
+
+  /// Creates a login for a student/parent/teacher/staff member within the
+  /// CALLER's own school (see functions/src/schoolUser.ts) — the
+  /// school-level counterpart to [createSchoolAdmin]. Until this existed,
+  /// admitting a student or hiring a teacher through this app only ever
+  /// wrote a domain record with a fake placeholder userId; nobody admitted
+  /// this way could actually sign in.
+  Future<String> createSchoolUser({
+    required String role,
+    required String name,
+    required String email,
+    required String password,
+    String? phone,
+  }) async {
+    if (!isAvailable) {
+      throw const CloudFunctionsUnavailable(
+        'Creating a login needs a configured Firebase project.',
+      );
+    }
+    try {
+      final callable = FirebaseFunctions.instance.httpsCallable(
+        'createSchoolUser',
+      );
+      final response = await callable.call<Map<String, dynamic>>({
+        'role': role,
+        'name': name,
+        'email': email,
+        'password': password,
+        if (phone != null && phone.isNotEmpty) 'phone': phone,
+      });
+      return response.data['uid'] as String;
+    } on FirebaseFunctionsException catch (e) {
+      debugPrint('CloudFunctionsService: createSchoolUser failed — $e');
+      throw CloudFunctionsUnavailable(
+        e.message ?? 'Could not create this login.',
+      );
+    }
+  }
 }
 
 class CreateOrderResult {

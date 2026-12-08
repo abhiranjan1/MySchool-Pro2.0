@@ -3,16 +3,24 @@ import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/attendance_entity.dart';
 import 'package:edu_connect/domain/entities/student_entity.dart';
 import 'package:edu_connect/presentation/providers/attendance_provider.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
+import 'package:edu_connect/presentation/providers/school_provider.dart';
 import 'package:edu_connect/presentation/providers/student_provider.dart';
+import 'package:edu_connect/core/utils/class_section_ids.dart';
 import 'package:edu_connect/presentation/screens/teacher/attendance_qr_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Takes attendance for a specific class/section. Previously this always
+/// operated on a single hardcoded "Class 10 / Section A" — every student in
+/// the school was shown and marked against that one class/section
+/// regardless of which class they were actually in. Now it shows a
+/// class/section picker (from the school's own master data) and only the
+/// students actually enrolled in the selected class/section.
 class TakeAttendanceScreen extends ConsumerStatefulWidget {
   const TakeAttendanceScreen({super.key});
 
@@ -26,6 +34,26 @@ class _TakeAttendanceScreenState extends ConsumerState<TakeAttendanceScreen> {
   // records and mutated as the teacher toggles each row.
   final Map<String, AttendanceStatus> _overrides = {};
   bool _saving = false;
+  bool _initialized = false;
+
+  void _initializeSelectionIfNeeded(String firstClass, String firstSection) {
+    if (_initialized) return;
+    final currentClass = ref.read(attendanceClassIdProvider);
+    if (currentClass.isEmpty) {
+      _initialized = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ref
+            .read(attendanceProvider.notifier)
+            .setClassAndSection(
+              classIdFor(firstClass),
+              sectionIdFor(firstSection),
+            );
+      });
+    } else {
+      _initialized = true;
+    }
+  }
 
   Future<void> _pickDate() async {
     final current = ref.read(attendanceDateProvider);
@@ -36,9 +64,16 @@ class _TakeAttendanceScreenState extends ConsumerState<TakeAttendanceScreen> {
       lastDate: DateTime.now(),
     );
     if (picked != null) {
-      _overrides.clear();
+      setState(() => _overrides.clear());
       await ref.read(attendanceProvider.notifier).setDate(picked);
     }
+  }
+
+  Future<void> _changeClassSection(String classId, String sectionId) async {
+    setState(() => _overrides.clear());
+    await ref
+        .read(attendanceProvider.notifier)
+        .setClassAndSection(classId, sectionId);
   }
 
   Future<void> _submit(List<StudentEntity> students) async {
@@ -46,14 +81,17 @@ class _TakeAttendanceScreenState extends ConsumerState<TakeAttendanceScreen> {
     final date = ref.read(attendanceDateProvider);
     final normalized = DateTime(date.year, date.month, date.day);
     final currentUser = ref.read(currentUserProvider);
+    final schoolId = ref.read(currentSchoolIdProvider);
+    final classId = ref.read(attendanceClassIdProvider);
+    final sectionId = ref.read(attendanceSectionIdProvider);
     final records = students.map((student) {
       final status = _overrides[student.id] ?? AttendanceStatus.present;
       return AttendanceEntity(
         id: 'att_${student.id}_${normalized.toIso8601String()}',
         studentId: student.id,
-        classId: MockData.class10Id,
-        sectionId: MockData.sectionAId,
-        schoolId: MockData.schoolId,
+        classId: classId,
+        sectionId: sectionId,
+        schoolId: schoolId,
         date: normalized,
         status: status,
         markedBy: currentUser?.id,
@@ -73,12 +111,94 @@ class _TakeAttendanceScreenState extends ConsumerState<TakeAttendanceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final schoolAsync = ref.watch(currentSchoolProvider);
+
+    return schoolAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (err, _) => EmptyState(
+        icon: Icons.error_outline,
+        title: 'Could not load school settings',
+        message: '$err',
+      ),
+      data: (school) {
+        final classes = school?.classes ?? const [];
+        final sections = school?.sections ?? const [];
+        if (classes.isEmpty || sections.isEmpty) {
+          return const EmptyState(
+            icon: Icons.class_outlined,
+            title: 'No classes/sections set up yet',
+            message:
+                'Go to "Classes & Sections" from the dashboard to add them '
+                'before taking attendance.',
+          );
+        }
+        _initializeSelectionIfNeeded(classes.first, sections.first);
+        return _buildBody(context, classes, sections);
+      },
+    );
+  }
+
+  Widget _buildBody(
+    BuildContext context,
+    List<String> classes,
+    List<String> sections,
+  ) {
     final attendanceAsync = ref.watch(attendanceProvider);
     final studentsAsync = ref.watch(studentListProvider);
     final date = ref.watch(attendanceDateProvider);
+    final selectedClassId = ref.watch(attendanceClassIdProvider);
+    final selectedSectionId = ref.watch(attendanceSectionIdProvider);
+    final selectedClass = classes.firstWhere(
+      (c) => classIdFor(c) == selectedClassId,
+      orElse: () => classes.first,
+    );
+    final selectedSection = sections.firstWhere(
+      (s) => sectionIdFor(s) == selectedSectionId,
+      orElse: () => sections.first,
+    );
 
     return Column(
       children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: Row(
+            children: [
+              Expanded(
+                child: DropdownButtonFormField<String>(
+                  value: selectedClass,
+                  decoration: const InputDecoration(labelText: 'Class'),
+                  items: classes
+                      .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                      .toList(),
+                  onChanged: (c) {
+                    if (c == null) return;
+                    _changeClassSection(
+                      classIdFor(c),
+                      sectionIdFor(selectedSection),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: DropdownButtonFormField<String>(
+                  value: selectedSection,
+                  decoration: const InputDecoration(labelText: 'Section'),
+                  items: sections
+                      .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                      .toList(),
+                  onChanged: (s) {
+                    if (s == null) return;
+                    _changeClassSection(
+                      classIdFor(selectedClass),
+                      sectionIdFor(s),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
           child: Row(
@@ -92,9 +212,9 @@ class _TakeAttendanceScreenState extends ConsumerState<TakeAttendanceScreen> {
               IconButton.filledTonal(
                 onPressed: () => showAttendanceQrDialog(
                   context: context,
-                  schoolId: MockData.schoolId,
-                  classId: MockData.class10Id,
-                  sectionId: MockData.sectionAId,
+                  schoolId: ref.read(currentSchoolIdProvider),
+                  classId: selectedClassId,
+                  sectionId: selectedSectionId,
                   createdBy: ref.read(currentUserProvider)?.id ?? 'teacher',
                 ),
                 icon: const Icon(Icons.qr_code_2),
@@ -118,7 +238,14 @@ class _TakeAttendanceScreenState extends ConsumerState<TakeAttendanceScreen> {
               message: '$error',
               isError: true,
             ),
-            data: (students) {
+            data: (allStudents) {
+              final students = allStudents
+                  .where(
+                    (s) =>
+                        s.classId == selectedClassId &&
+                        s.sectionId == selectedSectionId,
+                  )
+                  .toList();
               if (students.isEmpty) {
                 return const EmptyState(
                   icon: Icons.groups_outlined,

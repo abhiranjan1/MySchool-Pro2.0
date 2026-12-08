@@ -1,0 +1,8 @@
+=== step72: Android release build (keystore + appbundle + apk) === 
+=== generating upload keystore === 
+Generating 2,048 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 10,000 days
+	for: CN=EduConnect Pro, OU=Mobile, O=EduConnect, L=Bengaluru, ST=Karnataka, C=IN
+[Storing C:\MySchool-Pro2.0\android\upload-keystore.jks]
+
+Warning:
+The JKS keystore uses a proprietary format. It is recommended to migrate to PKCS12 which is an industry standard format using "keytool -importkeystore -srckeystore C:\MySchool-Pro2.0\android\upload-keystore.jks -destkeystore C:\MySchool-Pro2.0\android\upload-keystore.jks -deststoretype pkcs12".

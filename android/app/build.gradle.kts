@@ -1,5 +1,6 @@
 import java.util.Properties
 import java.io.FileInputStream
+import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 
 plugins {
     id("com.android.application")
@@ -30,6 +31,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // Required by flutter_local_notifications (and some other plugins)
+        // which use java.time / java 8+ APIs on minSdk levels that don't
+        // natively support them.
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -71,8 +76,23 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            // The installed Crashlytics Gradle plugin (2.8.1) predates Gradle 9 /
+            // Groovy 4 and its mapping-file-upload task references a class
+            // (groovy.util.XmlSlurper) that Groovy 4 removed, hard-failing
+            // :app:uploadCrashlyticsMappingFileRelease on this Gradle version.
+            // Disabling mapping upload only affects whether Crashlytics can
+            // de-obfuscate stack traces in the Firebase console — crash
+            // reporting itself still works; this can be re-enabled after
+            // upgrading the Crashlytics Gradle plugin to v3+.
+            configure<CrashlyticsExtension> {
+                mappingFileUploadEnabled = false
+            }
         }
     }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 kotlin {

@@ -13,6 +13,7 @@ import 'package:edu_connect/data/repositories/fee_repository_impl.dart';
 import 'package:edu_connect/data/repositories/homework_repository_impl.dart';
 import 'package:edu_connect/data/repositories/hostel_repository_impl.dart';
 import 'package:edu_connect/data/repositories/inventory_repository_impl.dart';
+import 'package:edu_connect/data/repositories/leave_request_repository_impl.dart';
 import 'package:edu_connect/data/repositories/library_repository_impl.dart';
 import 'package:edu_connect/data/repositories/notice_repository_impl.dart';
 import 'package:edu_connect/data/repositories/online_class_repository_impl.dart';
@@ -36,6 +37,7 @@ import 'package:edu_connect/domain/repositories/fee_repository.dart';
 import 'package:edu_connect/domain/repositories/homework_repository.dart';
 import 'package:edu_connect/domain/repositories/hostel_repository.dart';
 import 'package:edu_connect/domain/repositories/inventory_repository.dart';
+import 'package:edu_connect/domain/repositories/leave_request_repository.dart';
 import 'package:edu_connect/domain/repositories/library_repository.dart';
 import 'package:edu_connect/domain/repositories/notice_repository.dart';
 import 'package:edu_connect/domain/repositories/online_class_repository.dart';
@@ -159,4 +161,8 @@ final studyMaterialRepositoryProvider = Provider<StudyMaterialRepository>((
 
 final onlineClassRepositoryProvider = Provider<OnlineClassRepository>((ref) {
   return OnlineClassRepositoryImpl();
+});
+
+final leaveRequestRepositoryProvider = Provider<LeaveRequestRepository>((ref) {
+  return LeaveRequestRepositoryImpl();
 });

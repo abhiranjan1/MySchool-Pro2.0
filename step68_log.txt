@@ -1,0 +1,7 @@
+=== step68: portable JDK via zip (no admin/UAC needed) === 
+=== downloading Microsoft OpenJDK 21 zip (portable, no install) === 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 94703  100 94703    0     0  61767      0  0:00:01  0:00:01 --:--:-- 61767
+=== verifying download === 

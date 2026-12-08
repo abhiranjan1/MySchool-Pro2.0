@@ -1,0 +1,56 @@
+=== git status === 
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   .gitignore
+	modified:   firebase/firestore.rules
+	modified:   lib/core/constants/app_constants.dart
+	modified:   lib/data/datasources/remote/auth_remote_datasource.dart
+	modified:   lib/data/repositories/fee_repository_impl.dart
+	modified:   lib/domain/repositories/fee_repository.dart
+	modified:   lib/presentation/providers/fee_provider.dart
+	modified:   step42_log.txt
+	modified:   step52_log.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	functions/seed.js
+	static_server.js
+	step53_export_seed.bat
+	step53_log.txt
+	step54_export_seed.bat
+	step54_log.txt
+	step55_deploy_temp_rules.bat
+	step56_log.txt
+	step56_run_seed.bat
+	step57_build_web.bat
+	step57_log.txt
+	step58_log.txt
+	step58_serve_web.bat
+	step59_log.txt
+	step59_serve_web_node.bat
+	step60_build_web_debug.bat
+	step60_log.txt
+	step61_deploy_indexes.bat
+	step61_log.txt
+	step62_build_web_debug.bat
+	step62_log.txt
+	step63_commit_push_feefix.bat
+	step63_log.txt
+	test/export_mock_data_test.dart
+
+no changes added to commit (use "git add" and/or "git commit -a")
+=== git add === 
+warning: in the working copy of 'lib/data/repositories/fee_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/domain/repositories/fee_repository.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/fee_provider.dart', LF will be replaced by CRLF the next time Git touches it
+=== git commit === 
+[main 8552f8e] Fix fee queries to satisfy Firestore tenant-isolation rules
+ 3 files changed, 42 insertions(+), 8 deletions(-)
+=== git push === 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   2b59d8a..8552f8e  HEAD -> main
+=== DONE === 

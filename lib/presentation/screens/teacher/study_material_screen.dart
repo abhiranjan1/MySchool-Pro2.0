@@ -1,18 +1,22 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/utils/class_section_ids.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/study_material_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
+import 'package:edu_connect/presentation/providers/school_provider.dart';
 import 'package:edu_connect/presentation/providers/study_material_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 /// Lets a teacher share notes, worksheets, recordings and links with their
-/// class, and lists what has already been shared.
+/// class, and lists what has already been shared. Previously this always
+/// read/wrote a single hardcoded "Class 10 / Section A" — now the teacher
+/// picks which of the school's own classes/sections.
 class StudyMaterialScreen extends ConsumerWidget {
   const StudyMaterialScreen({super.key});
 
@@ -29,7 +33,12 @@ class StudyMaterialScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _openAddDialog(BuildContext context, WidgetRef ref) async {
+  Future<void> _openAddDialog(
+    BuildContext context,
+    WidgetRef ref,
+    List<String> classes,
+    List<String> sections,
+  ) async {
     final titleController = TextEditingController();
     final descriptionController = TextEditingController();
     final urlController = TextEditingController();
@@ -41,6 +50,14 @@ class StudyMaterialScreen extends ConsumerWidget {
     ];
     String subject = subjects.first;
     StudyMaterialType type = StudyMaterialType.document;
+    String selectedClass = classes.firstWhere(
+      (c) => classIdFor(c) == ref.read(studyMaterialClassIdProvider),
+      orElse: () => classes.first,
+    );
+    String selectedSection = sections.firstWhere(
+      (s) => sectionIdFor(s) == ref.read(studyMaterialSectionIdProvider),
+      orElse: () => sections.first,
+    );
 
     final created = await showDialog<bool>(
       context: context,
@@ -54,6 +71,34 @@ class StudyMaterialScreen extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            initialValue: selectedClass,
+                            decoration: const InputDecoration(labelText: 'Class'),
+                            items: classes
+                                .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                                .toList(),
+                            onChanged: (v) =>
+                                setState(() => selectedClass = v ?? selectedClass),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            initialValue: selectedSection,
+                            decoration: const InputDecoration(labelText: 'Section'),
+                            items: sections
+                                .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                                .toList(),
+                            onChanged: (v) =>
+                                setState(() => selectedSection = v ?? selectedSection),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
                     TextField(
                       controller: titleController,
                       decoration: const InputDecoration(labelText: 'Title'),
@@ -129,12 +174,14 @@ class StudyMaterialScreen extends ConsumerWidget {
     }
 
     final currentUser = ref.read(currentUserProvider);
+    final classId = classIdFor(selectedClass);
+    final sectionId = sectionIdFor(selectedSection);
     await ref.read(studyMaterialListProvider.notifier).addMaterial(
       StudyMaterialEntity(
         id: 'material_${DateTime.now().microsecondsSinceEpoch}',
-        schoolId: MockData.schoolId,
-        classId: MockData.class10Id,
-        sectionId: MockData.sectionAId,
+        schoolId: ref.read(currentSchoolIdProvider),
+        classId: classId,
+        sectionId: sectionId,
         subjectId: subject,
         title: title,
         description: descriptionController.text.trim().nullIfEmpty,
@@ -144,6 +191,9 @@ class StudyMaterialScreen extends ConsumerWidget {
         uploadedAt: DateTime.now(),
       ),
     );
+    await ref
+        .read(studyMaterialListProvider.notifier)
+        .setClassAndSection(classId, sectionId);
     if (context.mounted) {
       context.showSuccessSnackBar('"$title" shared with the class');
     }
@@ -151,15 +201,106 @@ class StudyMaterialScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final schoolAsync = ref.watch(currentSchoolProvider);
+
+    return schoolAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (err, _) => EmptyState(
+        icon: Icons.error_outline,
+        title: 'Could not load school settings',
+        message: '$err',
+      ),
+      data: (school) {
+        final classes = school?.classes ?? const [];
+        final sections = school?.sections ?? const [];
+        if (classes.isEmpty || sections.isEmpty) {
+          return const EmptyState(
+            icon: Icons.class_outlined,
+            title: 'No classes/sections set up yet',
+            message: 'Ask your admin to set these up under "Classes & Sections".',
+          );
+        }
+        return _buildBody(context, ref, classes, sections);
+      },
+    );
+  }
+
+  Widget _buildBody(
+    BuildContext context,
+    WidgetRef ref,
+    List<String> classes,
+    List<String> sections,
+  ) {
     final materialsAsync = ref.watch(studyMaterialListProvider);
+    final selectedClassId = ref.watch(studyMaterialClassIdProvider);
+    final selectedSectionId = ref.watch(studyMaterialSectionIdProvider);
+    final selectedClass = classes.firstWhere(
+      (c) => classIdFor(c) == selectedClassId,
+      orElse: () => classes.first,
+    );
+    final selectedSection = sections.firstWhere(
+      (s) => sectionIdFor(s) == selectedSectionId,
+      orElse: () => sections.first,
+    );
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _openAddDialog(context, ref),
+        onPressed: () => _openAddDialog(context, ref, classes, sections),
         icon: const Icon(Icons.upload_file),
         label: const Text('Share'),
       ),
-      body: materialsAsync.when(
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    value: selectedClass,
+                    decoration: const InputDecoration(labelText: 'Class'),
+                    items: classes
+                        .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                        .toList(),
+                    onChanged: (c) {
+                      if (c == null) return;
+                      ref
+                          .read(studyMaterialListProvider.notifier)
+                          .setClassAndSection(classIdFor(c), sectionIdFor(selectedSection));
+                    },
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    value: selectedSection,
+                    decoration: const InputDecoration(labelText: 'Section'),
+                    items: sections
+                        .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                        .toList(),
+                    onChanged: (s) {
+                      if (s == null) return;
+                      ref
+                          .read(studyMaterialListProvider.notifier)
+                          .setClassAndSection(classIdFor(selectedClass), sectionIdFor(s));
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(child: _buildList(context, ref, materialsAsync)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildList(
+    BuildContext context,
+    WidgetRef ref,
+    AsyncValue<List<StudyMaterialEntity>> materialsAsync,
+  ) {
+    return materialsAsync.when(
         loading: () =>
             const ShimmerList(padding: EdgeInsets.fromLTRB(16, 16, 16, 88)),
         error: (error, _) => EmptyState(
@@ -229,7 +370,6 @@ class StudyMaterialScreen extends ConsumerWidget {
             ),
           );
         },
-      ),
-    );
+      );
   }
 }

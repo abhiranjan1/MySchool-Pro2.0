@@ -1,4 +1,5 @@
 import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/domain/entities/fee_entity.dart';
 import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,13 +19,13 @@ class FeeListNotifier extends AsyncNotifier<List<FeeEntity>> {
     final studentRepo = ref.read(studentRepositoryProvider);
     final statusFilter = ref.read(feeStatusFilterProvider);
 
-    final students = await studentRepo.getStudents(schoolId: MockData.schoolId);
+    final students = await studentRepo.getStudents(schoolId: ref.read(currentSchoolIdProvider));
     final allFees = <FeeEntity>[];
 
     for (final student in students) {
       final fees = await feeRepo.getFeesByStudent(
         studentId: student.id,
-        schoolId: MockData.schoolId,
+        schoolId: ref.read(currentSchoolIdProvider),
         status: statusFilter,
       );
       allFees.addAll(fees);

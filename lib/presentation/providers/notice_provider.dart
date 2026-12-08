@@ -1,4 +1,5 @@
 import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
 import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,7 +20,7 @@ class NoticeListNotifier extends AsyncNotifier<List<NoticeEntity>> {
     final type = ref.read(noticeTypeFilterProvider);
 
     return repo.getNotices(
-      schoolId: MockData.schoolId,
+      schoolId: ref.read(currentSchoolIdProvider),
       type: type,
       includeExpired: false,
       limit: 50,

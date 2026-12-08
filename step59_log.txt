@@ -1,0 +1,2 @@
+=== starting node static server on :8099 === 
+=== SERVER LAUNCHED === 

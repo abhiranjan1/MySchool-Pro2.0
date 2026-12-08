@@ -1,3 +1,4 @@
+import 'package:edu_connect/core/services/cloud_functions_service.dart';
 import 'package:edu_connect/core/services/storage_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
@@ -28,11 +29,16 @@ class _SchoolFormScreenState extends ConsumerState<SchoolFormScreen> {
   late final TextEditingController _emailController;
   late final TextEditingController _phoneController;
   late final TextEditingController _addressController;
+  late final TextEditingController _adminNameController;
+  late final TextEditingController _adminEmailController;
+  late final TextEditingController _adminPhoneController;
+  late final TextEditingController _adminPasswordController;
   late SubscriptionPlan _plan;
   DateTime? _expiry;
   bool _isActive = true;
   bool _saving = false;
   bool _uploadingLogo = false;
+  bool _obscurePassword = true;
 
   bool get _isEditing => widget.school != null;
 
@@ -45,6 +51,10 @@ class _SchoolFormScreenState extends ConsumerState<SchoolFormScreen> {
     _emailController = TextEditingController(text: school?.contactEmail ?? '');
     _phoneController = TextEditingController(text: school?.contactPhone ?? '');
     _addressController = TextEditingController(text: school?.address ?? '');
+    _adminNameController = TextEditingController();
+    _adminEmailController = TextEditingController();
+    _adminPhoneController = TextEditingController();
+    _adminPasswordController = TextEditingController();
     _plan = school?.subscriptionPlan ?? SubscriptionPlan.trial;
     _expiry = school?.subscriptionExpiry ?? DateTime.now().add(const Duration(days: 365));
     _isActive = school?.isActive ?? true;
@@ -57,6 +67,10 @@ class _SchoolFormScreenState extends ConsumerState<SchoolFormScreen> {
     _emailController.dispose();
     _phoneController.dispose();
     _addressController.dispose();
+    _adminNameController.dispose();
+    _adminEmailController.dispose();
+    _adminPhoneController.dispose();
+    _adminPasswordController.dispose();
     super.dispose();
   }
 
@@ -122,9 +136,83 @@ class _SchoolFormScreenState extends ConsumerState<SchoolFormScreen> {
 
       if (_isEditing) {
         await ref.read(schoolsListProvider.notifier).updateSchool(entity);
-      } else {
-        await ref.read(schoolsListProvider.notifier).createSchool(entity);
+        if (!mounted) return;
+        context.go('/super-admin/schools');
+        return;
       }
+
+      final created = await ref
+          .read(schoolsListProvider.notifier)
+          .createSchool(entity);
+
+      // The school document now exists, but nobody can sign in to it yet —
+      // create its first Admin login too, from the admin-account fields
+      // below. If this step fails, the school still exists; we surface
+      // the error so the Super Admin knows to retry rather than silently
+      // leaving the school with no way to log in.
+      try {
+        await CloudFunctionsService.instance.createSchoolAdmin(
+          schoolId: created.id,
+          schoolName: created.name,
+          adminName: _adminNameController.text.trim(),
+          adminEmail: _adminEmailController.text.trim(),
+          adminPassword: _adminPasswordController.text,
+          adminPhone: _adminPhoneController.text.trim().isEmpty
+              ? null
+              : _adminPhoneController.text.trim(),
+        );
+        if (!mounted) return;
+        await showDialog<void>(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) => AlertDialog(
+            title: const Text('School created'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('"${created.name}" is ready. Share this login with them:'),
+                const SizedBox(height: 12),
+                SelectableText('Email: ${_adminEmailController.text.trim()}'),
+                SelectableText('Password: ${_adminPasswordController.text}'),
+                const SizedBox(height: 8),
+                const Text(
+                  'They can sign in at the same app/URL you use, selecting '
+                  'the Admin role.',
+                  style: TextStyle(fontSize: 12),
+                ),
+              ],
+            ),
+            actions: [
+              FilledButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Done'),
+              ),
+            ],
+          ),
+        );
+      } on CloudFunctionsUnavailable catch (e) {
+        if (!mounted) return;
+        await showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('School created, but login setup failed'),
+            content: Text(
+              '"${created.name}" was created, but the admin login could not '
+              'be set up: $e\n\nOpen this school again from the list and use '
+              '"Add School" with the same details to retry, or ask an '
+              'engineer to create the admin user directly.',
+            ),
+            actions: [
+              FilledButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('OK'),
+              ),
+            ],
+          ),
+        );
+      }
+
       if (!mounted) return;
       context.go('/super-admin/schools');
     } catch (e) {
@@ -419,6 +507,79 @@ class _SchoolFormScreenState extends ConsumerState<SchoolFormScreen> {
                 ],
               ),
             ),
+            if (!_isEditing) ...[
+              const SizedBox(height: 16),
+              GlassCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'First Admin login',
+                      style: Theme.of(context).textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'This is how the school will actually sign in — without '
+                      'this, the school is created but nobody can log into it.',
+                      style: TextStyle(fontSize: 12),
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _adminNameController,
+                      decoration: const InputDecoration(labelText: "Admin's name"),
+                      validator: (value) => (value == null || value.trim().isEmpty)
+                          ? "Admin's name is required"
+                          : null,
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _adminEmailController,
+                      decoration: const InputDecoration(labelText: "Admin's email"),
+                      keyboardType: TextInputType.emailAddress,
+                      validator: (value) {
+                        final v = value?.trim() ?? '';
+                        if (v.isEmpty) return "Admin's email is required";
+                        if (!v.contains('@') || !v.contains('.')) {
+                          return 'Enter a valid email address';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _adminPhoneController,
+                      decoration: const InputDecoration(
+                        labelText: "Admin's phone (optional)",
+                      ),
+                      keyboardType: TextInputType.phone,
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _adminPasswordController,
+                      obscureText: _obscurePassword,
+                      decoration: InputDecoration(
+                        labelText: 'Temporary password',
+                        helperText: 'At least 6 characters. Share this with the school.',
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscurePassword
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                          ),
+                          onPressed: () => setState(
+                            () => _obscurePassword = !_obscurePassword,
+                          ),
+                        ),
+                      ),
+                      validator: (value) => (value == null || value.length < 6)
+                          ? 'Password must be at least 6 characters'
+                          : null,
+                    ),
+                  ],
+                ),
+              ),
+            ],
             if (_isEditing) ...[
               const SizedBox(height: 16),
               GlassCard(
@@ -473,7 +634,7 @@ class _SchoolFormScreenState extends ConsumerState<SchoolFormScreen> {
                       height: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : Text(_isEditing ? 'Save changes' : 'Create school'),
+                  : Text(_isEditing ? 'Save changes' : 'Create school & admin login'),
             ),
           ],
         ),

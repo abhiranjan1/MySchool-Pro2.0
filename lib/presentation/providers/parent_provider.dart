@@ -1,4 +1,5 @@
 import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/domain/entities/parent_entity.dart';
 import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,7 +18,7 @@ class ParentListNotifier extends AsyncNotifier<List<ParentEntity>> {
   Future<List<ParentEntity>> _fetch() async {
     final repo = ref.read(parentRepositoryProvider);
     final query = ref.read(parentSearchQueryProvider);
-    return repo.getParents(schoolId: MockData.schoolId, query: query);
+    return repo.getParents(schoolId: ref.read(currentSchoolIdProvider), query: query);
   }
 
   Future<void> refresh() async {

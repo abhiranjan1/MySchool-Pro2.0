@@ -1,0 +1,3 @@
+=== starting static server on :8099 === 
+C:\Users\Abhiranjan\AppData\Local\Microsoft\WindowsApps\python.exe
+=== SERVER LAUNCHED === 

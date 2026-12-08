@@ -200,11 +200,20 @@ class _DashboardBody extends ConsumerWidget {
               ),
             ),
             GlassCard(
+              margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
                 leading: const Icon(Icons.campaign_outlined, color: AppColors.primary),
                 title: const Text('School notices'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.go('/student/notices'),
+              ),
+            ),
+            GlassCard(
+              child: ListTile(
+                leading: const Icon(Icons.event_busy_outlined, color: AppColors.primary),
+                title: const Text('Apply for leave'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.go('/student/leave'),
               ),
             ),
           ],

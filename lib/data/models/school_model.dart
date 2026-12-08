@@ -15,6 +15,8 @@ class SchoolModel extends SchoolEntity {
     super.address,
     super.billingHistory = const [],
     super.metadata = const {},
+    super.classes = const [],
+    super.sections = const [],
   });
 
   factory SchoolModel.fromEntity(SchoolEntity entity) {
@@ -31,6 +33,8 @@ class SchoolModel extends SchoolEntity {
       address: entity.address,
       billingHistory: entity.billingHistory,
       metadata: entity.metadata,
+      classes: entity.classes,
+      sections: entity.sections,
     );
   }
 
@@ -54,6 +58,12 @@ class SchoolModel extends SchoolEntity {
           .map((e) => SchoolPaymentRecord.fromJson(e as Map<String, dynamic>))
           .toList(),
       metadata: Map<String, dynamic>.from(json['metadata'] as Map? ?? {}),
+      classes: (json['classes'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
+      sections: (json['sections'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
     );
   }
 
@@ -70,6 +80,8 @@ class SchoolModel extends SchoolEntity {
     'address': address,
     'billingHistory': billingHistory.map((e) => e.toJson()).toList(),
     'metadata': metadata,
+    'classes': classes,
+    'sections': sections,
   };
 
   factory SchoolModel.fromFirestore(
@@ -94,6 +106,12 @@ class SchoolModel extends SchoolEntity {
           .map((e) => SchoolPaymentRecord.fromJson(e as Map<String, dynamic>))
           .toList(),
       metadata: Map<String, dynamic>.from(data['metadata'] as Map? ?? {}),
+      classes: (data['classes'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
+      sections: (data['sections'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
     );
   }
 
@@ -111,5 +129,7 @@ class SchoolModel extends SchoolEntity {
     'address': address,
     'billingHistory': billingHistory.map((e) => e.toJson()).toList(),
     'metadata': metadata,
+    'classes': classes,
+    'sections': sections,
   };
 }

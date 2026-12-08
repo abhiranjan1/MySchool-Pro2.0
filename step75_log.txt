@@ -1,0 +1,45 @@
+=== step75: deploy web build to Firebase Hosting === 
+=== confirm build/web exists === 
+ Volume in drive C has no label.
+ Volume Serial Number is C2A8-9983
+
+ Directory of C:\MySchool-Pro2.0\build\web
+
+07-12-2026  19:41    <DIR>          .
+07-12-2026  19:41    <DIR>          ..
+07-12-2026  19:41                32 .last_build_id
+07-12-2026  19:41    <DIR>          assets
+07-12-2026  19:40    <DIR>          canvaskit
+06-12-2026  16:00               917 favicon.png
+07-12-2026  16:22             1,236 firebase-messaging-sw.js
+07-12-2026  12:41            13,169 flutter.js
+07-12-2026  12:41            58,794 flutter.js.map
+07-12-2026  19:41            14,127 flutter_bootstrap.js
+07-12-2026  19:41               815 flutter_service_worker.js
+07-12-2026  19:41    <DIR>          icons
+07-12-2026  19:41             2,478 index.html
+07-12-2026  19:41         5,455,144 main.dart.js
+06-12-2026  16:00               953 manifest.json
+07-12-2026  19:41                92 version.json
+              11 File(s)      5,547,757 bytes
+               5 Dir(s)  37,465,067,520 bytes free
+=== firebase deploy --only hosting === 
+(node:6772) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mhosting[22m
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m beginning deploy...
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m found 40 files in [1mbuild/web[22m
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m file upload complete
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m finalizing version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m version finalized
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m releasing new version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m release complete
+
+[32m[1m+ [22m[39m [1m[4mDeploy complete![24m[22m
+
+[1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
+[1mHosting URL:[22m https://educonnect-pro-8e4ce.web.app
+=== DONE === 

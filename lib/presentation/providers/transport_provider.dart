@@ -1,4 +1,5 @@
 import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/domain/entities/bus_entity.dart';
 import 'package:edu_connect/domain/entities/fuel_log_entity.dart';
 import 'package:edu_connect/domain/entities/maintenance_record_entity.dart';
@@ -15,7 +16,7 @@ class BusListNotifier extends AsyncNotifier<List<BusEntity>> {
 
   Future<List<BusEntity>> _fetch() async {
     final repo = ref.read(transportRepositoryProvider);
-    return repo.getBuses(schoolId: MockData.schoolId);
+    return repo.getBuses(schoolId: ref.read(currentSchoolIdProvider));
   }
 
   Future<void> refresh() async {
@@ -47,7 +48,7 @@ class FuelLogListNotifier extends AsyncNotifier<List<FuelLogEntity>> {
 
   Future<List<FuelLogEntity>> _fetch() async {
     final repo = ref.read(transportRepositoryProvider);
-    return repo.getFuelLogs(schoolId: MockData.schoolId);
+    return repo.getFuelLogs(schoolId: ref.read(currentSchoolIdProvider));
   }
 
   Future<void> refresh() async {
@@ -74,7 +75,7 @@ class MaintenanceRecordListNotifier
 
   Future<List<MaintenanceRecordEntity>> _fetch() async {
     final repo = ref.read(transportRepositoryProvider);
-    return repo.getMaintenanceRecords(schoolId: MockData.schoolId);
+    return repo.getMaintenanceRecords(schoolId: ref.read(currentSchoolIdProvider));
   }
 
   Future<void> refresh() async {

@@ -1,1 +1,25 @@
 === git add/commit/push === 
+warning: in the working copy of 'lib/core/services/payment_service.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step42_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step49_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'web/index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/services/payment_result.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/services/razorpay_web_checkout.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/services/razorpay_web_checkout_stub.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/services/razorpay_web_checkout_web.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step51_analyze_build_web.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step51_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step52_commit_push.bat', LF will be replaced by CRLF the next time Git touches it
+[main 2b59d8a] Add real Razorpay checkout for the web build via checkout.js + dart:js_interop
+ 12 files changed, 459 insertions(+), 49 deletions(-)
+ create mode 100644 lib/core/services/payment_result.dart
+ create mode 100644 lib/core/services/razorpay_web_checkout.dart
+ create mode 100644 lib/core/services/razorpay_web_checkout_stub.dart
+ create mode 100644 lib/core/services/razorpay_web_checkout_web.dart
+ create mode 100644 step51_analyze_build_web.bat
+ create mode 100644 step51_log.txt
+ create mode 100644 step52_commit_push.bat
+ create mode 100644 step52_log.txt
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   51929ca..2b59d8a  main -> main
+=== DONE === 

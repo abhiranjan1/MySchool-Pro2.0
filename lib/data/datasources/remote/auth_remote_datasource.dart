@@ -107,7 +107,49 @@ class FirebaseAuthRemoteDataSource implements AuthRemoteDataSource {
       return await _fetchUserProfile(firebaseUser);
     } on FirebaseAuthException catch (e) {
       throw AuthException(e.message ?? 'Authentication failed.', code: e.code);
+    } catch (e) {
+      final recovered = await _recoverSignedInUser(
+        expectedEmail: email.trim(),
+      );
+      if (recovered != null) return recovered;
+      rethrow;
     }
+  }
+
+  // Known firebase_auth web-interop bug (FlutterFire #10966 and related): on
+  // some package versions, a sign-in call's own JS->Dart response parsing
+  // throws a TypeError (e.g. casting the raw JS response to the generated
+  // "PigeonUserDetails" pigeon class) *after* Firebase has already completed
+  // the sign-in and updated its auth state. So this TypeError does not mean
+  // the sign-in failed — it means only the success-value plumbing back to
+  // the call failed. Recover by checking whether FirebaseAuth now has a
+  // signed-in user (matching [expectedEmail], when given) instead of
+  // surfacing a false failure to the caller.
+  //
+  // The state update that follows a successful JS-side sign-in isn't always
+  // visible on `_auth.currentUser` in the very same microtask the catch
+  // block runs in (there's a small propagation delay through the JS interop
+  // bridge) — checking only once right away was why this previously still
+  // required a second login attempt: the first attempt hit the catch block a
+  // moment too early, found no current user yet, and surfaced a false
+  // failure; by the time the user tried again, Firebase's own state had
+  // already caught up, so the plain (non-buggy) path on the second attempt
+  // succeeded. Poll briefly instead of checking only once.
+  Future<UserModel?> _recoverSignedInUser({String? expectedEmail}) async {
+    for (var attempt = 0; attempt < 5; attempt++) {
+      final current = _auth.currentUser;
+      if (current != null &&
+          (expectedEmail == null ||
+              current.email?.toLowerCase() == expectedEmail.toLowerCase())) {
+        try {
+          return await _fetchUserProfile(current);
+        } on AuthException {
+          return null;
+        }
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    }
+    return null;
   }
 
   @override
@@ -193,6 +235,15 @@ class FirebaseAuthRemoteDataSource implements AuthRemoteDataSource {
       return await _fetchUserProfile(firebaseUser);
     } on FirebaseAuthException catch (e) {
       throw AuthException(e.message ?? 'Invalid OTP.', code: e.code);
+    } catch (e) {
+      // Same recovery as signInWithEmail — signInWithCredential can hit the
+      // identical interop bug.
+      final recovered = await _recoverSignedInUser();
+      if (recovered != null) {
+        _pendingVerificationId = null;
+        return recovered;
+      }
+      rethrow;
     }
   }
 

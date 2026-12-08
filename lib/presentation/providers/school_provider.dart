@@ -29,9 +29,10 @@ class SchoolsListNotifier extends StateNotifier<AsyncValue<List<SchoolEntity>>> 
     await refresh();
   }
 
-  Future<void> createSchool(SchoolEntity school) async {
-    await _ref.read(schoolRepositoryProvider).createSchool(school);
+  Future<SchoolEntity> createSchool(SchoolEntity school) async {
+    final created = await _ref.read(schoolRepositoryProvider).createSchool(school);
     await refresh();
+    return created;
   }
 
   Future<void> updateSchool(SchoolEntity school) async {

@@ -1,19 +1,32 @@
 import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/domain/entities/leave_request_entity.dart';
+import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// In-memory leave-request board shared by every role (teacher, student,
-/// staff). There's no dedicated backend entity/repository for this yet, so
-/// state lives directly on top of [MockData.leaveRequests] - real demo data,
-/// just not persisted beyond this session.
+/// Leave-request board shared by every role (teacher, student, staff),
+/// backed by [LeaveRequestRepository] - persisted to Firestore the same
+/// way every other module in this app is, rather than living only in
+/// memory for the current session.
 final leaveRequestsProvider =
-    StateNotifierProvider<LeaveRequestsNotifier, List<MockLeaveRequest>>(
-  (ref) => LeaveRequestsNotifier(),
+    AsyncNotifierProvider<LeaveRequestsNotifier, List<LeaveRequestEntity>>(
+  LeaveRequestsNotifier.new,
 );
 
-class LeaveRequestsNotifier extends StateNotifier<List<MockLeaveRequest>> {
-  LeaveRequestsNotifier() : super(List.of(MockData.leaveRequests));
+class LeaveRequestsNotifier extends AsyncNotifier<List<LeaveRequestEntity>> {
+  @override
+  Future<List<LeaveRequestEntity>> build() => _fetch();
 
-  void submit({
+  Future<List<LeaveRequestEntity>> _fetch() {
+    final repo = ref.read(leaveRequestRepositoryProvider);
+    return repo.getLeaveRequests(schoolId: MockData.schoolId);
+  }
+
+  Future<void> refresh() async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(_fetch);
+  }
+
+  Future<void> submit({
     required String requesterId,
     required String requesterName,
     required String requesterRole,
@@ -21,10 +34,12 @@ class LeaveRequestsNotifier extends StateNotifier<List<MockLeaveRequest>> {
     required DateTime startDate,
     required DateTime endDate,
     required String reason,
-  }) {
-    state = [
-      MockLeaveRequest(
-        id: 'leave_${DateTime.now().microsecondsSinceEpoch}',
+  }) async {
+    final repo = ref.read(leaveRequestRepositoryProvider);
+    await repo.submitLeaveRequest(
+      LeaveRequestEntity(
+        id: '',
+        schoolId: MockData.schoolId,
         requesterId: requesterId,
         requesterName: requesterName,
         requesterRole: requesterRole,
@@ -32,42 +47,46 @@ class LeaveRequestsNotifier extends StateNotifier<List<MockLeaveRequest>> {
         startDate: startDate,
         endDate: endDate,
         reason: reason,
-        status: 'pending',
+        createdAt: DateTime.now(),
       ),
-      ...state,
-    ];
+    );
+    await refresh();
   }
 
-  void setStatus(String id, String status) {
-    state = [
-      for (final r in state)
-        if (r.id == id)
-          MockLeaveRequest(
-            id: r.id,
-            requesterId: r.requesterId,
-            requesterName: r.requesterName,
-            requesterRole: r.requesterRole,
-            leaveType: r.leaveType,
-            startDate: r.startDate,
-            endDate: r.endDate,
-            reason: r.reason,
-            status: status,
-          )
-        else
-          r,
-    ];
+  Future<void> setStatus(
+    String id,
+    LeaveRequestStatus status, {
+    String? reviewedBy,
+    String? reviewerNote,
+  }) async {
+    final repo = ref.read(leaveRequestRepositoryProvider);
+    await repo.updateStatus(
+      requestId: id,
+      status: status,
+      reviewedBy: reviewedBy,
+      reviewerNote: reviewerNote,
+    );
+    await refresh();
   }
 
-  void cancel(String id) {
-    state = state.where((r) => r.id != id).toList();
+  Future<void> cancel(String id) async {
+    final repo = ref.read(leaveRequestRepositoryProvider);
+    await repo.cancelLeaveRequest(id);
+    await refresh();
   }
 }
 
-/// This requester's own leave requests, most recent first.
+/// This requester's own leave requests, most recent first, re-wrapped as
+/// an [AsyncValue] so screens get the same loading/error/data states as
+/// every other Firestore-backed list in this app.
 final myLeaveRequestsProvider =
-    Provider.family<List<MockLeaveRequest>, String>((ref, requesterId) {
-  final all = ref.watch(leaveRequestsProvider);
-  final mine = all.where((r) => r.requesterId == requesterId).toList()
-    ..sort((a, b) => b.startDate.compareTo(a.startDate));
-  return mine;
-});
+    Provider.family<AsyncValue<List<LeaveRequestEntity>>, String>(
+  (ref, requesterId) {
+    final allAsync = ref.watch(leaveRequestsProvider);
+    return allAsync.whenData((all) {
+      final mine = all.where((r) => r.requesterId == requesterId).toList()
+        ..sort((a, b) => b.startDate.compareTo(a.startDate));
+      return mine;
+    });
+  },
+);

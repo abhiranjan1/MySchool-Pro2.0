@@ -1,8 +1,17 @@
-import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/domain/entities/attendance_entity.dart';
 import 'package:edu_connect/domain/repositories/attendance_repository.dart';
 import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+// Used to default to a single hardcoded 'Class 10 / Section A' (the only
+// class that ever existed in the demo data), so taking attendance always
+// operated on that one class regardless of which class/section the teacher
+// actually picked. Classes/sections are now school-defined master data (see
+// ClassSectionSetupScreen) — TakeAttendanceScreen sets a real value as soon
+// as it loads the school's own class list.
+final attendanceClassIdProvider = StateProvider<String>((ref) => '');
+final attendanceSectionIdProvider = StateProvider<String>((ref) => '');
 
 class AttendanceDayState {
   const AttendanceDayState({
@@ -35,16 +44,16 @@ class AttendanceNotifier extends AsyncNotifier<AttendanceDayState> {
     final normalized = DateTime(date.year, date.month, date.day);
 
     final records = await repo.getAttendanceByDate(
-      schoolId: MockData.schoolId,
-      classId: MockData.class10Id,
-      sectionId: MockData.sectionAId,
+      schoolId: ref.read(currentSchoolIdProvider),
+      classId: ref.read(attendanceClassIdProvider),
+      sectionId: ref.read(attendanceSectionIdProvider),
       date: normalized,
     );
 
     final stats = await repo.getClassAttendanceStats(
-      schoolId: MockData.schoolId,
-      classId: MockData.class10Id,
-      sectionId: MockData.sectionAId,
+      schoolId: ref.read(currentSchoolIdProvider),
+      classId: ref.read(attendanceClassIdProvider),
+      sectionId: ref.read(attendanceSectionIdProvider),
       date: normalized,
     );
 
@@ -65,6 +74,12 @@ class AttendanceNotifier extends AsyncNotifier<AttendanceDayState> {
     await refresh();
   }
 
+  Future<void> setClassAndSection(String classId, String sectionId) async {
+    ref.read(attendanceClassIdProvider.notifier).state = classId;
+    ref.read(attendanceSectionIdProvider.notifier).state = sectionId;
+    await refresh();
+  }
+
   /// Persists one day's roster of attendance marks for the current
   /// class/section, then reloads so [attendanceProvider] reflects it.
   Future<void> markAttendance({
@@ -76,9 +91,9 @@ class AttendanceNotifier extends AsyncNotifier<AttendanceDayState> {
     final normalized = DateTime(date.year, date.month, date.day);
 
     await repo.markAttendance(
-      schoolId: MockData.schoolId,
-      classId: MockData.class10Id,
-      sectionId: MockData.sectionAId,
+      schoolId: ref.read(currentSchoolIdProvider),
+      classId: ref.read(attendanceClassIdProvider),
+      sectionId: ref.read(attendanceSectionIdProvider),
       date: normalized,
       records: records,
       markedBy: markedBy,

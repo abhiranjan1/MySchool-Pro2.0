@@ -1,10 +1,11 @@
+import 'package:edu_connect/core/services/cloud_functions_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/teacher_entity.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/presentation/providers/teacher_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,6 +33,7 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
     final subjectController = TextEditingController();
     final phoneController = TextEditingController();
     final emailController = TextEditingController();
+    final passwordController = TextEditingController();
     String department = 'General';
     const departments = [
       'General',
@@ -105,6 +107,26 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
                         controller: emailController,
                         keyboardType: TextInputType.emailAddress,
                         decoration: const InputDecoration(labelText: 'Email'),
+                        validator: (v) {
+                          final value = v?.trim() ?? '';
+                          if (value.isEmpty) return 'Email is required for login';
+                          if (!value.contains('@') || !value.contains('.')) {
+                            return 'Enter a valid email address';
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: passwordController,
+                        obscureText: true,
+                        decoration: const InputDecoration(
+                          labelText: 'Temporary password',
+                          helperText: 'At least 6 characters.',
+                        ),
+                        validator: (v) => (v == null || v.length < 6)
+                            ? 'Password must be at least 6 characters'
+                            : null,
                       ),
                     ],
                   ),
@@ -138,26 +160,44 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
         .map((s) => s.trim())
         .where((s) => s.isNotEmpty)
         .toList();
-
-    final teacher = TeacherEntity(
-      id: newId,
-      userId: 'user_$newId',
-      schoolId: MockData.schoolId,
-      employeeId: 'EMP${now.millisecondsSinceEpoch}',
-      firstName: firstNameController.text.trim(),
-      lastName: lastNameController.text.trim(),
-      subjects: subjects,
-      department: department,
-      phone: phoneController.text.trim().nullIfEmpty,
-      email: emailController.text.trim().nullIfEmpty,
-      isActive: true,
-      joiningDate: now,
-    );
+    final fullName =
+        '${firstNameController.text.trim()} ${lastNameController.text.trim()}'
+            .trim();
 
     try {
+      // Create the teacher's real login first, so the teacher record can
+      // carry their actual uid instead of a placeholder — this screen
+      // previously only ever created a TeacherEntity with a fake userId,
+      // so nobody added here could ever actually sign in.
+      final uid = await CloudFunctionsService.instance.createSchoolUser(
+        role: 'teacher',
+        name: fullName,
+        email: emailController.text.trim(),
+        password: passwordController.text,
+        phone: phoneController.text.trim().nullIfEmpty,
+      );
+
+      final teacher = TeacherEntity(
+        id: newId,
+        userId: uid,
+        schoolId: ref.read(currentSchoolIdProvider),
+        employeeId: 'EMP${now.millisecondsSinceEpoch}',
+        firstName: firstNameController.text.trim(),
+        lastName: lastNameController.text.trim(),
+        subjects: subjects,
+        department: department,
+        phone: phoneController.text.trim().nullIfEmpty,
+        email: emailController.text.trim().nullIfEmpty,
+        isActive: true,
+        joiningDate: now,
+      );
+
       await ref.read(teacherListProvider.notifier).addTeacher(teacher);
       if (!mounted) return;
-      context.showSuccessSnackBar('${teacher.fullName} added');
+      context.showSuccessSnackBar('${teacher.fullName} added — login created');
+    } on CloudFunctionsUnavailable catch (e) {
+      if (!mounted) return;
+      context.showErrorSnackBar('Could not create login: $e');
     } catch (e) {
       if (!mounted) return;
       context.showErrorSnackBar('Could not add teacher: $e');

@@ -1,4 +1,5 @@
 import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/domain/entities/library_book_entity.dart';
 import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,7 +15,7 @@ class LibraryBooksNotifier extends AsyncNotifier<List<LibraryBookEntity>> {
 
   Future<List<LibraryBookEntity>> _fetch() async {
     final repo = ref.read(libraryRepositoryProvider);
-    return repo.getBooks(schoolId: MockData.schoolId);
+    return repo.getBooks(schoolId: ref.read(currentSchoolIdProvider));
   }
 
   Future<void> refresh() async {
@@ -34,7 +35,7 @@ class IssuedBooksNotifier extends AsyncNotifier<List<IssuedBookEntity>> {
 
   Future<List<IssuedBookEntity>> _fetch() async {
     final repo = ref.read(libraryRepositoryProvider);
-    return repo.getIssuedBooks(schoolId: MockData.schoolId);
+    return repo.getIssuedBooks(schoolId: ref.read(currentSchoolIdProvider));
   }
 
   Future<void> refresh() async {

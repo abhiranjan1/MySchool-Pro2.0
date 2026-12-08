@@ -1,7 +1,8 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/core/widgets/shimmer_loading.dart';
+import 'package:edu_connect/domain/entities/leave_request_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/providers/leave_provider.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +47,9 @@ class _TeacherLeaveRequestScreenState
     }
   }
 
-  void _submit() {
+  bool _submitting = false;
+
+  Future<void> _submit() async {
     final currentUser = ref.read(currentUserProvider);
     if (currentUser == null) return;
     if (_from == null || _to == null) {
@@ -58,31 +61,39 @@ class _TeacherLeaveRequestScreenState
       return;
     }
 
-    ref.read(leaveRequestsProvider.notifier).submit(
-          requesterId: currentUser.id,
-          requesterName: currentUser.displayName,
-          requesterRole: 'teacher',
-          leaveType: _leaveType,
-          startDate: _from!,
-          endDate: _to!,
-          reason: _reason.text.trim(),
-        );
-
-    setState(() {
-      _from = null;
-      _to = null;
-      _reason.clear();
-    });
-    context.showSuccessSnackBar('Leave request submitted for approval');
+    setState(() => _submitting = true);
+    try {
+      await ref.read(leaveRequestsProvider.notifier).submit(
+            requesterId: currentUser.id,
+            requesterName: currentUser.displayName,
+            requesterRole: 'teacher',
+            leaveType: _leaveType,
+            startDate: _from!,
+            endDate: _to!,
+            reason: _reason.text.trim(),
+          );
+      if (!mounted) return;
+      setState(() {
+        _from = null;
+        _to = null;
+        _reason.clear();
+      });
+      context.showSuccessSnackBar('Leave request submitted for approval');
+    } catch (e) {
+      if (!mounted) return;
+      context.showErrorSnackBar('Could not submit request: $e');
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
   }
 
-  Color _statusColor(String status) {
+  Color _statusColor(LeaveRequestStatus status) {
     switch (status) {
-      case 'approved':
+      case LeaveRequestStatus.approved:
         return AppColors.success;
-      case 'rejected':
+      case LeaveRequestStatus.rejected:
         return AppColors.error;
-      default:
+      case LeaveRequestStatus.pending:
         return AppColors.warning;
     }
   }
@@ -90,8 +101,8 @@ class _TeacherLeaveRequestScreenState
   @override
   Widget build(BuildContext context) {
     final currentUser = ref.watch(currentUserProvider);
-    final myRequests = currentUser == null
-        ? const <MockLeaveRequest>[]
+    final myRequestsAsync = currentUser == null
+        ? const AsyncValue<List<LeaveRequestEntity>>.data(<LeaveRequestEntity>[])
         : ref.watch(myLeaveRequestsProvider(currentUser.id));
 
     return ListView(
@@ -151,9 +162,15 @@ class _TeacherLeaveRequestScreenState
               ),
               const SizedBox(height: 16),
               FilledButton.icon(
-                onPressed: _submit,
-                icon: const Icon(Icons.send),
-                label: const Text('Submit Request'),
+                onPressed: _submitting ? null : _submit,
+                icon: _submitting
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.send),
+                label: Text(_submitting ? 'Submitting...' : 'Submit Request'),
               ),
             ],
           ),
@@ -161,32 +178,53 @@ class _TeacherLeaveRequestScreenState
         const SizedBox(height: 24),
         Text('Recent Requests', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
-        if (myRequests.isEmpty)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 8),
-            child: Text('No leave requests yet.'),
-          )
-        else
-          ...myRequests.map(
-            (r) => _historyTile(
-              _leaveTypes[r.leaveType] ?? r.leaveType,
-              '${r.startDate.day}/${r.startDate.month} – ${r.endDate.day}/${r.endDate.month}',
-              r.status,
-              _statusColor(r.status),
-            ),
+        myRequestsAsync.when(
+          loading: () => const ShimmerList(padding: EdgeInsets.only(top: 4)),
+          error: (error, _) => Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text('Could not load requests: $error'),
           ),
+          data: (myRequests) {
+            if (myRequests.isEmpty) {
+              return const Padding(
+                padding: EdgeInsets.symmetric(vertical: 8),
+                child: Text('No leave requests yet.'),
+              );
+            }
+            return Column(
+              children: myRequests
+                  .map(
+                    (r) => _historyTile(
+                      _leaveTypes[r.leaveType] ?? r.leaveType,
+                      '${r.startDate.day}/${r.startDate.month} – ${r.endDate.day}/${r.endDate.month}',
+                      r.status,
+                      _statusColor(r.status),
+                    ),
+                  )
+                  .toList(),
+            );
+          },
+        ),
       ],
     );
   }
 
-  Widget _historyTile(String type, String dates, String status, Color color) {
+  Widget _historyTile(
+    String type,
+    String dates,
+    LeaveRequestStatus status,
+    Color color,
+  ) {
     return GlassCard(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
         title: Text(type),
         subtitle: Text(dates),
         trailing: Chip(
-          label: Text(status.capitalize(), style: TextStyle(color: color, fontSize: 12)),
+          label: Text(
+            status.name.capitalize(),
+            style: TextStyle(color: color, fontSize: 12),
+          ),
           backgroundColor: color.withValues(alpha: 0.12),
         ),
       ),

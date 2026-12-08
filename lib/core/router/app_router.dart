@@ -17,12 +17,14 @@ import 'package:edu_connect/presentation/screens/admin/admission_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/analytics_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/attendance_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/certificates_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/class_section_setup_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/events_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/exams_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/fees_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/homework_admin_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/hostel_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/inventory_screen.dart';
+import 'package:edu_connect/presentation/screens/admin/leave_approvals_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/library_admin_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/notices_screen.dart';
 import 'package:edu_connect/presentation/screens/admin/parents_screen.dart';
@@ -187,6 +189,8 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/admin/exams', builder: (_, __) => const ExamsScreen()),
           GoRoute(path: '/admin/transport', builder: (_, __) => const TransportAdminScreen()),
           GoRoute(path: '/admin/library', builder: (_, __) => const LibraryAdminScreen()),
+          GoRoute(path: '/admin/leave', builder: (_, __) => const AdminLeaveApprovalsScreen()),
+          GoRoute(path: '/admin/classes', builder: (_, __) => const ClassSectionSetupScreen()),
           GoRoute(path: '/admin/hostel', builder: (_, __) => const HostelScreen()),
           GoRoute(path: '/admin/staff', builder: (_, __) => const StaffScreen()),
           GoRoute(path: '/admin/timetable', builder: (_, __) => const TimetableScreen()),
@@ -249,6 +253,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/student/results', builder: (_, __) => const StudentResultsScreen()),
           GoRoute(path: '/student/timetable', builder: (_, __) => const StudentTimetableScreen()),
           GoRoute(path: '/student/notices', builder: (_, __) => const StudentNoticesScreen()),
+          GoRoute(path: '/student/leave', builder: (_, __) => const StudentLeaveRequestScreen()),
           GoRoute(
             path: '/student/chat',
             builder: (_, __) => const ChatListScreen(threadRoutePrefix: '/student/chat/thread'),

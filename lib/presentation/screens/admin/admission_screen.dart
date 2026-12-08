@@ -1,11 +1,24 @@
+import 'package:edu_connect/core/services/cloud_functions_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/domain/entities/parent_entity.dart';
 import 'package:edu_connect/domain/entities/student_entity.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
+import 'package:edu_connect/presentation/providers/parent_provider.dart';
+import 'package:edu_connect/presentation/providers/repository_providers.dart';
+import 'package:edu_connect/presentation/providers/school_provider.dart';
 import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Admission form: creates the student's record AND their real login (and,
+/// optionally, a real login for their parent) in one step.
+///
+/// Previously this only ever wrote a StudentEntity with a fake placeholder
+/// userId ('user_student_...') and stuffed the parent's name/phone/email
+/// into a free-form metadata map — nobody admitted this way could actually
+/// sign in, and no ParentEntity was ever created, so the Parents screen
+/// (which only ever lists parents, with no "add" of its own) stayed empty.
 class AdmissionScreen extends ConsumerStatefulWidget {
   const AdmissionScreen({super.key});
 
@@ -17,25 +30,28 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
   final _formKey = GlobalKey<FormState>();
   final _fullNameController = TextEditingController();
   final _dobController = TextEditingController();
+  final _studentEmailController = TextEditingController();
+  final _studentPasswordController = TextEditingController();
   final _parentNameController = TextEditingController();
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
+  final _parentPasswordController = TextEditingController();
   final _addressController = TextEditingController();
 
   String? _selectedClass;
   String? _selectedSection;
   bool _submitting = false;
 
-  static const _classes = ['Nursery', '1', '6', '9', '11'];
-  static const _sections = ['A', 'B', 'C'];
-
   @override
   void dispose() {
     _fullNameController.dispose();
     _dobController.dispose();
+    _studentEmailController.dispose();
+    _studentPasswordController.dispose();
     _parentNameController.dispose();
     _phoneController.dispose();
     _emailController.dispose();
+    _parentPasswordController.dispose();
     _addressController.dispose();
     super.dispose();
   }
@@ -56,46 +72,112 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
     final lastName = nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
     final now = DateTime.now();
     final newId = 'student_${now.millisecondsSinceEpoch}';
-
-    final student = StudentEntity(
-      id: newId,
-      userId: 'user_$newId',
-      schoolId: MockData.schoolId,
-      admissionNumber: 'ADM${now.millisecondsSinceEpoch}',
-      firstName: firstName,
-      lastName: lastName,
-      classId: 'class_${_selectedClass!.toLowerCase()}',
-      sectionId: 'section_${_selectedSection!.toLowerCase()}',
-      isActive: true,
-      createdAt: now,
-      address: _addressController.text.trim().isEmpty
-          ? null
-          : _addressController.text.trim(),
-      metadata: {
-        'parentName': _parentNameController.text.trim(),
-        'parentPhone': _phoneController.text.trim(),
-        'parentEmail': _emailController.text.trim(),
-        'dateOfBirth': _dobController.text.trim(),
-      },
-    );
+    final schoolId = ref.read(currentSchoolIdProvider);
 
     try {
+      // 1. Create the student's real login first, so the student record
+      // can carry their actual uid instead of a placeholder.
+      final studentUid = await CloudFunctionsService.instance.createSchoolUser(
+        role: 'student',
+        name: _fullNameController.text.trim(),
+        email: _studentEmailController.text.trim(),
+        password: _studentPasswordController.text,
+      );
+
+      // 2. Optionally create the parent's login + profile too, if their
+      // email and a password were given.
+      String? parentUid;
+      if (_emailController.text.trim().isNotEmpty &&
+          _parentPasswordController.text.isNotEmpty) {
+        parentUid = await CloudFunctionsService.instance.createSchoolUser(
+          role: 'parent',
+          name: _parentNameController.text.trim().isEmpty
+              ? '${_fullNameController.text.trim()}\'s Parent'
+              : _parentNameController.text.trim(),
+          email: _emailController.text.trim(),
+          password: _parentPasswordController.text,
+          phone: _phoneController.text.trim(),
+        );
+      }
+
+      final student = StudentEntity(
+        id: newId,
+        userId: studentUid,
+        schoolId: schoolId,
+        admissionNumber: 'ADM${now.millisecondsSinceEpoch}',
+        firstName: firstName,
+        lastName: lastName,
+        classId: 'class_${_selectedClass!.toLowerCase()}',
+        sectionId: 'section_${_selectedSection!.toLowerCase()}',
+        isActive: true,
+        createdAt: now,
+        address: _addressController.text.trim().isEmpty
+            ? null
+            : _addressController.text.trim(),
+        parentIds: parentUid == null ? const [] : ['parent_$parentUid'],
+        metadata: {
+          'parentName': _parentNameController.text.trim(),
+          'parentPhone': _phoneController.text.trim(),
+          'parentEmail': _emailController.text.trim(),
+          'dateOfBirth': _dobController.text.trim(),
+        },
+      );
+
       await ref.read(studentListProvider.notifier).addStudent(student);
+
+      if (parentUid != null) {
+        final parentNameParts = _parentNameController.text.trim().isEmpty
+            ? ['Parent']
+            : _parentNameController.text.trim().split(' ');
+        await ref.read(parentRepositoryProvider).createParent(
+              ParentEntity(
+                id: 'parent_$parentUid',
+                userId: parentUid,
+                schoolId: schoolId,
+                firstName: parentNameParts.first,
+                lastName: parentNameParts.length > 1
+                    ? parentNameParts.sublist(1).join(' ')
+                    : '',
+                phone: _phoneController.text.trim().isEmpty
+                    ? null
+                    : _phoneController.text.trim(),
+                email: _emailController.text.trim(),
+                childrenIds: [newId],
+                isActive: true,
+              ),
+            );
+        ref.invalidate(parentListProvider);
+      }
+
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${student.fullName} admitted successfully')),
+        SnackBar(
+          content: Text(
+            parentUid != null
+                ? '${student.fullName} admitted — student and parent logins created'
+                : '${student.fullName} admitted — student login created',
+          ),
+        ),
       );
       _formKey.currentState?.reset();
       _fullNameController.clear();
       _dobController.clear();
+      _studentEmailController.clear();
+      _studentPasswordController.clear();
       _parentNameController.clear();
       _phoneController.clear();
       _emailController.clear();
+      _parentPasswordController.clear();
       _addressController.clear();
       setState(() {
         _selectedClass = null;
         _selectedSection = null;
       });
+    } on CloudFunctionsUnavailable catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not create login: $e')));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -108,6 +190,8 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final schoolAsync = ref.watch(currentSchoolProvider);
+
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -145,34 +229,54 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                       : null,
                 ),
                 const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: DropdownButtonFormField<String>(
-                        value: _selectedClass,
-                        decoration: const InputDecoration(labelText: 'Class'),
-                        items: _classes
-                            .map(
-                              (c) => DropdownMenuItem(value: c, child: Text(c)),
-                            )
-                            .toList(),
-                        onChanged: (v) => setState(() => _selectedClass = v),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: DropdownButtonFormField<String>(
-                        value: _selectedSection,
-                        decoration: const InputDecoration(labelText: 'Section'),
-                        items: _sections
-                            .map(
-                              (s) => DropdownMenuItem(value: s, child: Text(s)),
-                            )
-                            .toList(),
-                        onChanged: (v) => setState(() => _selectedSection = v),
-                      ),
-                    ),
-                  ],
+                schoolAsync.when(
+                  loading: () => const LinearProgressIndicator(),
+                  error: (e, _) => Text('Could not load classes: $e'),
+                  data: (school) {
+                    final classes = school?.classes ?? const [];
+                    final sections = school?.sections ?? const [];
+                    if (classes.isEmpty || sections.isEmpty) {
+                      return Text(
+                        'No classes/sections set up yet. Go to '
+                        '"Classes & Sections" from the dashboard to add them '
+                        'before admitting students.',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: AppColors.error,
+                            ),
+                      );
+                    }
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            value: _selectedClass,
+                            decoration: const InputDecoration(labelText: 'Class'),
+                            items: classes
+                                .map(
+                                  (c) =>
+                                      DropdownMenuItem(value: c, child: Text(c)),
+                                )
+                                .toList(),
+                            onChanged: (v) => setState(() => _selectedClass = v),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            value: _selectedSection,
+                            decoration: const InputDecoration(labelText: 'Section'),
+                            items: sections
+                                .map(
+                                  (s) =>
+                                      DropdownMenuItem(value: s, child: Text(s)),
+                                )
+                                .toList(),
+                            onChanged: (v) => setState(() => _selectedSection = v),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
@@ -193,11 +297,57 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                 ),
                 const SizedBox(height: 20),
                 const Text(
+                  'Student login',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'How the student will sign in to the app.',
+                  style: TextStyle(fontSize: 12),
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _studentEmailController,
+                  decoration: const InputDecoration(labelText: "Student's email"),
+                  keyboardType: TextInputType.emailAddress,
+                  validator: (v) {
+                    final value = v?.trim() ?? '';
+                    if (value.isEmpty) return "Student's email is required";
+                    if (!value.contains('@') || !value.contains('.')) {
+                      return 'Enter a valid email address';
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _studentPasswordController,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Temporary password',
+                    helperText: 'At least 6 characters.',
+                  ),
+                  validator: (v) => (v == null || v.length < 6)
+                      ? 'Password must be at least 6 characters'
+                      : null,
+                ),
+                const SizedBox(height: 20),
+                const Text(
                   'Parent / Guardian',
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     color: AppColors.primary,
                   ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Fill in the password too if they should also get a login '
+                  'of their own — leave it blank to just record their '
+                  'contact details for now.',
+                  style: TextStyle(fontSize: 12),
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
@@ -215,6 +365,18 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                   controller: _emailController,
                   decoration: const InputDecoration(labelText: 'Email'),
                   keyboardType: TextInputType.emailAddress,
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _parentPasswordController,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: "Parent's password (optional)",
+                    helperText: 'At least 6 characters, if set.',
+                  ),
+                  validator: (v) => (v != null && v.isNotEmpty && v.length < 6)
+                      ? 'Password must be at least 6 characters'
+                      : null,
                 ),
                 const SizedBox(height: 20),
                 const Text(

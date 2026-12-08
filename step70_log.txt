@@ -1,0 +1,144 @@
+=== step70: Android SDK cmdline-tools setup (retry correct URL) === 
+=== downloading Android commandline-tools (build 14742923) === 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  143M    0  187k    0     0   204k      0  0:11:59 --:--:--  0:11:59  204k  2  143M    2 3791k    0     0  1978k      0  0:01:14  0:00:01  0:01:13 1980k  5  143M    5 8095k    0     0  2774k      0  0:00:52  0:00:02  0:00:50 2777k  9  143M    9 12.9M    0     0  3387k      0  0:00:43  0:00:03  0:00:40 3388k 12  143M   12 17.9M    0     0  3690k      0  0:00:39  0:00:04  0:00:35 3692k 15  143M   15 22.5M    0     0  3842k      0  0:00:38  0:00:06  0:00:32 4501k 18  143M   18 26.1M    0     0  3871k      0  0:00:37  0:00:06  0:00:31 4597k 21  143M   21 31.0M    0     0  4015k      0  0:00:36  0:00:07  0:00:29 4738k 25  143M   25 36.2M    0     0  4162k      0  0:00:35  0:00:08  0:00:27 4768k 28  143M   28 40.8M    0     0  4207k      0  0:00:34  0:00:09  0:00:25 4727k 31  143M   31 45.7M    0     0  4268k      0  0:00:34  0:00:10  0:00:24 4782k 34  143M   34 49.3M    0     0  4239k      0  0:00:34  0:00:11  0:00:23 4748k 37  143M   37 54.4M    0     0  4313k      0  0:00:34  0:00:12  0:00:22 4786k 41  143M   41 59.3M    0     0  4333k      0  0:00:33  0:00:14  0:00:19 4634k 44  143M   44 63.3M    0     0  4346k      0  0:00:33  0:00:14  0:00:19 4622k 46  143M   46 67.4M    0     0  4338k      0  0:00:33  0:00:15  0:00:18 4493k 49  143M   49 70.8M    0     0  4289k      0  0:00:34  0:00:16  0:00:18 4409k 52  143M   52 75.2M    0     0  4303k      0  0:00:34  0:00:17  0:00:17 4276k 56  143M   56 80.6M    0     0  4356k      0  0:00:33  0:00:18  0:00:15 4420k 59  143M   59 85.0M    0     0  4371k      0  0:00:33  0:00:19  0:00:14 4443k 62  143M   62 89.5M    0     0  4382k      0  0:00:33  0:00:20  0:00:13 4523k 65  143M   65 93.6M    0     0  4374k      0  0:00:33  0:00:21  0:00:12 4663k 68  143M   68 97.7M    0     0  4365k      0  0:00:33  0:00:22  0:00:11 4587k 71  143M   71  102M    0     0  4395k      0  0:00:33  0:00:23  0:00:10 4546k 75  143M   75  108M    0     0  4443k      0  0:00:33  0:00:24  0:00:09 4732k 77  143M   77  111M    0     0  4394k      0  0:00:33  0:00:25  0:00:08 4444k 79  143M   79  114M    0     0  4354k      0  0:00:33  0:00:26  0:00:07 4264k 83  143M   83  119M    0     0  4390k      0  0:00:33  0:00:27  0:00:06 4508k 86  143M   86  124M    0     0  4401k      0  0:00:33  0:00:28  0:00:05 4427k 89  143M   89  128M    0     0  4394k      0  0:00:33  0:00:29  0:00:04 4150k 91  143M   91  131M    0     0  4363k      0  0:00:33  0:00:30  0:00:03 4203k 93  143M   93  133M    0     0  4289k      0  0:00:34  0:00:31  0:00:03 3943k 94  143M   94  135M    0     0  4214k      0  0:00:34  0:00:32  0:00:02 3219k 96  143M   96  138M    0     0  4193k      0  0:00:35  0:00:33  0:00:02 2969k 99  143M   99  142M    0     0  4168k      0  0:00:35  0:00:34  0:00:01 2814k100  143M  100  143M    0     0  4177k      0  0:00:35  0:00:35 --:--:-- 2826k
+zip size: 150532528 bytes 
+=== extracting commandline-tools === 
+C:\Android\clt_tmp2\cmdline-tools\NOTICE.txt
+C:\Android\clt_tmp2\cmdline-tools\source.properties
+C:\Android\clt_tmp2\cmdline-tools\bin\apkanalyzer.bat
+C:\Android\clt_tmp2\cmdline-tools\bin\avdmanager.bat
+C:\Android\clt_tmp2\cmdline-tools\bin\d8.bat
+C:\Android\clt_tmp2\cmdline-tools\bin\lint.bat
+C:\Android\clt_tmp2\cmdline-tools\bin\profgen.bat
+C:\Android\clt_tmp2\cmdline-tools\bin\r8.bat
+C:\Android\clt_tmp2\cmdline-tools\bin\resourceshrinker.bat
+C:\Android\clt_tmp2\cmdline-tools\bin\retrace.bat
+C:\Android\clt_tmp2\cmdline-tools\bin\screenshot2.bat
+C:\Android\clt_tmp2\cmdline-tools\bin\sdkmanager.bat
+C:\Android\clt_tmp2\cmdline-tools\lib\apkanalyzer-classpath.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\avdmanager-classpath.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\d8-classpath.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\lint-classpath.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\profgen-classpath.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\r8-classpath.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\r8.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\README
+C:\Android\clt_tmp2\cmdline-tools\lib\resourceshrinker-classpath.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\retrace-classpath.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\screenshot2-classpath.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdkmanager-classpath.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\analytics-library\protos\src\main\proto\proto.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\analytics-library\shared\tools.analytics-shared.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\analytics-library\tracker\tools.analytics-tracker.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\annotations\annotations.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\apkparser\tools.binary-resources.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\apkparser\analyzer\analyzer.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\apkparser\cli\analyzer-cli.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\build-system\aapt2-proto\aapt2-proto.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\build-system\builder-model\builder-model.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\build-system\manifest-merger\tools.manifest-merger.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\build-system\shrinker\libshrinker.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\common\tools.common.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\ddmlib\tools.ddmlib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\device_validator\tools.dvlib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\archive-patcher\explainer.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\archive-patcher\generator.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\archive-patcher\shared.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\android\tools\smali\smali-baksmali\3.0.9\smali-baksmali-3.0.9.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\android\tools\smali\smali-dexlib2\3.0.9\smali-dexlib2-3.0.9.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\android\tools\smali\smali-util\3.0.9\smali-util-3.0.9.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\beust\jcommander\1.78\jcommander-1.78.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\google\code\gson\gson\2.11.0\gson-2.11.0.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\google\errorprone\error_prone_annotations\2.36.0\error_prone_annotations-2.36.0.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\google\guava\failureaccess\1.0.2\failureaccess-1.0.2.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\google\guava\guava\33.3.1-jre\guava-33.3.1-jre.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\google\jimfs\jimfs\1.1\jimfs-1.1.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\google\protobuf\protobuf-java\3.25.5\protobuf-java-3.25.5.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\sun\istack\istack-commons-runtime\3.0.8\istack-commons-runtime-3.0.8.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\com\sun\xml\fastinfoset\FastInfoset\1.2.16\FastInfoset-1.2.16.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\commons-codec\commons-codec\1.17.1\commons-codec-1.17.1.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\commons-io\commons-io\2.16.1\commons-io-2.16.1.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\commons-logging\commons-logging\1.2\commons-logging-1.2.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\jakarta\activation\jakarta.activation-api\1.2.1\jakarta.activation-api-1.2.1.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\jakarta\xml\bind\jakarta.xml.bind-api\2.3.2\jakarta.xml.bind-api-2.3.2.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\javax\inject\javax.inject\1\javax.inject-1.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\lint-psi\intellij-core\intellij-core-mvn.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\lint-psi\kotlin-compiler\kotlin-compiler-mvn.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\lint-psi\uast\uast.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\net\java\dev\jna\jna\5.6.0\jna-5.6.0.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\net\java\dev\jna\jna-platform\5.6.0\jna-platform-5.6.0.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\net\sf\jopt-simple\jopt-simple\4.9\jopt-simple-4.9.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\net\sf\kxml\kxml2\2.3.0\kxml2-2.3.0.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\apache\commons\commons-compress\1.27.1\commons-compress-1.27.1.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\apache\commons\commons-lang3\3.16.0\commons-lang3-3.16.0.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\apache\httpcomponents\httpclient\4.5.14\httpclient-4.5.14.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\apache\httpcomponents\httpmime\4.5.6\httpmime-4.5.6.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\bouncycastle\bcpkix-jdk18on\1.79\bcpkix-jdk18on-1.79.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\bouncycastle\bcprov-jdk18on\1.79\bcprov-jdk18on-1.79.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\bouncycastle\bcutil-jdk18on\1.79\bcutil-jdk18on-1.79.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\checkerframework\checker-qual\3.43.0\checker-qual-3.43.0.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\glassfish\jaxb\jaxb-runtime\2.3.2\jaxb-runtime-2.3.2.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\glassfish\jaxb\txw2\2.3.2\txw2-2.3.2.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\jetbrains\annotations\23.0.0\annotations-23.0.0.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\jetbrains\kotlin\kotlin-reflect\2.2.10\kotlin-reflect-2.2.10.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\jetbrains\kotlin\kotlin-stdlib\2.2.10\kotlin-stdlib-2.2.10.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\jetbrains\kotlin\kotlin-stdlib-common\1.9.10\kotlin-stdlib-common-1.9.10.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\jetbrains\kotlin\kotlin-stdlib-jdk7\2.2.10\kotlin-stdlib-jdk7-2.2.10.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\jetbrains\kotlin\kotlin-stdlib-jdk8\2.2.10\kotlin-stdlib-jdk8-2.2.10.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\jetbrains\kotlinx\kotlinx-cli-jvm\0.3.1\kotlinx-cli-jvm-0.3.1.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\jetbrains\kotlinx\kotlinx-coroutines-core\1.9.0\kotlinx-coroutines-core-1.9.0.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\jetbrains\kotlinx\kotlinx-coroutines-core-jvm\1.9.0\kotlinx-coroutines-core-jvm-1.9.0.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\jvnet\staxex\stax-ex\1.8.1\stax-ex-1.8.1.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\ow2\asm\asm\9.8\asm-9.8.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\ow2\asm\asm-analysis\9.8\asm-analysis-9.8.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\ow2\asm\asm-commons\9.8\asm-commons-9.8.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\external\org\ow2\asm\asm-tree\9.8\asm-tree-9.8.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\layoutlib-api\tools.layoutlib-api.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\lint\lint-checks-proto.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\lint\tools.lint-api.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\lint\tools.lint-checks.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\lint\tools.lint-model.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\lint\cli\cli.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\misc\screenshot2\libscreenshot2lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\profgen\profgen\libprofgen.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\profgen\profgen-cli\libprofgen-cli-lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\repository\libgeneric-1.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\repository\libgeneric-2.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\repository\librepo-common-1.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\repository\librepo-common-2.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\repository\librepo-sites-common-1.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\repository\repository-core.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\repository\tools.repository.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdk-common\tools.sdk-common.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libavdmanager_lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-addon-1.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-addon-2.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-addon-3.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-common-1.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-common-2.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-common-3.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-repository-1.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-repository-2.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-repository-3.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-sites-list-1.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-sites-list-2.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-sites-list-3.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-sites-list-4.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-sites-list-5.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-sites-list-6.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-sysimg-1.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-sysimg-2.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-sysimg-3.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdk-sysimg-4.lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\libsdkmanager_lib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\sdklib.core.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\sdklib\tools.sdklib.jar
+C:\Android\clt_tmp2\cmdline-tools\lib\zipflinger\zipflinger.jar
+135 File(s) copied
+SDKMGR=C:\Android\sdk\cmdline-tools\latest\bin\sdkmanager.bat 

@@ -1,0 +1,71 @@
+=== step73: write key.properties + build appbundle + apk (release) === 
+=== writing android\key.properties === 
+=== key.properties written, contents: === 
+storePassword=43qnQj100Mn5glgHyu5LENej
+keyPassword=43qnQj100Mn5glgHyu5LENej
+keyAlias=upload
+storeFile=C:/MySchool-Pro2.0/android/upload-keystore.jks
+=== flutter build appbundle --release === 
+[1/1] Android SDK
+  ├─ [1/6] android-arm-profile/windows-x64                       1,519ms
+  ├─ [2/6] android-arm-release/windows-x64                         716ms
+  ├─ [3/6] android-arm64-profile/windows-x64                       907ms
+  ├─ [4/6] android-arm64-release/windows-x64                       666ms
+  ├─ [5/6] android-x64-profile/windows-x64                         696ms
+  └─ [6/6] android-x64-release/windows-x64                         527ms
+Running Gradle task 'bundleRelease'...                          
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file 'C:\MySchool-Pro2.0\android\app\build.gradle.kts' line: 4
+
+* What went wrong:
+An exception occurred applying plugin request [id: 'dev.flutter.flutter-gradle-plugin']
+> Failed to apply plugin 'dev.flutter.flutter-gradle-plugin'.
+   > Error: Your project's Gradle version (9.1.0) is lower than Flutter's minimum supported version of 9.3.1. Please upgrade your Gradle version. 
+     Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+     Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at C:\MySchool-Pro2.0\android/gradle/wrapper/gradle-wrapper.properties. 
+     For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (Powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 5m 32s
+Running Gradle task 'bundleRelease'...                            332.4s
+Gradle task bundleRelease failed with exit code 1
+appbundle exit code: 1 
+=== flutter build apk --release === 
+Running Gradle task 'assembleRelease'...                        
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file 'C:\MySchool-Pro2.0\android\app\build.gradle.kts' line: 4
+
+* What went wrong:
+An exception occurred applying plugin request [id: 'dev.flutter.flutter-gradle-plugin']
+> Failed to apply plugin 'dev.flutter.flutter-gradle-plugin'.
+   > Error: Your project's Gradle version (9.1.0) is lower than Flutter's minimum supported version of 9.3.1. Please upgrade your Gradle version. 
+     Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+     Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at C:\MySchool-Pro2.0\android/gradle/wrapper/gradle-wrapper.properties. 
+     For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (Powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3s
+Running Gradle task 'assembleRelease'...                            4.2s
+Gradle task assembleRelease failed with exit code 1
+apk exit code: 1 
+=== DONE === 

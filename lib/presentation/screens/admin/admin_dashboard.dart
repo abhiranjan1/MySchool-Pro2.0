@@ -165,6 +165,16 @@ class AdminDashboard extends ConsumerWidget {
       ),
       (label: 'Library', icon: Icons.local_library, path: '/admin/library'),
       (label: 'Analytics', icon: Icons.insights, path: '/admin/analytics'),
+      (
+        label: 'Leave Requests',
+        icon: Icons.event_busy,
+        path: '/admin/leave',
+      ),
+      (
+        label: 'Classes & Sections',
+        icon: Icons.class_outlined,
+        path: '/admin/classes',
+      ),
     ];
 
     return GridView.builder(

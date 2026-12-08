@@ -1,12 +1,14 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/utils/class_section_ids.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
-import 'package:edu_connect/data/mock/mock_data.dart';
 import 'package:edu_connect/domain/entities/online_class_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/presentation/providers/online_class_provider.dart';
+import 'package:edu_connect/presentation/providers/school_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -14,6 +16,9 @@ import 'package:url_launcher/url_launcher.dart';
 
 /// Lets a teacher schedule a live session (hosted on an external provider —
 /// this app has no built-in video calling) and start/join it when it's time.
+/// Previously this always scheduled against a single hardcoded "Class 10 /
+/// Section A" — now the teacher picks which of the school's own
+/// classes/sections the session is for.
 class OnlineClassTeacherScreen extends ConsumerWidget {
   const OnlineClassTeacherScreen({super.key});
 
@@ -30,7 +35,12 @@ class OnlineClassTeacherScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _openScheduleDialog(BuildContext context, WidgetRef ref) async {
+  Future<void> _openScheduleDialog(
+    BuildContext context,
+    WidgetRef ref,
+    List<String> classes,
+    List<String> sections,
+  ) async {
     final titleController = TextEditingController();
     final urlController = TextEditingController();
     final subjects = const [
@@ -42,6 +52,14 @@ class OnlineClassTeacherScreen extends ConsumerWidget {
     String subject = subjects.first;
     DateTime scheduledAt = DateTime.now().add(const Duration(hours: 1));
     int durationMinutes = 30;
+    String selectedClass = classes.firstWhere(
+      (c) => classIdFor(c) == ref.read(onlineClassClassIdProvider),
+      orElse: () => classes.first,
+    );
+    String selectedSection = sections.firstWhere(
+      (s) => sectionIdFor(s) == ref.read(onlineClassSectionIdProvider),
+      orElse: () => sections.first,
+    );
 
     final created = await showDialog<bool>(
       context: context,
@@ -55,6 +73,34 @@ class OnlineClassTeacherScreen extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            initialValue: selectedClass,
+                            decoration: const InputDecoration(labelText: 'Class'),
+                            items: classes
+                                .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                                .toList(),
+                            onChanged: (v) =>
+                                setState(() => selectedClass = v ?? selectedClass),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            initialValue: selectedSection,
+                            decoration: const InputDecoration(labelText: 'Section'),
+                            items: sections
+                                .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                                .toList(),
+                            onChanged: (v) =>
+                                setState(() => selectedSection = v ?? selectedSection),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
                     TextField(
                       controller: titleController,
                       decoration: const InputDecoration(labelText: 'Title'),
@@ -160,12 +206,14 @@ class OnlineClassTeacherScreen extends ConsumerWidget {
     }
 
     final currentUser = ref.read(currentUserProvider);
+    final classId = classIdFor(selectedClass);
+    final sectionId = sectionIdFor(selectedSection);
     await ref.read(onlineClassListProvider.notifier).addClass(
       OnlineClassEntity(
         id: 'class_${DateTime.now().microsecondsSinceEpoch}',
-        schoolId: MockData.schoolId,
-        classId: MockData.class10Id,
-        sectionId: MockData.sectionAId,
+        schoolId: ref.read(currentSchoolIdProvider),
+        classId: classId,
+        sectionId: sectionId,
         subjectId: subject,
         title: title,
         meetingUrl: url,
@@ -175,6 +223,11 @@ class OnlineClassTeacherScreen extends ConsumerWidget {
         status: OnlineClassStatus.scheduled,
       ),
     );
+    // Switch the list to whichever class/section was just scheduled for, so
+    // the new session is immediately visible.
+    await ref
+        .read(onlineClassListProvider.notifier)
+        .setClassAndSection(classId, sectionId);
     if (context.mounted) {
       context.showSuccessSnackBar('"$title" scheduled');
     }
@@ -190,15 +243,106 @@ class OnlineClassTeacherScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final schoolAsync = ref.watch(currentSchoolProvider);
+
+    return schoolAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (err, _) => EmptyState(
+        icon: Icons.error_outline,
+        title: 'Could not load school settings',
+        message: '$err',
+      ),
+      data: (school) {
+        final classes = school?.classes ?? const [];
+        final sections = school?.sections ?? const [];
+        if (classes.isEmpty || sections.isEmpty) {
+          return const EmptyState(
+            icon: Icons.class_outlined,
+            title: 'No classes/sections set up yet',
+            message: 'Ask your admin to set these up under "Classes & Sections".',
+          );
+        }
+        return _buildBody(context, ref, classes, sections);
+      },
+    );
+  }
+
+  Widget _buildBody(
+    BuildContext context,
+    WidgetRef ref,
+    List<String> classes,
+    List<String> sections,
+  ) {
     final classesAsync = ref.watch(onlineClassListProvider);
+    final selectedClassId = ref.watch(onlineClassClassIdProvider);
+    final selectedSectionId = ref.watch(onlineClassSectionIdProvider);
+    final selectedClass = classes.firstWhere(
+      (c) => classIdFor(c) == selectedClassId,
+      orElse: () => classes.first,
+    );
+    final selectedSection = sections.firstWhere(
+      (s) => sectionIdFor(s) == selectedSectionId,
+      orElse: () => sections.first,
+    );
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _openScheduleDialog(context, ref),
+        onPressed: () => _openScheduleDialog(context, ref, classes, sections),
         icon: const Icon(Icons.video_call),
         label: const Text('Schedule'),
       ),
-      body: classesAsync.when(
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    value: selectedClass,
+                    decoration: const InputDecoration(labelText: 'Class'),
+                    items: classes
+                        .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                        .toList(),
+                    onChanged: (c) {
+                      if (c == null) return;
+                      ref
+                          .read(onlineClassListProvider.notifier)
+                          .setClassAndSection(classIdFor(c), sectionIdFor(selectedSection));
+                    },
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    value: selectedSection,
+                    decoration: const InputDecoration(labelText: 'Section'),
+                    items: sections
+                        .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                        .toList(),
+                    onChanged: (s) {
+                      if (s == null) return;
+                      ref
+                          .read(onlineClassListProvider.notifier)
+                          .setClassAndSection(classIdFor(selectedClass), sectionIdFor(s));
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(child: _buildList(context, ref, classesAsync)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildList(
+    BuildContext context,
+    WidgetRef ref,
+    AsyncValue<List<OnlineClassEntity>> classesAsync,
+  ) {
+    return classesAsync.when(
         loading: () =>
             const ShimmerList(padding: EdgeInsets.fromLTRB(16, 16, 16, 88)),
         error: (error, _) => EmptyState(
@@ -290,7 +434,6 @@ class OnlineClassTeacherScreen extends ConsumerWidget {
             ),
           );
         },
-      ),
-    );
+      );
   }
 }

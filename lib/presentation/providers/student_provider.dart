@@ -1,4 +1,5 @@
 import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/domain/entities/student_entity.dart';
 import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,7 +17,7 @@ class StudentListNotifier extends AsyncNotifier<List<StudentEntity>> {
 
   Future<List<StudentEntity>> _fetch() async {
     final repo = ref.read(studentRepositoryProvider);
-    final schoolId = MockData.schoolId;
+    final schoolId = ref.read(currentSchoolIdProvider);
     final query = ref.read(studentSearchQueryProvider).trim();
 
     if (query.isNotEmpty) {
@@ -47,6 +48,14 @@ class StudentListNotifier extends AsyncNotifier<List<StudentEntity>> {
   Future<void> deleteStudent(String studentId) async {
     final repo = ref.read(studentRepositoryProvider);
     await repo.deleteStudent(studentId);
+    await refresh();
+  }
+
+  /// Updates a student via the repository and reloads the list (e.g. after
+  /// linking a newly-added parent to [StudentEntity.parentIds]).
+  Future<void> updateStudent(StudentEntity student) async {
+    final repo = ref.read(studentRepositoryProvider);
+    await repo.updateStudent(student);
     await refresh();
   }
 }

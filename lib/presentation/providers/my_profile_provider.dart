@@ -1,4 +1,5 @@
 import 'package:edu_connect/data/mock/mock_data.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/domain/entities/student_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/providers/repository_providers.dart';
@@ -19,13 +20,13 @@ final myStudentProvider = FutureProvider<StudentEntity?>((ref) async {
   if (user == null) return null;
 
   final studentRepo = ref.read(studentRepositoryProvider);
-  final students = await studentRepo.getStudents(schoolId: MockData.schoolId);
+  final students = await studentRepo.getStudents(schoolId: ref.read(currentSchoolIdProvider));
 
   final asStudent = _firstOrNull(students.where((s) => s.userId == user.id));
   if (asStudent != null) return asStudent;
 
   final parentRepo = ref.read(parentRepositoryProvider);
-  final parents = await parentRepo.getParents(schoolId: MockData.schoolId);
+  final parents = await parentRepo.getParents(schoolId: ref.read(currentSchoolIdProvider));
   final parent = _firstOrNull(parents.where((p) => p.userId == user.id));
   if (parent == null || parent.childrenIds.isEmpty) return null;
 

@@ -1,0 +1,33 @@
+=== flutter test test/export_mock_data_test.dart === 
+00:00 +0: loading C:/MySchool-Pro2.0/test/export_mock_data_test.dart
+00:00 +0: export MockData to seed_data.json
+schools: 3 docs
+students: 5 docs
+teachers: 3 docs
+parents: 5 docs
+staff: 5 docs
+fees: 5 docs
+homework: 5 docs
+study_materials: 3 docs
+online_classes: 2 docs
+notices: 8 docs
+exams: 4 docs
+results: 5 docs
+library_books: 5 docs
+issued_books: 4 docs
+buses: 4 docs
+fuel_logs: 3 docs
+maintenance_records: 3 docs
+expenses: 4 docs
+events: 5 docs
+hostel_rooms: 4 docs
+inventory: 5 docs
+certificates: 3 docs
+timetables: 30 docs
+chat_rooms: 3 docs
+messages: 6 docs
+attendance: 25 docs
+_demoUsers: 9 docs
+--- wrote seed_data.json (166 docs total) ---
+00:00 +1: All tests passed!
+=== DONE === 

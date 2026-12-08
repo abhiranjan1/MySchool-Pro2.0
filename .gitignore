@@ -57,3 +57,17 @@ app.*.map.json
 /run_log.txt
 /run_web_log.txt
 /run_web_log2.txt
+
+# Firebase Admin SDK service account key (used only by functions/seed.js, a
+# local one-off seed script) and its JSON export of MockData — never commit
+# real credentials or the dump of demo data derived from them.
+/service-account.json
+/seed_data.json
+
+# Local toolchain downloads (JDK zips/extracts) and Firebase CLI cache — these
+# are large binaries that exceed GitHub's file size limits and should never
+# be committed; they're machine-local setup artifacts, not source.
+/tools/
+/.firebase/
+/android/build/
+firebase-debug.log

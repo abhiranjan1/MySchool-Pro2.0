@@ -1,0 +1,53 @@
+=== flutter doctor -v === 
+[√] Flutter (Channel stable, 3.50.2, on Microsoft Windows [Version 10.0.19045.6466], locale en-IN) [682ms]
+    • Flutter version 3.50.2 on channel stable at C:\flutter
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision 7ba05ddf9b (3 days ago), 2026-12-04 15:16:04 -0800
+    • Engine revision 243fd89367
+    • Dart version 3.14.2
+    • DevTools version 2.61.0
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, enable-record-use, enable-swift-package-manager, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+
+[√] Windows Version (10 Pro 64-bit, 22H2, 2009) [2.0s]
+
+[X] Android toolchain - develop for Android devices [366ms]
+    X Unable to locate Android SDK.
+      Install Android Studio from: https://developer.android.com/studio/index.html
+      On first launch it will assist you in installing the Android SDK components.
+      (or visit https://flutter.dev/to/windows-android-setup for detailed instructions).
+      If the Android SDK has been installed to a custom location, please use
+      `flutter config --android-sdk` to update to that location.
+
+
+[√] Chrome - develop for the web [347ms]
+    • Chrome at C:\Program Files\Google\Chrome\Application\chrome.exe
+
+[!] Visual Studio - develop Windows apps (Visual Studio Community 2026 Insiders [11111.16]) [346ms]
+    • Visual Studio at C:\Program Files\Microsoft Visual Studio\18\Insiders
+    • Visual Studio Community 2026 version 18.0.11111.16
+    • The current Visual Studio installation is a pre-release version. It may not be supported by Flutter yet.
+    X Visual Studio is missing necessary components. Please re-run the Visual Studio installer for the "Desktop development with C++" workload, and include these components:
+        MSVC v142 - VS 2019 C++ x64/x86 build tools
+         - If there are multiple build tool versions available, install the latest
+        C++ CMake tools for Windows
+        Windows 10 SDK
+
+[√] Connected device (3 available) [156ms]
+    • Windows (desktop) • windows • windows-x64    • Microsoft Windows [Version 10.0.19045.6466]
+    • Chrome (web)      • chrome  • web-javascript • Google Chrome 158.0.8127.108
+    • Edge (web)        • edge    • web-javascript • Microsoft Edge 158.0.4370.61
+
+[√] Network resources [698ms]
+    • All expected network resources are available.
+
+! Doctor found issues in 2 categories.
+=== java_home env === 
+JAVA_HOME= 
+=== where java === 
+INFO: Could not find files for the given pattern(s).
+=== where keytool === 
+INFO: Could not find files for the given pattern(s).
+=== search common roots for keytool.exe (may take a bit) === 
+File Not Found
+File Not Found
+=== DONE === 

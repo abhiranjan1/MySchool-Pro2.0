@@ -86,6 +86,8 @@ class SchoolEntity {
     this.address,
     this.billingHistory = const [],
     this.metadata = const {},
+    this.classes = const [],
+    this.sections = const [],
   });
 
   final String id;
@@ -100,6 +102,16 @@ class SchoolEntity {
   final String? address;
   final List<SchoolPaymentRecord> billingHistory;
   final Map<String, dynamic> metadata;
+
+  /// This school's own class names (e.g. 'Nursery', '1', '2', ... '12'),
+  /// in display order. Previously every admission form hardcoded a fixed
+  /// subset (['Nursery', '1', '6', '9', '11']) with no way for a school to
+  /// add its own classes — this is the per-tenant master data for that.
+  final List<String> classes;
+
+  /// This school's own section names (e.g. 'A', 'B', 'C'), shared across
+  /// all classes. Same rationale as [classes].
+  final List<String> sections;
 
   bool get isExpired =>
       subscriptionExpiry != null &&
@@ -134,6 +146,8 @@ class SchoolEntity {
     String? address,
     List<SchoolPaymentRecord>? billingHistory,
     Map<String, dynamic>? metadata,
+    List<String>? classes,
+    List<String>? sections,
   }) {
     return SchoolEntity(
       id: id ?? this.id,
@@ -148,6 +162,8 @@ class SchoolEntity {
       address: address ?? this.address,
       billingHistory: billingHistory ?? this.billingHistory,
       metadata: metadata ?? this.metadata,
+      classes: classes ?? this.classes,
+      sections: sections ?? this.sections,
     );
   }
 }
