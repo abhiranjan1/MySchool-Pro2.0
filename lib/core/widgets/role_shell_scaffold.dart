@@ -11,6 +11,7 @@ import 'package:edu_connect/presentation/providers/notice_provider.dart';
 import 'package:edu_connect/presentation/providers/school_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
@@ -136,7 +137,7 @@ class RoleShellScaffold extends ConsumerWidget {
         title: Text(title),
         actions: [
           IconButton(
-            icon: const Icon(Icons.notifications_outlined),
+            icon: Icon(FontAwesomeIcons.bell.data),
             tooltip: 'Notifications',
             onPressed: () => _showNotificationsSheet(context),
           ),
@@ -246,7 +247,7 @@ class _NotificationsSheet extends ConsumerWidget {
                 error: (error, _) => Padding(
                   padding: const EdgeInsets.all(16),
                   child: EmptyState(
-                    icon: Icons.error_outline,
+                    icon: FontAwesomeIcons.circleExclamation.data,
                     title: 'Could not load notifications',
                     message: '$error',
                     isError: true,
@@ -254,10 +255,10 @@ class _NotificationsSheet extends ConsumerWidget {
                 ),
                 data: (notices) {
                   if (notices.isEmpty) {
-                    return const Padding(
-                      padding: EdgeInsets.all(32),
+                    return Padding(
+                      padding: const EdgeInsets.all(32),
                       child: EmptyState(
-                        icon: Icons.notifications_none,
+                        icon: FontAwesomeIcons.bellSlash.data,
                         title: 'No notifications',
                         message: "You're all caught up.",
                       ),
@@ -273,8 +274,8 @@ class _NotificationsSheet extends ConsumerWidget {
                       return ListTile(
                         leading: Icon(
                           notice.isPinned
-                              ? Icons.push_pin
-                              : Icons.notifications_outlined,
+                              ? FontAwesomeIcons.thumbtack.data
+                              : FontAwesomeIcons.bell.data,
                           color: _priorityColor(notice.priority),
                         ),
                         title: Text(
@@ -362,14 +363,16 @@ class _BrandHeader extends ConsumerWidget {
                 ? Image.network(
                     school.logoUrl!,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const Icon(
-                      Icons.school,
+                    errorBuilder: (_, __, ___) => Icon(
+                      FontAwesomeIcons.school.data,
                       color: Colors.white,
                       size: 24,
                     ),
                   )
                 : Icon(
-                    school == null ? Icons.school : Icons.apartment,
+                    school == null
+                        ? FontAwesomeIcons.school.data
+                        : FontAwesomeIcons.building.data,
                     color: Colors.white,
                     size: 24,
                   ),
@@ -517,15 +520,36 @@ class _UserMenuState extends ConsumerState<_UserMenu> {
             ],
           ),
         ),
-        const PopupMenuItem(
+        PopupMenuItem(
           value: 'photo',
-          child: Text('Change photo'),
+          child: Row(
+            children: [
+              Icon(FontAwesomeIcons.camera.data, size: 18),
+              const SizedBox(width: 12),
+              const Text('Change photo'),
+            ],
+          ),
         ),
-        const PopupMenuItem(
+        PopupMenuItem(
           value: 'password',
-          child: Text('Change password'),
+          child: Row(
+            children: [
+              Icon(FontAwesomeIcons.lock.data, size: 18),
+              const SizedBox(width: 12),
+              const Text('Change password'),
+            ],
+          ),
         ),
-        const PopupMenuItem(value: 'logout', child: Text('Sign out')),
+        PopupMenuItem(
+          value: 'logout',
+          child: Row(
+            children: [
+              Icon(FontAwesomeIcons.rightFromBracket.data, size: 18),
+              const SizedBox(width: 12),
+              const Text('Sign out'),
+            ],
+          ),
+        ),
       ],
     );
   }
