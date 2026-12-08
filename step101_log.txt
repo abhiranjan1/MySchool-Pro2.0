@@ -16,3 +16,20 @@
 [1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
 INDEXES_EXIT_0 
 ===COMMIT_PUSH=== 
+warning: in the working copy of 'firebase/firestore.indexes.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step99_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step100_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step100_rebuild_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step101_deploy_index_commit.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step101_log.txt', LF will be replaced by CRLF the next time Git touches it
+[main ed2a54e] Add missing composite index for leave requests query
+ 6 files changed, 111 insertions(+)
+ create mode 100644 step100_log.txt
+ create mode 100644 step100_rebuild_deploy.bat
+ create mode 100644 step101_deploy_index_commit.bat
+ create mode 100644 step101_log.txt
+COMMIT_EXIT_0 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   d842055..ed2a54e  main -> main
+PUSH_EXIT_0 
+DONE_ALL 

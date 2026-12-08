@@ -1,6 +1,7 @@
 import 'package:edu_connect/core/constants/app_constants.dart';
 import 'package:edu_connect/core/router/app_router.dart';
 import 'package:edu_connect/core/theme/app_theme.dart';
+import 'package:edu_connect/core/widgets/global_loader.dart';
 import 'package:edu_connect/presentation/providers/locale_provider.dart';
 import 'package:edu_connect/presentation/providers/theme_provider.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +31,8 @@ class EduConnectApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
+      builder: (context, child) =>
+          GlobalLoaderOverlay(child: child ?? const SizedBox()),
     );
   }
 }

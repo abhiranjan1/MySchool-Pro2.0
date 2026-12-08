@@ -1,0 +1,28 @@
+===GIT_PUSH=== 
+Everything up-to-date
+PUSH_EXIT_0 
+===FIREBASE_WHOAMI=== 
+(node:488) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Logged in as abhiranjantiwari3983@gmail.com
+===DEPLOY_HOSTING=== 
+(node:15052) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mhosting[22m
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m beginning deploy...
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m found 43 files in [1mbuild/web[22m
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m file upload complete
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m finalizing version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m version finalized
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m releasing new version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m release complete
+
+[32m[1m+ [22m[39m [1m[4mDeploy complete![24m[22m
+
+[1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
+[1mHosting URL:[22m https://educonnect-pro-8e4ce.web.app
+HOSTING_EXIT_0 
+===DONE=== 

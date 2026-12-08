@@ -1,0 +1,52 @@
+===ANALYZE=== 
+Analyzing 4 items...                                            
+
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\accountant\accountant_screens.dart:19:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\accountant\accountant_screens.dart:168:35 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\accountant\accountant_screens.dart:261:35 - unnecessary_underscores
+
+3 issues found. (ran in 2.9s)
+ANALYZE_EXIT_1 
+===BUILD_WEB=== 
+Compiling lib\main.dart for the Web...                          
+Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
+Use --no-wasm-dry-run to disable these warnings.
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 844 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 28924 bytes (98.2% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib\main.dart for the Web...                             90.4s
+√ Built build\web
+BUILD_WEB_EXIT_0 
+===GIT=== 
+warning: in the working copy of 'lib/core/services/csv_export.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/services/csv_export_stub.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/services/csv_export_web.dart', LF will be replaced by CRLF the next time Git touches it
+[main 80fa4dc] Fix CSV export on web (dart:io File is unavailable there)
+ 4 files changed, 95 insertions(+), 11 deletions(-)
+ create mode 100644 lib/core/services/csv_export.dart
+ create mode 100644 lib/core/services/csv_export_stub.dart
+ create mode 100644 lib/core/services/csv_export_web.dart
+COMMIT_EXIT_0 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   ed2a54e..80fa4dc  main -> main
+PUSH_EXIT_0 
+===DEPLOY_HOSTING=== 
+(node:644) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mhosting[22m
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m beginning deploy...
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m found 40 files in [1mbuild/web[22m
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m file upload complete
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m finalizing version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m version finalized
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m releasing new version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m release complete
+
+[32m[1m+ [22m[39m [1m[4mDeploy complete![24m[22m
+
+[1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
+[1mHosting URL:[22m https://educonnect-pro-8e4ce.web.app
+HOSTING_EXIT_0 
+===DONE=== 

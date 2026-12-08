@@ -1,4 +1,5 @@
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:edu_connect/core/widgets/global_loader.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
@@ -34,13 +35,15 @@ class CloudFunctionsService {
       );
     }
     try {
-      final callable = FirebaseFunctions.instance.httpsCallable(
-        'createRazorpayOrder',
-      );
-      final response = await callable.call<Map<String, dynamic>>({
-        'feeId': feeId,
-        'amountInRupees': amountInRupees,
-      });
+      final response = await GlobalLoader.run(() {
+        final callable = FirebaseFunctions.instance.httpsCallable(
+          'createRazorpayOrder',
+        );
+        return callable.call<Map<String, dynamic>>({
+          'feeId': feeId,
+          'amountInRupees': amountInRupees,
+        });
+      }, message: 'Starting payment…');
       final data = response.data;
       return CreateOrderResult(
         orderId: data['orderId'] as String,
@@ -66,15 +69,17 @@ class CloudFunctionsService {
       );
     }
     try {
-      final callable = FirebaseFunctions.instance.httpsCallable(
-        'verifyRazorpayPayment',
-      );
-      final response = await callable.call<Map<String, dynamic>>({
-        'feeId': feeId,
-        'razorpayOrderId': razorpayOrderId,
-        'razorpayPaymentId': razorpayPaymentId,
-        'razorpaySignature': razorpaySignature,
-      });
+      final response = await GlobalLoader.run(() {
+        final callable = FirebaseFunctions.instance.httpsCallable(
+          'verifyRazorpayPayment',
+        );
+        return callable.call<Map<String, dynamic>>({
+          'feeId': feeId,
+          'razorpayOrderId': razorpayOrderId,
+          'razorpayPaymentId': razorpayPaymentId,
+          'razorpaySignature': razorpaySignature,
+        });
+      }, message: 'Verifying payment…');
       return response.data['status'] as String? ?? 'paid';
     } on FirebaseFunctionsException catch (e) {
       debugPrint('CloudFunctionsService: verifyRazorpayPayment failed — $e');
@@ -94,12 +99,14 @@ class CloudFunctionsService {
       );
     }
     try {
-      final callable = FirebaseFunctions.instance.httpsCallable(
-        'markAttendanceByQr',
-      );
-      final response = await callable.call<Map<String, dynamic>>({
-        'sessionId': sessionId,
-      });
+      final response = await GlobalLoader.run(() {
+        final callable = FirebaseFunctions.instance.httpsCallable(
+          'markAttendanceByQr',
+        );
+        return callable.call<Map<String, dynamic>>({
+          'sessionId': sessionId,
+        });
+      }, message: 'Marking attendance…');
       return response.data['date'] as String? ?? '';
     } on FirebaseFunctionsException catch (e) {
       debugPrint('CloudFunctionsService: markAttendanceByQr failed — $e');
@@ -122,13 +129,15 @@ class CloudFunctionsService {
       );
     }
     try {
-      final callable = FirebaseFunctions.instance.httpsCallable(
-        'askHomeworkHelper',
-      );
-      final response = await callable.call<Map<String, dynamic>>({
-        'homeworkId': homeworkId,
-        'question': question,
-      });
+      final response = await GlobalLoader.run(() {
+        final callable = FirebaseFunctions.instance.httpsCallable(
+          'askHomeworkHelper',
+        );
+        return callable.call<Map<String, dynamic>>({
+          'homeworkId': homeworkId,
+          'question': question,
+        });
+      }, message: 'Asking homework helper…');
       return response.data['answer'] as String? ?? '';
     } on FirebaseFunctionsException catch (e) {
       debugPrint('CloudFunctionsService: askHomeworkHelper failed — $e');
@@ -158,18 +167,21 @@ class CloudFunctionsService {
       );
     }
     try {
-      final callable = FirebaseFunctions.instance.httpsCallable(
-        'createSchoolAdmin',
-      );
-      final response = await callable.call<Map<String, dynamic>>({
-        'schoolId': schoolId,
-        'schoolName': schoolName,
-        'adminName': adminName,
-        'adminEmail': adminEmail,
-        'adminPassword': adminPassword,
-        if (adminPhone != null && adminPhone.isNotEmpty) 'adminPhone': adminPhone,
-        'sendSms': true,
-      });
+      final response = await GlobalLoader.run(() {
+        final callable = FirebaseFunctions.instance.httpsCallable(
+          'createSchoolAdmin',
+        );
+        return callable.call<Map<String, dynamic>>({
+          'schoolId': schoolId,
+          'schoolName': schoolName,
+          'adminName': adminName,
+          'adminEmail': adminEmail,
+          'adminPassword': adminPassword,
+          if (adminPhone != null && adminPhone.isNotEmpty)
+            'adminPhone': adminPhone,
+          'sendSms': true,
+        });
+      }, message: 'Creating school login…');
       return response.data['email'] as String? ?? adminEmail;
     } on FirebaseFunctionsException catch (e) {
       debugPrint('CloudFunctionsService: createSchoolAdmin failed — $e');
@@ -198,17 +210,19 @@ class CloudFunctionsService {
       );
     }
     try {
-      final callable = FirebaseFunctions.instance.httpsCallable(
-        'createSchoolUser',
-      );
-      final response = await callable.call<Map<String, dynamic>>({
-        'role': role,
-        'name': name,
-        'email': email,
-        'password': password,
-        if (phone != null && phone.isNotEmpty) 'phone': phone,
-        'sendSms': true,
-      });
+      final response = await GlobalLoader.run(() {
+        final callable = FirebaseFunctions.instance.httpsCallable(
+          'createSchoolUser',
+        );
+        return callable.call<Map<String, dynamic>>({
+          'role': role,
+          'name': name,
+          'email': email,
+          'password': password,
+          if (phone != null && phone.isNotEmpty) 'phone': phone,
+          'sendSms': true,
+        });
+      }, message: 'Creating login…');
       return response.data['uid'] as String;
     } on FirebaseFunctionsException catch (e) {
       debugPrint('CloudFunctionsService: createSchoolUser failed — $e');
@@ -233,15 +247,17 @@ class CloudFunctionsService {
       );
     }
     try {
-      final callable = FirebaseFunctions.instance.httpsCallable(
-        'resetUserPassword',
-      );
-      final response = await callable.call<Map<String, dynamic>>({
-        'uid': uid,
-        if (newPassword != null && newPassword.isNotEmpty)
-          'newPassword': newPassword,
-        'sendSms': true,
-      });
+      final response = await GlobalLoader.run(() {
+        final callable = FirebaseFunctions.instance.httpsCallable(
+          'resetUserPassword',
+        );
+        return callable.call<Map<String, dynamic>>({
+          'uid': uid,
+          if (newPassword != null && newPassword.isNotEmpty)
+            'newPassword': newPassword,
+          'sendSms': true,
+        });
+      }, message: 'Resetting password…');
       return response.data['newPassword'] as String;
     } on FirebaseFunctionsException catch (e) {
       debugPrint('CloudFunctionsService: resetUserPassword failed — $e');
@@ -264,13 +280,15 @@ class CloudFunctionsService {
       );
     }
     try {
-      final callable = FirebaseFunctions.instance.httpsCallable(
-        'setUserDisabled',
-      );
-      await callable.call<Map<String, dynamic>>({
-        'uid': uid,
-        'disabled': disabled,
-      });
+      await GlobalLoader.run(() {
+        final callable = FirebaseFunctions.instance.httpsCallable(
+          'setUserDisabled',
+        );
+        return callable.call<Map<String, dynamic>>({
+          'uid': uid,
+          'disabled': disabled,
+        });
+      }, message: 'Updating login status…');
     } on FirebaseFunctionsException catch (e) {
       debugPrint('CloudFunctionsService: setUserDisabled failed — $e');
       throw CloudFunctionsUnavailable(

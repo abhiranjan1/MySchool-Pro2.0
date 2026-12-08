@@ -1,0 +1,34 @@
+===BUILD_WEB=== 
+Compiling lib\main.dart for the Web...                          
+Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
+Use --no-wasm-dry-run to disable these warnings.
+Font asset "Font-Awesome-7-Free-Regular-400.otf" was tree-shaken, reducing it from 87340 to 5284 bytes (94.0% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 844 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 19848 bytes (98.8% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "Font-Awesome-7-Free-Solid-900.otf" was tree-shaken, reducing it from 414664 to 12164 bytes (97.1% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib\main.dart for the Web...                            110.5s
+√ Built build\web
+BUILD_WEB_EXIT_0 
+===GIT=== 
+warning: in the working copy of 'lib/core/widgets/role_shell_scaffold.dart', LF will be replaced by CRLF the next time Git touches it
+[main 6084d47] Add Font Awesome icons to the shared account menu, notifications sheet and school branding
+ 1 file changed, 39 insertions(+), 15 deletions(-)
+COMMIT_EXIT_0 
+error: RPC failed; curl 6 Recv failure: Connection was reset
+send-pack: unexpected disconnect while reading sideband packet
+fatal: the remote end hung up unexpectedly
+Everything up-to-date
+PUSH_EXIT_1 
+===DEPLOY_HOSTING=== 
+(node:5828) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Authentication Error: Your credentials are no longer valid. Please run [1mfirebase login --reauth[22m
+
+For CI servers and headless environments, generate a new token with [1mfirebase login:ci[22m
+Authentication Error: Your credentials are no longer valid. Please run [1mfirebase login --reauth[22m
+
+For CI servers and headless environments, generate a new token with [1mfirebase login:ci[22m
+
+[1m[31mError:[39m[22m Assertion failed: resolving hosting target of a site with no site name or target name. This should have caused an error earlier
+HOSTING_EXIT_2 
+===DONE=== 

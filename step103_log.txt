@@ -1,0 +1,425 @@
+===PUB_GET=== 
+Resolving dependencies...
+Downloading packages...
+  _flutterfire_internals 1.3.59 (1.4.0 available)
+  cloud_firestore 5.6.12 (7.2.0 available)
+  cloud_firestore_platform_interface 6.6.12 (8.2.0 available)
+  cloud_firestore_web 4.4.12 (5.9.0 available)
+  cloud_functions 5.6.2 (7.1.0 available)
+  cloud_functions_platform_interface 5.8.2 (6.2.0 available)
+  cloud_functions_web 4.11.5 (5.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  equatable 2.1.0 (3.0.0 available)
+  firebase_analytics 11.6.0 (13.1.0 available)
+  firebase_analytics_platform_interface 4.4.3 (6.1.0 available)
+  firebase_analytics_web 0.5.10+16 (0.6.4+16 available)
+  firebase_auth 5.7.0 (7.1.0 available)
+  firebase_auth_platform_interface 7.7.3 (9.2.0 available)
+  firebase_auth_web 5.15.3 (6.4.0 available)
+  firebase_core 3.15.2 (5.2.0 available)
+  firebase_core_platform_interface 6.0.3 (8.2.0 available)
+  firebase_core_web 2.24.1 (4.2.0 available)
+  firebase_crashlytics 4.3.10 (6.1.0 available)
+  firebase_crashlytics_platform_interface 3.8.10 (3.10.0 available)
+  firebase_messaging 15.2.10 (17.1.0 available)
+  firebase_messaging_platform_interface 4.6.10 (4.12.0 available)
+  firebase_messaging_web 3.10.10 (4.4.0 available)
+  firebase_storage 12.4.10 (14.1.0 available)
+  firebase_storage_platform_interface 5.2.10 (6.1.0 available)
+  firebase_storage_web 3.10.17 (3.12.0 available)
+  fl_chart 0.70.2 (1.3.2 available)
+  flutter_local_notifications 18.0.1 (23.0.4 available)
+  flutter_local_notifications_linux 5.0.0 (9.0.0 available)
+  flutter_local_notifications_platform_interface 8.0.0 (13.0.0 available)
+  flutter_riverpod 2.6.1 (3.5.0 available)
++ font_awesome_flutter 10.12.0 (11.0.0 available)
+  go_router 14.8.1 (18.2.0 available)
+  google_fonts 6.3.3 (9.0.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  mobile_scanner 6.0.11 (7.5.0 available)
+  petitparser 7.2.0 (7.3.0 available)
+  qr 3.0.3 (4.0.1 available)
+  riverpod 2.6.1 (3.5.0 available)
+  shimmer 3.0.0 (4.0.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  timezone 0.10.1 (0.11.2 available)
+  vector_math 2.4.3 (2.4.4 available)
+Changed 1 dependency!
+45 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+PUB_GET_EXIT_0 
+===ANALYZE=== 
+Analyzing MySchool-Pro2.0...                                    
+
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\app.dart:6:1 - deprecated_member_use
+   info - 'GlobalMaterialLocalizations' is deprecated and shouldn't be used. Use GlobalMaterialLocalizations from package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\app.dart:28:9 - deprecated_member_use
+   info - 'GlobalCupertinoLocalizations' is deprecated and shouldn't be used. Use GlobalCupertinoLocalizations from package:cupertino_ui/cupertino_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\app.dart:30:9 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\router\app_router.dart:78:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:85:46 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:139:45 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:140:44 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:149:22 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:152:22 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:156:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:160:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:164:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:174:22 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:176:48 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:177:57 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:183:57 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:184:59 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:185:53 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:186:56 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:187:57 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:188:56 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:189:54 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:190:58 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:191:56 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:192:54 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:193:56 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:194:55 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:195:54 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:196:58 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:199:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:201:55 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:202:58 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:203:58 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:204:61 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:205:56 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:206:58 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:210:22 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:212:50 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:213:61 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:214:59 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:215:56 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:216:59 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:219:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:230:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:234:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:238:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:242:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:247:22 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:249:50 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:250:61 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:251:59 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:252:55 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:253:58 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:254:60 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:255:58 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:256:56 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:259:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:271:22 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:273:49 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:274:60 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:275:54 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:276:58 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:277:57 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:278:53 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:281:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:293:22 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:295:53 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:296:64 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:297:62 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:298:60 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:299:62 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:300:61 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:301:57 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:302:60 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:306:22 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:308:52 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:309:58 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:310:58 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:311:59 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:312:58 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:313:59 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:317:22 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:319:52 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:322:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:326:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:330:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:334:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:338:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:342:26 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\router\app_router.dart:346:26 - unnecessary_underscores
+   info - Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' - lib\core\services\payment_service.dart:103:9 - use_null_aware_elements
+   info - Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' - lib\core\services\payment_service.dart:106:13 - use_null_aware_elements
+   info - Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' - lib\core\services\payment_service.dart:107:13 - use_null_aware_elements
+   info - The variable name 'order_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\core\services\razorpay_web_checkout_web.dart:27:13 - non_constant_identifier_names
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\theme\app_colors.dart:1:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\theme\app_text_styles.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\theme\app_theme.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\utils\extensions.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\utils\responsive.dart:1:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\admin_login_actions.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\app_button.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\app_scaffold.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\app_text_field.dart:1:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\empty_state.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\glass_card.dart:3:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\gradient_background.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\loading_overlay.dart:1:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\module_card.dart:1:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\responsive_layout.dart:1:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\role_badge.dart:3:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\role_shell_scaffold.dart:12:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\widgets\role_shell_scaffold.dart:270:43 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\widgets\role_shell_scaffold.dart:365:39 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\widgets\role_shell_scaffold.dart:365:43 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\shimmer_loading.dart:2:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\widgets\shimmer_loading.dart:72:29 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\widgets\shimmer_loading.dart:73:24 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\core\widgets\shimmer_loading.dart:108:24 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\core\widgets\stat_card.dart:2:1 - deprecated_member_use
+   info - Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._userBox') to initialize the field - lib\data\datasources\local\auth_local_datasource.dart:42:62 - prefer_initializing_formals
+   info - Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' - lib\data\repositories\leave_request_repository_impl.dart:130:7 - use_null_aware_elements
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\main.dart:6:1 - deprecated_member_use
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\certificate_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\event_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\exam_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\expense_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\fee_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\hostel_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\inventory_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\library_provider.dart:1:8 - unused_import
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\providers\locale_provider.dart:1:1 - deprecated_member_use
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\my_profile_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\notice_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\parent_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\staff_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\student_provider.dart:1:8 - unused_import
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\teacher_provider.dart:1:8 - unused_import
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\providers\theme_provider.dart:1:1 - deprecated_member_use
+warning - Unused import: 'package:edu_connect/data/mock/mock_data.dart'. Try removing the import directive - lib\presentation\providers\transport_provider.dart:1:8 - unused_import
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\accountant\accountant_dashboard.dart:9:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\accountant\accountant_screens.dart:19:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\accountant\accountant_screens.dart:169:35 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\accountant\accountant_screens.dart:262:35 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\accountant\accountant_shell.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\admin_dashboard.dart:11:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\admin_shell.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\admission_screen.dart:11:1 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\admission_screen.dart:260:29 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\admission_screen.dart:274:29 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\analytics_screen.dart:5:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\attendance_screen.dart:9:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\certificates_screen.dart:13:1 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\certificates_screen.dart:159:17 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\class_section_setup_screen.dart:6:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\events_screen.dart:7:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\exams_screen.dart:11:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\fees_screen.dart:9:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\homework_admin_screen.dart:9:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\hostel_screen.dart:9:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\inventory_screen.dart:7:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\admin\inventory_screen.dart:88:41 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\leave_approvals_screen.dart:9:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\admin\leave_approvals_screen.dart:90:35 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\library_admin_screen.dart:9:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\notices_screen.dart:10:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\admin\notices_screen.dart:195:37 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\parents_screen.dart:13:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\reports_screen.dart:9:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\settings_screen.dart:4:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\staff_screen.dart:11:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\admin\staff_screen.dart:261:41 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\student_detail_screen.dart:5:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\students_screen.dart:9:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\admin\students_screen.dart:89:43 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\teachers_screen.dart:11:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\admin\teachers_screen.dart:261:43 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\timetable_screen.dart:8:1 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\timetable_screen.dart:124:19 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\timetable_screen.dart:135:19 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\admin\transport_admin_screen.dart:8:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\auth\forgot_password_screen.dart:4:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\auth\login_screen.dart:9:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\auth\otp_screen.dart:8:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\auth\splash_screen.dart:6:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\librarian\librarian_dashboard.dart:7:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\librarian\librarian_dashboard.dart:84:40 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\librarian\librarian_screens.dart:12:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\librarian\librarian_shell.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\parent\parent_dashboard.dart:13:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\parent\parent_extra_screens.dart:4:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\parent\parent_shell.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\parent\parent_sub_screens.dart:13:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\parent\parent_sub_screens.dart:213:35 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\shared\academic_widgets.dart:16:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\shared\bus_tracking_view.dart:6:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\shared\chat_screens.dart:8:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\shared\chat_screens.dart:46:33 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\student\attendance_qr_scan_screen.dart:4:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\student\homework_helper_sheet.dart:4:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\student\student_dashboard.dart:14:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\student\student_extra_screens.dart:4:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\student\student_shell.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\student\student_sub_screens.dart:19:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\student\student_sub_screens.dart:193:35 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\student\student_sub_screens.dart:323:35 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\superadmin\school_form_screen.dart:7:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\superadmin\school_tile.dart:4:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\superadmin\schools_screen.dart:4:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\superadmin\schools_screen.dart:76:37 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\superadmin\super_admin_dashboard.dart:7:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\superadmin\super_admin_shell.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\attendance_qr_dialog.dart:5:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\homework_screen.dart:13:1 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\homework_screen.dart:266:21 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\homework_screen.dart:282:21 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\teacher\homework_screen.dart:326:43 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\leave_request_screen.dart:8:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\online_class_teacher_screen.dart:12:1 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\online_class_teacher_screen.dart:302:21 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\online_class_teacher_screen.dart:318:21 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\teacher\online_class_teacher_screen.dart:369:37 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\study_material_screen.dart:12:1 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\study_material_screen.dart:260:21 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\study_material_screen.dart:276:21 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\teacher\study_material_screen.dart:329:37 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\take_attendance_screen.dart:15:1 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\take_attendance_screen.dart:168:19 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\take_attendance_screen.dart:185:19 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\teacher_dashboard.dart:12:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\teacher_extra_screens.dart:17:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\teacher_reports_screen.dart:9:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\teacher\teacher_reports_screen.dart:166:24 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\teacher\teacher_shell.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\transport\drivers_screen.dart:7:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\transport\drivers_screen.dart:40:35 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\transport\emergency_screen.dart:10:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\transport\fuel_screen.dart:12:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\transport\gps_tracking_screen.dart:8:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\transport\gps_tracking_screen.dart:44:35 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\transport\maintenance_screen.dart:12:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\transport\routes_screen.dart:7:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\transport\routes_screen.dart:46:35 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\transport\transport_dashboard.dart:7:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\transport\transport_shell.dart:2:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - lib\presentation\screens\transport\vehicles_screen.dart:9:1 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\presentation\screens\transport\vehicles_screen.dart:192:37 - unnecessary_underscores
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - test\full_app_navigation_test.dart:5:1 - deprecated_member_use
+   info - 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement - test\login_flow_test.dart:5:1 - deprecated_member_use
+
+248 issues found. (ran in 103.0s)
+ANALYZE_EXIT_1 
+===BUILD_WEB=== 
+Compiling lib\main.dart for the Web...                          
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:6:30:
+Error: The class 'IconData' can't be extended outside of its library because it's a final class.
+class IconDataBrands extends IconData {
+                             ^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:17:29:
+Error: The class 'IconData' can't be extended outside of its library because it's a final class.
+class IconDataSolid extends IconData {
+                            ^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:28:31:
+Error: The class 'IconData' can't be extended outside of its library because it's a final class.
+class IconDataRegular extends IconData {
+                              ^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:40:29:
+Error: The class 'IconData' can't be extended outside of its library because it's a final class.
+class IconDataLight extends IconData {
+                            ^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:53:31:
+Error: The class 'IconData' can't be extended outside of its library because it's a final class.
+class IconDataDuotone extends IconData {
+                              ^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:71:28:
+Error: The class 'IconData' can't be extended outside of its library because it's a final class.
+class IconDataThin extends IconData {
+                           ^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:80:33:
+Error: The class 'IconData' can't be extended outside of its library because it's a final class.
+class IconDataSharpThin extends IconData {
+                                ^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:92:34:
+Error: The class 'IconData' can't be extended outside of its library because it's a final class.
+class IconDataSharpLight extends IconData {
+                                 ^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:104:36:
+Error: The class 'IconData' can't be extended outside of its library because it's a final class.
+class IconDataSharpRegular extends IconData {
+                                   ^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:116:34:
+Error: The class 'IconData' can't be extended outside of its library because it's a final class.
+class IconDataSharpSolid extends IconData {
+                                 ^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:6:7:
+Error: Class 'IconData' is marked with '@RecordUse' and cannot be used as a supertype.
+class IconDataBrands extends IconData {
+      ^^^^^^^^^^^^^^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:17:7:
+Error: Class 'IconData' is marked with '@RecordUse' and cannot be used as a supertype.
+class IconDataSolid extends IconData {
+      ^^^^^^^^^^^^^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:28:7:
+Error: Class 'IconData' is marked with '@RecordUse' and cannot be used as a supertype.
+class IconDataRegular extends IconData {
+      ^^^^^^^^^^^^^^^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:40:7:
+Error: Class 'IconData' is marked with '@RecordUse' and cannot be used as a supertype.
+class IconDataLight extends IconData {
+      ^^^^^^^^^^^^^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:53:7:
+Error: Class 'IconData' is marked with '@RecordUse' and cannot be used as a supertype.
+class IconDataDuotone extends IconData {
+      ^^^^^^^^^^^^^^^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:71:7:
+Error: Class 'IconData' is marked with '@RecordUse' and cannot be used as a supertype.
+class IconDataThin extends IconData {
+      ^^^^^^^^^^^^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:80:7:
+Error: Class 'IconData' is marked with '@RecordUse' and cannot be used as a supertype.
+class IconDataSharpThin extends IconData {
+      ^^^^^^^^^^^^^^^^^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:92:7:
+Error: Class 'IconData' is marked with '@RecordUse' and cannot be used as a supertype.
+class IconDataSharpLight extends IconData {
+      ^^^^^^^^^^^^^^^^^^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:104:7:
+Error: Class 'IconData' is marked with '@RecordUse' and cannot be used as a supertype.
+class IconDataSharpRegular extends IconData {
+      ^^^^^^^^^^^^^^^^^^^^
+/C:/Users/Abhiranjan/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.12.0/lib/src/icon_data.dart:116:7:
+Error: Class 'IconData' is marked with '@RecordUse' and cannot be used as a supertype.
+class IconDataSharpSolid extends IconData {
+      ^^^^^^^^^^^^^^^^^^
+Error: Compilation failed.
+Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
+Use --no-wasm-dry-run to disable these warnings.
+Target dart2js failed: Error: Failed to compile application for the Web.
+Compiling lib\main.dart for the Web...                            104.4s
+Error: Failed to compile application for the Web.
+BUILD_WEB_EXIT_1 
+===GIT=== 
+warning: in the working copy of 'lib/presentation/screens/superadmin/super_admin_dashboard.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/superadmin/super_admin_shell.dart', LF will be replaced by CRLF the next time Git touches it
+[main 0962b0e] Redesign navigation and dashboards with Font Awesome icons
+ 19 files changed, 281 insertions(+), 253 deletions(-)
+COMMIT_EXIT_0 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   80fa4dc..0962b0e  main -> main
+PUSH_EXIT_0 
+===DEPLOY_HOSTING=== 
+(node:18288) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mhosting[22m
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m beginning deploy...
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m found 40 files in [1mbuild/web[22m
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m file upload complete
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m finalizing version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m version finalized
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m releasing new version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m release complete
+
+[32m[1m+ [22m[39m [1m[4mDeploy complete![24m[22m
+
+[1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
+[1mHosting URL:[22m https://educonnect-pro-8e4ce.web.app
+HOSTING_EXIT_0 
+===DONE=== 
