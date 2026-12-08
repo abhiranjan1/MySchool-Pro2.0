@@ -96,7 +96,7 @@ class TransportDashboard extends ConsumerWidget {
                   const SizedBox(height: 24),
                   GlassCard(
                     onTap: () => context.go('/transport/gps'),
-                    child: const ListTile(
+                    child: ListTile(
                       leading: Icon(FontAwesomeIcons.mapLocationDot.data, color: AppColors.roleTransport),
                       title: Text('Live fleet map'),
                       subtitle: Text('Track all buses in real-time'),
@@ -105,7 +105,7 @@ class TransportDashboard extends ConsumerWidget {
                   ),
                   if (buses.isEmpty) ...[
                     const SizedBox(height: 24),
-                    const EmptyState(
+                    EmptyState(
                       icon: FontAwesomeIcons.busSimple.data,
                       title: 'No buses registered',
                       message: 'Add a vehicle to the fleet to get started.',

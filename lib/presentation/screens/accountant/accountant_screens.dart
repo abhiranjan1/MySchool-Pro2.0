@@ -36,14 +36,14 @@ class AccountantDashboard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const StatCard(
+          StatCard(
             label: 'Collected Today',
             value: '₹1,24,500',
             icon: FontAwesomeIcons.moneyBillWave.data,
             trend: '+12% vs yesterday',
           ),
           const SizedBox(height: 12),
-          const Row(
+          Row(
             children: [
               Expanded(
                 child: StatCard(
@@ -86,7 +86,7 @@ class AccountantDashboard extends StatelessWidget {
               ),
               title: const Text('Fee reconciliation'),
               subtitle: const Text('124 transactions pending review'),
-              trailing: const Icon(FontAwesomeIcons.chevronRight.data),
+              trailing: Icon(FontAwesomeIcons.chevronRight.data),
               onTap: () => context.go('/accountant/collection'),
             ),
           ),
@@ -154,7 +154,7 @@ class FeeCollectionScreen extends ConsumerWidget {
         final students = studentsAsync.valueOrNull ?? const <StudentEntity>[];
 
         if (due.isEmpty) {
-          return const EmptyState(
+          return EmptyState(
             icon: FontAwesomeIcons.circleCheck.data,
             title: 'All fees collected',
             message: 'No pending balances right now.',
@@ -247,7 +247,7 @@ class InvoicesScreen extends ConsumerWidget {
       ),
       data: (fees) {
         if (fees.isEmpty) {
-          return const EmptyState(
+          return EmptyState(
             icon: FontAwesomeIcons.fileInvoice.data,
             title: 'No invoices yet',
           );
@@ -474,7 +474,7 @@ class ExpensesScreen extends ConsumerWidget {
                         title: Text(
                           'Date: ${date.day}/${date.month}/${date.year}',
                         ),
-                        trailing: const Icon(FontAwesomeIcons.calendarDays.data),
+                        trailing: Icon(FontAwesomeIcons.calendarDays.data),
                         onTap: () async {
                           final picked = await showDatePicker(
                             context: dialogContext,
@@ -528,7 +528,7 @@ class ExpensesScreen extends ConsumerWidget {
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _openAddExpenseDialog(context, ref),
-        icon: const Icon(FontAwesomeIcons.plus.data),
+        icon: Icon(FontAwesomeIcons.plus.data),
         label: const Text('Add Expense'),
       ),
       body: expensesAsync.when(
@@ -580,7 +580,7 @@ class ExpensesScreen extends ConsumerWidget {
                   const SizedBox(height: 16),
                 ],
                 if (sorted.isEmpty)
-                  const EmptyState(
+                  EmptyState(
                     icon: FontAwesomeIcons.fileInvoice.data,
                     title: 'No expenses recorded yet',
                   )
@@ -704,7 +704,7 @@ class IncomeScreen extends ConsumerWidget {
                   ),
                 ),
               ] else
-                const EmptyState(
+                EmptyState(
                   icon: FontAwesomeIcons.arrowTrendUp.data,
                   title: 'No income recorded yet',
                 ),
@@ -905,7 +905,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const EmptyState(
+        EmptyState(
           icon: FontAwesomeIcons.fileArrowDown.data,
           title: 'Export school data',
           message: 'Combines fee collections and expenses into one CSV file '
@@ -925,18 +925,18 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
                   height: 16,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Icon(FontAwesomeIcons.fileArrowDown.data),
+              : Icon(FontAwesomeIcons.fileArrowDown.data),
           label: Text(_exporting ? 'Exporting…' : 'Export as CSV'),
         ),
         if (_lastExportPath != null) ...[
           const SizedBox(height: 16),
           GlassCard(
             child: ListTile(
-              leading: const Icon(FontAwesomeIcons.fileLines.data),
+              leading: Icon(FontAwesomeIcons.fileLines.data),
               title: const Text('Last export'),
               subtitle: Text(_lastExportPath!),
               trailing: IconButton(
-                icon: const Icon(FontAwesomeIcons.copy.data),
+                icon: Icon(FontAwesomeIcons.copy.data),
                 tooltip: 'Copy path',
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: _lastExportPath!));

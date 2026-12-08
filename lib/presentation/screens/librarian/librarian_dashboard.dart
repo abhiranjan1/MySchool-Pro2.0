@@ -22,7 +22,7 @@ class LibrarianDashboard extends ConsumerWidget {
         title: const Text('Library'),
         actions: [
           IconButton(
-            icon: const Icon(FontAwesomeIcons.rightFromBracket.data),
+            icon: Icon(FontAwesomeIcons.rightFromBracket.data),
             onPressed: () {
               ref.read(authProvider.notifier).logout();
               context.go('/login');
@@ -35,7 +35,7 @@ class LibrarianDashboard extends ConsumerWidget {
         child: Column(
           children: [
             issuedAsync.when(
-              loading: () => const StatCard(
+              loading: () => StatCard(
                 label: 'Books Issued',
                 value: '…',
                 icon: FontAwesomeIcons.bookOpen.data,
@@ -76,12 +76,12 @@ class LibrarianDashboard extends ConsumerWidget {
                         const SizedBox(width: 12),
                         Expanded(
                           child: booksAsync.when(
-                            loading: () => const StatCard(
+                            loading: () => StatCard(
                               label: 'Available',
                               value: '…',
                               icon: FontAwesomeIcons.bookBookmark.data,
                             ),
-                            error: (_, __) => const StatCard(
+                            error: (_, __) => StatCard(
                               label: 'Available',
                               value: '—',
                               icon: FontAwesomeIcons.bookBookmark.data,
@@ -114,7 +114,7 @@ class LibrarianDashboard extends ConsumerWidget {
                 ),
                 title: const Text('Issue / Return'),
                 subtitle: const Text('Scan barcode to process'),
-                trailing: const Icon(FontAwesomeIcons.qrcode.data),
+                trailing: Icon(FontAwesomeIcons.qrcode.data),
                 onTap: () => context.go('/librarian/issue'),
               ),
             ),

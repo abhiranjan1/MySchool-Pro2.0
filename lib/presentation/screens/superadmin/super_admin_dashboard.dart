@@ -21,7 +21,7 @@ class SuperAdminDashboard extends ConsumerWidget {
         title: const Text('Platform Dashboard'),
         actions: [
           IconButton(
-            icon: const Icon(FontAwesomeIcons.rightFromBracket.data),
+            icon: Icon(FontAwesomeIcons.rightFromBracket.data),
             onPressed: () {
               ref.read(authProvider.notifier).logout();
               context.go('/login');
@@ -31,7 +31,7 @@ class SuperAdminDashboard extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.go('/super-admin/schools/new'),
-        icon: const Icon(FontAwesomeIcons.plus.data),
+        icon: Icon(FontAwesomeIcons.plus.data),
         label: const Text('Add School'),
       ),
       body: schoolsAsync.when(
@@ -116,7 +116,7 @@ class SuperAdminDashboard extends ConsumerWidget {
                 ),
                 const SizedBox(height: 8),
                 if (schools.isEmpty)
-                  const EmptyState(
+                  EmptyState(
                     icon: FontAwesomeIcons.city.data,
                     title: 'No schools yet',
                     message: 'Add your first school to get started.',

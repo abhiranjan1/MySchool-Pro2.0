@@ -33,7 +33,7 @@ class StudentDashboard extends ConsumerWidget {
       ),
       data: (student) {
         if (student == null) {
-          return const EmptyState(
+          return EmptyState(
             icon: FontAwesomeIcons.userXmark.data,
             title: 'No linked student record',
             message: 'This account is not linked to a student profile yet.',
@@ -111,7 +111,7 @@ class _DashboardBody extends ConsumerWidget {
             GlassCard(
               child: Row(
                 children: [
-                  const CircleAvatar(
+                  CircleAvatar(
                     radius: 28,
                     backgroundColor: AppColors.primary,
                     child: Icon(FontAwesomeIcons.userGraduate.data, color: Colors.white),
@@ -194,26 +194,26 @@ class _DashboardBody extends ConsumerWidget {
             GlassCard(
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
-                leading: const Icon(FontAwesomeIcons.calendarDays.data, color: AppColors.primary),
+                leading: Icon(FontAwesomeIcons.calendarDays.data, color: AppColors.primary),
                 title: const Text('View timetable'),
-                trailing: const Icon(FontAwesomeIcons.chevronRight.data),
+                trailing: Icon(FontAwesomeIcons.chevronRight.data),
                 onTap: () => context.go('/student/timetable'),
               ),
             ),
             GlassCard(
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
-                leading: const Icon(FontAwesomeIcons.bullhorn.data, color: AppColors.primary),
+                leading: Icon(FontAwesomeIcons.bullhorn.data, color: AppColors.primary),
                 title: const Text('School notices'),
-                trailing: const Icon(FontAwesomeIcons.chevronRight.data),
+                trailing: Icon(FontAwesomeIcons.chevronRight.data),
                 onTap: () => context.go('/student/notices'),
               ),
             ),
             GlassCard(
               child: ListTile(
-                leading: const Icon(FontAwesomeIcons.umbrellaBeach.data, color: AppColors.primary),
+                leading: Icon(FontAwesomeIcons.umbrellaBeach.data, color: AppColors.primary),
                 title: const Text('Apply for leave'),
-                trailing: const Icon(FontAwesomeIcons.chevronRight.data),
+                trailing: Icon(FontAwesomeIcons.chevronRight.data),
                 onTap: () => context.go('/student/leave'),
               ),
             ),

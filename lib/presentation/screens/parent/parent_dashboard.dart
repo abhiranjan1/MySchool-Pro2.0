@@ -35,7 +35,7 @@ class ParentDashboard extends ConsumerWidget {
       ),
       data: (student) {
         if (student == null) {
-          return const EmptyState(
+          return EmptyState(
             icon: FontAwesomeIcons.userXmark.data,
             title: 'No linked student record',
             message: 'This account is not linked to a student profile yet.',
@@ -102,7 +102,7 @@ class ParentDashboard extends ConsumerWidget {
                     CircleAvatar(
                       backgroundColor:
                           AppColors.roleParent.withValues(alpha: 0.15),
-                      child: const Icon(
+                      child: Icon(
                         FontAwesomeIcons.child.data,
                         color: AppColors.roleParent,
                       ),

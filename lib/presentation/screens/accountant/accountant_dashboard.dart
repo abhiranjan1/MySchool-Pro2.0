@@ -23,7 +23,7 @@ class AccountantDashboard extends ConsumerWidget {
         title: const Text('Accountant'),
         actions: [
           IconButton(
-            icon: const Icon(FontAwesomeIcons.rightFromBracket.data),
+            icon: Icon(FontAwesomeIcons.rightFromBracket.data),
             onPressed: () {
               ref.read(authProvider.notifier).logout();
               context.go('/login');
@@ -94,7 +94,7 @@ class AccountantDashboard extends ConsumerWidget {
                       subtitle: Text(
                         '$overdueCount overdue · ${fees.length} total records',
                       ),
-                      trailing: const Icon(FontAwesomeIcons.chevronRight.data),
+                      trailing: Icon(FontAwesomeIcons.chevronRight.data),
                       onTap: () => context.go('/accountant/collection'),
                     ),
                   ),

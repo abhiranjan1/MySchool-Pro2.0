@@ -339,7 +339,7 @@ class AdminDashboard extends ConsumerWidget {
                 contentPadding: EdgeInsets.zero,
                 leading: CircleAvatar(
                   backgroundColor: AppColors.primary.withValues(alpha: 0.12),
-                  child: const Icon(
+                  child: Icon(
                     FontAwesomeIcons.bolt.data,
                     size: 18,
                     color: AppColors.primary,

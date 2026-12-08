@@ -8,7 +8,7 @@ class LibrarianShell extends StatelessWidget {
 
   final Widget child;
 
-  static const destinations = <NavDestination>[
+  static final destinations = <NavDestination>[
     NavDestination(
       label: 'Dashboard',
       icon: FontAwesomeIcons.gaugeHigh.data,
