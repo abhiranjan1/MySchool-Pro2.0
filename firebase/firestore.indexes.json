@@ -202,6 +202,11 @@
     { "collectionGroup": "maintenance_records", "queryScope": "COLLECTION", "fields": [
       { "fieldPath": "schoolId", "order": "ASCENDING" },
       { "fieldPath": "serviceDate", "order": "DESCENDING" }
+    ]},
+
+    { "collectionGroup": "leaves", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "schoolId", "order": "ASCENDING" },
+      { "fieldPath": "startDate", "order": "DESCENDING" }
     ]}
   ],
   "fieldOverrides": []
