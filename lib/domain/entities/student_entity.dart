@@ -16,6 +16,7 @@ class StudentEntity {
     this.gender,
     this.bloodGroup,
     this.address,
+    this.phone,
     this.parentIds = const [],
     this.photoUrl,
     this.metadata = const {},
@@ -34,6 +35,10 @@ class StudentEntity {
   final String? gender;
   final String? bloodGroup;
   final String? address;
+
+  /// The student's own mobile number (distinct from a parent's — see
+  /// `ParentEntity.phone`), used to text them their own login credentials.
+  final String? phone;
   final List<String> parentIds;
   final String? photoUrl;
   final bool isActive;
@@ -56,6 +61,7 @@ class StudentEntity {
     String? gender,
     String? bloodGroup,
     String? address,
+    String? phone,
     List<String>? parentIds,
     String? photoUrl,
     bool? isActive,
@@ -76,6 +82,7 @@ class StudentEntity {
       gender: gender ?? this.gender,
       bloodGroup: bloodGroup ?? this.bloodGroup,
       address: address ?? this.address,
+      phone: phone ?? this.phone,
       parentIds: parentIds ?? this.parentIds,
       photoUrl: photoUrl ?? this.photoUrl,
       isActive: isActive ?? this.isActive,

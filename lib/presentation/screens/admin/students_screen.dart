@@ -151,9 +151,29 @@ class _StudentTile extends StatelessWidget {
             style: const TextStyle(color: AppColors.primary),
           ),
         ),
-        title: Text(student.fullName),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                student.fullName,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            const SizedBox(width: 6),
+            const Text(
+              '· Student',
+              style: TextStyle(
+                fontSize: 12,
+                color: AppColors.lightOnSurfaceVariant,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+          ],
+        ),
         subtitle: Text(
-          '$classLabel-$sectionLabel · Roll ${student.rollNumber ?? '—'}',
+          '$classLabel-$sectionLabel · Roll ${student.rollNumber ?? '—'}'
+          '${student.phone != null && student.phone!.isNotEmpty ? ' · ${student.phone}' : ''}',
         ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,

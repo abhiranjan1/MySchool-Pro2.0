@@ -325,11 +325,31 @@ class _TeacherTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  teacher.fullName,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        teacher.fullName,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    const Text(
+                      '· Teacher',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.lightOnSurfaceVariant,
+                      ),
+                    ),
+                  ],
                 ),
                 Text('$subjectLabel · $experienceLabel'),
+                if (teacher.phone != null && teacher.phone!.isNotEmpty)
+                  Text(
+                    teacher.phone!,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
               ],
             ),
           ),

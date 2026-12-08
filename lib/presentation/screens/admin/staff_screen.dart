@@ -296,8 +296,27 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                             style: const TextStyle(color: AppColors.secondary),
                           ),
                         ),
-                        title: Text(s.name),
-                        subtitle: Text(s.role),
+                        title: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(s.name, overflow: TextOverflow.ellipsis),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              '· ${s.role}',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: AppColors.lightOnSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                        subtitle: Text(
+                          s.phone != null && s.phone!.isNotEmpty
+                              ? s.phone!
+                              : s.department,
+                        ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [

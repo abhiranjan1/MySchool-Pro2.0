@@ -1,1 +1,23 @@
 ===STATUS=== 
+warning: in the working copy of 'functions/src/sms.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step94_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step95_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step95_secrets_and_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step96_write_env_and_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step97_build_deploy_functions.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step97_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step98_commit_push.bat', LF will be replaced by CRLF the next time Git touches it
+[main 9fa33b8] Avoid interactive Firebase CLI prompt for MSG91 template/sender id
+ 9 files changed, 236 insertions(+), 12 deletions(-)
+ create mode 100644 step95_log.txt
+ create mode 100644 step95_secrets_and_deploy.bat
+ create mode 100644 step96_write_env_and_deploy.bat
+ create mode 100644 step97_build_deploy_functions.bat
+ create mode 100644 step97_log.txt
+ create mode 100644 step98_commit_push.bat
+ create mode 100644 step98_log.txt
+COMMIT_EXIT_0 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   b05ec8a..9fa33b8  main -> main
+PUSH_EXIT_0 
+DONE_ALL 

@@ -265,9 +265,27 @@ class _ParentsScreenState extends ConsumerState<ParentsScreen> {
                             size: 20,
                           ),
                         ),
-                        title: Text(
-                          p.fullName,
-                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        title: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                p.fullName,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            const Text(
+                              '· Parent',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColors.lightOnSurfaceVariant,
+                              ),
+                            ),
+                          ],
                         ),
                         trailing: AdminLoginActions.menuButton(
                           context: context,
@@ -282,10 +300,16 @@ class _ParentsScreenState extends ConsumerState<ParentsScreen> {
                         subtitle: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              p.email ?? p.phone ?? '',
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
+                            if (p.email != null && p.email!.isNotEmpty)
+                              Text(
+                                p.email!,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            if (p.phone != null && p.phone!.isNotEmpty)
+                              Text(
+                                p.phone!,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
                             const SizedBox(height: 4),
                             Wrap(
                               spacing: 4,

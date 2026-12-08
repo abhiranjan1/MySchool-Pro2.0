@@ -32,6 +32,7 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
   final _dobController = TextEditingController();
   final _studentEmailController = TextEditingController();
   final _studentPasswordController = TextEditingController();
+  final _studentPhoneController = TextEditingController();
   final _parentNameController = TextEditingController();
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
@@ -48,6 +49,7 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
     _dobController.dispose();
     _studentEmailController.dispose();
     _studentPasswordController.dispose();
+    _studentPhoneController.dispose();
     _parentNameController.dispose();
     _phoneController.dispose();
     _emailController.dispose();
@@ -82,6 +84,9 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
         name: _fullNameController.text.trim(),
         email: _studentEmailController.text.trim(),
         password: _studentPasswordController.text,
+        phone: _studentPhoneController.text.trim().isEmpty
+            ? null
+            : _studentPhoneController.text.trim(),
       );
 
       // 2. Optionally create the parent's login + profile too, if their
@@ -114,6 +119,9 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
         address: _addressController.text.trim().isEmpty
             ? null
             : _addressController.text.trim(),
+        phone: _studentPhoneController.text.trim().isEmpty
+            ? null
+            : _studentPhoneController.text.trim(),
         parentIds: parentUid == null ? const [] : ['parent_$parentUid'],
         metadata: {
           'parentName': _parentNameController.text.trim(),
@@ -334,6 +342,15 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                       ? 'Password must be at least 6 characters'
                       : null,
                 ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _studentPhoneController,
+                  decoration: const InputDecoration(
+                    labelText: "Student's mobile number (optional)",
+                    helperText: 'Their login and password are texted here.',
+                  ),
+                  keyboardType: TextInputType.phone,
+                ),
                 const SizedBox(height: 20),
                 const Text(
                   'Parent / Guardian',
@@ -357,7 +374,10 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: _phoneController,
-                  decoration: const InputDecoration(labelText: 'Phone Number'),
+                  decoration: const InputDecoration(
+                    labelText: "Parent's mobile number",
+                    helperText: 'Their login and password are texted here.',
+                  ),
                   keyboardType: TextInputType.phone,
                 ),
                 const SizedBox(height: 12),
