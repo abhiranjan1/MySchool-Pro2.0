@@ -1,0 +1,71 @@
+===SET_MSG91_SECRET=== 
+(node:14484) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[32m[1m+ [22m[39m Created a new secret version projects/304130825879/secrets/MSG91_AUTH_KEY/versions/1
+SECRET_EXIT_0 
+===DEPLOY_HOSTING=== 
+(node:11056) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mhosting[22m
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m beginning deploy...
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m found 40 files in [1mbuild/web[22m
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m file upload complete
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m finalizing version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m version finalized
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m releasing new version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m release complete
+
+[32m[1m+ [22m[39m [1m[4mDeploy complete![24m[22m
+
+[1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
+[1mHosting URL:[22m https://educonnect-pro-8e4ce.web.app
+HOSTING_EXIT_0 
+===DEPLOY_FIRESTORE_RULES=== 
+(node:18160) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mfirestore[22m
+[36m[1mi  firestore:[22m[39m ensuring required API [1mfirestore.googleapis.com[22m is enabled...
+[36m[1mi  firestore:[22m[39m ensuring required API [1mfirestore.googleapis.com[22m is enabled...
+[36m[1mi  cloud.firestore:[22m[39m checking [1mfirebase/firestore.rules[22m for compilation errors...
+[32m[1m+  cloud.firestore:[22m[39m rules file [1mfirebase/firestore.rules[22m compiled successfully
+[36m[1mi  firestore:[22m[39m latest version of [1mfirebase/firestore.rules[22m already up to date, skipping upload...
+[32m[1m+  firestore:[22m[39m released rules [1mfirebase/firestore.rules[22m to [1mcloud.firestore[22m
+
+[32m[1m+ [22m[39m [1m[4mDeploy complete![24m[22m
+
+[1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
+RULES_EXIT_0 
+===DEPLOY_FUNCTIONS=== 
+(node:14948) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mfunctions[22m
+Running command: npm --prefix "$RESOURCE_DIR" run build
+
+> build
+> tsc
+
+[32m[1m+ [22m[39m [32m[1mfunctions:[22m[39m Finished running [1mpredeploy[22m script.
+[36m[1mi  functions:[22m[39m preparing codebase [1mdefault[22m for deployment
+[36m[1mi  functions:[22m[39m ensuring required API [1mcloudfunctions.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1mcloudbuild.googleapis.com[22m is enabled...
+[36m[1mi  artifactregistry:[22m[39m ensuring required API [1martifactregistry.googleapis.com[22m is enabled...
+[33m[1m! [22m[39m [1m[33mfunctions: [39m[22mpackage.json indicates an outdated version of firebase-functions. Please upgrade using [1mnpm install --save firebase-functions@latest[22m in your functions directory.
+[33m[1m! [22m[39m [1m[33mfunctions: [39m[22mPlease note that there will be breaking changes when you upgrade.
+[36m[1mi [22m[39m [36m[1mfunctions: [22m[39mLoaded environment variables from functions\.env
+[36m[1mi  functions:[22m[39m Loading and analyzing source code for codebase default to determine what to deploy
+Serving at port 8931
+
+[36m[1mi  extensions:[22m[39m ensuring required API [1mfirebaseextensions.googleapis.com[22m is enabled...
+[36m[1mi [22m[39m [36m[1mfunctions: [22m[39mLoaded environment variables from functions\.env
+Prompting for parameters for codebase [1mdefault[22m:
+
+[34m?[39m [1mEnter a string value for MSG91_TEMPLATE_ID:[22m[47G

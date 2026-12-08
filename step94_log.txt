@@ -1,1 +1,37 @@
 ===STATUS=== 
+warning: in the working copy of 'functions/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'functions/src/schoolAdmin.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'functions/src/schoolUser.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/services/cloud_functions_service.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/widgets/role_shell_scaffold.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/data/repositories/auth_repository_impl.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/auth_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/parent_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/staff_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/teacher_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/parents_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step91_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'functions/src/sms.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'functions/src/userManagement.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/widgets/admin_login_actions.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step92_functions_build.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step92_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step93_flutter_build.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step93_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step94_commit_push.bat', LF will be replaced by CRLF the next time Git touches it
+[main b05ec8a] Add role label, admin password reset/enable-disable, self-service change password, and MSG91 SMS credential delivery
+ 28 files changed, 1309 insertions(+), 14 deletions(-)
+ create mode 100644 functions/src/sms.ts
+ create mode 100644 functions/src/userManagement.ts
+ create mode 100644 lib/core/widgets/admin_login_actions.dart
+ create mode 100644 step92_functions_build.bat
+ create mode 100644 step92_log.txt
+ create mode 100644 step93_flutter_build.bat
+ create mode 100644 step93_log.txt
+ create mode 100644 step94_commit_push.bat
+ create mode 100644 step94_log.txt
+COMMIT_EXIT_0 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   ffa8770..b05ec8a  main -> main
+PUSH_EXIT_0 
+DONE_ALL 

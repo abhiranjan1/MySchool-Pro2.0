@@ -1,5 +1,5 @@
 import * as logger from "firebase-functions/logger";
-import { defineSecret, defineString } from "firebase-functions/params";
+import { defineSecret } from "firebase-functions/params";
 
 /**
  * MSG91 transactional SMS (India) — used to text a newly-created login's
@@ -8,10 +8,17 @@ import { defineSecret, defineString } from "firebase-functions/params";
  *
  * Credentials are never shipped in code, same pattern as the Razorpay and
  * Anthropic secrets: `firebase functions:secrets:set MSG91_AUTH_KEY`, plus
- * two non-secret params (a DLT-approved template id and an approved sender
+ * two non-secret values (a DLT-approved template id and an approved sender
  * id — both required by Indian telecom regulation for transactional SMS,
- * and both only obtainable from your own MSG91 dashboard, so they can't be
- * defaulted to anything that would actually deliver).
+ * and both only obtainable from your own MSG91 dashboard). These two are
+ * deliberately read as plain `process.env` values rather than declared via
+ * `defineString` (a Firebase CLI "param"): a declared param with no stored
+ * value makes every `firebase deploy` stop and prompt for one interactively,
+ * which blocks unattended/scripted deploys. Set them with
+ * `firebase functions:config:set` is deprecated in favor of a real .env —
+ * add `MSG91_TEMPLATE_ID=...` / `MSG91_SENDER_ID=...` directly to
+ * `functions/.env` yourself when you have real values (not done here,
+ * since this file never writes to .env).
  *
  * Until all three are set to real values, [sendCredentialsSms] is a no-op
  * that only logs — it never throws, and never blocks the caller's own
@@ -21,12 +28,6 @@ import { defineSecret, defineString } from "firebase-functions/params";
  */
 
 export const msg91AuthKey = defineSecret("MSG91_AUTH_KEY");
-export const msg91TemplateId = defineString("MSG91_TEMPLATE_ID", {
-  default: "",
-});
-export const msg91SenderId = defineString("MSG91_SENDER_ID", {
-  default: "",
-});
 
 interface SendCredentialsSmsParams {
   phone: string;
@@ -51,8 +52,8 @@ export async function sendCredentialsSms(
   params: SendCredentialsSmsParams
 ): Promise<void> {
   const authKey = msg91AuthKey.value();
-  const templateId = msg91TemplateId.value();
-  const senderId = msg91SenderId.value();
+  const templateId = process.env.MSG91_TEMPLATE_ID ?? "";
+  const senderId = process.env.MSG91_SENDER_ID ?? "";
 
   if (!params.phone || !authKey || !templateId || !senderId) {
     logger.info(
