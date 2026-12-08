@@ -1,6 +1,7 @@
 import * as admin from "firebase-admin";
 import { onCall, HttpsError } from "firebase-functions/v2/https";
 import * as logger from "firebase-functions/logger";
+import { msg91AuthKey, sendCredentialsSms } from "./sms";
 
 /**
  * Creates the first Admin login for a school tenant.
@@ -27,12 +28,14 @@ interface CreateSchoolAdminRequest {
   adminEmail: string;
   adminPassword: string;
   adminPhone?: string;
+  sendSms?: boolean;
 }
 
 const db = () => admin.firestore();
 const auth = () => admin.auth();
 
 export const createSchoolAdmin = onCall(
+  { secrets: [msg91AuthKey] },
   async (request) => {
     if (!request.auth) {
       throw new HttpsError("unauthenticated", "Sign in required.");
@@ -111,6 +114,16 @@ export const createSchoolAdmin = onCall(
       await auth().deleteUser(uid).catch(() => undefined);
       logger.error("createSchoolAdmin: users doc write failed", err);
       throw new HttpsError("internal", "Could not finish setting up the admin account.");
+    }
+
+    if (data.sendSms && adminPhone) {
+      await sendCredentialsSms({
+        phone: adminPhone,
+        name: adminName,
+        loginEmail: adminEmail,
+        password: adminPassword,
+        schoolName,
+      });
     }
 
     return { uid, email: adminEmail };

@@ -34,4 +34,13 @@ class StaffListNotifier extends AsyncNotifier<List<StaffEntity>> {
     await repo.deleteStaff(staffId);
     await refresh();
   }
+
+  /// Mirrors a login enable/disable (done via the `setUserDisabled` Cloud
+  /// Function) into this staff record's own `isActive` flag, so the list
+  /// screen's status chip reflects it without a second fetch.
+  Future<void> setActive(StaffEntity staff, bool isActive) async {
+    final repo = ref.read(staffRepositoryProvider);
+    await repo.updateStaff(staff.copyWith(isActive: isActive));
+    await refresh();
+  }
 }

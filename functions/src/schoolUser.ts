@@ -1,6 +1,7 @@
 import * as admin from "firebase-admin";
 import { onCall, HttpsError } from "firebase-functions/v2/https";
 import * as logger from "firebase-functions/logger";
+import { msg91AuthKey, sendCredentialsSms } from "./sms";
 
 /**
  * Creates a login (Firebase Auth user + `users/{uid}` Firestore doc) for a
@@ -23,6 +24,7 @@ interface CreateSchoolUserRequest {
   email: string;
   password: string;
   phone?: string;
+  sendSms?: boolean;
 }
 
 const db = () => admin.firestore();
@@ -38,7 +40,9 @@ const ALLOWED_ROLES = [
   "transportManager",
 ];
 
-export const createSchoolUser = onCall(async (request) => {
+export const createSchoolUser = onCall(
+  { secrets: [msg91AuthKey] },
+  async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "Sign in required.");
   }
@@ -125,5 +129,16 @@ export const createSchoolUser = onCall(async (request) => {
     throw new HttpsError("internal", "Could not finish setting up the account.");
   }
 
+  if (data.sendSms && phone) {
+    await sendCredentialsSms({
+      phone,
+      name,
+      loginEmail: email,
+      password,
+      schoolName,
+    });
+  }
+
   return { uid, email, schoolId };
-});
+  }
+);

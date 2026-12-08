@@ -168,6 +168,7 @@ class CloudFunctionsService {
         'adminEmail': adminEmail,
         'adminPassword': adminPassword,
         if (adminPhone != null && adminPhone.isNotEmpty) 'adminPhone': adminPhone,
+        'sendSms': true,
       });
       return response.data['email'] as String? ?? adminEmail;
     } on FirebaseFunctionsException catch (e) {
@@ -206,12 +207,74 @@ class CloudFunctionsService {
         'email': email,
         'password': password,
         if (phone != null && phone.isNotEmpty) 'phone': phone,
+        'sendSms': true,
       });
       return response.data['uid'] as String;
     } on FirebaseFunctionsException catch (e) {
       debugPrint('CloudFunctionsService: createSchoolUser failed — $e');
       throw CloudFunctionsUnavailable(
         e.message ?? 'Could not create this login.',
+      );
+    }
+  }
+
+  /// Resets another user's login password (see
+  /// functions/src/userManagement.ts) — admin-only, scoped to the caller's
+  /// own school. Pass [newPassword] to set a specific one, or leave it null
+  /// to have the server generate a random one; either way the new password
+  /// is returned so the admin can relay it even if SMS isn't configured.
+  Future<String> resetUserPassword({
+    required String uid,
+    String? newPassword,
+  }) async {
+    if (!isAvailable) {
+      throw const CloudFunctionsUnavailable(
+        'Resetting a password needs a configured Firebase project.',
+      );
+    }
+    try {
+      final callable = FirebaseFunctions.instance.httpsCallable(
+        'resetUserPassword',
+      );
+      final response = await callable.call<Map<String, dynamic>>({
+        'uid': uid,
+        if (newPassword != null && newPassword.isNotEmpty)
+          'newPassword': newPassword,
+        'sendSms': true,
+      });
+      return response.data['newPassword'] as String;
+    } on FirebaseFunctionsException catch (e) {
+      debugPrint('CloudFunctionsService: resetUserPassword failed — $e');
+      throw CloudFunctionsUnavailable(
+        e.message ?? 'Could not reset this login\'s password.',
+      );
+    }
+  }
+
+  /// Enables or disables a login (see functions/src/userManagement.ts) —
+  /// admin-only, scoped to the caller's own school. A disabled account is
+  /// rejected by Firebase Auth itself at sign-in, not just hidden in the UI.
+  Future<void> setUserDisabled({
+    required String uid,
+    required bool disabled,
+  }) async {
+    if (!isAvailable) {
+      throw const CloudFunctionsUnavailable(
+        'Changing login status needs a configured Firebase project.',
+      );
+    }
+    try {
+      final callable = FirebaseFunctions.instance.httpsCallable(
+        'setUserDisabled',
+      );
+      await callable.call<Map<String, dynamic>>({
+        'uid': uid,
+        'disabled': disabled,
+      });
+    } on FirebaseFunctionsException catch (e) {
+      debugPrint('CloudFunctionsService: setUserDisabled failed — $e');
+      throw CloudFunctionsUnavailable(
+        e.message ?? 'Could not update this login\'s status.',
       );
     }
   }

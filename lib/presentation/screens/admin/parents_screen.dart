@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/services/cloud_functions_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/widgets/admin_login_actions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
@@ -267,6 +268,16 @@ class _ParentsScreenState extends ConsumerState<ParentsScreen> {
                         title: Text(
                           p.fullName,
                           style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        trailing: AdminLoginActions.menuButton(
+                          context: context,
+                          ref: ref,
+                          userId: p.userId,
+                          name: p.fullName,
+                          isActive: p.isActive,
+                          onDisabledChanged: (nowActive) => ref
+                              .read(parentListProvider.notifier)
+                              .setActive(p, nowActive),
                         ),
                         subtitle: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

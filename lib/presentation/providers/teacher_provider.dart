@@ -49,4 +49,12 @@ class TeacherListNotifier extends AsyncNotifier<List<TeacherEntity>> {
     await repo.deleteTeacher(teacherId);
     await refresh();
   }
+
+  /// Mirrors a login enable/disable (done via the `setUserDisabled` Cloud
+  /// Function) into this teacher record's own `isActive` flag.
+  Future<void> setActive(TeacherEntity teacher, bool isActive) async {
+    final repo = ref.read(teacherRepositoryProvider);
+    await repo.updateTeacher(teacher.copyWith(isActive: isActive));
+    await refresh();
+  }
 }

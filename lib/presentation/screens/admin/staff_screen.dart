@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/services/cloud_functions_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/widgets/admin_login_actions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
@@ -146,7 +147,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
         .$2;
 
     try {
-      await CloudFunctionsService.instance.createSchoolUser(
+      final uid = await CloudFunctionsService.instance.createSchoolUser(
         role: loginRole,
         name: nameController.text.trim(),
         email: emailController.text.trim(),
@@ -166,6 +167,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
             ? roleLabel
             : departmentController.text.trim(),
         isActive: true,
+        userId: uid,
         phone: phoneController.text.trim().isEmpty
             ? null
             : phoneController.text.trim(),
@@ -296,14 +298,29 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                         ),
                         title: Text(s.name),
                         subtitle: Text(s.role),
-                        trailing: Chip(
-                          label: Text(
-                            statusLabel,
-                            style: const TextStyle(fontSize: 11),
-                          ),
-                          backgroundColor: onLeave
-                              ? AppColors.warning.withValues(alpha: 0.12)
-                              : AppColors.success.withValues(alpha: 0.12),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Chip(
+                              label: Text(
+                                statusLabel,
+                                style: const TextStyle(fontSize: 11),
+                              ),
+                              backgroundColor: onLeave
+                                  ? AppColors.warning.withValues(alpha: 0.12)
+                                  : AppColors.success.withValues(alpha: 0.12),
+                            ),
+                            AdminLoginActions.menuButton(
+                              context: context,
+                              ref: ref,
+                              userId: s.userId,
+                              name: s.name,
+                              isActive: s.isActive,
+                              onDisabledChanged: (nowActive) => ref
+                                  .read(staffListProvider.notifier)
+                                  .setActive(s, nowActive),
+                            ),
+                          ],
                         ),
                       ),
                     );

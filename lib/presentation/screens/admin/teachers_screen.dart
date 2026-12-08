@@ -1,6 +1,7 @@
 import 'package:edu_connect/core/services/cloud_functions_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
+import 'package:edu_connect/core/widgets/admin_login_actions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
@@ -262,6 +263,7 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
                       final teacher = teachers[index];
                       return _TeacherTile(
                         teacher: teacher,
+                        ref: ref,
                         onDelete: () async {
                           await ref
                               .read(teacherListProvider.notifier)
@@ -286,10 +288,15 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
 }
 
 class _TeacherTile extends StatelessWidget {
-  const _TeacherTile({required this.teacher, required this.onDelete});
+  const _TeacherTile({
+    required this.teacher,
+    required this.onDelete,
+    required this.ref,
+  });
 
   final TeacherEntity teacher;
   final VoidCallback onDelete;
+  final WidgetRef ref;
 
   @override
   Widget build(BuildContext context) {
@@ -325,6 +332,16 @@ class _TeacherTile extends StatelessWidget {
                 Text('$subjectLabel · $experienceLabel'),
               ],
             ),
+          ),
+          AdminLoginActions.menuButton(
+            context: context,
+            ref: ref,
+            userId: teacher.userId,
+            name: teacher.fullName,
+            isActive: teacher.isActive,
+            onDisabledChanged: (nowActive) => ref
+                .read(teacherListProvider.notifier)
+                .setActive(teacher, nowActive),
           ),
           PopupMenuButton<String>(
             onSelected: (value) {

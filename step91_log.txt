@@ -41,3 +41,134 @@ Running Gradle task 'assembleRelease'...                          197.9s
 √ Built build\app\outputs\flutter-apk\app-release.apk (81.5MB)
 === apk build exit code: 0 === 
 === git add/commit/push === 
+warning: in the working copy of 'lib/presentation/providers/leave_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/providers/staff_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/parents_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step77_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'functions_env.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step78_fix_repo_and_push.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step78_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step79_check_history.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step79_check_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step80_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step80_squash_push.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step81_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step81_retry_functions_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step82_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step82_retry_functions_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step83_deploy_functions_no_secrets.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step83_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step84_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step84_set_secrets_and_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step85_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step85_set_last_secret_and_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step86_accept_default_param_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step86_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step87_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step87_pipe_default_param_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step88_env_and_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step88_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step89_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step89_retry_eventarc_functions.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step90_analyze.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step90_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step91_build_push_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step91_log.txt', LF will be replaced by CRLF the next time Git touches it
+[main ffa8770] Fix schoolId scoping bugs across admin/teacher/accountant/librarian/transport screens; add Staff login creation
+ 47 files changed, 3174 insertions(+), 50 deletions(-)
+ create mode 100644 functions_env.txt
+ create mode 100644 step78_fix_repo_and_push.bat
+ create mode 100644 step78_log.txt
+ create mode 100644 step79_check_history.bat
+ create mode 100644 step79_check_log.txt
+ create mode 100644 step80_log.txt
+ create mode 100644 step80_squash_push.bat
+ create mode 100644 step81_log.txt
+ create mode 100644 step81_retry_functions_deploy.bat
+ create mode 100644 step82_log.txt
+ create mode 100644 step82_retry_functions_deploy.bat
+ create mode 100644 step83_deploy_functions_no_secrets.bat
+ create mode 100644 step83_log.txt
+ create mode 100644 step84_log.txt
+ create mode 100644 step84_set_secrets_and_deploy.bat
+ create mode 100644 step85_log.txt
+ create mode 100644 step85_set_last_secret_and_deploy.bat
+ create mode 100644 step86_accept_default_param_deploy.bat
+ create mode 100644 step86_log.txt
+ create mode 100644 step87_log.txt
+ create mode 100644 step87_pipe_default_param_deploy.bat
+ create mode 100644 step88_env_and_deploy.bat
+ create mode 100644 step88_log.txt
+ create mode 100644 step89_log.txt
+ create mode 100644 step89_retry_eventarc_functions.bat
+ create mode 100644 step90_analyze.bat
+ create mode 100644 step90_log.txt
+ create mode 100644 step91_build_push_deploy.bat
+ create mode 100644 step91_log.txt
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   be2e416..ffa8770  main -> main
+=== push exit code: 0 === 
+=== firebase deploy (hosting + firestore rules + functions) === 
+(node:10816) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mfirestore, functions, hosting[22m
+Running command: npm --prefix "$RESOURCE_DIR" run build
+
+> build
+> tsc
+
+[32m[1m+ [22m[39m [32m[1mfunctions:[22m[39m Finished running [1mpredeploy[22m script.
+[36m[1mi  firestore:[22m[39m ensuring required API [1mfirestore.googleapis.com[22m is enabled...
+[36m[1mi  firestore:[22m[39m ensuring required API [1mfirestore.googleapis.com[22m is enabled...
+[36m[1mi  cloud.firestore:[22m[39m checking [1mfirebase/firestore.rules[22m for compilation errors...
+[32m[1m+  cloud.firestore:[22m[39m rules file [1mfirebase/firestore.rules[22m compiled successfully
+[36m[1mi  functions:[22m[39m preparing codebase [1mdefault[22m for deployment
+[36m[1mi  functions:[22m[39m ensuring required API [1mcloudfunctions.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1mcloudbuild.googleapis.com[22m is enabled...
+[36m[1mi  artifactregistry:[22m[39m ensuring required API [1martifactregistry.googleapis.com[22m is enabled...
+[33m[1m! [22m[39m [1m[33mfunctions: [39m[22mpackage.json indicates an outdated version of firebase-functions. Please upgrade using [1mnpm install --save firebase-functions@latest[22m in your functions directory.
+[33m[1m! [22m[39m [1m[33mfunctions: [39m[22mPlease note that there will be breaking changes when you upgrade.
+[36m[1mi [22m[39m [36m[1mfunctions: [22m[39mLoaded environment variables from functions\.env
+[36m[1mi  functions:[22m[39m Loading and analyzing source code for codebase default to determine what to deploy
+Serving at port 8206
+
+[36m[1mi  extensions:[22m[39m ensuring required API [1mfirebaseextensions.googleapis.com[22m is enabled...
+[36m[1mi [22m[39m [36m[1mfunctions: [22m[39mLoaded environment variables from functions\.env
+[36m[1mi  functions:[22m[39m preparing [1mfunctions[22m directory for uploading...
+[36m[1mi [22m[39m [36m[1mfunctions:[22m[39m packaged [1mC:\MySchool-Pro2.0\functions[22m (77.58 KB) for uploading
+[36m[1mi  functions:[22m[39m ensuring required API [1mrun.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1meventarc.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1mpubsub.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m ensuring required API [1mstorage.googleapis.com[22m is enabled...
+[36m[1mi  functions:[22m[39m generating the service identity for [1mpubsub.googleapis.com[22m...
+[36m[1mi  functions:[22m[39m generating the service identity for [1meventarc.googleapis.com[22m...
+[36m[1mi  functions:[22m[39m ensuring required API [1msecretmanager.googleapis.com[22m is enabled...
+[36m[1mi  firestore:[22m[39m latest version of [1mfirebase/firestore.rules[22m already up to date, skipping upload...
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m beginning deploy...
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m found 40 files in [1mbuild/web[22m
+[36m[1mi  hosting:[22m[39m adding files to version [0/40] ([1m[32m0%[39m[22m)
+[36m[1mi  hosting:[22m[39m adding files to version [0/40] ([1m[32m0%[39m[22m)
+[36m[1mi  hosting:[22m[39m adding files to version [0/40] ([1m[32m0%[39m[22m)
+[36m[1mi  hosting:[22m[39m uploading new files [0/2] ([1m[32m0%[39m[22m)
+[36m[1mi  hosting:[22m[39m upload complete
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m file upload complete
+[32m[1m+  firestore:[22m[39m released rules [1mfirebase/firestore.rules[22m to [1mcloud.firestore[22m
+[36m[1mi  functions:[22m[39m Skipping the deploy of unchanged functions.
+[36m[1mi  functions:[22m[39m Skipping the deploy of unchanged functions.
+[32m[1m+ [22m[39m [1m[35mfunctions[onNoticeCreated(asia-south1)][39m[22m Skipped (No changes detected)
+[32m[1m+ [22m[39m [1m[35mfunctions[onHomeworkCreated(asia-south1)][39m[22m Skipped (No changes detected)
+[32m[1m+ [22m[39m [1m[35mfunctions[onExamResultCreated(asia-south1)][39m[22m Skipped (No changes detected)
+[32m[1m+ [22m[39m [1m[35mfunctions[createRazorpayOrder(us-central1)][39m[22m Skipped (No changes detected)
+[32m[1m+ [22m[39m [1m[35mfunctions[verifyRazorpayPayment(us-central1)][39m[22m Skipped (No changes detected)
+[32m[1m+ [22m[39m [1m[35mfunctions[markAttendanceByQr(us-central1)][39m[22m Skipped (No changes detected)
+[32m[1m+ [22m[39m [1m[35mfunctions[askHomeworkHelper(us-central1)][39m[22m Skipped (No changes detected)
+[32m[1m+ [22m[39m [1m[35mfunctions[createSchoolAdmin(us-central1)][39m[22m Skipped (No changes detected)
+[32m[1m+ [22m[39m [1m[35mfunctions[createSchoolUser(us-central1)][39m[22m Skipped (No changes detected)
+[33m[1m!  functions:[22m[39m No cleanup policy detected for repositories in asia-south1, us-central1. This may result in a small monthly bill as container images accumulate over time.
+
+[1m[31mError:[39m[22m Functions successfully deployed but could not set up cleanup policy in locations asia-south1, us-central1. Pass the --force option to automatically set up a cleanup policy or run 'firebase functions:artifacts:setpolicy' to manually set up a cleanup policy.
+=== deploy exit code: 1 === 
+=== DONE === 

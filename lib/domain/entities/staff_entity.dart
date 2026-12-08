@@ -7,6 +7,7 @@ class StaffEntity {
     required this.role,
     required this.department,
     required this.isActive,
+    this.userId,
     this.phone,
     this.email,
     this.isOnLeave = false,
@@ -24,12 +25,20 @@ class StaffEntity {
   final bool isOnLeave;
   final Map<String, dynamic> metadata;
 
+  /// The Firebase Auth uid of this staff member's own login, when one has
+  /// been created for them (see createSchoolUser) — distinct from [id],
+  /// which is this Firestore staff record's own doc id. Needed to target
+  /// password-reset/enable-disable Cloud Functions, which operate on the
+  /// Auth uid, not the staff record.
+  final String? userId;
+
   StaffEntity copyWith({
     String? id,
     String? schoolId,
     String? name,
     String? role,
     String? department,
+    String? userId,
     String? phone,
     String? email,
     bool? isActive,
@@ -42,6 +51,7 @@ class StaffEntity {
       name: name ?? this.name,
       role: role ?? this.role,
       department: department ?? this.department,
+      userId: userId ?? this.userId,
       phone: phone ?? this.phone,
       email: email ?? this.email,
       isActive: isActive ?? this.isActive,

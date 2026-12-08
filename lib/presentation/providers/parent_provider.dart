@@ -30,4 +30,12 @@ class ParentListNotifier extends AsyncNotifier<List<ParentEntity>> {
     ref.read(parentSearchQueryProvider.notifier).state = query;
     await refresh();
   }
+
+  /// Mirrors a login enable/disable (done via the `setUserDisabled` Cloud
+  /// Function) into this parent record's own `isActive` flag.
+  Future<void> setActive(ParentEntity parent, bool isActive) async {
+    final repo = ref.read(parentRepositoryProvider);
+    await repo.updateParent(parent.copyWith(isActive: isActive));
+    await refresh();
+  }
 }

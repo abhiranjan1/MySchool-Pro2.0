@@ -20,6 +20,13 @@ abstract class AuthRepository {
   /// Sends a password reset email to [email].
   Future<void> forgotPassword({required String email});
 
+  /// Changes the signed-in user's own password (requires re-entering the
+  /// current one).
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  });
+
   /// Returns the currently authenticated user, or null if not signed in.
   Future<UserEntity?> getCurrentUser();
 

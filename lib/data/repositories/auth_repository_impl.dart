@@ -146,6 +146,22 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    if (_useDemoMode) {
+      // Simulate success in demo mode — there's no real Firebase Auth user
+      // to change a password on.
+      return;
+    }
+    await _remote.changePassword(
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+    );
+  }
+
+  @override
   Future<UserEntity?> getCurrentUser() async {
     final user = _useDemoMode
         ? (_demoCurrentUser ?? await _local.getCachedUser())

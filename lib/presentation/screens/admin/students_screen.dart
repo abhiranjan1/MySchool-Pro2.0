@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
+import 'package:edu_connect/core/widgets/admin_login_actions.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
@@ -90,6 +91,7 @@ class _StudentsScreenState extends ConsumerState<StudentsScreen> {
                       final student = students[index];
                       return _StudentTile(
                         student: student,
+                        ref: ref,
                         onDelete: () async {
                           await ref
                               .read(studentListProvider.notifier)
@@ -114,10 +116,15 @@ class _StudentsScreenState extends ConsumerState<StudentsScreen> {
 }
 
 class _StudentTile extends StatelessWidget {
-  const _StudentTile({required this.student, required this.onDelete});
+  const _StudentTile({
+    required this.student,
+    required this.onDelete,
+    required this.ref,
+  });
 
   final StudentEntity student;
   final VoidCallback onDelete;
+  final WidgetRef ref;
 
   /// Formats a mock id like `class_10` / `section_a` into `Class 10` / `Section A`.
   String _prettify(String id) {
@@ -164,6 +171,16 @@ class _StudentTile extends StatelessWidget {
               ),
               padding: EdgeInsets.zero,
               visualDensity: VisualDensity.compact,
+            ),
+            AdminLoginActions.menuButton(
+              context: context,
+              ref: ref,
+              userId: student.userId,
+              name: student.fullName,
+              isActive: student.isActive,
+              onDisabledChanged: (nowActive) => ref
+                  .read(studentListProvider.notifier)
+                  .updateStudent(student.copyWith(isActive: nowActive)),
             ),
             PopupMenuButton<String>(
               onSelected: (value) {

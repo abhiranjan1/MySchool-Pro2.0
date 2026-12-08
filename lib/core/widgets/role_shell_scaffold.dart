@@ -3,6 +3,7 @@ import 'package:edu_connect/core/services/storage_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/responsive_layout.dart';
+import 'package:edu_connect/data/datasources/remote/auth_remote_datasource.dart';
 import 'package:edu_connect/domain/entities/notice_entity.dart';
 import 'package:edu_connect/domain/entities/user_entity.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
@@ -491,18 +492,165 @@ class _UserMenuState extends ConsumerState<_UserMenu> {
           context.go('/login');
         } else if (value == 'photo') {
           _changePhoto();
+        } else if (value == 'password') {
+          showDialog<void>(
+            context: context,
+            builder: (_) => const _ChangePasswordDialog(),
+          );
         }
       },
       itemBuilder: (context) => [
         PopupMenuItem(
           enabled: false,
-          child: Text(user?.displayName ?? 'User'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(user?.displayName ?? 'User'),
+              if (user?.role != null)
+                Text(
+                  user!.role.displayName,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.lightOnSurfaceVariant,
+                  ),
+                ),
+            ],
+          ),
         ),
         const PopupMenuItem(
           value: 'photo',
           child: Text('Change photo'),
         ),
+        const PopupMenuItem(
+          value: 'password',
+          child: Text('Change password'),
+        ),
         const PopupMenuItem(value: 'logout', child: Text('Sign out')),
+      ],
+    );
+  }
+}
+
+/// Self-service "change my own password" dialog, available from every
+/// role's account menu (not just admin-level ones) via [RoleShellScaffold].
+class _ChangePasswordDialog extends ConsumerStatefulWidget {
+  const _ChangePasswordDialog();
+
+  @override
+  ConsumerState<_ChangePasswordDialog> createState() =>
+      _ChangePasswordDialogState();
+}
+
+class _ChangePasswordDialogState
+    extends ConsumerState<_ChangePasswordDialog> {
+  final _formKey = GlobalKey<FormState>();
+  final _currentController = TextEditingController();
+  final _newController = TextEditingController();
+  final _confirmController = TextEditingController();
+  bool _submitting = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _currentController.dispose();
+    _newController.dispose();
+    _confirmController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    setState(() {
+      _submitting = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authProvider.notifier).changePassword(
+            currentPassword: _currentController.text,
+            newPassword: _newController.text,
+          );
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Password changed successfully')),
+      );
+    } on AuthException catch (e) {
+      if (!mounted) return;
+      setState(() => _error = e.message);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = 'Could not change password: $e');
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Change Password'),
+      content: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (_error != null) ...[
+                Text(_error!, style: const TextStyle(color: AppColors.error)),
+                const SizedBox(height: 12),
+              ],
+              TextFormField(
+                controller: _currentController,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: 'Current password',
+                ),
+                validator: (v) =>
+                    (v == null || v.isEmpty) ? 'Required' : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _newController,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: 'New password',
+                  helperText: 'At least 6 characters.',
+                ),
+                validator: (v) => (v == null || v.length < 6)
+                    ? 'Password must be at least 6 characters'
+                    : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _confirmController,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: 'Confirm new password',
+                ),
+                validator: (v) => (v != _newController.text)
+                    ? 'Passwords do not match'
+                    : null,
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _submitting ? null : () => Navigator.of(context).pop(),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: _submitting ? null : _submit,
+          child: _submitting
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Text('Change Password'),
+        ),
       ],
     );
   }

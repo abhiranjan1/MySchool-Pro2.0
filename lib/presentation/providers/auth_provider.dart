@@ -149,6 +149,19 @@ class AuthNotifier extends StateNotifier<AuthState> {
     await _repository.loginOtp(phone: phone);
   }
 
+  /// Self-service password change for the signed-in user, usable from any
+  /// role. Throws [AuthException] on failure (e.g. wrong current password)
+  /// so the caller can show it inline without disturbing [state].
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) {
+    return _repository.changePassword(
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+    );
+  }
+
   Future<bool> isBiometricEnabled() => _repository.isBiometricEnabled();
 
   Future<void> setBiometricEnabled(bool enabled) async {

@@ -35,6 +35,11 @@ abstract class AuthRemoteDataSource {
 
   Future<void> sendPasswordResetEmail({required String email});
 
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  });
+
   Future<UserModel?> getCurrentUser();
 
   Stream<UserModel?> authStateChanges();
@@ -258,6 +263,44 @@ class FirebaseAuthRemoteDataSource implements AuthRemoteDataSource {
       await _auth.sendPasswordResetEmail(email: email.trim());
     } on FirebaseAuthException catch (e) {
       throw AuthException(e.message ?? 'Password reset failed.', code: e.code);
+    }
+  }
+
+  @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    final user = _auth.currentUser;
+    final email = user?.email;
+    if (user == null || email == null) {
+      throw const AuthException(
+        'No signed-in user to change the password for.',
+        code: 'no-current-user',
+      );
+    }
+    try {
+      // Changing a password is a sensitive operation Firebase requires a
+      // recent sign-in for — re-authenticating with the current password
+      // right before the change satisfies that without forcing a full
+      // sign-out/sign-in round trip.
+      final credential = EmailAuthProvider.credential(
+        email: email,
+        password: currentPassword,
+      );
+      await user.reauthenticateWithCredential(credential);
+      await user.updatePassword(newPassword);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'wrong-password' || e.code == 'invalid-credential') {
+        throw const AuthException(
+          'Current password is incorrect.',
+          code: 'wrong-password',
+        );
+      }
+      throw AuthException(
+        e.message ?? 'Could not change password.',
+        code: e.code,
+      );
     }
   }
 
