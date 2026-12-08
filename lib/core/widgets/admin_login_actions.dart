@@ -1,6 +1,8 @@
 import 'package:edu_connect/core/services/cloud_functions_service.dart';
+import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 /// Shared "manage this person's login" actions for admin screens (Teachers,
 /// Students, Parents, Staff): reset password and enable/disable, both
@@ -18,6 +20,50 @@ class AdminLoginActions {
   /// records created before logins existed) — the menu still shows but each
   /// action explains why it can't proceed.
   static Widget menuButton({
+    required BuildContext context,
+    required WidgetRef ref,
+    required String? userId,
+    required String name,
+    required bool isActive,
+    required Future<void> Function(bool nowActive) onDisabledChanged,
+  }) {
+    final hasLogin = userId != null && userId.isNotEmpty;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Tooltip(
+          message: !hasLogin
+              ? '$name has no login yet'
+              : isActive
+              ? 'Login enabled — tap "⋮" to disable'
+              : 'Login disabled — tap "⋮" to enable',
+          child: Icon(
+            !hasLogin
+                ? FontAwesomeIcons.circleMinus.data
+                : isActive
+                ? FontAwesomeIcons.circleCheck.data
+                : FontAwesomeIcons.ban.data,
+            size: 18,
+            color: !hasLogin
+                ? AppColors.lightOnSurfaceVariant
+                : isActive
+                ? AppColors.success
+                : AppColors.error,
+          ),
+        ),
+        _menuButtonCore(
+          context: context,
+          ref: ref,
+          userId: userId,
+          name: name,
+          isActive: isActive,
+          onDisabledChanged: onDisabledChanged,
+        ),
+      ],
+    );
+  }
+
+  static Widget _menuButtonCore({
     required BuildContext context,
     required WidgetRef ref,
     required String? userId,

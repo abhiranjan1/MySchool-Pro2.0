@@ -3,6 +3,7 @@ import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/domain/entities/student_entity.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 
 /// Read-only profile view for a single student, reached by tapping a row
@@ -63,6 +64,15 @@ class StudentDetailScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Chip(
+                  avatar: Icon(
+                    student.isActive
+                        ? FontAwesomeIcons.circleCheck.data
+                        : FontAwesomeIcons.ban.data,
+                    size: 16,
+                    color: student.isActive
+                        ? AppColors.success
+                        : AppColors.error,
+                  ),
                   label: Text(student.isActive ? 'Active' : 'Inactive'),
                   backgroundColor: student.isActive
                       ? AppColors.success.withValues(alpha: 0.15)
