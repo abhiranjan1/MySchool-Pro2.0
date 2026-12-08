@@ -6,6 +6,7 @@ import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/providers/library_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class LibrarianDashboard extends ConsumerWidget {
@@ -21,7 +22,7 @@ class LibrarianDashboard extends ConsumerWidget {
         title: const Text('Library'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.logout),
+            icon: const Icon(FontAwesomeIcons.rightFromBracket),
             onPressed: () {
               ref.read(authProvider.notifier).logout();
               context.go('/login');
@@ -37,10 +38,10 @@ class LibrarianDashboard extends ConsumerWidget {
               loading: () => const StatCard(
                 label: 'Books Issued',
                 value: '…',
-                icon: Icons.menu_book,
+                icon: FontAwesomeIcons.bookOpen,
               ),
               error: (error, _) => EmptyState(
-                icon: Icons.error_outline,
+                icon: FontAwesomeIcons.circleExclamation,
                 title: 'Could not load library stats',
                 message: '$error',
                 isError: true,
@@ -58,7 +59,7 @@ class LibrarianDashboard extends ConsumerWidget {
                     StatCard(
                       label: 'Books Issued',
                       value: '$outstanding',
-                      icon: Icons.menu_book,
+                      icon: FontAwesomeIcons.bookOpen,
                       trend: overdue > 0 ? '$overdue overdue' : null,
                       trendIsPositive: overdue == 0,
                     ),
@@ -69,7 +70,7 @@ class LibrarianDashboard extends ConsumerWidget {
                           child: StatCard(
                             label: 'Overdue',
                             value: '$overdue',
-                            icon: Icons.warning,
+                            icon: FontAwesomeIcons.triangleExclamation,
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -78,12 +79,12 @@ class LibrarianDashboard extends ConsumerWidget {
                             loading: () => const StatCard(
                               label: 'Available',
                               value: '…',
-                              icon: Icons.library_books,
+                              icon: FontAwesomeIcons.bookBookmark,
                             ),
                             error: (_, __) => const StatCard(
                               label: 'Available',
                               value: '—',
-                              icon: Icons.library_books,
+                              icon: FontAwesomeIcons.bookBookmark,
                             ),
                             data: (books) {
                               final available = books.fold<int>(
@@ -93,7 +94,7 @@ class LibrarianDashboard extends ConsumerWidget {
                               return StatCard(
                                 label: 'Available',
                                 value: '$available',
-                                icon: Icons.library_books,
+                                icon: FontAwesomeIcons.bookBookmark,
                               );
                             },
                           ),
@@ -108,12 +109,12 @@ class LibrarianDashboard extends ConsumerWidget {
             GlassCard(
               child: ListTile(
                 leading: Icon(
-                  Icons.local_library,
+                  FontAwesomeIcons.bookOpen,
                   color: AppColors.roleLibrarian,
                 ),
                 title: const Text('Issue / Return'),
                 subtitle: const Text('Scan barcode to process'),
-                trailing: const Icon(Icons.qr_code_scanner),
+                trailing: const Icon(FontAwesomeIcons.qrcode),
                 onTap: () => context.go('/librarian/issue'),
               ),
             ),

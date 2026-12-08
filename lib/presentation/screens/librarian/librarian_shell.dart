@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/widgets/role_shell_scaffold.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class LibrarianShell extends StatelessWidget {
@@ -10,38 +11,38 @@ class LibrarianShell extends StatelessWidget {
   static const destinations = <NavDestination>[
     NavDestination(
       label: 'Dashboard',
-      icon: Icons.dashboard_outlined,
-      selectedIcon: Icons.dashboard,
+      icon: FontAwesomeIcons.gaugeHigh,
+      selectedIcon: FontAwesomeIcons.gaugeHigh,
       path: '/librarian',
     ),
     NavDestination(
       label: 'Books',
-      icon: Icons.menu_book_outlined,
-      selectedIcon: Icons.menu_book,
+      icon: FontAwesomeIcons.bookOpen,
+      selectedIcon: FontAwesomeIcons.bookOpen,
       path: '/librarian/books',
     ),
     NavDestination(
       label: 'Issue',
-      icon: Icons.output_outlined,
-      selectedIcon: Icons.output,
+      icon: FontAwesomeIcons.rightFromBracket,
+      selectedIcon: FontAwesomeIcons.rightFromBracket,
       path: '/librarian/issue',
     ),
     NavDestination(
       label: 'Return',
-      icon: Icons.input_outlined,
-      selectedIcon: Icons.input,
+      icon: FontAwesomeIcons.rotateLeft,
+      selectedIcon: FontAwesomeIcons.rotateLeft,
       path: '/librarian/return',
     ),
     NavDestination(
       label: 'Fines',
-      icon: Icons.gavel_outlined,
-      selectedIcon: Icons.gavel,
+      icon: FontAwesomeIcons.gavel,
+      selectedIcon: FontAwesomeIcons.gavel,
       path: '/librarian/fines',
     ),
     NavDestination(
       label: 'Search',
-      icon: Icons.search_outlined,
-      selectedIcon: Icons.search,
+      icon: FontAwesomeIcons.magnifyingGlass,
+      selectedIcon: FontAwesomeIcons.magnifyingGlass,
       path: '/librarian/search',
     ),
   ];

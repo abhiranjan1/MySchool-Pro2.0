@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/widgets/role_shell_scaffold.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class TeacherShell extends StatelessWidget {
@@ -10,62 +11,62 @@ class TeacherShell extends StatelessWidget {
   static const destinations = <NavDestination>[
     NavDestination(
       label: 'Home',
-      icon: Icons.home_outlined,
-      selectedIcon: Icons.home,
+      icon: FontAwesomeIcons.house,
+      selectedIcon: FontAwesomeIcons.house,
       path: '/teacher',
     ),
     NavDestination(
       label: 'Attendance',
-      icon: Icons.fact_check_outlined,
-      selectedIcon: Icons.fact_check,
+      icon: FontAwesomeIcons.clipboardCheck,
+      selectedIcon: FontAwesomeIcons.clipboardCheck,
       path: '/teacher/attendance',
     ),
     NavDestination(
       label: 'Homework',
-      icon: Icons.assignment_outlined,
-      selectedIcon: Icons.assignment,
+      icon: FontAwesomeIcons.clipboardList,
+      selectedIcon: FontAwesomeIcons.clipboardList,
       path: '/teacher/homework',
     ),
     NavDestination(
       label: 'Marks',
-      icon: Icons.grade_outlined,
-      selectedIcon: Icons.grade,
+      icon: FontAwesomeIcons.star,
+      selectedIcon: FontAwesomeIcons.star,
       path: '/teacher/marks',
     ),
     NavDestination(
       label: 'Schedule',
-      icon: Icons.schedule_outlined,
-      selectedIcon: Icons.schedule,
+      icon: FontAwesomeIcons.calendarDays,
+      selectedIcon: FontAwesomeIcons.calendarDays,
       path: '/teacher/schedule',
     ),
     NavDestination(
       label: 'Chat',
-      icon: Icons.chat_outlined,
-      selectedIcon: Icons.chat,
+      icon: FontAwesomeIcons.commentDots,
+      selectedIcon: FontAwesomeIcons.commentDots,
       path: '/teacher/chat',
     ),
     NavDestination(
       label: 'Leave',
-      icon: Icons.beach_access_outlined,
-      selectedIcon: Icons.beach_access,
+      icon: FontAwesomeIcons.umbrellaBeach,
+      selectedIcon: FontAwesomeIcons.umbrellaBeach,
       path: '/teacher/leave',
     ),
     NavDestination(
       label: 'Materials',
-      icon: Icons.folder_outlined,
-      selectedIcon: Icons.folder,
+      icon: FontAwesomeIcons.folderOpen,
+      selectedIcon: FontAwesomeIcons.folderOpen,
       path: '/teacher/materials',
     ),
     NavDestination(
       label: 'Online Class',
-      icon: Icons.videocam_outlined,
-      selectedIcon: Icons.videocam,
+      icon: FontAwesomeIcons.video,
+      selectedIcon: FontAwesomeIcons.video,
       path: '/teacher/online-class',
     ),
     NavDestination(
       label: 'Reports',
-      icon: Icons.assessment_outlined,
-      selectedIcon: Icons.assessment,
+      icon: FontAwesomeIcons.chartColumn,
+      selectedIcon: FontAwesomeIcons.chartColumn,
       path: '/teacher/reports',
     ),
   ];

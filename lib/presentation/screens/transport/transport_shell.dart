@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/widgets/role_shell_scaffold.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class TransportShell extends StatelessWidget {
@@ -10,50 +11,50 @@ class TransportShell extends StatelessWidget {
   static const destinations = <NavDestination>[
     NavDestination(
       label: 'Dashboard',
-      icon: Icons.dashboard_outlined,
-      selectedIcon: Icons.dashboard,
+      icon: FontAwesomeIcons.gaugeHigh,
+      selectedIcon: FontAwesomeIcons.gaugeHigh,
       path: '/transport',
     ),
     NavDestination(
       label: 'Vehicles',
-      icon: Icons.directions_bus_outlined,
-      selectedIcon: Icons.directions_bus,
+      icon: FontAwesomeIcons.busSimple,
+      selectedIcon: FontAwesomeIcons.busSimple,
       path: '/transport/vehicles',
     ),
     NavDestination(
       label: 'Drivers',
-      icon: Icons.person_outlined,
-      selectedIcon: Icons.person,
+      icon: FontAwesomeIcons.idBadge,
+      selectedIcon: FontAwesomeIcons.idBadge,
       path: '/transport/drivers',
     ),
     NavDestination(
       label: 'Routes',
-      icon: Icons.route_outlined,
-      selectedIcon: Icons.route,
+      icon: FontAwesomeIcons.route,
+      selectedIcon: FontAwesomeIcons.route,
       path: '/transport/routes',
     ),
     NavDestination(
       label: 'GPS',
-      icon: Icons.gps_fixed_outlined,
-      selectedIcon: Icons.gps_fixed,
+      icon: FontAwesomeIcons.mapLocationDot,
+      selectedIcon: FontAwesomeIcons.mapLocationDot,
       path: '/transport/gps',
     ),
     NavDestination(
       label: 'Fuel',
-      icon: Icons.local_gas_station_outlined,
-      selectedIcon: Icons.local_gas_station,
+      icon: FontAwesomeIcons.gasPump,
+      selectedIcon: FontAwesomeIcons.gasPump,
       path: '/transport/fuel',
     ),
     NavDestination(
       label: 'Maintenance',
-      icon: Icons.build_outlined,
-      selectedIcon: Icons.build,
+      icon: FontAwesomeIcons.wrench,
+      selectedIcon: FontAwesomeIcons.wrench,
       path: '/transport/maintenance',
     ),
     NavDestination(
       label: 'Emergency',
-      icon: Icons.emergency_outlined,
-      selectedIcon: Icons.emergency,
+      icon: FontAwesomeIcons.triangleExclamation,
+      selectedIcon: FontAwesomeIcons.triangleExclamation,
       path: '/transport/emergency',
     ),
   ];

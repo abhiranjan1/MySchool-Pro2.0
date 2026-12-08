@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/widgets/role_shell_scaffold.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class AccountantShell extends StatelessWidget {
@@ -10,50 +11,50 @@ class AccountantShell extends StatelessWidget {
   static const destinations = <NavDestination>[
     NavDestination(
       label: 'Dashboard',
-      icon: Icons.dashboard_outlined,
-      selectedIcon: Icons.dashboard,
+      icon: FontAwesomeIcons.gaugeHigh,
+      selectedIcon: FontAwesomeIcons.gaugeHigh,
       path: '/accountant',
     ),
     NavDestination(
       label: 'Collection',
-      icon: Icons.payments_outlined,
-      selectedIcon: Icons.payments,
+      icon: FontAwesomeIcons.moneyBillWave,
+      selectedIcon: FontAwesomeIcons.moneyBillWave,
       path: '/accountant/collection',
     ),
     NavDestination(
       label: 'Expenses',
-      icon: Icons.money_off_outlined,
-      selectedIcon: Icons.money_off,
+      icon: FontAwesomeIcons.wallet,
+      selectedIcon: FontAwesomeIcons.wallet,
       path: '/accountant/expenses',
     ),
     NavDestination(
       label: 'Income',
-      icon: Icons.trending_up_outlined,
-      selectedIcon: Icons.trending_up,
+      icon: FontAwesomeIcons.arrowTrendUp,
+      selectedIcon: FontAwesomeIcons.arrowTrendUp,
       path: '/accountant/income',
     ),
     NavDestination(
       label: 'Invoices',
-      icon: Icons.receipt_long_outlined,
-      selectedIcon: Icons.receipt_long,
+      icon: FontAwesomeIcons.fileInvoice,
+      selectedIcon: FontAwesomeIcons.fileInvoice,
       path: '/accountant/invoices',
     ),
     NavDestination(
       label: 'Payroll',
-      icon: Icons.people_outlined,
-      selectedIcon: Icons.people,
+      icon: FontAwesomeIcons.moneyCheckDollar,
+      selectedIcon: FontAwesomeIcons.moneyCheckDollar,
       path: '/accountant/payroll',
     ),
     NavDestination(
       label: 'GST',
-      icon: Icons.account_balance_outlined,
-      selectedIcon: Icons.account_balance,
+      icon: FontAwesomeIcons.buildingColumns,
+      selectedIcon: FontAwesomeIcons.buildingColumns,
       path: '/accountant/gst',
     ),
     NavDestination(
       label: 'Export',
-      icon: Icons.file_download_outlined,
-      selectedIcon: Icons.file_download,
+      icon: FontAwesomeIcons.fileArrowDown,
+      selectedIcon: FontAwesomeIcons.fileArrowDown,
       path: '/accountant/export',
     ),
   ];

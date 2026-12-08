@@ -6,6 +6,7 @@ import 'package:edu_connect/presentation/providers/school_provider.dart';
 import 'package:edu_connect/presentation/screens/superadmin/school_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class SuperAdminDashboard extends ConsumerWidget {
@@ -20,7 +21,7 @@ class SuperAdminDashboard extends ConsumerWidget {
         title: const Text('Platform Dashboard'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.logout),
+            icon: const Icon(FontAwesomeIcons.rightFromBracket),
             onPressed: () {
               ref.read(authProvider.notifier).logout();
               context.go('/login');
@@ -30,13 +31,13 @@ class SuperAdminDashboard extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.go('/super-admin/schools/new'),
-        icon: const Icon(Icons.add),
+        icon: const Icon(FontAwesomeIcons.plus),
         label: const Text('Add School'),
       ),
       body: schoolsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => EmptyState(
-          icon: Icons.error_outline,
+          icon: FontAwesomeIcons.circleExclamation,
           title: 'Could not load schools',
           message: '$error',
           isError: true,
@@ -59,7 +60,7 @@ class SuperAdminDashboard extends ConsumerWidget {
                       child: StatCard(
                         label: 'Total Schools',
                         value: '${schools.length}',
-                        icon: Icons.apartment,
+                        icon: FontAwesomeIcons.city,
                         onTap: () => context.go('/super-admin/schools'),
                       ),
                     ),
@@ -68,7 +69,7 @@ class SuperAdminDashboard extends ConsumerWidget {
                       child: StatCard(
                         label: 'Active',
                         value: '$active',
-                        icon: Icons.check_circle,
+                        icon: FontAwesomeIcons.circleCheck,
                         iconColor: Colors.green,
                       ),
                     ),
@@ -81,7 +82,7 @@ class SuperAdminDashboard extends ConsumerWidget {
                       child: StatCard(
                         label: 'Suspended',
                         value: '$suspended',
-                        icon: Icons.block,
+                        icon: FontAwesomeIcons.ban,
                         iconColor: AppColors.error,
                       ),
                     ),
@@ -90,7 +91,7 @@ class SuperAdminDashboard extends ConsumerWidget {
                       child: StatCard(
                         label: 'Expiring Soon',
                         value: '$expiringSoon',
-                        icon: Icons.schedule,
+                        icon: FontAwesomeIcons.clock,
                         iconColor: Colors.orange,
                         trend: expiringSoon > 0 ? 'Within 7 days' : null,
                         trendIsPositive: expiringSoon == 0,
@@ -116,7 +117,7 @@ class SuperAdminDashboard extends ConsumerWidget {
                 const SizedBox(height: 8),
                 if (schools.isEmpty)
                   const EmptyState(
-                    icon: Icons.apartment_outlined,
+                    icon: FontAwesomeIcons.city,
                     title: 'No schools yet',
                     message: 'Add your first school to get started.',
                   )

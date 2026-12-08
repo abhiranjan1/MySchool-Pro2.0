@@ -10,6 +10,7 @@ import 'package:edu_connect/presentation/providers/teacher_provider.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class _ActivityItem {
@@ -100,13 +101,13 @@ class AdminDashboard extends ConsumerWidget {
       (
         label: 'Students',
         value: studentCount == null ? '—' : '$studentCount',
-        icon: Icons.people,
+        icon: FontAwesomeIcons.userGraduate,
         trend: null as String?,
       ),
       (
         label: 'Teachers',
         value: teacherCount == null ? '—' : '$teacherCount',
-        icon: Icons.school,
+        icon: FontAwesomeIcons.chalkboardUser,
         trend: null as String?,
       ),
       (
@@ -114,13 +115,13 @@ class AdminDashboard extends ConsumerWidget {
         value: attendancePct == null
             ? '—'
             : '${attendancePct.toStringAsFixed(1)}%',
-        icon: Icons.fact_check,
+        icon: FontAwesomeIcons.clipboardCheck,
         trend: 'Today',
       ),
       (
         label: 'Fee Collection',
         value: totalCollected == null ? '—' : _formatLakhs(totalCollected),
-        icon: Icons.payments,
+        icon: FontAwesomeIcons.moneyBillWave,
         trend: null as String?,
       ),
     ];
@@ -152,26 +153,26 @@ class AdminDashboard extends ConsumerWidget {
 
   Widget _buildModulesGrid(BuildContext context) {
     final modules = [
-      (label: 'Students', icon: Icons.people, path: '/admin/students'),
-      (label: 'Teachers', icon: Icons.school, path: '/admin/teachers'),
-      (label: 'Attendance', icon: Icons.fact_check, path: '/admin/attendance'),
-      (label: 'Fees', icon: Icons.payments, path: '/admin/fees'),
-      (label: 'Exams', icon: Icons.quiz, path: '/admin/exams'),
+      (label: 'Students', icon: FontAwesomeIcons.userGraduate, path: '/admin/students'),
+      (label: 'Teachers', icon: FontAwesomeIcons.chalkboardUser, path: '/admin/teachers'),
+      (label: 'Attendance', icon: FontAwesomeIcons.clipboardCheck, path: '/admin/attendance'),
+      (label: 'Fees', icon: FontAwesomeIcons.moneyBillWave, path: '/admin/fees'),
+      (label: 'Exams', icon: FontAwesomeIcons.fileLines, path: '/admin/exams'),
       (
         label: 'Transport',
-        icon: Icons.directions_bus,
+        icon: FontAwesomeIcons.busSimple,
         path: '/admin/transport',
       ),
-      (label: 'Library', icon: Icons.local_library, path: '/admin/library'),
-      (label: 'Analytics', icon: Icons.insights, path: '/admin/analytics'),
+      (label: 'Library', icon: FontAwesomeIcons.bookOpen, path: '/admin/library'),
+      (label: 'Analytics', icon: FontAwesomeIcons.chartLine, path: '/admin/analytics'),
       (
         label: 'Leave Requests',
-        icon: Icons.event_busy,
+        icon: FontAwesomeIcons.calendarXmark,
         path: '/admin/leave',
       ),
       (
         label: 'Classes & Sections',
-        icon: Icons.class_outlined,
+        icon: FontAwesomeIcons.sitemap,
         path: '/admin/classes',
       ),
     ];
@@ -339,7 +340,7 @@ class AdminDashboard extends ConsumerWidget {
                 leading: CircleAvatar(
                   backgroundColor: AppColors.primary.withValues(alpha: 0.12),
                   child: const Icon(
-                    Icons.bolt,
+                    FontAwesomeIcons.bolt,
                     size: 18,
                     color: AppColors.primary,
                   ),

@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/widgets/role_shell_scaffold.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class ParentShell extends StatelessWidget {
@@ -10,44 +11,44 @@ class ParentShell extends StatelessWidget {
   static const destinations = <NavDestination>[
     NavDestination(
       label: 'Home',
-      icon: Icons.home_outlined,
-      selectedIcon: Icons.home,
+      icon: FontAwesomeIcons.house,
+      selectedIcon: FontAwesomeIcons.house,
       path: '/parent',
     ),
     NavDestination(
       label: 'Attendance',
-      icon: Icons.fact_check_outlined,
-      selectedIcon: Icons.fact_check,
+      icon: FontAwesomeIcons.clipboardCheck,
+      selectedIcon: FontAwesomeIcons.clipboardCheck,
       path: '/parent/attendance',
     ),
     NavDestination(
       label: 'Fees',
-      icon: Icons.payments_outlined,
-      selectedIcon: Icons.payments,
+      icon: FontAwesomeIcons.moneyBillWave,
+      selectedIcon: FontAwesomeIcons.moneyBillWave,
       path: '/parent/fees',
     ),
     NavDestination(
       label: 'Homework',
-      icon: Icons.assignment_outlined,
-      selectedIcon: Icons.assignment,
+      icon: FontAwesomeIcons.clipboardList,
+      selectedIcon: FontAwesomeIcons.clipboardList,
       path: '/parent/homework',
     ),
     NavDestination(
       label: 'Results',
-      icon: Icons.emoji_events_outlined,
-      selectedIcon: Icons.emoji_events,
+      icon: FontAwesomeIcons.award,
+      selectedIcon: FontAwesomeIcons.award,
       path: '/parent/results',
     ),
     NavDestination(
       label: 'Bus',
-      icon: Icons.directions_bus_outlined,
-      selectedIcon: Icons.directions_bus,
+      icon: FontAwesomeIcons.busSimple,
+      selectedIcon: FontAwesomeIcons.busSimple,
       path: '/parent/bus',
     ),
     NavDestination(
       label: 'Chat',
-      icon: Icons.chat_outlined,
-      selectedIcon: Icons.chat,
+      icon: FontAwesomeIcons.commentDots,
+      selectedIcon: FontAwesomeIcons.commentDots,
       path: '/parent/chat',
     ),
   ];

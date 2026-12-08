@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/widgets/role_shell_scaffold.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class SuperAdminShell extends StatelessWidget {
@@ -10,14 +11,14 @@ class SuperAdminShell extends StatelessWidget {
   static const destinations = <NavDestination>[
     NavDestination(
       label: 'Dashboard',
-      icon: Icons.dashboard_outlined,
-      selectedIcon: Icons.dashboard,
+      icon: FontAwesomeIcons.gaugeHigh,
+      selectedIcon: FontAwesomeIcons.gaugeHigh,
       path: '/super-admin',
     ),
     NavDestination(
       label: 'Schools',
-      icon: Icons.apartment_outlined,
-      selectedIcon: Icons.apartment,
+      icon: FontAwesomeIcons.city,
+      selectedIcon: FontAwesomeIcons.city,
       path: '/super-admin/schools',
     ),
   ];

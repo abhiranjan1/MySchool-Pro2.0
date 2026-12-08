@@ -8,6 +8,7 @@ import 'package:edu_connect/presentation/providers/auth_provider.dart';
 import 'package:edu_connect/presentation/providers/fee_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class AccountantDashboard extends ConsumerWidget {
@@ -22,7 +23,7 @@ class AccountantDashboard extends ConsumerWidget {
         title: const Text('Accountant'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.logout),
+            icon: const Icon(FontAwesomeIcons.rightFromBracket),
             onPressed: () {
               ref.read(authProvider.notifier).logout();
               context.go('/login');
@@ -33,7 +34,7 @@ class AccountantDashboard extends ConsumerWidget {
       body: feesAsync.when(
         loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
         error: (error, _) => EmptyState(
-          icon: Icons.error_outline,
+          icon: FontAwesomeIcons.circleExclamation,
           title: 'Could not load fee records',
           message: '$error',
           isError: true,
@@ -60,7 +61,7 @@ class AccountantDashboard extends ConsumerWidget {
                   StatCard(
                     label: 'Collected',
                     value: '₹${collected.toStringAsFixed(0)}',
-                    icon: Icons.payments,
+                    icon: FontAwesomeIcons.moneyBillWave,
                   ),
                   const SizedBox(height: 12),
                   Row(
@@ -69,7 +70,7 @@ class AccountantDashboard extends ConsumerWidget {
                         child: StatCard(
                           label: 'Outstanding',
                           value: '₹${outstanding.toStringAsFixed(0)}',
-                          icon: Icons.pending,
+                          icon: FontAwesomeIcons.hourglassHalf,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -77,7 +78,7 @@ class AccountantDashboard extends ConsumerWidget {
                         child: StatCard(
                           label: 'Receipts',
                           value: '$receiptCount',
-                          icon: Icons.receipt,
+                          icon: FontAwesomeIcons.fileInvoice,
                         ),
                       ),
                     ],
@@ -86,14 +87,14 @@ class AccountantDashboard extends ConsumerWidget {
                   GlassCard(
                     child: ListTile(
                       leading: Icon(
-                        Icons.account_balance_wallet,
+                        FontAwesomeIcons.wallet,
                         color: AppColors.roleAccountant,
                       ),
                       title: const Text('Fee reconciliation'),
                       subtitle: Text(
                         '$overdueCount overdue · ${fees.length} total records',
                       ),
-                      trailing: const Icon(Icons.chevron_right),
+                      trailing: const Icon(FontAwesomeIcons.chevronRight),
                       onTap: () => context.go('/accountant/collection'),
                     ),
                   ),

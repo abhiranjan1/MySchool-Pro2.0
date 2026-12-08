@@ -11,6 +11,7 @@ import 'package:edu_connect/presentation/providers/teacher_provider.dart';
 import 'package:edu_connect/presentation/providers/timetable_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class TeacherDashboard extends ConsumerWidget {
@@ -111,7 +112,7 @@ class TeacherDashboard extends ConsumerWidget {
           StatCard(
             label: "Today's Classes",
             value: '${todaysClasses.length}',
-            icon: Icons.class_,
+            icon: FontAwesomeIcons.chalkboardUser,
             trend: todaysClasses.isEmpty
                 ? 'No periods today'
                 : 'Next: Period ${todaysClasses.first.period} · ${todaysClasses.first.subject}',
@@ -123,7 +124,7 @@ class TeacherDashboard extends ConsumerWidget {
                 child: StatCard(
                   label: "Today's Attendance",
                   value: attendancePercent == null ? '—' : '$attendancePercent%',
-                  icon: Icons.fact_check,
+                  icon: FontAwesomeIcons.clipboardCheck,
                 ),
               ),
               const SizedBox(width: 12),
@@ -133,7 +134,7 @@ class TeacherDashboard extends ConsumerWidget {
                   value: activeHomeworkCount == null
                       ? '—'
                       : '$activeHomeworkCount',
-                  icon: Icons.assignment,
+                  icon: FontAwesomeIcons.clipboardList,
                 ),
               ),
             ],
@@ -145,13 +146,13 @@ class TeacherDashboard extends ConsumerWidget {
             spacing: 12,
             runSpacing: 12,
             children: [
-              _actionChip(context, 'Take Attendance', Icons.fact_check, '/teacher/attendance'),
-              _actionChip(context, 'Assign Homework', Icons.assignment, '/teacher/homework'),
-              _actionChip(context, 'Enter Marks', Icons.grade, '/teacher/marks'),
-              _actionChip(context, 'Leave Request', Icons.beach_access, '/teacher/leave'),
-              _actionChip(context, 'Study Materials', Icons.folder, '/teacher/materials'),
-              _actionChip(context, 'Online Class', Icons.videocam, '/teacher/online-class'),
-              _actionChip(context, 'Reports', Icons.assessment, '/teacher/reports'),
+              _actionChip(context, 'Take Attendance', FontAwesomeIcons.clipboardCheck, '/teacher/attendance'),
+              _actionChip(context, 'Assign Homework', FontAwesomeIcons.clipboardList, '/teacher/homework'),
+              _actionChip(context, 'Enter Marks', FontAwesomeIcons.star, '/teacher/marks'),
+              _actionChip(context, 'Leave Request', FontAwesomeIcons.umbrellaBeach, '/teacher/leave'),
+              _actionChip(context, 'Study Materials', FontAwesomeIcons.folderOpen, '/teacher/materials'),
+              _actionChip(context, 'Online Class', FontAwesomeIcons.video, '/teacher/online-class'),
+              _actionChip(context, 'Reports', FontAwesomeIcons.chartColumn, '/teacher/reports'),
             ],
           ),
           const SizedBox(height: 24),

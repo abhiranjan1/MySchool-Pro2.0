@@ -13,6 +13,7 @@ import 'package:edu_connect/presentation/providers/homework_provider.dart';
 import 'package:edu_connect/presentation/providers/my_profile_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class StudentDashboard extends ConsumerWidget {
@@ -25,7 +26,7 @@ class StudentDashboard extends ConsumerWidget {
     return studentAsync.when(
       loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
       error: (error, _) => EmptyState(
-        icon: Icons.error_outline,
+        icon: FontAwesomeIcons.circleExclamation,
         title: 'Could not load your profile',
         message: '$error',
         isError: true,
@@ -33,7 +34,7 @@ class StudentDashboard extends ConsumerWidget {
       data: (student) {
         if (student == null) {
           return const EmptyState(
-            icon: Icons.person_off_outlined,
+            icon: FontAwesomeIcons.userXmark,
             title: 'No linked student record',
             message: 'This account is not linked to a student profile yet.',
           );
@@ -113,7 +114,7 @@ class _DashboardBody extends ConsumerWidget {
                   const CircleAvatar(
                     radius: 28,
                     backgroundColor: AppColors.primary,
-                    child: Icon(Icons.person, color: Colors.white),
+                    child: Icon(FontAwesomeIcons.userGraduate, color: Colors.white),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -144,7 +145,7 @@ class _DashboardBody extends ConsumerWidget {
                     value: attendancePct == null
                         ? '—'
                         : '${attendancePct.toStringAsFixed(0)}%',
-                    icon: Icons.fact_check,
+                    icon: FontAwesomeIcons.clipboardCheck,
                     onTap: () => context.go('/student/attendance'),
                   ),
                 ),
@@ -155,7 +156,7 @@ class _DashboardBody extends ConsumerWidget {
                     value: avgScore == null
                         ? '—'
                         : '${avgScore.toStringAsFixed(0)}%',
-                    icon: Icons.grade,
+                    icon: FontAwesomeIcons.award,
                     onTap: () => context.go('/student/results'),
                   ),
                 ),
@@ -168,7 +169,7 @@ class _DashboardBody extends ConsumerWidget {
                   child: StatCard(
                     label: 'Pending Homework',
                     value: pendingHomework == null ? '—' : '$pendingHomework',
-                    icon: Icons.assignment_outlined,
+                    icon: FontAwesomeIcons.clipboardList,
                     onTap: () => context.go('/student/homework'),
                   ),
                 ),
@@ -179,7 +180,7 @@ class _DashboardBody extends ConsumerWidget {
                     value: feeBalance == null
                         ? '—'
                         : '₹${feeBalance.toStringAsFixed(0)}',
-                    icon: Icons.account_balance_wallet_outlined,
+                    icon: FontAwesomeIcons.wallet,
                     iconColor:
                         (feeBalance ?? 0) > 0 ? AppColors.warning : AppColors.success,
                     onTap: () => context.go('/student/fees'),
@@ -193,26 +194,26 @@ class _DashboardBody extends ConsumerWidget {
             GlassCard(
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
-                leading: const Icon(Icons.schedule, color: AppColors.primary),
+                leading: const Icon(FontAwesomeIcons.calendarDays, color: AppColors.primary),
                 title: const Text('View timetable'),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const Icon(FontAwesomeIcons.chevronRight),
                 onTap: () => context.go('/student/timetable'),
               ),
             ),
             GlassCard(
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
-                leading: const Icon(Icons.campaign_outlined, color: AppColors.primary),
+                leading: const Icon(FontAwesomeIcons.bullhorn, color: AppColors.primary),
                 title: const Text('School notices'),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const Icon(FontAwesomeIcons.chevronRight),
                 onTap: () => context.go('/student/notices'),
               ),
             ),
             GlassCard(
               child: ListTile(
-                leading: const Icon(Icons.event_busy_outlined, color: AppColors.primary),
+                leading: const Icon(FontAwesomeIcons.umbrellaBeach, color: AppColors.primary),
                 title: const Text('Apply for leave'),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const Icon(FontAwesomeIcons.chevronRight),
                 onTap: () => context.go('/student/leave'),
               ),
             ),

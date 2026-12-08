@@ -6,6 +6,7 @@ import 'package:edu_connect/core/widgets/stat_card.dart';
 import 'package:edu_connect/presentation/providers/transport_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class TransportDashboard extends ConsumerWidget {
@@ -21,7 +22,7 @@ class TransportDashboard extends ConsumerWidget {
     return busesAsync.when(
         loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
         error: (error, _) => EmptyState(
-          icon: Icons.error_outline,
+          icon: FontAwesomeIcons.circleExclamation,
           title: 'Could not load fleet data',
           message: '$error',
           isError: true,
@@ -48,7 +49,7 @@ class TransportDashboard extends ConsumerWidget {
                   StatCard(
                     label: 'Active Routes',
                     value: '$activeRoutes',
-                    icon: Icons.route,
+                    icon: FontAwesomeIcons.route,
                   ),
                   const SizedBox(height: 12),
                   Row(
@@ -57,7 +58,7 @@ class TransportDashboard extends ConsumerWidget {
                         child: StatCard(
                           label: 'Buses',
                           value: '${buses.length}',
-                          icon: Icons.directions_bus,
+                          icon: FontAwesomeIcons.busSimple,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -65,7 +66,7 @@ class TransportDashboard extends ConsumerWidget {
                         child: StatCard(
                           label: 'Active',
                           value: '$activeBuses',
-                          icon: Icons.gps_fixed,
+                          icon: FontAwesomeIcons.locationCrosshairs,
                           iconColor: AppColors.success,
                         ),
                       ),
@@ -78,7 +79,7 @@ class TransportDashboard extends ConsumerWidget {
                         child: StatCard(
                           label: 'In Maintenance',
                           value: '$inMaintenance',
-                          icon: Icons.build,
+                          icon: FontAwesomeIcons.wrench,
                           iconColor: AppColors.warning,
                         ),
                       ),
@@ -87,7 +88,7 @@ class TransportDashboard extends ConsumerWidget {
                         child: StatCard(
                           label: 'Seats Filled',
                           value: '$totalOccupied/$totalCapacity',
-                          icon: Icons.event_seat,
+                          icon: FontAwesomeIcons.chair,
                         ),
                       ),
                     ],
@@ -96,16 +97,16 @@ class TransportDashboard extends ConsumerWidget {
                   GlassCard(
                     onTap: () => context.go('/transport/gps'),
                     child: const ListTile(
-                      leading: Icon(Icons.map, color: AppColors.roleTransport),
+                      leading: Icon(FontAwesomeIcons.mapLocationDot, color: AppColors.roleTransport),
                       title: Text('Live fleet map'),
                       subtitle: Text('Track all buses in real-time'),
-                      trailing: Icon(Icons.chevron_right),
+                      trailing: Icon(FontAwesomeIcons.chevronRight),
                     ),
                   ),
                   if (buses.isEmpty) ...[
                     const SizedBox(height: 24),
                     const EmptyState(
-                      icon: Icons.directions_bus_outlined,
+                      icon: FontAwesomeIcons.busSimple,
                       title: 'No buses registered',
                       message: 'Add a vehicle to the fleet to get started.',
                     ),

@@ -19,6 +19,7 @@ import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 // NOTE: this class is unused — app_router.dart imports this file with
@@ -38,7 +39,7 @@ class AccountantDashboard extends StatelessWidget {
           const StatCard(
             label: 'Collected Today',
             value: '₹1,24,500',
-            icon: Icons.payments,
+            icon: FontAwesomeIcons.moneyBillWave,
             trend: '+12% vs yesterday',
           ),
           const SizedBox(height: 12),
@@ -48,7 +49,7 @@ class AccountantDashboard extends StatelessWidget {
                 child: StatCard(
                   label: 'Pending',
                   value: '₹8.4L',
-                  icon: Icons.pending,
+                  icon: FontAwesomeIcons.hourglassHalf,
                 ),
               ),
               SizedBox(width: 12),
@@ -56,7 +57,7 @@ class AccountantDashboard extends StatelessWidget {
                 child: StatCard(
                   label: 'Receipts',
                   value: '48',
-                  icon: Icons.receipt,
+                  icon: FontAwesomeIcons.fileInvoice,
                 ),
               ),
             ],
@@ -80,12 +81,12 @@ class AccountantDashboard extends StatelessWidget {
           GlassCard(
             child: ListTile(
               leading: Icon(
-                Icons.account_balance_wallet,
+                FontAwesomeIcons.wallet,
                 color: AppColors.roleAccountant,
               ),
               title: const Text('Fee reconciliation'),
               subtitle: const Text('124 transactions pending review'),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: const Icon(FontAwesomeIcons.chevronRight),
               onTap: () => context.go('/accountant/collection'),
             ),
           ),
@@ -140,7 +141,7 @@ class FeeCollectionScreen extends ConsumerWidget {
     return feesAsync.when(
       loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
       error: (error, _) => EmptyState(
-        icon: Icons.error_outline,
+        icon: FontAwesomeIcons.circleExclamation,
         title: 'Could not load fees',
         message: '$error',
         isError: true,
@@ -154,7 +155,7 @@ class FeeCollectionScreen extends ConsumerWidget {
 
         if (due.isEmpty) {
           return const EmptyState(
-            icon: Icons.task_alt,
+            icon: FontAwesomeIcons.circleCheck,
             title: 'All fees collected',
             message: 'No pending balances right now.',
           );
@@ -237,7 +238,7 @@ class InvoicesScreen extends ConsumerWidget {
     return feesAsync.when(
       loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
       error: (error, _) => EmptyState(
-        icon: Icons.error_outline,
+        icon: FontAwesomeIcons.circleExclamation,
         title: 'Could not load invoices',
         message: '$error',
         isError: true,
@@ -247,7 +248,7 @@ class InvoicesScreen extends ConsumerWidget {
       data: (fees) {
         if (fees.isEmpty) {
           return const EmptyState(
-            icon: Icons.receipt_long_outlined,
+            icon: FontAwesomeIcons.fileInvoice,
             title: 'No invoices yet',
           );
         }
@@ -337,7 +338,7 @@ class _SalaryPayrollScreenState extends ConsumerState<SalaryPayrollScreen> {
     return staffAsync.when(
       loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
       error: (error, _) => EmptyState(
-        icon: Icons.error_outline,
+        icon: FontAwesomeIcons.circleExclamation,
         title: 'Could not load staff',
         message: '$error',
         isError: true,
@@ -355,7 +356,7 @@ class _SalaryPayrollScreenState extends ConsumerState<SalaryPayrollScreen> {
               StatCard(
                 label: 'Payroll Run',
                 value: '$paidCount / ${staff.length} paid',
-                icon: Icons.people,
+                icon: FontAwesomeIcons.users,
                 trend: '${staff.where((s) => s.isActive).length} active staff',
               ),
               const SizedBox(height: 16),
@@ -399,12 +400,12 @@ class _SalaryPayrollScreenState extends ConsumerState<SalaryPayrollScreen> {
 // ---------------------------------------------------------------------------
 
 IconData _expenseCategoryIcon(String category) => switch (category) {
-      'Utilities' => Icons.bolt,
-      'Maintenance' => Icons.build,
-      'Supplies' => Icons.inventory_2,
-      'Rent' => Icons.home_work,
-      'Salaries' => Icons.badge,
-      _ => Icons.receipt_long,
+      'Utilities' => FontAwesomeIcons.bolt,
+      'Maintenance' => FontAwesomeIcons.wrench,
+      'Supplies' => FontAwesomeIcons.boxesStacked,
+      'Rent' => FontAwesomeIcons.house,
+      'Salaries' => FontAwesomeIcons.idBadge,
+      _ => FontAwesomeIcons.fileInvoice,
     };
 
 class ExpensesScreen extends ConsumerWidget {
@@ -473,7 +474,7 @@ class ExpensesScreen extends ConsumerWidget {
                         title: Text(
                           'Date: ${date.day}/${date.month}/${date.year}',
                         ),
-                        trailing: const Icon(Icons.calendar_today),
+                        trailing: const Icon(FontAwesomeIcons.calendarDays),
                         onTap: () async {
                           final picked = await showDatePicker(
                             context: dialogContext,
@@ -527,13 +528,13 @@ class ExpensesScreen extends ConsumerWidget {
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _openAddExpenseDialog(context, ref),
-        icon: const Icon(Icons.add),
+        icon: const Icon(FontAwesomeIcons.plus),
         label: const Text('Add Expense'),
       ),
       body: expensesAsync.when(
         loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
         error: (error, _) => EmptyState(
-          icon: Icons.error_outline,
+          icon: FontAwesomeIcons.circleExclamation,
           title: 'Could not load expenses',
           message: '$error',
           isError: true,
@@ -556,7 +557,7 @@ class ExpensesScreen extends ConsumerWidget {
                 StatCard(
                   label: 'Total Expenses',
                   value: '₹${total.toStringAsFixed(0)}',
-                  icon: Icons.trending_down,
+                  icon: FontAwesomeIcons.arrowTrendDown,
                 ),
                 const SizedBox(height: 16),
                 if (byCategory.isNotEmpty) ...[
@@ -580,7 +581,7 @@ class ExpensesScreen extends ConsumerWidget {
                 ],
                 if (sorted.isEmpty)
                   const EmptyState(
-                    icon: Icons.receipt_long_outlined,
+                    icon: FontAwesomeIcons.fileInvoice,
                     title: 'No expenses recorded yet',
                   )
                 else
@@ -625,7 +626,7 @@ class IncomeScreen extends ConsumerWidget {
     return feesAsync.when(
       loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
       error: (error, _) => EmptyState(
-        icon: Icons.error_outline,
+        icon: FontAwesomeIcons.circleExclamation,
         title: 'Could not load income data',
         message: '$error',
         isError: true,
@@ -654,7 +655,7 @@ class IncomeScreen extends ConsumerWidget {
                     child: StatCard(
                       label: 'Collected',
                       value: '₹${totalCollected.toStringAsFixed(0)}',
-                      icon: Icons.trending_up,
+                      icon: FontAwesomeIcons.arrowTrendUp,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -662,7 +663,7 @@ class IncomeScreen extends ConsumerWidget {
                     child: StatCard(
                       label: 'Pending',
                       value: '₹${totalPending.toStringAsFixed(0)}',
-                      icon: Icons.pending,
+                      icon: FontAwesomeIcons.hourglassHalf,
                     ),
                   ),
                 ],
@@ -704,7 +705,7 @@ class IncomeScreen extends ConsumerWidget {
                 ),
               ] else
                 const EmptyState(
-                  icon: Icons.trending_up,
+                  icon: FontAwesomeIcons.arrowTrendUp,
                   title: 'No income recorded yet',
                 ),
             ],
@@ -746,7 +747,7 @@ class GstReportsScreen extends ConsumerWidget {
     return feesAsync.when(
       loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
       error: (error, _) => EmptyState(
-        icon: Icons.error_outline,
+        icon: FontAwesomeIcons.circleExclamation,
         title: 'Could not load fee data',
         message: '$error',
         isError: true,
@@ -767,7 +768,7 @@ class GstReportsScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(12),
                 child: Row(
                   children: [
-                    Icon(Icons.info_outline, color: AppColors.info),
+                    Icon(FontAwesomeIcons.circleInfo, color: AppColors.info),
                     const SizedBox(width: 8),
                     const Expanded(
                       child: Text(
@@ -787,7 +788,7 @@ class GstReportsScreen extends ConsumerWidget {
                   child: StatCard(
                     label: 'Taxable Turnover',
                     value: '₹${taxableTurnover.toStringAsFixed(0)}',
-                    icon: Icons.account_balance,
+                    icon: FontAwesomeIcons.buildingColumns,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -795,7 +796,7 @@ class GstReportsScreen extends ConsumerWidget {
                   child: StatCard(
                     label: 'GST Payable',
                     value: '₹${gstAmount.toStringAsFixed(0)}',
-                    icon: Icons.receipt_long,
+                    icon: FontAwesomeIcons.fileInvoice,
                   ),
                 ),
               ],
@@ -905,7 +906,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       padding: const EdgeInsets.all(16),
       children: [
         const EmptyState(
-          icon: Icons.download,
+          icon: FontAwesomeIcons.fileArrowDown,
           title: 'Export school data',
           message: 'Combines fee collections and expenses into one CSV file '
               'saved to the app\'s documents folder.',
@@ -924,18 +925,18 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
                   height: 16,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Icon(Icons.download),
+              : const Icon(FontAwesomeIcons.fileArrowDown),
           label: Text(_exporting ? 'Exporting…' : 'Export as CSV'),
         ),
         if (_lastExportPath != null) ...[
           const SizedBox(height: 16),
           GlassCard(
             child: ListTile(
-              leading: const Icon(Icons.insert_drive_file),
+              leading: const Icon(FontAwesomeIcons.fileLines),
               title: const Text('Last export'),
               subtitle: Text(_lastExportPath!),
               trailing: IconButton(
-                icon: const Icon(Icons.copy),
+                icon: const Icon(FontAwesomeIcons.copy),
                 tooltip: 'Copy path',
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: _lastExportPath!));
