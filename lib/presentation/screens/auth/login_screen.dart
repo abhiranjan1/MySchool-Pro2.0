@@ -6,6 +6,7 @@ import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/gradient_background.dart';
 import 'package:edu_connect/core/widgets/responsive_layout.dart';
 import 'package:edu_connect/presentation/providers/auth_provider.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -198,15 +199,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                             icon: const Icon(Icons.fingerprint),
                             label: const Text('Sign in with biometrics'),
                           ),
-                          const SizedBox(height: 12),
-                          FilledButton.tonal(
-                            onPressed: isLoading ? null : _loginDemo,
-                            child: Text(
-                              'Continue as ${_selectedRole.displayName}',
+                          // Demo quick-login and the credentials panel below
+                          // sign straight into real, seeded Firebase Auth
+                          // accounts (including Admin/Super Admin) with no
+                          // password check from the UI. They must never
+                          // render in a release build served to the public
+                          // — kDebugMode-gated so production users can't see
+                          // or use them.
+                          if (kDebugMode) ...[
+                            const SizedBox(height: 12),
+                            FilledButton.tonal(
+                              onPressed: isLoading ? null : _loginDemo,
+                              child: Text(
+                                'Continue as ${_selectedRole.displayName}',
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 16),
-                          _buildDemoHelper(),
+                            const SizedBox(height: 16),
+                            _buildDemoHelper(),
+                          ],
                         ],
                       ),
                     ),
