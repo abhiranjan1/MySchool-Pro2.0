@@ -65,6 +65,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     await ref.read(authProvider.notifier).loginDemo(_selectedRole);
   }
 
+  Future<void> _loginBiometric() async {
+    await ref.read(authProvider.notifier).loginBiometric();
+  }
+
   void _fillDemoForRole() {
     final creds = switch (_selectedRole) {
       UserRole.superAdmin => (
@@ -195,7 +199,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                           ),
                           const SizedBox(height: 8),
                           OutlinedButton.icon(
-                            onPressed: isLoading ? null : () {},
+                            onPressed: isLoading ? null : _loginBiometric,
                             icon: const Icon(Icons.fingerprint),
                             label: const Text('Sign in with biometrics'),
                           ),

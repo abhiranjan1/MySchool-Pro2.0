@@ -168,6 +168,24 @@ class AuthNotifier extends StateNotifier<AuthState> {
     await _repository.enableBiometric(enabled: enabled);
   }
 
+  /// Signs in using the cached session from a previous login, gated on the
+  /// device's "Biometric login" setting (see [AuthRepository.loginBiometric]).
+  /// Surfaces a clear [AuthError] (e.g. "Biometric login is not enabled.")
+  /// when the setting is off or there's no cached session, same as
+  /// [loginEmail].
+  Future<void> loginBiometric() async {
+    state = const AuthLoading();
+    try {
+      final user = await _repository.loginBiometric();
+      state = AuthAuthenticated(user);
+      _syncPushToken(user);
+    } on AuthException catch (e) {
+      state = AuthError(e.message);
+    } catch (e) {
+      state = AuthError(e.toString());
+    }
+  }
+
   Future<void> verifyOtp(String phone, String otp) async {
     state = const AuthLoading();
     try {
