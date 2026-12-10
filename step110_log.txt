@@ -265,3 +265,37 @@ Compiling lib\main.dart for the Web...                             73.8s
 √ Built build\web
 BUILD_WEB_EXIT_0 
 ===COMMIT_PUSH=== 
+warning: in the working copy of 'lib/presentation/providers/auth_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/auth/login_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step109_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step110_biometric_fix_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step110_log.txt', LF will be replaced by CRLF the next time Git touches it
+[main 4d6ada7] Wire up the login screen's biometric sign-in button
+ 5 files changed, 344 insertions(+), 1 deletion(-)
+ create mode 100644 step110_biometric_fix_deploy.bat
+ create mode 100644 step110_log.txt
+COMMIT_EXIT_0 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   adea8e7..4d6ada7  main -> main
+PUSH_EXIT_0 
+===DEPLOY_HOSTING=== 
+(node:24048) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mhosting[22m
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m beginning deploy...
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m found 43 files in [1mbuild/web[22m
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m file upload complete
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m finalizing version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m version finalized
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m releasing new version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m release complete
+
+[32m[1m+ [22m[39m [1m[4mDeploy complete![24m[22m
+
+[1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
+[1mHosting URL:[22m https://educonnect-pro-8e4ce.web.app
+HOSTING_EXIT_0 
+DONE_ALL 

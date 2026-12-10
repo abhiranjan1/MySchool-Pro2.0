@@ -53,15 +53,22 @@ service cloud.firestore {
 
     match /users/{userId} {
       allow read: if isSignedIn() && (isOwner(userId) || isStaff());
-      // TEMP-SEED-BOOTSTRAP: isOwner(userId) is added here only to let the
-      // very first live accounts self-write their own profile doc, since
-      // isAdmin() alone can never be true before any /users doc exists at
-      // all. Revert this to `allow create: if isAdmin();` once the initial
-      // seed is done — letting any signed-up user self-assign their own
-      // role/schoolId on create is a real privilege-escalation hole if left
-      // in place permanently.
-      allow create: if isAdmin() || isOwner(userId);
-      allow update: if isOwner(userId) || isAdmin();
+      // Seed bootstrap is complete and all real accounts are created
+      // server-side (createSchoolAdmin / createSchoolUser Cloud Functions,
+      // which use the Admin SDK and bypass these rules entirely), so the
+      // isOwner(userId) exception that used to be here is removed: letting
+      // any signed-up user self-assign their own role/schoolId on create
+      // was a privilege-escalation hole with no legitimate caller left.
+      allow create: if isAdmin();
+      // isAdmin() may change anything (role changes, deactivation, etc.).
+      // A user editing their own doc may only touch their own non-privileged
+      // profile fields — never role, schoolId, isActive, or email — so a
+      // signed-in student/parent/teacher can't self-promote to admin by
+      // writing their own /users doc directly.
+      allow update: if isAdmin()
+        || (isOwner(userId)
+            && request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(['displayName', 'phone', 'photoUrl', 'lastLoginAt', 'metadata']));
       allow delete: if isAdmin();
     }
 
