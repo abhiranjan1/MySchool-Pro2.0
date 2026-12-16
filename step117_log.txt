@@ -1,0 +1,24 @@
+===STATUS=== 
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   lib/presentation/providers/library_provider.dart
+	modified:   lib/presentation/screens/admin/library_admin_screen.dart
+	modified:   lib/presentation/screens/librarian/librarian_screens.dart
+	modified:   step114_log.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	lib/core/widgets/barcode_scanner_page.dart
+	step115_analyze_build.bat
+	step115_log.txt
+	step116_build_web.bat
+	step116_log.txt
+	step117_commit_push_deploy.bat
+	step117_log.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+===ADD=== 

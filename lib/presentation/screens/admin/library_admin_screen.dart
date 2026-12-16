@@ -1,14 +1,148 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/widgets/barcode_scanner_page.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
 import 'package:edu_connect/core/widgets/stat_card.dart';
 import 'package:edu_connect/domain/entities/library_book_entity.dart';
+import 'package:edu_connect/presentation/providers/current_school_provider.dart';
 import 'package:edu_connect/presentation/providers/library_provider.dart';
 import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+
+/// Opens the "Add Book" dialog — catalogs a new [LibraryBookEntity]. The
+/// backend (LibraryRepository.createBook) has always supported this; no
+/// screen ever exposed it, so there was previously no way to add a book to
+/// the catalog at all other than seeding mock/Firestore data directly. The
+/// ISBN field has a barcode-scan button next to it, since typing a 13-digit
+/// ISBN by hand is exactly the kind of thing a library barcode scanner
+/// exists to avoid.
+Future<void> openAddBookDialog(BuildContext context, WidgetRef ref) async {
+  final formKey = GlobalKey<FormState>();
+  final titleController = TextEditingController();
+  final authorController = TextEditingController();
+  final categoryController = TextEditingController();
+  final copiesController = TextEditingController(text: '1');
+  final isbnController = TextEditingController();
+
+  Future<void> scanIsbn() async {
+    final scanned = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => const BarcodeScannerPage(
+          title: 'Scan book barcode',
+          instructions: "Point the camera at the book's barcode or ISBN",
+        ),
+      ),
+    );
+    if (scanned != null) isbnController.text = scanned;
+  }
+
+  final created = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => StatefulBuilder(
+      builder: (dialogContext, setDialogState) => AlertDialog(
+        title: const Text('Add Book'),
+        content: SingleChildScrollView(
+          child: Form(
+            key: formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TextFormField(
+                  controller: titleController,
+                  decoration: const InputDecoration(labelText: 'Title'),
+                  validator: (v) =>
+                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: authorController,
+                  decoration: const InputDecoration(labelText: 'Author'),
+                  validator: (v) =>
+                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: categoryController,
+                  decoration: const InputDecoration(
+                    labelText: 'Category',
+                    hintText: 'Fiction, Science, Reference…',
+                  ),
+                  validator: (v) =>
+                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: copiesController,
+                  decoration: const InputDecoration(labelText: 'Copies'),
+                  keyboardType: TextInputType.number,
+                  validator: (v) {
+                    final n = int.tryParse(v?.trim() ?? '');
+                    if (n == null || n < 1) return 'Enter a number ≥ 1';
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: isbnController,
+                  decoration: InputDecoration(
+                    labelText: 'ISBN (optional)',
+                    suffixIcon: IconButton(
+                      icon: const Icon(Icons.qr_code_scanner),
+                      tooltip: 'Scan barcode',
+                      onPressed: () async {
+                        await scanIsbn();
+                        setDialogState(() {});
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (formKey.currentState?.validate() ?? false) {
+                Navigator.of(dialogContext).pop(true);
+              }
+            },
+            child: const Text('Add'),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  if (created != true) return;
+  final copies = int.parse(copiesController.text.trim());
+  final book = LibraryBookEntity(
+    id: 'book_${DateTime.now().microsecondsSinceEpoch}',
+    schoolId: ref.read(currentSchoolIdProvider),
+    title: titleController.text.trim(),
+    author: authorController.text.trim(),
+    category: categoryController.text.trim(),
+    totalCopies: copies,
+    availableCopies: copies,
+    isbn: isbnController.text.trim().isEmpty
+        ? null
+        : isbnController.text.trim(),
+  );
+  await ref.read(libraryBooksProvider.notifier).addBook(book);
+  if (context.mounted) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('${book.title} added to catalog')));
+  }
+}
 
 class LibraryAdminScreen extends ConsumerWidget {
   const LibraryAdminScreen({super.key});
@@ -24,46 +158,53 @@ class LibraryAdminScreen extends ConsumerWidget {
     final issuedCount =
         issuedAsync.valueOrNull?.where((i) => i.returnedAt == null).length ?? 0;
 
-    return DefaultTabController(
-      length: 3,
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: Row(
-              children: [
-                Expanded(
-                  child: StatCard(
-                    label: 'Books',
-                    value: '$totalBooks',
-                    icon: Icons.menu_book,
+    return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => openAddBookDialog(context, ref),
+        icon: const Icon(Icons.add),
+        label: const Text('Add Book'),
+      ),
+      body: DefaultTabController(
+        length: 3,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: StatCard(
+                      label: 'Books',
+                      value: '$totalBooks',
+                      icon: Icons.menu_book,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: StatCard(
-                    label: 'Issued',
-                    value: '$issuedCount',
-                    icon: Icons.book,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: StatCard(
+                      label: 'Issued',
+                      value: '$issuedCount',
+                      icon: Icons.book,
+                    ),
                   ),
-                ),
+                ],
+              ),
+            ),
+            TabBar(
+              labelColor: AppColors.primary,
+              tabs: const [
+                Tab(text: 'Books'),
+                Tab(text: 'Issued'),
+                Tab(text: 'Fines'),
               ],
             ),
-          ),
-          TabBar(
-            labelColor: AppColors.primary,
-            tabs: const [
-              Tab(text: 'Books'),
-              Tab(text: 'Issued'),
-              Tab(text: 'Fines'),
-            ],
-          ),
-          const Expanded(
-            child: TabBarView(
-              children: [_BooksTab(), _IssuedTab(), _FinesTab()],
+            const Expanded(
+              child: TabBarView(
+                children: [_BooksTab(), _IssuedTab(), _FinesTab()],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

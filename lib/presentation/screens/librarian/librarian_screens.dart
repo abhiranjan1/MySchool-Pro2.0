@@ -1,5 +1,6 @@
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
+import 'package:edu_connect/core/widgets/barcode_scanner_page.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
@@ -9,6 +10,8 @@ import 'package:edu_connect/presentation/providers/current_school_provider.dart'
 import 'package:edu_connect/presentation/providers/library_provider.dart';
 import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:edu_connect/presentation/providers/student_provider.dart';
+import 'package:edu_connect/presentation/screens/admin/library_admin_screen.dart'
+    show openAddBookDialog;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -106,20 +109,26 @@ class _BooksScreenState extends ConsumerState<BooksScreen> {
   Widget build(BuildContext context) {
     final booksAsync = ref.watch(libraryBooksProvider);
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-          child: TextField(
-            onChanged: (v) => setState(() => _query = v),
-            decoration: const InputDecoration(
-              hintText: 'Filter by title or author...',
-              prefixIcon: Icon(Icons.search),
+    return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => openAddBookDialog(context, ref),
+        icon: const Icon(Icons.add),
+        label: const Text('Add Book'),
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: TextField(
+              onChanged: (v) => setState(() => _query = v),
+              decoration: const InputDecoration(
+                hintText: 'Filter by title or author...',
+                prefixIcon: Icon(Icons.search),
+              ),
             ),
           ),
-        ),
-        Expanded(
-          child: booksAsync.when(
+          Expanded(
+            child: booksAsync.when(
             loading: () => const ShimmerList(padding: EdgeInsets.all(16)),
             error: (error, _) => EmptyState(
               icon: Icons.error_outline,
@@ -157,9 +166,10 @@ class _BooksScreenState extends ConsumerState<BooksScreen> {
                 ),
               );
             },
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -223,6 +233,39 @@ class _IssueBookScreenState extends ConsumerState<IssueBookScreen> {
     if (picked != null) setState(() => _dueDate = picked);
   }
 
+  /// Scans a book's barcode and matches it against a catalogued book's ISBN
+  /// — the thing the librarian dashboard's "Scan barcode to process" tile
+  /// has always promised but this screen never actually did. Only matches
+  /// against books already in the catalog; it doesn't create new ones (use
+  /// "Add Book" for that, which has its own scan-to-fill-ISBN button).
+  Future<void> _scanBookBarcode() async {
+    final scanned = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => const BarcodeScannerPage(
+          title: 'Scan book barcode',
+          instructions: "Point the camera at the book's barcode or ISBN",
+        ),
+      ),
+    );
+    if (scanned == null || !mounted) return;
+
+    final books = ref.read(libraryBooksProvider).valueOrNull ?? const [];
+    final matches = books.where((b) => b.isbn == scanned);
+    if (matches.isEmpty) {
+      context.showErrorSnackBar(
+        'No catalogued book matches that barcode — add it via "Add Book" first.',
+      );
+      return;
+    }
+    final matched = matches.first;
+    if (matched.availableCopies <= 0) {
+      context.showErrorSnackBar('"${matched.title}" has no copies available.');
+      return;
+    }
+    setState(() => _bookId = matched.id);
+    context.showSuccessSnackBar('Selected "${matched.title}"');
+  }
+
   Future<void> _submit() async {
     final bookId = _bookId;
     final studentId = _studentId;
@@ -267,6 +310,12 @@ class _IssueBookScreenState extends ConsumerState<IssueBookScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              OutlinedButton.icon(
+                onPressed: _scanBookBarcode,
+                icon: const Icon(Icons.qr_code_scanner),
+                label: const Text('Scan book barcode'),
+              ),
+              const SizedBox(height: 12),
               studentsAsync.when(
                 loading: () => const LinearProgressIndicator(),
                 error: (e, _) => Text('Could not load students: $e'),

@@ -1,1 +1,26 @@
 ===COMMIT_PUSH=== 
+warning: in the working copy of 'lib/core/services/storage_service.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/admission_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/parents_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/screens/admin/student_detail_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step111_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/widgets/avatar_picker_field.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step112_git_status_check.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step112_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step113_analyze.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step113_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step114_commit_push.bat', LF will be replaced by CRLF the next time Git touches it
+[main ff627be] Add optional profile photo picker to Add Student/Teacher/Staff/Parent
+ 17 files changed, 693 insertions(+), 39 deletions(-)
+ create mode 100644 lib/core/widgets/avatar_picker_field.dart
+ create mode 100644 step112_git_status_check.bat
+ create mode 100644 step112_log.txt
+ create mode 100644 step113_analyze.bat
+ create mode 100644 step113_log.txt
+ create mode 100644 step114_commit_push.bat
+ create mode 100644 step114_log.txt
+COMMIT_EXIT_0 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   9aa8d78..ff627be  main -> main
+PUSH_EXIT_0 
+DONE_ALL 

@@ -22,6 +22,12 @@ class LibraryBooksNotifier extends AsyncNotifier<List<LibraryBookEntity>> {
     state = const AsyncLoading();
     state = AsyncData(await _fetch());
   }
+
+  Future<void> addBook(LibraryBookEntity book) async {
+    final repo = ref.read(libraryRepositoryProvider);
+    await repo.createBook(book);
+    await refresh();
+  }
 }
 
 final issuedBooksProvider =
