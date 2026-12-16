@@ -1,6 +1,8 @@
 import 'package:edu_connect/core/services/cloud_functions_service.dart';
+import 'package:edu_connect/core/services/storage_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/widgets/admin_login_actions.dart';
+import 'package:edu_connect/core/widgets/avatar_picker_field.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
@@ -12,6 +14,7 @@ import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 class ParentsScreen extends ConsumerStatefulWidget {
   const ParentsScreen({super.key});
@@ -54,6 +57,7 @@ class _ParentsScreenState extends ConsumerState<ParentsScreen> {
     final passwordController = TextEditingController();
     StudentEntity? selectedStudent = students.first;
     final formKey = GlobalKey<FormState>();
+    XFile? pickedPhoto;
 
     final result = await showDialog<bool>(
       context: context,
@@ -67,6 +71,11 @@ class _ParentsScreenState extends ConsumerState<ParentsScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  AvatarPickerField(
+                    label: "Parent's photo (optional)",
+                    onChanged: (file) => pickedPhoto = file,
+                  ),
+                  const SizedBox(height: 12),
                   DropdownButtonFormField<StudentEntity>(
                     initialValue: selectedStudent,
                     isExpanded: true,
@@ -158,6 +167,17 @@ class _ParentsScreenState extends ConsumerState<ParentsScreen> {
         phone: phoneController.text.trim(),
       );
 
+      // The photo, if one was picked, can only be uploaded now that a real
+      // uid exists — the Storage path is keyed by uid.
+      String? photoUrl;
+      if (pickedPhoto != null) {
+        photoUrl = await StorageService.instance.uploadAvatarFile(
+          schoolId: schoolId,
+          userId: uid,
+          file: pickedPhoto!,
+        );
+      }
+
       final nameParts = nameController.text.trim().split(' ');
       final parentId = 'parent_$uid';
       await ref.read(parentRepositoryProvider).createParent(
@@ -174,6 +194,7 @@ class _ParentsScreenState extends ConsumerState<ParentsScreen> {
                   : phoneController.text.trim(),
               email: emailController.text.trim(),
               childrenIds: [student.id],
+              photoUrl: photoUrl,
               isActive: true,
             ),
           );
@@ -259,11 +280,17 @@ class _ParentsScreenState extends ConsumerState<ParentsScreen> {
                           backgroundColor: AppColors.roleParent.withValues(
                             alpha: 0.12,
                           ),
-                          child: const Icon(
-                            Icons.family_restroom,
-                            color: AppColors.roleParent,
-                            size: 20,
-                          ),
+                          backgroundImage:
+                              (p.photoUrl != null && p.photoUrl!.isNotEmpty)
+                              ? NetworkImage(p.photoUrl!)
+                              : null,
+                          child: (p.photoUrl == null || p.photoUrl!.isEmpty)
+                              ? const Icon(
+                                  Icons.family_restroom,
+                                  color: AppColors.roleParent,
+                                  size: 20,
+                                )
+                              : null,
                         ),
                         title: Row(
                           mainAxisSize: MainAxisSize.min,

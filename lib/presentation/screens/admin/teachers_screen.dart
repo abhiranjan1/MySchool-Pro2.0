@@ -1,7 +1,9 @@
 import 'package:edu_connect/core/services/cloud_functions_service.dart';
+import 'package:edu_connect/core/services/storage_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/utils/extensions.dart';
 import 'package:edu_connect/core/widgets/admin_login_actions.dart';
+import 'package:edu_connect/core/widgets/avatar_picker_field.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
@@ -10,6 +12,7 @@ import 'package:edu_connect/presentation/providers/current_school_provider.dart'
 import 'package:edu_connect/presentation/providers/teacher_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 class TeachersScreen extends ConsumerStatefulWidget {
   const TeachersScreen({super.key});
@@ -36,6 +39,7 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
     final emailController = TextEditingController();
     final passwordController = TextEditingController();
     String department = 'General';
+    XFile? pickedPhoto;
     const departments = [
       'General',
       'Science',
@@ -59,6 +63,11 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      AvatarPickerField(
+                        label: "Teacher's photo (optional)",
+                        onChanged: (file) => pickedPhoto = file,
+                      ),
+                      const SizedBox(height: 12),
                       TextFormField(
                         controller: firstNameController,
                         decoration: const InputDecoration(
@@ -178,6 +187,17 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
         phone: phoneController.text.trim().nullIfEmpty,
       );
 
+      // The photo, if one was picked, can only be uploaded now that a real
+      // uid exists — the Storage path is keyed by uid.
+      String? photoUrl;
+      if (pickedPhoto != null) {
+        photoUrl = await StorageService.instance.uploadAvatarFile(
+          schoolId: ref.read(currentSchoolIdProvider),
+          userId: uid,
+          file: pickedPhoto!,
+        );
+      }
+
       final teacher = TeacherEntity(
         id: newId,
         userId: uid,
@@ -189,6 +209,7 @@ class _TeachersScreenState extends ConsumerState<TeachersScreen> {
         department: department,
         phone: phoneController.text.trim().nullIfEmpty,
         email: emailController.text.trim().nullIfEmpty,
+        photoUrl: photoUrl,
         isActive: true,
         joiningDate: now,
       );
@@ -315,10 +336,16 @@ class _TeacherTile extends StatelessWidget {
         children: [
           CircleAvatar(
             backgroundColor: AppColors.secondary.withValues(alpha: 0.12),
-            child: Text(
-              teacher.fullName.isNotEmpty ? teacher.fullName[0] : '?',
-              style: const TextStyle(color: AppColors.secondary),
-            ),
+            backgroundImage:
+                (teacher.photoUrl != null && teacher.photoUrl!.isNotEmpty)
+                ? NetworkImage(teacher.photoUrl!)
+                : null,
+            child: (teacher.photoUrl == null || teacher.photoUrl!.isEmpty)
+                ? Text(
+                    teacher.fullName.isNotEmpty ? teacher.fullName[0] : '?',
+                    style: const TextStyle(color: AppColors.secondary),
+                  )
+                : null,
           ),
           const SizedBox(width: 12),
           Expanded(

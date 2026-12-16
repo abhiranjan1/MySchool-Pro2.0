@@ -1,6 +1,8 @@
 import 'package:edu_connect/core/services/cloud_functions_service.dart';
+import 'package:edu_connect/core/services/storage_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
 import 'package:edu_connect/core/widgets/admin_login_actions.dart';
+import 'package:edu_connect/core/widgets/avatar_picker_field.dart';
 import 'package:edu_connect/core/widgets/empty_state.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/core/widgets/shimmer_loading.dart';
@@ -10,6 +12,7 @@ import 'package:edu_connect/presentation/providers/current_school_provider.dart'
 import 'package:edu_connect/presentation/providers/staff_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 /// Non-teaching staff who need their own login (an accountant, librarian or
 /// transport manager, each with their own dashboard) all map onto one of
@@ -40,6 +43,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     final emailController = TextEditingController();
     final passwordController = TextEditingController();
     String loginRole = _staffLoginRoles.first.$1;
+    XFile? pickedPhoto;
 
     final created = await showDialog<bool>(
       context: context,
@@ -55,6 +59,11 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      AvatarPickerField(
+                        label: "Staff's photo (optional)",
+                        onChanged: (file) => pickedPhoto = file,
+                      ),
+                      const SizedBox(height: 12),
                       TextFormField(
                         controller: nameController,
                         decoration: const InputDecoration(labelText: 'Full name'),
@@ -157,6 +166,17 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
             : phoneController.text.trim(),
       );
 
+      // The photo, if one was picked, can only be uploaded now that a real
+      // uid exists — the Storage path is keyed by uid.
+      String? photoUrl;
+      if (pickedPhoto != null) {
+        photoUrl = await StorageService.instance.uploadAvatarFile(
+          schoolId: ref.read(currentSchoolIdProvider),
+          userId: uid,
+          file: pickedPhoto!,
+        );
+      }
+
       final now = DateTime.now();
       final staff = StaffEntity(
         id: 'staff_${now.microsecondsSinceEpoch}',
@@ -172,6 +192,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
             ? null
             : phoneController.text.trim(),
         email: emailController.text.trim(),
+        photoUrl: photoUrl,
       );
       await ref.read(staffListProvider.notifier).addStaff(staff);
       if (!mounted) return;
@@ -291,10 +312,18 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                           backgroundColor: AppColors.secondary.withValues(
                             alpha: 0.12,
                           ),
-                          child: Text(
-                            s.name.isNotEmpty ? s.name[0] : '?',
-                            style: const TextStyle(color: AppColors.secondary),
-                          ),
+                          backgroundImage:
+                              (s.photoUrl != null && s.photoUrl!.isNotEmpty)
+                              ? NetworkImage(s.photoUrl!)
+                              : null,
+                          child: (s.photoUrl == null || s.photoUrl!.isEmpty)
+                              ? Text(
+                                  s.name.isNotEmpty ? s.name[0] : '?',
+                                  style: const TextStyle(
+                                    color: AppColors.secondary,
+                                  ),
+                                )
+                              : null,
                         ),
                         title: Row(
                           mainAxisSize: MainAxisSize.min,

@@ -10,6 +10,7 @@ class StaffEntity {
     this.userId,
     this.phone,
     this.email,
+    this.photoUrl,
     this.isOnLeave = false,
     this.metadata = const {},
   });
@@ -21,6 +22,7 @@ class StaffEntity {
   final String department;
   final String? phone;
   final String? email;
+  final String? photoUrl;
   final bool isActive;
   final bool isOnLeave;
   final Map<String, dynamic> metadata;
@@ -41,6 +43,7 @@ class StaffEntity {
     String? userId,
     String? phone,
     String? email,
+    String? photoUrl,
     bool? isActive,
     bool? isOnLeave,
     Map<String, dynamic>? metadata,
@@ -54,6 +57,7 @@ class StaffEntity {
       userId: userId ?? this.userId,
       phone: phone ?? this.phone,
       email: email ?? this.email,
+      photoUrl: photoUrl ?? this.photoUrl,
       isActive: isActive ?? this.isActive,
       isOnLeave: isOnLeave ?? this.isOnLeave,
       metadata: metadata ?? this.metadata,

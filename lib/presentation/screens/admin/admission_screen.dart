@@ -1,5 +1,7 @@
 import 'package:edu_connect/core/services/cloud_functions_service.dart';
+import 'package:edu_connect/core/services/storage_service.dart';
 import 'package:edu_connect/core/theme/app_colors.dart';
+import 'package:edu_connect/core/widgets/avatar_picker_field.dart';
 import 'package:edu_connect/core/widgets/glass_card.dart';
 import 'package:edu_connect/domain/entities/parent_entity.dart';
 import 'package:edu_connect/domain/entities/student_entity.dart';
@@ -10,6 +12,7 @@ import 'package:edu_connect/presentation/providers/school_provider.dart';
 import 'package:edu_connect/presentation/providers/student_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 /// Admission form: creates the student's record AND their real login (and,
 /// optionally, a real login for their parent) in one step.
@@ -42,6 +45,12 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
   String? _selectedClass;
   String? _selectedSection;
   bool _submitting = false;
+  XFile? _studentPhoto;
+  XFile? _parentPhoto;
+  // Bumped after a successful submission so the AvatarPickerField widgets
+  // below (keyed on this) get fresh state and drop their previews, instead
+  // of still showing the just-admitted student's photo for the next one.
+  int _photoResetGeneration = 0;
 
   @override
   void dispose() {
@@ -105,6 +114,28 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
         );
       }
 
+      // 3. Upload the optional photos now that real uids exist for them —
+      // Storage paths and the users/{uid} doc this writes photoUrl onto are
+      // both keyed by uid, so this has to happen after step 1 (and 2), not
+      // before. A failed/skipped upload just means no photoUrl, same as if
+      // nothing had been picked at all.
+      String? studentPhotoUrl;
+      if (_studentPhoto != null) {
+        studentPhotoUrl = await StorageService.instance.uploadAvatarFile(
+          schoolId: schoolId,
+          userId: studentUid,
+          file: _studentPhoto!,
+        );
+      }
+      String? parentPhotoUrl;
+      if (parentUid != null && _parentPhoto != null) {
+        parentPhotoUrl = await StorageService.instance.uploadAvatarFile(
+          schoolId: schoolId,
+          userId: parentUid,
+          file: _parentPhoto!,
+        );
+      }
+
       final student = StudentEntity(
         id: newId,
         userId: studentUid,
@@ -123,6 +154,7 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
             ? null
             : _studentPhoneController.text.trim(),
         parentIds: parentUid == null ? const [] : ['parent_$parentUid'],
+        photoUrl: studentPhotoUrl,
         metadata: {
           'parentName': _parentNameController.text.trim(),
           'parentPhone': _phoneController.text.trim(),
@@ -151,6 +183,7 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                     : _phoneController.text.trim(),
                 email: _emailController.text.trim(),
                 childrenIds: [newId],
+                photoUrl: parentPhotoUrl,
                 isActive: true,
               ),
             );
@@ -180,6 +213,9 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
       setState(() {
         _selectedClass = null;
         _selectedSection = null;
+        _studentPhoto = null;
+        _parentPhoto = null;
+        _photoResetGeneration++;
       });
     } on CloudFunctionsUnavailable catch (e) {
       if (!mounted) return;
@@ -227,6 +263,12 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                     fontWeight: FontWeight.w600,
                     color: AppColors.primary,
                   ),
+                ),
+                const SizedBox(height: 12),
+                AvatarPickerField(
+                  key: ValueKey('student-photo-$_photoResetGeneration'),
+                  label: "Student's photo (optional)",
+                  onChanged: (file) => _studentPhoto = file,
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
@@ -365,6 +407,12 @@ class _AdmissionScreenState extends ConsumerState<AdmissionScreen> {
                   'of their own — leave it blank to just record their '
                   'contact details for now.',
                   style: TextStyle(fontSize: 12),
+                ),
+                const SizedBox(height: 12),
+                AvatarPickerField(
+                  key: ValueKey('parent-photo-$_photoResetGeneration'),
+                  label: "Parent's photo (optional)",
+                  onChanged: (file) => _parentPhoto = file,
                 ),
                 const SizedBox(height: 12),
                 TextFormField(

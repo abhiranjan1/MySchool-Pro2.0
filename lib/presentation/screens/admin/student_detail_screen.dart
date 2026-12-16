@@ -41,14 +41,24 @@ class StudentDetailScreen extends StatelessWidget {
                 CircleAvatar(
                   radius: 36,
                   backgroundColor: AppColors.primary.withValues(alpha: 0.12),
-                  child: Text(
-                    student.fullName.isNotEmpty ? student.fullName[0] : '?',
-                    style: const TextStyle(
-                      color: AppColors.primary,
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  backgroundImage:
+                      (student.photoUrl != null &&
+                          student.photoUrl!.isNotEmpty)
+                      ? NetworkImage(student.photoUrl!)
+                      : null,
+                  child:
+                      (student.photoUrl == null || student.photoUrl!.isEmpty)
+                      ? Text(
+                          student.fullName.isNotEmpty
+                              ? student.fullName[0]
+                              : '?',
+                          style: const TextStyle(
+                            color: AppColors.primary,
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        )
+                      : null,
                 ),
                 const SizedBox(height: 12),
                 Text(

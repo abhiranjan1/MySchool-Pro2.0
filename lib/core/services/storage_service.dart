@@ -25,23 +25,37 @@ class StorageService {
 
   bool get isAvailable => Firebase.apps.isNotEmpty;
 
-  /// Opens the OS image picker (gallery) and, if the person picks a photo,
-  /// uploads it to `schools/{schoolId}/avatars/{userId}/avatar.jpg` and
-  /// returns its public download URL. Returns null if the user cancelled,
-  /// Firebase isn't configured, or the upload failed.
-  Future<String?> pickAndUploadAvatar({
-    required String schoolId,
-    required String userId,
-  }) async {
-    if (!isAvailable) return null;
-
-    final XFile? picked = await _picker.pickImage(
+  /// Opens the OS image picker (gallery) and returns whatever was picked,
+  /// with no upload — just the local file. Split out from
+  /// [pickAndUploadAvatar] for forms that *create* a person (Add Student,
+  /// Add Teacher, Add Staff, Add Parent): those need to let the admin pick
+  /// a photo before the new person's uid exists, since the Storage path and
+  /// the `users/{userId}` doc this class writes to are both keyed by uid.
+  /// The caller holds onto the returned [XFile] and uploads it afterwards,
+  /// once [CloudFunctionsService.createSchoolUser] has returned a real uid,
+  /// via [uploadAvatarFile]. Returns null if the user cancelled — callers
+  /// should treat that as "no photo", not an error; the photo is optional.
+  Future<XFile?> pickImage() {
+    return _picker.pickImage(
       source: ImageSource.gallery,
       maxWidth: 1024,
       maxHeight: 1024,
       imageQuality: 85,
     );
-    if (picked == null) return null;
+  }
+
+  /// Uploads an already-picked [file] to
+  /// `schools/{schoolId}/avatars/{userId}/avatar.jpg` and returns its public
+  /// download URL, merging it onto `users/{userId}` as `photoUrl` along the
+  /// way. Returns null if Firebase isn't configured or the upload failed —
+  /// callers should treat that the same as "no photo was set", since the
+  /// photo is always optional and never blocks creating the person's record.
+  Future<String?> uploadAvatarFile({
+    required String schoolId,
+    required String userId,
+    required XFile file,
+  }) async {
+    if (!isAvailable) return null;
 
     try {
       final ref = FirebaseStorage.instance
@@ -54,12 +68,12 @@ class StorageService {
 
       if (kIsWeb) {
         await ref.putData(
-          await picked.readAsBytes(),
+          await file.readAsBytes(),
           SettableMetadata(contentType: 'image/jpeg'),
         );
       } else {
         await ref.putFile(
-          File(picked.path),
+          File(file.path),
           SettableMetadata(contentType: 'image/jpeg'),
         );
       }
@@ -80,6 +94,22 @@ class StorageService {
       debugPrint('StorageService: avatar upload failed — $e');
       return null;
     }
+  }
+
+  /// Opens the OS image picker (gallery) and, if the person picks a photo,
+  /// uploads it to `schools/{schoolId}/avatars/{userId}/avatar.jpg` and
+  /// returns its public download URL. Returns null if the user cancelled,
+  /// Firebase isn't configured, or the upload failed. Used by the "change my
+  /// own photo" flow, where [userId] already exists; see [pickImage] +
+  /// [uploadAvatarFile] for the create-a-new-person flows, where it doesn't.
+  Future<String?> pickAndUploadAvatar({
+    required String schoolId,
+    required String userId,
+  }) async {
+    if (!isAvailable) return null;
+    final picked = await pickImage();
+    if (picked == null) return null;
+    return uploadAvatarFile(schoolId: schoolId, userId: userId, file: picked);
   }
 
   /// Opens the OS image picker and, if a photo is picked, uploads it to

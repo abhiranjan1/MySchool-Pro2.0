@@ -1,1 +1,31 @@
 ===COMMIT_PUSH=== 
+warning: in the working copy of 'firebase/firestore.rules', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step110_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step111_firestore_rules_security_fix.bat', LF will be replaced by CRLF the next time Git touches it
+[main 9aa8d78] SECURITY FIX: close privilege-escalation hole in users/{userId} Firestore rules
+ 4 files changed, 65 insertions(+), 9 deletions(-)
+ create mode 100644 step111_firestore_rules_security_fix.bat
+ create mode 100644 step111_log.txt
+COMMIT_EXIT_0 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   4d6ada7..9aa8d78  main -> main
+PUSH_EXIT_0 
+===DEPLOY_FIRESTORE_RULES=== 
+(node:24412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mfirestore[22m
+[36m[1mi  firestore:[22m[39m ensuring required API [1mfirestore.googleapis.com[22m is enabled...
+[36m[1mi  firestore:[22m[39m ensuring required API [1mfirestore.googleapis.com[22m is enabled...
+[36m[1mi  cloud.firestore:[22m[39m checking [1mfirebase/firestore.rules[22m for compilation errors...
+[32m[1m+  cloud.firestore:[22m[39m rules file [1mfirebase/firestore.rules[22m compiled successfully
+[36m[1mi  firestore:[22m[39m uploading rules [1mfirebase/firestore.rules[22m...
+[32m[1m+  firestore:[22m[39m released rules [1mfirebase/firestore.rules[22m to [1mcloud.firestore[22m
+
+[32m[1m+ [22m[39m [1m[4mDeploy complete![24m[22m
+
+[1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
+RULES_DEPLOY_EXIT_0 
+DONE_ALL 
