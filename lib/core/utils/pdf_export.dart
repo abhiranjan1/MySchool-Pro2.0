@@ -1,5 +1,8 @@
+import 'package:barcode/barcode.dart';
 import 'package:edu_connect/domain/entities/certificate_entity.dart';
 import 'package:edu_connect/domain/entities/fee_entity.dart';
+import 'package:edu_connect/domain/entities/student_entity.dart';
+import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -22,6 +25,199 @@ abstract final class PdfExport {
       name: fileName,
       onLayout: (_) => document.save(),
     );
+  }
+
+  /// Routes to the real credit-card-sized ID badge for the `'ID Card'`
+  /// template (with the student's photo and a scannable barcode of their
+  /// admission number — see [buildStudentIdCard]) and falls back to the
+  /// generic bonafide-style layout for every other certificate type, or
+  /// when the matching [StudentEntity] couldn't be found (e.g. the student
+  /// was later removed).
+  static Future<pw.Document> buildCertificateOrIdCard({
+    required CertificateEntity certificate,
+    StudentEntity? student,
+  }) async {
+    if (certificate.type == 'ID Card' && student != null) {
+      return buildStudentIdCard(student: student);
+    }
+    return buildCertificate(certificate);
+  }
+
+  /// A compact, CR80 credit-card-sized student ID badge: photo, name,
+  /// class/section, roll & admission number, blood group (useful in an
+  /// emergency), a validity date, and a Code128 barcode of the admission
+  /// number so the card can be scanned by [BarcodeScannerPage] — e.g. for a
+  /// future library-checkout or gate-entry flow that looks a student up by
+  /// badge instead of typing their name.
+  static Future<pw.Document> buildStudentIdCard({
+    required StudentEntity student,
+  }) async {
+    pw.MemoryImage? photo;
+    final photoUrl = student.photoUrl;
+    if (photoUrl != null && photoUrl.isNotEmpty) {
+      try {
+        final response = await http
+            .get(Uri.parse(photoUrl))
+            .timeout(const Duration(seconds: 8));
+        if (response.statusCode == 200 && response.bodyBytes.isNotEmpty) {
+          photo = pw.MemoryImage(response.bodyBytes);
+        }
+      } catch (_) {
+        // Offline, blocked by CORS, or the file is gone — the card still
+        // renders fine without a photo, just with the initial fallback.
+      }
+    }
+
+    final classLabel = _prettifyClassId(student.classId);
+    final sectionLabel = student.sectionId.split('_').last.toUpperCase();
+    final validThrough = DateTime(DateTime.now().year + 1, 3, 31);
+
+    final doc = pw.Document();
+    final cardFormat = PdfPageFormat(
+      85.6 * PdfPageFormat.mm,
+      54 * PdfPageFormat.mm,
+      marginAll: 0,
+    );
+
+    doc.addPage(
+      pw.Page(
+        pageFormat: cardFormat,
+        build: (context) {
+          return pw.Container(
+            padding: const pw.EdgeInsets.all(10),
+            decoration: pw.BoxDecoration(
+              border: pw.Border.all(color: PdfColors.indigo900, width: 1.5),
+              borderRadius: pw.BorderRadius.circular(8),
+            ),
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      'EduConnect School',
+                      style: pw.TextStyle(
+                        fontSize: 8,
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.indigo900,
+                      ),
+                    ),
+                    pw.Text(
+                      'STUDENT ID',
+                      style: const pw.TextStyle(
+                        fontSize: 6,
+                        color: PdfColors.grey700,
+                      ),
+                    ),
+                  ],
+                ),
+                pw.SizedBox(height: 4),
+                pw.Expanded(
+                  child: pw.Row(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Container(
+                        width: 46,
+                        height: 54,
+                        alignment: pw.Alignment.center,
+                        decoration: pw.BoxDecoration(
+                          color: PdfColors.grey200,
+                          borderRadius: pw.BorderRadius.circular(4),
+                          image: photo == null
+                              ? null
+                              : pw.DecorationImage(
+                                  image: photo,
+                                  fit: pw.BoxFit.cover,
+                                ),
+                        ),
+                        child: photo != null
+                            ? null
+                            : pw.Text(
+                                student.fullName.isNotEmpty
+                                    ? student.fullName[0].toUpperCase()
+                                    : '?',
+                                style: pw.TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: pw.FontWeight.bold,
+                                  color: PdfColors.indigo300,
+                                ),
+                              ),
+                      ),
+                      pw.SizedBox(width: 8),
+                      pw.Expanded(
+                        child: pw.Column(
+                          crossAxisAlignment: pw.CrossAxisAlignment.start,
+                          children: [
+                            pw.Text(
+                              student.fullName,
+                              maxLines: 1,
+                              style: pw.TextStyle(
+                                fontSize: 11,
+                                fontWeight: pw.FontWeight.bold,
+                              ),
+                            ),
+                            pw.SizedBox(height: 2),
+                            pw.Text(
+                              'Class $classLabel-$sectionLabel',
+                              style: const pw.TextStyle(fontSize: 7.5),
+                            ),
+                            pw.Text(
+                              'Roll No: ${student.rollNumber ?? '—'}',
+                              style: const pw.TextStyle(fontSize: 7.5),
+                            ),
+                            pw.Text(
+                              'Adm No: ${student.admissionNumber}',
+                              style: const pw.TextStyle(fontSize: 7.5),
+                            ),
+                            if (student.bloodGroup != null &&
+                                student.bloodGroup!.isNotEmpty)
+                              pw.Text(
+                                'Blood group: ${student.bloodGroup}',
+                                style: const pw.TextStyle(fontSize: 7.5),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                pw.SizedBox(height: 2),
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: pw.CrossAxisAlignment.end,
+                  children: [
+                    pw.Text(
+                      'Valid through ${DateFormat('MMM yyyy').format(validThrough)}',
+                      style: const pw.TextStyle(
+                        fontSize: 6,
+                        color: PdfColors.grey700,
+                      ),
+                    ),
+                    pw.BarcodeWidget(
+                      barcode: Barcode.code128(),
+                      data: student.admissionNumber,
+                      width: 70,
+                      height: 24,
+                      drawText: false,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+    return doc;
+  }
+
+  /// Formats a mock id like `class_10` into `10` (mirrors the identical
+  /// helper duplicated in `student_detail_screen.dart`).
+  static String _prettifyClassId(String id) {
+    final parts = id.split('_');
+    if (parts.length < 2) return id;
+    return parts.sublist(1).join(' ').toUpperCase();
   }
 
   static pw.Document buildCertificate(CertificateEntity certificate) {

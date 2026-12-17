@@ -22,3 +22,48 @@ Untracked files:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ===ADD=== 
+warning: in the working copy of 'lib/presentation/providers/library_provider.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step114_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/widgets/barcode_scanner_page.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step115_analyze_build.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step115_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step116_build_web.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step116_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step117_commit_push_deploy.bat', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'step117_log.txt', LF will be replaced by CRLF the next time Git touches it
+===COMMIT=== 
+[main dd596e5] Add library barcode scanning (Add Book + Issue Book scan-to-select)
+ 11 files changed, 682 insertions(+), 49 deletions(-)
+ create mode 100644 lib/core/widgets/barcode_scanner_page.dart
+ create mode 100644 step115_analyze_build.bat
+ create mode 100644 step115_log.txt
+ create mode 100644 step116_build_web.bat
+ create mode 100644 step116_log.txt
+ create mode 100644 step117_commit_push_deploy.bat
+ create mode 100644 step117_log.txt
+COMMIT_EXIT_0 
+===PUSH=== 
+To https://github.com/abhiranjan1/MySchool-Pro2.0.git
+   ff627be..dd596e5  main -> main
+PUSH_EXIT_0 
+===DEPLOY=== 
+(node:8644) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[1m[37m===[39m Deploying to 'educonnect-pro-8e4ce'...[22m
+
+[36m[1mi [22m[39m deploying [1mhosting[22m
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m beginning deploy...
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m found 43 files in [1mbuild/web[22m
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m file upload complete
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m finalizing version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m version finalized
+[36m[1mi  hosting[educonnect-pro-8e4ce]:[22m[39m releasing new version...
+[32m[1m+  hosting[educonnect-pro-8e4ce]:[22m[39m release complete
+
+[32m[1m+ [22m[39m [1m[4mDeploy complete![24m[22m
+
+[1mProject Console:[22m https://console.firebase.google.com/project/educonnect-pro-8e4ce/overview
+[1mHosting URL:[22m https://educonnect-pro-8e4ce.web.app
+DEPLOY_EXIT_0 
+DONE_ALL 

@@ -111,11 +111,21 @@ class CertificatesScreen extends ConsumerWidget {
                     ),
                     trailing: IconButton(
                       icon: const Icon(Icons.download),
-                      onPressed: () => PdfExport.present(
-                        fileName: '${c.type}_${c.studentName}'
-                            .replaceAll(' ', '_'),
-                        document: PdfExport.buildCertificate(c),
-                      ),
+                      onPressed: () async {
+                        final matches =
+                            (studentsAsync.valueOrNull ??
+                                    const <StudentEntity>[])
+                                .where((s) => s.id == c.studentId);
+                        final doc = await PdfExport.buildCertificateOrIdCard(
+                          certificate: c,
+                          student: matches.isEmpty ? null : matches.first,
+                        );
+                        await PdfExport.present(
+                          fileName: '${c.type}_${c.studentName}'
+                              .replaceAll(' ', '_'),
+                          document: doc,
+                        );
+                      },
                     ),
                   ),
                 );
