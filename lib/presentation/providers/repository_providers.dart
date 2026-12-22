@@ -51,6 +51,24 @@ import 'package:edu_connect/domain/repositories/timetable_repository.dart';
 import 'package:edu_connect/domain/repositories/transport_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Per-instance override for every repository's demo-mode flag, read by
+/// every repository provider below instead of each one silently falling
+/// back to the compile-time [AppConstants.useDemoMode] constant.
+///
+/// Before this provider existed, every repository impl below was
+/// constructed with no arguments at all (e.g. `StudentRepositoryImpl()`),
+/// even though every one of them already supports a `useDemoMode`
+/// constructor parameter for exactly this purpose (the same pattern
+/// `AuthRepositoryImpl` uses for its own `_useDemoMode` field). That meant
+/// the per-instance override capability was dead code everywhere except
+/// `AuthRepositoryImpl` itself: there was no way to flip any repository to
+/// demo mode via Riverpod (e.g. from a test, or a future "preview demo
+/// data" feature) without also being able to edit the global constant,
+/// defeating the whole point of a per-instance override. Left at its
+/// default (`null`), every repository behaves exactly as before: it falls
+/// through to `AppConstants.useDemoMode`.
+final useDemoModeOverrideProvider = Provider<bool?>((ref) => null);
+
 final hiveServiceProvider = Provider<HiveService>((ref) {
   return HiveService.instance;
 });
@@ -68,101 +86,148 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final repo = AuthRepositoryImpl(
     remoteDataSource: ref.watch(authRemoteDataSourceProvider),
     localDataSource: ref.watch(authLocalDataSourceProvider),
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
   );
   ref.onDispose(repo.dispose);
   return repo;
 });
 
 final studentRepositoryProvider = Provider<StudentRepository>((ref) {
-  return StudentRepositoryImpl();
+  return StudentRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final schoolRepositoryProvider = Provider<SchoolRepository>((ref) {
-  return SchoolRepositoryImpl();
+  return SchoolRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final teacherRepositoryProvider = Provider<TeacherRepository>((ref) {
-  return TeacherRepositoryImpl();
+  return TeacherRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final attendanceRepositoryProvider = Provider<AttendanceRepository>((ref) {
-  return AttendanceRepositoryImpl();
+  return AttendanceRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final feeRepositoryProvider = Provider<FeeRepository>((ref) {
-  return FeeRepositoryImpl();
+  return FeeRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final homeworkRepositoryProvider = Provider<HomeworkRepository>((ref) {
-  return HomeworkRepositoryImpl();
+  return HomeworkRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final noticeRepositoryProvider = Provider<NoticeRepository>((ref) {
-  return NoticeRepositoryImpl();
+  return NoticeRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final examRepositoryProvider = Provider<ExamRepository>((ref) {
-  return ExamRepositoryImpl();
+  return ExamRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final examResultRepositoryProvider = Provider<ExamResultRepository>((ref) {
-  return ExamResultRepositoryImpl();
+  return ExamResultRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final libraryRepositoryProvider = Provider<LibraryRepository>((ref) {
-  return LibraryRepositoryImpl();
+  return LibraryRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final transportRepositoryProvider = Provider<TransportRepository>((ref) {
-  return TransportRepositoryImpl();
+  return TransportRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final hostelRepositoryProvider = Provider<HostelRepository>((ref) {
-  return HostelRepositoryImpl();
+  return HostelRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final inventoryRepositoryProvider = Provider<InventoryRepository>((ref) {
-  return InventoryRepositoryImpl();
+  return InventoryRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final staffRepositoryProvider = Provider<StaffRepository>((ref) {
-  return StaffRepositoryImpl();
+  return StaffRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final eventRepositoryProvider = Provider<EventRepository>((ref) {
-  return EventRepositoryImpl();
+  return EventRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final certificateRepositoryProvider = Provider<CertificateRepository>((ref) {
-  return CertificateRepositoryImpl();
+  return CertificateRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final timetableRepositoryProvider = Provider<TimetableRepository>((ref) {
-  return TimetableRepositoryImpl();
+  return TimetableRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final parentRepositoryProvider = Provider<ParentRepository>((ref) {
-  return ParentRepositoryImpl();
+  return ParentRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final chatRepositoryProvider = Provider<ChatRepository>((ref) {
-  return ChatRepositoryImpl();
+  return ChatRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final expenseRepositoryProvider = Provider<ExpenseRepository>((ref) {
-  return ExpenseRepositoryImpl();
+  return ExpenseRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final studyMaterialRepositoryProvider = Provider<StudyMaterialRepository>((
   ref,
 ) {
-  return StudyMaterialRepositoryImpl();
+  return StudyMaterialRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final onlineClassRepositoryProvider = Provider<OnlineClassRepository>((ref) {
-  return OnlineClassRepositoryImpl();
+  return OnlineClassRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });
 
 final leaveRequestRepositoryProvider = Provider<LeaveRequestRepository>((ref) {
-  return LeaveRequestRepositoryImpl();
+  return LeaveRequestRepositoryImpl(
+    useDemoMode: ref.watch(useDemoModeOverrideProvider),
+  );
 });

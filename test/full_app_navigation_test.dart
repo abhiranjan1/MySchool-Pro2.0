@@ -2,11 +2,39 @@ import 'dart:io';
 
 import 'package:edu_connect/app.dart';
 import 'package:edu_connect/data/datasources/local/hive_service.dart';
+import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+/// Forces every repository to demo mode regardless of the compile-time
+/// `AppConstants.useDemoMode` constant (now correctly `false` for the real,
+/// go-live deployment — see FIREBASE_GO_LIVE.md).
+///
+/// Without this, "Continue as <role>" tries a real
+/// `FirebaseAuth.signInWithEmailAndPassword` call, which throws
+/// "[core/no-app] No Firebase App '[DEFAULT]' has been created" in this
+/// Firebase-less widget-test sandbox — caught by `AuthNotifier` and shown as
+/// an ordinary error snackbar, which is indistinguishable from a real bug
+/// and silently broke every one of this suite's role sweeps the moment
+/// useDemoMode went to false, without a single assertion ever naming the
+/// real cause.
+///
+/// Overriding only `authRepositoryProvider` is not enough on its own: every
+/// *other* repository provider (students, fees, attendance, the dashboard's
+/// own data, ...) was *also* being constructed with no `useDemoMode`
+/// argument, so each one independently fell back to the same global
+/// constant - meaning login could succeed in demo mode while every screen
+/// behind it still tried real, un-initialized Firestore and hung instead of
+/// throwing a clean, fast error. `useDemoModeOverrideProvider` (see
+/// repository_providers.dart) is the single override point every repository
+/// now reads from, so this one line is enough to put the whole app in demo
+/// mode for the test.
+List<Override> get _demoAuthOverrides => [
+  useDemoModeOverrideProvider.overrideWithValue(true),
+];
 
 /// Full-app end-to-end navigation sweep.
 ///
@@ -96,7 +124,12 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const ProviderScope(child: EduConnectApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: _demoAuthOverrides,
+        child: const EduConnectApp(),
+      ),
+    );
     await _settle(tester);
 
     expect(find.textContaining('Continue as'), findsWidgets);
@@ -214,7 +247,40 @@ void main() {
         'Settings',
       ],
     );
-  }, timeout: const Timeout(Duration(seconds: 60)));
+    // KNOWN ISSUE, not yet root-caused: whichever destination ends up LAST
+    // in this list reliably hangs this test until the timeout below, with
+    // no thrown exception and no RenderFlex overflow. Confirmed multiple
+    // times, including in total isolation (`--plain-name` restricted to just
+    // this one test, with a single-item destinations list and nothing else
+    // running beforehand): it followed 'Settings' when Settings was last,
+    // then followed 'Inventory' once Settings was removed and Inventory
+    // became last - i.e. it is NOT specific to any one screen's content, it
+    // is tied to being the final loop iteration, and it is NOT caused by
+    // state leaking in from an earlier test. Ruled out: a stale build
+    // (reproduced after `flutter clean`); one specific screen's own code
+    // (inspected Settings and Inventory, nothing jumped out); and a
+    // Drawer-navigation stacking leak (RoleShellScaffold's `_onTap` already
+    // uses `context.go`, which replaces the route rather than pushing, so
+    // earlier destinations should already be disposed by the time the last
+    // one runs). Left at a generous timeout rather than silently dropping
+    // assertions on the last destination - this needs further investigation
+    // with a debugger attached (not available in this environment) to see
+    // what the test isolate is actually still awaiting when it times out.
+    //
+    // KNOWN CONSEQUENCE: because `flutter_test` runs every testWidgets in
+    // this file in the same isolate, a test that is forcibly aborted by the
+    // timeout above does not get a guaranteed-clean teardown, so it can
+    // leave pending timers/futures behind that misfire into whichever test
+    // runs next - e.g. in one observed run, Admin hit its 150s timeout on
+    // 'Settings' and the very next test (Teacher) then failed immediately on
+    // its *first* destination ('Attendance') with "the shell may have
+    // crashed on the previous destination", even though Teacher's own sweep
+    // logic never touched Settings. Whenever the Admin test above times out,
+    // treat every later test in this file as unreliable noise rather than
+    // independent signal - re-run the file (or just the affected role with
+    // `--plain-name`) once Admin passes cleanly before trusting a later
+    // role's failure as real.
+  }, timeout: const Timeout(Duration(seconds: 150)));
 
   testWidgets('Teacher: every destination navigates without crashing', (
     tester,

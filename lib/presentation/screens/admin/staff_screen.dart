@@ -325,21 +325,36 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                                 )
                               : null,
                         ),
-                        title: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Flexible(
-                              child: Text(s.name, overflow: TextOverflow.ellipsis),
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              '· ${s.role}',
-                              style: const TextStyle(
-                                fontSize: 12,
-                                color: AppColors.lightOnSurfaceVariant,
+                        // Wrapped in FittedBox: unlike students_screen.dart's
+                        // "· Student" (dropped entirely - it was redundant on
+                        // a screen that's already all students), the role
+                        // here genuinely varies per staff member and is worth
+                        // keeping. A Row with Flexible+ellipsis still
+                        // overflowed (RenderFlex overflow) whenever the fixed
+                        // "· <role>" text alone was wider than the whole
+                        // title budget (leading avatar + trailing menu button
+                        // both eat into it), leaving no room for the name at
+                        // all. FittedBox(scaleDown) instead measures the Row
+                        // unconstrained and shrinks the whole thing down to
+                        // fit, so long name+role combinations shrink together
+                        // instead of overflowing.
+                        title: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(s.name, overflow: TextOverflow.ellipsis),
+                              const SizedBox(width: 6),
+                              Text(
+                                '· ${s.role}',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.lightOnSurfaceVariant,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                         subtitle: Text(
                           s.phone != null && s.phone!.isNotEmpty

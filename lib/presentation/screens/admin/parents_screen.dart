@@ -292,27 +292,18 @@ class _ParentsScreenState extends ConsumerState<ParentsScreen> {
                                 )
                               : null,
                         ),
-                        title: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                p.fullName,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            const Text(
-                              '· Parent',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: AppColors.lightOnSurfaceVariant,
-                              ),
-                            ),
-                          ],
+                        // Just the name, no "· Parent" suffix: like the
+                        // equivalent fix in students_screen.dart, this fixed
+                        // suffix's own intrinsic width could exceed the
+                        // title's whole available width budget (leading
+                        // avatar + trailing menu button both eat into it),
+                        // overflowing (RenderFlex overflow) regardless of
+                        // the name's length. The label was also redundant:
+                        // every row in this list is already a parent.
+                        title: Text(
+                          p.fullName,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                          overflow: TextOverflow.ellipsis,
                         ),
                         trailing: AdminLoginActions.menuButton(
                           context: context,

@@ -2,11 +2,25 @@ import 'dart:io';
 
 import 'package:edu_connect/app.dart';
 import 'package:edu_connect/data/datasources/local/hive_service.dart';
+import 'package:edu_connect/presentation/providers/repository_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+/// Forces every repository to demo mode regardless of the compile-time
+/// `AppConstants.useDemoMode` constant (now correctly `false` for the real,
+/// go-live deployment). Without this, "Continue as Administrator" tries a
+/// real `FirebaseAuth` call that throws "[core/no-app]" in this
+/// Firebase-less widget-test sandbox, and every other repository the
+/// dashboard reads from (students, fees, attendance, ...) tries real,
+/// un-initialized Firestore too. See `useDemoModeOverrideProvider` in
+/// repository_providers.dart for the single override point every
+/// repository now reads from.
+List<Override> get _demoAuthOverrides => [
+  useDemoModeOverrideProvider.overrideWithValue(true),
+];
 
 /// End-to-end regression test for the demo login flow.
 ///
@@ -22,6 +36,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///
 /// If either regresses, this test will hang/time out or throw, catching the
 /// bug before it reaches a real user.
+///
+/// Uses bounded `pump()`s instead of `pumpAndSettle()` once past the login
+/// screen, for the same reason as `full_app_navigation_test.dart`: the
+/// Admin Dashboard this test navigates to keeps something animating
+/// indefinitely (e.g. the fee-collection line chart's draw-in animation, or
+/// a shimmer placeholder), so `pumpAndSettle()` never finds a moment with no
+/// frame scheduled and hangs until the test's own timeout — which, before
+/// this test ever reached the real dashboard (see the auth/Firestore demo-
+/// mode fixes this test now depends on), had simply never been exercised
+/// long enough to notice.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
 void main() {
   // AppTheme's TextTheme uses GoogleFonts.interTextTheme(), which fetches
   // font files over the network by default — and hangs rather than failing
@@ -71,11 +101,16 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(const ProviderScope(child: EduConnectApp()));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: _demoAuthOverrides,
+          child: const EduConnectApp(),
+        ),
+      );
 
       // Let the splash screen's bootstrap microtask run and the router
       // settle on the login screen (no session cached yet).
-      await tester.pumpAndSettle(const Duration(seconds: 2));
+      await _settle(tester);
 
       expect(find.text('Sign In'), findsWidgets);
       expect(find.textContaining('Continue as'), findsWidgets);
@@ -96,9 +131,9 @@ void main() {
       );
 
       await tester.ensureVisible(continueButton);
-      await tester.pumpAndSettle();
+      await _settle(tester);
       await tester.tap(continueButton);
-      await tester.pumpAndSettle(const Duration(seconds: 2));
+      await _settle(tester);
 
       // A failed login would leave us on the login screen with an error
       // snackbar (e.g. the "[core/no-app]" crash this test guards against)
@@ -113,5 +148,6 @@ void main() {
             'against.',
       );
     },
+    timeout: const Timeout(Duration(seconds: 30)),
   );
 }

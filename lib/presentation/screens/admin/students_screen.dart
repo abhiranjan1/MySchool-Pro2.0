@@ -157,25 +157,19 @@ class _StudentTile extends StatelessWidget {
                 )
               : null,
         ),
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              child: Text(
-                student.fullName,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            const SizedBox(width: 6),
-            const Text(
-              '· Student',
-              style: TextStyle(
-                fontSize: 12,
-                color: AppColors.lightOnSurfaceVariant,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-          ],
+        // Just the name, no "· Student" suffix: on a narrow title column
+        // (leading avatar + trailing status chip both eat into the
+        // available width) the fixed "· Student" label's own intrinsic
+        // width could exceed the whole title budget on its own, leaving
+        // *negative* room for the name and overflowing by a fixed ~57px
+        // regardless of how the Row/Flexible was configured - no amount of
+        // Flexible/ellipsis on the name can rescue a sibling that alone is
+        // wider than the available space. The label was also redundant
+        // here: every row in this list is already a student, by virtue of
+        // being on the Students screen.
+        title: Text(
+          student.fullName,
+          overflow: TextOverflow.ellipsis,
         ),
         subtitle: Text(
           '$classLabel-$sectionLabel · Roll ${student.rollNumber ?? '—'}'
