@@ -1,5 +1,0 @@
-
-> build
-> tsc
-
-DONE_EXIT_0 

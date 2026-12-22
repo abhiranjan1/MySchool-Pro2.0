@@ -58,6 +58,29 @@ app.*.map.json
 /run_web_log.txt
 /run_web_log2.txt
 
+# Every other numbered session scratch script/log from past fix-and-deploy
+# sessions (stepNN_*.bat, stepNN_log.txt and their *b/*c variants). These are
+# one-off local automation scripts and their captured console output, not
+# part of the app - they were previously committed by mistake and have since
+# been removed from the repo (see the commit that added this line). New ones
+# are written locally during future sessions but are no longer tracked.
+/step*.bat
+/step*_log.txt
+
+# Other one-off local fix/cleanup/push scratch scripts and their logs,
+# likewise not part of the app.
+/build_web_log.txt
+/cleanup_dead_code.bat
+/cleanup_dead_code2.bat
+/cleanup_log.txt
+/cleanup_log2.txt
+/fix_and_run_flutter.bat
+/fix_flutter_sdk.bat
+/flutter_fix_log.txt
+/functions_env.txt
+/push_log.txt
+/push_myschool.bat
+
 # Firebase Admin SDK service account key (used only by functions/seed.js, a
 # local one-off seed script) and its JSON export of MockData — never commit
 # real credentials or the dump of demo data derived from them.

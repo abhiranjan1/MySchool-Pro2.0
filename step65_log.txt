@@ -1,3 +1,0 @@
-=== step65: Android release build === 
-KEYTOOL= 
-=== DONE (failed
