@@ -192,19 +192,33 @@ class AdminDashboard extends ConsumerWidget {
         return GlassCard(
           onTap: () => context.go(m.path),
           padding: const EdgeInsets.all(12),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(m.icon, color: AppColors.primary, size: 28),
-              const SizedBox(height: 8),
-              Text(
-                m.label,
-                textAlign: TextAlign.center,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
-              ),
-            ],
+          // FittedBox scales the icon+label block down to fit the tile
+          // instead of letting it overflow — needed for longer labels like
+          // "Classes & Sections" (which wraps to 2 lines) on the 3-column
+          // phone layout: at that width the icon + gap + wrapped text no
+          // longer fit the GridView's fixed childAspectRatio-derived height,
+          // which threw a "RenderFlex overflowed by 13 pixels" error in
+          // production (confirmed via the login_flow_test.dart regression
+          // test once its unrelated demo-login/Firestore bug was fixed —
+          // that bug was hiding this one, since the dashboard was never
+          // actually reached by any automated test before now).
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(m.icon, color: AppColors.primary, size: 28),
+                const SizedBox(height: 8),
+                Text(
+                  m.label,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },

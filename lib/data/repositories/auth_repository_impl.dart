@@ -18,7 +18,21 @@ class AuthRepositoryImpl implements AuthRepository {
     bool? useDemoMode,
   }) : _remote = remoteDataSource,
        _local = localDataSource,
-       _useDemoMode = useDemoMode ?? AppConstants.useDemoMode {
+       _useDemoMode = useDemoMode ?? AppConstants.useDemoMode,
+       // Must forward the SAME resolved useDemoMode here, not just read the
+       // global AppConstants.useDemoMode again — otherwise a caller that
+       // explicitly passes useDemoMode: true (e.g. a test overriding
+       // authRepositoryProvider to force the demo path while
+       // AppConstants.useDemoMode is correctly false for the real, live
+       // deployment) still has every _assertSchoolAccessible() call hit
+       // real Firestore through this nested repository and throw
+       // "[core/no-app]", since SchoolRepositoryImpl() with no argument
+       // falls back to the global constant on its own. That mismatch is
+       // exactly what silently broke the demo-login regression tests the
+       // moment go-live flipped the global flag to false.
+       _schoolRepository = SchoolRepositoryImpl(
+         useDemoMode: useDemoMode ?? AppConstants.useDemoMode,
+       ) {
     if (_useDemoMode) {
       _demoAuthController = StreamController<UserEntity?>.broadcast();
     }
@@ -27,7 +41,7 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _remote;
   final AuthLocalDataSource _local;
   final bool _useDemoMode;
-  final SchoolRepository _schoolRepository = SchoolRepositoryImpl();
+  final SchoolRepository _schoolRepository;
 
   UserEntity? _demoCurrentUser;
   StreamController<UserEntity?>? _demoAuthController;
