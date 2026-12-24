@@ -130,11 +130,56 @@ String _studentName(List<StudentEntity> students, String studentId) {
 // Fee Collection
 // ---------------------------------------------------------------------------
 
-class FeeCollectionScreen extends ConsumerWidget {
+class FeeCollectionScreen extends ConsumerStatefulWidget {
   const FeeCollectionScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FeeCollectionScreen> createState() =>
+      _FeeCollectionScreenState();
+}
+
+class _FeeCollectionScreenState extends ConsumerState<FeeCollectionScreen> {
+  // Tracks fee ids currently mid-collection so the "Collect" button for
+  // that specific row is disabled while its payment is in flight.
+  //
+  // Without this, tapping "Collect" twice in quick succession (easy on a
+  // laggy connection) fires recordPayment() twice before either await
+  // resolves; the repository now guards the actual write with a Firestore
+  // transaction (see FeeRepositoryImpl.recordPayment), but a double tap
+  // would still submit two transactions - the second resolved against
+  // whatever the first already committed - which for a "pay full balance"
+  // button would charge more than once. Disabling the button for that row
+  // while a collection is pending prevents the double submission at the
+  // source.
+  final _collectingFeeIds = <String>{};
+
+  Future<void> _collect(FeeEntity fee) async {
+    setState(() => _collectingFeeIds.add(fee.id));
+    try {
+      final repo = ref.read(feeRepositoryProvider);
+      final receipt = 'RCP-${DateTime.now().millisecondsSinceEpoch % 100000}';
+      await repo.recordPayment(
+        feeId: fee.id,
+        amount: fee.balance,
+        receiptNumber: receipt,
+      );
+      await ref.read(feeListProvider.notifier).refresh();
+      if (mounted) {
+        context.showSuccessSnackBar('Receipt #$receipt generated');
+      }
+    } catch (error) {
+      if (mounted) {
+        context.showErrorSnackBar('Could not record payment: $error');
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _collectingFeeIds.remove(fee.id));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final feesAsync = ref.watch(feeListProvider);
     final studentsAsync = ref.watch(studentListProvider);
 
@@ -169,6 +214,7 @@ class FeeCollectionScreen extends ConsumerWidget {
             separatorBuilder: (_, __) => const SizedBox(height: 8),
             itemBuilder: (context, index) {
               final fee = due[index];
+              final isCollecting = _collectingFeeIds.contains(fee.id);
               return GlassCard(
                 child: ListTile(
                   title: Text(_studentName(students, fee.studentId)),
@@ -193,23 +239,16 @@ class FeeCollectionScreen extends ConsumerWidget {
                           minimumSize: const Size(0, 32),
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
-                        onPressed: () async {
-                          final repo = ref.read(feeRepositoryProvider);
-                          final receipt =
-                              'RCP-${DateTime.now().millisecondsSinceEpoch % 100000}';
-                          await repo.recordPayment(
-                            feeId: fee.id,
-                            amount: fee.balance,
-                            receiptNumber: receipt,
-                          );
-                          await ref.read(feeListProvider.notifier).refresh();
-                          if (context.mounted) {
-                            context.showSuccessSnackBar(
-                              'Receipt #$receipt generated',
-                            );
-                          }
-                        },
-                        child: const Text('Collect'),
+                        onPressed: isCollecting ? null : () => _collect(fee),
+                        child: isCollecting
+                            ? const SizedBox(
+                                width: 14,
+                                height: 14,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Text('Collect'),
                       ),
                     ],
                   ),
@@ -420,13 +459,21 @@ class ExpensesScreen extends ConsumerWidget {
     'Other',
   ];
 
-  Future<void> _openAddExpenseDialog(BuildContext context, WidgetRef ref) async {
+  Future<void> _openAddOrEditExpenseDialog(
+    BuildContext context,
+    WidgetRef ref, {
+    ExpenseEntity? existing,
+  }) async {
     final formKey = GlobalKey<FormState>();
-    String category = _categories.first;
-    final amountController = TextEditingController();
-    final paidToController = TextEditingController();
-    final descriptionController = TextEditingController();
-    DateTime date = DateTime.now();
+    String category = existing?.category ?? _categories.first;
+    final amountController = TextEditingController(
+      text: existing == null ? '' : existing.amount.toStringAsFixed(2),
+    );
+    final paidToController = TextEditingController(text: existing?.paidTo ?? '');
+    final descriptionController = TextEditingController(
+      text: existing?.description ?? '',
+    );
+    DateTime date = existing?.date ?? DateTime.now();
 
     await showDialog<void>(
       context: context,
@@ -434,7 +481,7 @@ class ExpensesScreen extends ConsumerWidget {
         return StatefulBuilder(
           builder: (dialogContext, setState) {
             return AlertDialog(
-              title: const Text('Add Expense'),
+              title: Text(existing == null ? 'Add Expense' : 'Edit Expense'),
               content: Form(
                 key: formKey,
                 child: SingleChildScrollView(
@@ -497,21 +544,38 @@ class ExpensesScreen extends ConsumerWidget {
                 FilledButton(
                   onPressed: () async {
                     if (!(formKey.currentState?.validate() ?? false)) return;
-                    final expense = ExpenseEntity(
-                      id: 'expense_${DateTime.now().microsecondsSinceEpoch}',
-                      schoolId: ref.read(currentSchoolIdProvider),
-                      category: category,
-                      amount: double.parse(amountController.text.trim()),
-                      date: date,
-                      paidTo: paidToController.text.trim(),
-                      recordedBy:
-                          ref.read(currentUserProvider)?.id ?? 'accountant',
-                      description: descriptionController.text.trim(),
-                    );
-                    await ref.read(expenseListProvider.notifier).addExpense(expense);
+                    final amount = double.parse(amountController.text.trim());
+                    final paidTo = paidToController.text.trim();
+                    final description = descriptionController.text.trim();
+                    if (existing == null) {
+                      final expense = ExpenseEntity(
+                        id: 'expense_${DateTime.now().microsecondsSinceEpoch}',
+                        schoolId: ref.read(currentSchoolIdProvider),
+                        category: category,
+                        amount: amount,
+                        date: date,
+                        paidTo: paidTo,
+                        recordedBy:
+                            ref.read(currentUserProvider)?.id ?? 'accountant',
+                        description: description,
+                      );
+                      await ref
+                          .read(expenseListProvider.notifier)
+                          .addExpense(expense);
+                    } else {
+                      await ref.read(expenseListProvider.notifier).editExpense(
+                            existing.copyWith(
+                              category: category,
+                              amount: amount,
+                              date: date,
+                              paidTo: paidTo,
+                              description: description,
+                            ),
+                          );
+                    }
                     if (dialogContext.mounted) Navigator.pop(dialogContext);
                   },
-                  child: const Text('Save'),
+                  child: Text(existing == null ? 'Save' : 'Save Changes'),
                 ),
               ],
             );
@@ -521,13 +585,42 @@ class ExpensesScreen extends ConsumerWidget {
     );
   }
 
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    ExpenseEntity expense,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete this expense?'),
+        content: Text(
+          '${expense.category} · ₹${expense.amount.toStringAsFixed(0)} to ${expense.paidTo} will be removed.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await ref.read(expenseListProvider.notifier).deleteExpense(expense.id);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final expensesAsync = ref.watch(expenseListProvider);
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _openAddExpenseDialog(context, ref),
+        onPressed: () => _openAddOrEditExpenseDialog(context, ref),
         icon: Icon(FontAwesomeIcons.plus.data),
         label: const Text('Add Expense'),
       ),
@@ -585,23 +678,41 @@ class ExpensesScreen extends ConsumerWidget {
                     title: 'No expenses recorded yet',
                   )
                 else
-                  ...sorted.map(
-                    (e) => GlassCard(
-                      margin: const EdgeInsets.only(bottom: 8),
-                      child: ListTile(
-                        leading: Icon(_expenseCategoryIcon(e.category)),
-                        title: Text('${e.category} · ${e.paidTo}'),
-                        subtitle: Text(
-                          '${(e.description == null || e.description!.isEmpty) ? 'No description' : e.description} · '
-                          '${e.date.day}/${e.date.month}/${e.date.year}',
-                        ),
-                        trailing: Text(
-                          '₹${e.amount.toStringAsFixed(0)}',
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
+                  Text(
+                    'Tap an expense to edit it, or use the delete icon to remove it.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                if (sorted.isNotEmpty) const SizedBox(height: 8),
+                ...sorted.map(
+                  (e) => GlassCard(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    padding: EdgeInsets.zero,
+                    child: ListTile(
+                      onTap: () =>
+                          _openAddOrEditExpenseDialog(context, ref, existing: e),
+                      leading: Icon(_expenseCategoryIcon(e.category)),
+                      title: Text('${e.category} · ${e.paidTo}'),
+                      subtitle: Text(
+                        '${(e.description == null || e.description!.isEmpty) ? 'No description' : e.description} · '
+                        '${e.date.day}/${e.date.month}/${e.date.year}',
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '₹${e.amount.toStringAsFixed(0)}',
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.delete_outline, size: 20),
+                            tooltip: 'Delete',
+                            onPressed: () => _confirmDelete(context, ref, e),
+                          ),
+                        ],
                       ),
                     ),
                   ),
+                ),
               ],
             ),
           );

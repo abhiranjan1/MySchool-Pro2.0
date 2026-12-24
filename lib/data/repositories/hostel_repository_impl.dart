@@ -77,6 +77,7 @@ class HostelRepositoryImpl implements HostelRepository {
       final index = MockData.hostelRooms.indexWhere((r) => r.id == roomId);
       if (index == -1) throw StateError('Room not found: $roomId');
       final room = MockData.hostelRooms[index];
+      if (room.occupantIds.contains(studentId)) return room;
       if (room.isFull) throw StateError('Room is full');
       final updated = HostelRoomModel.fromEntity(
         room.copyWith(occupantIds: [...room.occupantIds, studentId]),
@@ -85,12 +86,58 @@ class HostelRepositoryImpl implements HostelRepository {
       return updated;
     }
 
+    // The previous implementation just did
+    // `docRef.update({'occupantIds': FieldValue.arrayUnion([studentId])})`
+    // with NO capacity check at all on this (real-Firestore) path - unlike
+    // the demo-mode branch above, which does check `room.isFull` - and no
+    // transaction. Two concurrent allocations into a room with one bed
+    // left (two admins, or one admin double-tapping) could both succeed
+    // and silently overbook the room, since arrayUnion only dedupes an
+    // already-present id; it never rejects a write once
+    // occupantIds.length >= capacity. Wrapped in a transaction that
+    // re-reads the room and enforces capacity against what's actually
+    // committed right now before writing.
     final docRef = _collection.doc(roomId);
-    await docRef.update({
-      'occupantIds': FieldValue.arrayUnion([studentId]),
+    return _firestore.runTransaction<HostelRoomEntity>((transaction) async {
+      final snapshot = await transaction.get(docRef);
+      if (!snapshot.exists) {
+        throw StateError('Room not found: $roomId');
+      }
+      final room = HostelRoomModel.fromFirestore(snapshot);
+      if (room.occupantIds.contains(studentId)) {
+        // Already allocated - idempotent no-op instead of a duplicate entry.
+        return room;
+      }
+      if (room.isFull) {
+        throw StateError('Room is full');
+      }
+      final updated = HostelRoomModel.fromEntity(
+        room.copyWith(occupantIds: [...room.occupantIds, studentId]),
+      );
+      transaction.update(docRef, updated.toFirestore());
+      return updated;
     });
-    final updated = await docRef.get();
-    return HostelRoomModel.fromFirestore(updated);
+  }
+
+  @override
+  Future<void> deallocateStudent({
+    required String roomId,
+    required String studentId,
+  }) async {
+    if (_useDemoMode) {
+      final index = MockData.hostelRooms.indexWhere((r) => r.id == roomId);
+      if (index == -1) throw StateError('Room not found: $roomId');
+      final room = MockData.hostelRooms[index];
+      MockData.hostelRooms[index] = HostelRoomModel.fromEntity(
+        room.copyWith(
+          occupantIds: room.occupantIds.where((id) => id != studentId).toList(),
+        ),
+      );
+      return;
+    }
+    await _collection.doc(roomId).update({
+      'occupantIds': FieldValue.arrayRemove([studentId]),
+    });
   }
 
   @override

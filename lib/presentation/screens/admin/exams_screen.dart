@@ -15,20 +15,38 @@ import 'package:intl/intl.dart';
 class ExamsScreen extends ConsumerWidget {
   const ExamsScreen({super.key});
 
-  void _showCreateDialog(BuildContext context, WidgetRef ref) {
-    final nameController = TextEditingController();
+  void _showCreateOrEditDialog(
+    BuildContext context,
+    WidgetRef ref, {
+    ExamEntity? existing,
+  }) {
+    final nameController = TextEditingController(text: existing?.name ?? '');
     final school = ref.read(currentSchoolProvider).valueOrNull;
-    final defaultClassId = (school?.classes.isNotEmpty ?? false)
-        ? classIdFor(school!.classes.first)
-        : '';
-    final classController = TextEditingController(text: defaultClassId);
-    DateTime startDate = DateTime.now().add(const Duration(days: 7));
+    final classes = school?.classes ?? const <String>[];
+    // Class ID used to be a free-text field the admin had to type
+    // themselves ("class_<name>" format, matching classIdFor) with no
+    // validation - a school with no classes set up yet defaulted it to an
+    // empty string, and the Create button's only guard checked the exam
+    // name, never the class, so the exam silently saved with classId: ''
+    // and could never be found again by any class-filtered query. Now it's
+    // a dropdown over the school's own class list (same pattern used by
+    // timetable/homework/study-material screens), so it's always either a
+    // valid, known class id or explicitly blocked.
+    String? selectedClass = existing != null
+        ? classes.firstWhere(
+            (c) => classIdFor(c) == existing.classId,
+            orElse: () => classes.isNotEmpty ? classes.first : '',
+          )
+        : (classes.isNotEmpty ? classes.first : null);
+    if (selectedClass != null && selectedClass.isEmpty) selectedClass = null;
+    DateTime startDate = existing?.startDate ??
+        DateTime.now().add(const Duration(days: 7));
 
     showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          title: const Text('Create Exam'),
+          title: Text(existing == null ? 'Create Exam' : 'Edit Exam'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -55,10 +73,23 @@ class ExamsScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              TextField(
-                controller: classController,
-                decoration: const InputDecoration(labelText: 'Class ID'),
-              ),
+              if (classes.isEmpty)
+                const InputDecorator(
+                  decoration: InputDecoration(labelText: 'Class'),
+                  child: Text(
+                    'No classes set up yet for this school',
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                )
+              else
+                DropdownButtonFormField<String>(
+                  value: selectedClass,
+                  decoration: const InputDecoration(labelText: 'Class'),
+                  items: classes
+                      .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                      .toList(),
+                  onChanged: (v) => setDialogState(() => selectedClass = v),
+                ),
             ],
           ),
           actions: [
@@ -68,31 +99,79 @@ class ExamsScreen extends ConsumerWidget {
             ),
             FilledButton(
               onPressed: () {
-                if (nameController.text.trim().isEmpty) return;
-                ref
-                    .read(examListProvider.notifier)
-                    .addExam(
-                      ExamEntity(
-                        id: '',
-                        schoolId: ref.read(currentSchoolIdProvider),
-                        name: nameController.text.trim(),
-                        type: 'unit_test',
-                        classId: classController.text.trim(),
-                        startDate: startDate,
-                        endDate: startDate,
-                        totalMarks: 100,
-                        passingMarks: 35,
-                        status: ExamStatus.scheduled,
+                final examName = nameController.text.trim();
+                if (examName.isEmpty || selectedClass == null) {
+                  ScaffoldMessenger.of(ctx).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Enter an exam name and pick a class first.',
                       ),
-                    );
+                    ),
+                  );
+                  return;
+                }
+                final classId = classIdFor(selectedClass!);
+                final notifier = ref.read(examListProvider.notifier);
+                if (existing == null) {
+                  notifier.addExam(
+                    ExamEntity(
+                      id: '',
+                      schoolId: ref.read(currentSchoolIdProvider),
+                      name: examName,
+                      type: 'unit_test',
+                      classId: classId,
+                      startDate: startDate,
+                      endDate: startDate,
+                      totalMarks: 100,
+                      passingMarks: 35,
+                      status: ExamStatus.scheduled,
+                    ),
+                  );
+                } else {
+                  notifier.editExam(
+                    existing.copyWith(
+                      name: examName,
+                      classId: classId,
+                      startDate: startDate,
+                      endDate: startDate,
+                    ),
+                  );
+                }
                 Navigator.pop(ctx);
               },
-              child: const Text('Create'),
+              child: Text(existing == null ? 'Create' : 'Save'),
             ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    ExamEntity exam,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete this exam?'),
+        content: Text('"${exam.name}" will be removed from the schedule.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await ref.read(examListProvider.notifier).removeExam(exam.id);
+    }
   }
 
   @override
@@ -101,7 +180,7 @@ class ExamsScreen extends ConsumerWidget {
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showCreateDialog(context, ref),
+        onPressed: () => _showCreateOrEditDialog(context, ref),
         icon: const Icon(Icons.add),
         label: const Text('Create Exam'),
       ),
@@ -174,43 +253,53 @@ class ExamsScreen extends ConsumerWidget {
                   return GlassCard(
                     margin: const EdgeInsets.only(bottom: 8),
                     padding: const EdgeInsets.all(12),
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: color.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(12),
+                    child: InkWell(
+                      onTap: () =>
+                          _showCreateOrEditDialog(context, ref, existing: e),
+                      onLongPress: () => _confirmDelete(context, ref, e),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: color.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Icon(Icons.quiz, color: color),
                           ),
-                          child: Icon(Icons.quiz, color: color),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                e.name,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w600,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  e.name,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
-                              ),
-                              Text(
-                                '$dateLabel · ${e.classId}',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ],
+                                Text(
+                                  '$dateLabel · ${e.classId}',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        Chip(
-                          label: Text(
-                            e.status.name,
-                            style: const TextStyle(fontSize: 11),
+                          Chip(
+                            label: Text(
+                              e.status.name,
+                              style: const TextStyle(fontSize: 11),
+                            ),
+                            backgroundColor: color.withValues(alpha: 0.12),
+                            labelStyle: TextStyle(color: color),
                           ),
-                          backgroundColor: color.withValues(alpha: 0.12),
-                          labelStyle: TextStyle(color: color),
-                        ),
-                      ],
+                          IconButton(
+                            icon: const Icon(Icons.delete_outline, size: 20),
+                            tooltip: 'Delete',
+                            onPressed: () => _confirmDelete(context, ref, e),
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 }),

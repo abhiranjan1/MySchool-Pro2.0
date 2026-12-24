@@ -13,5 +13,12 @@ abstract class HostelRepository {
     required String studentId,
   });
 
+  /// Removes a student from a room's occupant list (e.g. checkout, room
+  /// change) without deleting the room itself.
+  Future<void> deallocateStudent({
+    required String roomId,
+    required String studentId,
+  });
+
   Future<void> deleteRoom(String roomId);
 }

@@ -87,17 +87,7 @@ class FeeRepositoryImpl implements FeeRepository {
     return FeeModel.fromFirestore(doc);
   }
 
-  @override
-  Future<FeeEntity> recordPayment({
-    required String feeId,
-    required double amount,
-    String? receiptNumber,
-  }) async {
-    final existing = await getFeeById(feeId);
-    if (existing == null) {
-      throw StateError('Fee not found: $feeId');
-    }
-
+  FeeEntity _applyPayment(FeeEntity existing, double amount, String? receiptNumber) {
     final newPaidAmount = existing.paidAmount + amount;
     final newStatus = newPaidAmount >= existing.amount
         ? FeeStatus.paid
@@ -105,14 +95,53 @@ class FeeRepositoryImpl implements FeeRepository {
         ? FeeStatus.partial
         : existing.status;
 
-    final updated = existing.copyWith(
+    return existing.copyWith(
       paidAmount: newPaidAmount,
       status: newStatus,
       receiptNumber: receiptNumber ?? existing.receiptNumber,
       paidAt: DateTime.now(),
     );
+  }
 
-    return updateFee(updated);
+  @override
+  Future<FeeEntity> recordPayment({
+    required String feeId,
+    required double amount,
+    String? receiptNumber,
+  }) async {
+    if (_useDemoMode) {
+      final existing = await getFeeById(feeId);
+      if (existing == null) {
+        throw StateError('Fee not found: $feeId');
+      }
+      return updateFee(_applyPayment(existing, amount, receiptNumber));
+    }
+
+    // The previous implementation did a plain `getFeeById` read followed by
+    // a plain `updateFee` write - two separate round-trips with no
+    // atomicity between them. Two taps of "Collect" (easy on a laggy
+    // connection, since the button had no in-flight guard either) or two
+    // accountants recording a payment on the same fee at the same time can
+    // both read the same `paidAmount` before either write lands, both
+    // compute the same `newPaidAmount` from the same stale base, and the
+    // last write silently clobbers the first's receipt number/paidAt - the
+    // fee ledger ends up reflecting only one of the two payments (or, with
+    // different interleaving, double-counts a single payment). Wrapping the
+    // read + write in a Firestore transaction makes this atomic: the
+    // transaction's read always reflects the latest committed value, and a
+    // concurrent transaction touching the same document is retried rather
+    // than silently losing data.
+    final docRef = _collection.doc(feeId);
+    return _firestore.runTransaction<FeeEntity>((transaction) async {
+      final snapshot = await transaction.get(docRef);
+      if (!snapshot.exists) {
+        throw StateError('Fee not found: $feeId');
+      }
+      final existing = FeeModel.fromFirestore(snapshot);
+      final updated = _applyPayment(existing, amount, receiptNumber);
+      transaction.update(docRef, FeeModel.fromEntity(updated).toFirestore());
+      return updated;
+    });
   }
 
   @override
