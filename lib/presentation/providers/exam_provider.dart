@@ -27,4 +27,16 @@ class ExamListNotifier extends AsyncNotifier<List<ExamEntity>> {
     await repo.createExam(exam);
     await refresh();
   }
+
+  Future<void> editExam(ExamEntity exam) async {
+    final repo = ref.read(examRepositoryProvider);
+    await repo.updateExam(exam);
+    await refresh();
+  }
+
+  Future<void> removeExam(String examId) async {
+    final repo = ref.read(examRepositoryProvider);
+    await repo.deleteExam(examId);
+    await refresh();
+  }
 }
