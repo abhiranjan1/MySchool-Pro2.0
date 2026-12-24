@@ -22,4 +22,22 @@ class InventoryItemListNotifier
     state = const AsyncLoading();
     state = AsyncData(await _fetch());
   }
+
+  Future<void> addItem(InventoryItemEntity item) async {
+    final repo = ref.read(inventoryRepositoryProvider);
+    await repo.createItem(item);
+    await refresh();
+  }
+
+  Future<void> editItem(InventoryItemEntity item) async {
+    final repo = ref.read(inventoryRepositoryProvider);
+    await repo.updateItem(item);
+    await refresh();
+  }
+
+  Future<void> removeItem(String itemId) async {
+    final repo = ref.read(inventoryRepositoryProvider);
+    await repo.deleteItem(itemId);
+    await refresh();
+  }
 }
