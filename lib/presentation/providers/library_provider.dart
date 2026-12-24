@@ -27,6 +27,18 @@ class LibraryBooksNotifier extends AsyncNotifier<List<LibraryBookEntity>> {
     await repo.createBook(book);
     await refresh();
   }
+
+  Future<void> editBook(LibraryBookEntity book) async {
+    final repo = ref.read(libraryRepositoryProvider);
+    await repo.updateBook(book);
+    await refresh();
+  }
+
+  Future<void> removeBook(String bookId) async {
+    final repo = ref.read(libraryRepositoryProvider);
+    await repo.deleteBook(bookId);
+    await refresh();
+  }
 }
 
 final issuedBooksProvider =

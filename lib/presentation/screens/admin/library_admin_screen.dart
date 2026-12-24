@@ -12,20 +12,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-/// Opens the "Add Book" dialog — catalogs a new [LibraryBookEntity]. The
-/// backend (LibraryRepository.createBook) has always supported this; no
-/// screen ever exposed it, so there was previously no way to add a book to
-/// the catalog at all other than seeding mock/Firestore data directly. The
+/// Opens the "Add Book"/"Edit Book" dialog. Passing [existing] switches it
+/// to edit mode: fields are pre-filled and saving calls
+/// LibraryBooksNotifier.editBook instead of addBook. The backend
+/// (LibraryRepository.createBook/updateBook) has always supported both; no
+/// screen ever exposed editing, so a catalogued book's details (other than
+/// via direct Firestore edits) could never be corrected once added. The
 /// ISBN field has a barcode-scan button next to it, since typing a 13-digit
 /// ISBN by hand is exactly the kind of thing a library barcode scanner
 /// exists to avoid.
-Future<void> openAddBookDialog(BuildContext context, WidgetRef ref) async {
+Future<void> openAddBookDialog(
+  BuildContext context,
+  WidgetRef ref, {
+  LibraryBookEntity? existing,
+}) async {
   final formKey = GlobalKey<FormState>();
-  final titleController = TextEditingController();
-  final authorController = TextEditingController();
-  final categoryController = TextEditingController();
-  final copiesController = TextEditingController(text: '1');
-  final isbnController = TextEditingController();
+  final titleController = TextEditingController(text: existing?.title ?? '');
+  final authorController = TextEditingController(text: existing?.author ?? '');
+  final categoryController = TextEditingController(
+    text: existing?.category ?? '',
+  );
+  final copiesController = TextEditingController(
+    text: existing == null ? '1' : '${existing.totalCopies}',
+  );
+  final isbnController = TextEditingController(text: existing?.isbn ?? '');
 
   Future<void> scanIsbn() async {
     final scanned = await Navigator.of(context).push<String>(
@@ -39,11 +49,11 @@ Future<void> openAddBookDialog(BuildContext context, WidgetRef ref) async {
     if (scanned != null) isbnController.text = scanned;
   }
 
-  final created = await showDialog<bool>(
+  final saved = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => StatefulBuilder(
       builder: (dialogContext, setDialogState) => AlertDialog(
-        title: const Text('Add Book'),
+        title: Text(existing == null ? 'Add Book' : 'Edit Book'),
         content: SingleChildScrollView(
           child: Form(
             key: formKey,
@@ -77,11 +87,22 @@ Future<void> openAddBookDialog(BuildContext context, WidgetRef ref) async {
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: copiesController,
-                  decoration: const InputDecoration(labelText: 'Copies'),
+                  decoration: InputDecoration(
+                    labelText: 'Copies',
+                    helperText: existing != null
+                        ? '${existing.totalCopies - existing.availableCopies} currently issued'
+                        : null,
+                  ),
                   keyboardType: TextInputType.number,
                   validator: (v) {
                     final n = int.tryParse(v?.trim() ?? '');
                     if (n == null || n < 1) return 'Enter a number ≥ 1';
+                    if (existing != null) {
+                      final issued = existing.totalCopies - existing.availableCopies;
+                      if (n < issued) {
+                        return '$issued ${issued == 1 ? 'copy is' : 'copies are'} currently issued';
+                      }
+                    }
                     return null;
                   },
                 ),
@@ -115,32 +136,92 @@ Future<void> openAddBookDialog(BuildContext context, WidgetRef ref) async {
                 Navigator.of(dialogContext).pop(true);
               }
             },
-            child: const Text('Add'),
+            child: Text(existing == null ? 'Add' : 'Save'),
           ),
         ],
       ),
     ),
   );
 
-  if (created != true) return;
-  final copies = int.parse(copiesController.text.trim());
-  final book = LibraryBookEntity(
-    id: 'book_${DateTime.now().microsecondsSinceEpoch}',
-    schoolId: ref.read(currentSchoolIdProvider),
-    title: titleController.text.trim(),
-    author: authorController.text.trim(),
-    category: categoryController.text.trim(),
-    totalCopies: copies,
-    availableCopies: copies,
-    isbn: isbnController.text.trim().isEmpty
-        ? null
-        : isbnController.text.trim(),
+  if (saved != true) return;
+  final totalCopies = int.parse(copiesController.text.trim());
+  final isbn = isbnController.text.trim().isEmpty
+      ? null
+      : isbnController.text.trim();
+
+  if (existing == null) {
+    final book = LibraryBookEntity(
+      id: 'book_${DateTime.now().microsecondsSinceEpoch}',
+      schoolId: ref.read(currentSchoolIdProvider),
+      title: titleController.text.trim(),
+      author: authorController.text.trim(),
+      category: categoryController.text.trim(),
+      totalCopies: totalCopies,
+      availableCopies: totalCopies,
+      isbn: isbn,
+    );
+    await ref.read(libraryBooksProvider.notifier).addBook(book);
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${book.title} added to catalog')),
+      );
+    }
+  } else {
+    // Keep availableCopies consistent with the new totalCopies: the delta
+    // between old and new total is applied to available too, so issued
+    // copies (totalCopies - availableCopies) stays the same.
+    final issued = existing.totalCopies - existing.availableCopies;
+    final updated = existing.copyWith(
+      title: titleController.text.trim(),
+      author: authorController.text.trim(),
+      category: categoryController.text.trim(),
+      totalCopies: totalCopies,
+      availableCopies: totalCopies - issued,
+      isbn: isbn,
+    );
+    await ref.read(libraryBooksProvider.notifier).editBook(updated);
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${updated.title} updated')),
+      );
+    }
+  }
+}
+
+Future<void> _confirmDeleteBook(
+  BuildContext context,
+  WidgetRef ref,
+  LibraryBookEntity book,
+) async {
+  if (book.availableCopies < book.totalCopies) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'This book still has copies issued to students — wait for them to be returned before deleting it.',
+        ),
+      ),
+    );
+    return;
+  }
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: const Text('Delete this book?'),
+      content: Text('"${book.title}" will be removed from the catalog.'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(ctx, true),
+          child: const Text('Delete'),
+        ),
+      ],
+    ),
   );
-  await ref.read(libraryBooksProvider.notifier).addBook(book);
-  if (context.mounted) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('${book.title} added to catalog')));
+  if (confirmed == true) {
+    await ref.read(libraryBooksProvider.notifier).removeBook(book.id);
   }
 }
 
@@ -234,15 +315,16 @@ class _BooksTab extends ConsumerWidget {
         return RefreshIndicator(
           onRefresh: () => ref.read(libraryBooksProvider.notifier).refresh(),
           child: ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
             itemCount: books.length,
             itemBuilder: (_, i) {
               final b = books[i];
               return GlassCard(
                 margin: const EdgeInsets.only(bottom: 8),
-                padding: const EdgeInsets.all(12),
+                padding: EdgeInsets.zero,
                 child: ListTile(
-                  contentPadding: EdgeInsets.zero,
+                  onTap: () =>
+                      openAddBookDialog(context, ref, existing: b),
                   leading: const Icon(
                     Icons.menu_book,
                     color: AppColors.primary,
@@ -252,9 +334,19 @@ class _BooksTab extends ConsumerWidget {
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                   subtitle: Text(b.author),
-                  trailing: Text(
-                    '${b.availableCopies} available',
-                    style: Theme.of(context).textTheme.bodySmall,
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '${b.availableCopies} available',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.delete_outline, size: 18),
+                        tooltip: 'Delete',
+                        onPressed: () => _confirmDeleteBook(context, ref, b),
+                      ),
+                    ],
                   ),
                 ),
               );
