@@ -60,6 +60,21 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
   }
 
   @override
+  Future<ExpenseEntity> updateExpense(ExpenseEntity expense) async {
+    if (_useDemoMode) {
+      final index = MockData.expenses.indexWhere((e) => e.id == expense.id);
+      if (index == -1) throw StateError('Expense not found: ${expense.id}');
+      MockData.expenses[index] = expense;
+      return expense;
+    }
+
+    final model = ExpenseModel.fromEntity(expense);
+    await _collection.doc(expense.id).update(model.toFirestore());
+    final updated = await _collection.doc(expense.id).get();
+    return ExpenseModel.fromFirestore(updated);
+  }
+
+  @override
   Future<void> deleteExpense(String expenseId) async {
     if (_useDemoMode) {
       MockData.expenses.removeWhere((e) => e.id == expenseId);

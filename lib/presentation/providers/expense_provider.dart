@@ -28,6 +28,12 @@ class ExpenseListNotifier extends AsyncNotifier<List<ExpenseEntity>> {
     await refresh();
   }
 
+  Future<void> editExpense(ExpenseEntity expense) async {
+    final repo = ref.read(expenseRepositoryProvider);
+    await repo.updateExpense(expense);
+    await refresh();
+  }
+
   Future<void> deleteExpense(String expenseId) async {
     final repo = ref.read(expenseRepositoryProvider);
     await repo.deleteExpense(expenseId);

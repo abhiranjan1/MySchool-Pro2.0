@@ -6,5 +6,7 @@ abstract class ExpenseRepository {
 
   Future<ExpenseEntity> addExpense(ExpenseEntity expense);
 
+  Future<ExpenseEntity> updateExpense(ExpenseEntity expense);
+
   Future<void> deleteExpense(String expenseId);
 }
