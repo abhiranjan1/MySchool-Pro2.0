@@ -17,23 +17,31 @@ class VehiclesScreen extends ConsumerStatefulWidget {
 }
 
 class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
-  Future<void> _openAddBusDialog() async {
+  Future<void> _openAddOrEditBusDialog({BusEntity? existing}) async {
     final formKey = GlobalKey<FormState>();
-    final numberController = TextEditingController();
-    final routeController = TextEditingController();
-    final driverNameController = TextEditingController();
-    final driverPhoneController = TextEditingController();
-    final capacityController = TextEditingController(text: '40');
-    String status = 'active';
+    final numberController = TextEditingController(text: existing?.number ?? '');
+    final routeController = TextEditingController(
+      text: existing?.routeName ?? '',
+    );
+    final driverNameController = TextEditingController(
+      text: existing?.driverName ?? '',
+    );
+    final driverPhoneController = TextEditingController(
+      text: existing?.driverPhone ?? '',
+    );
+    final capacityController = TextEditingController(
+      text: existing == null ? '40' : '${existing.capacity}',
+    );
+    String status = existing?.status ?? 'active';
     const statuses = ['active', 'maintenance', 'inactive'];
 
-    final created = await showDialog<bool>(
+    final saved = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
         return StatefulBuilder(
           builder: (dialogContext, setDialogState) {
             return AlertDialog(
-              title: const Text('Add Bus'),
+              title: Text(existing == null ? 'Add Bus' : 'Edit Bus'),
               content: SingleChildScrollView(
                 child: Form(
                   key: formKey,
@@ -80,14 +88,19 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
                       TextFormField(
                         controller: capacityController,
                         keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           labelText: 'Seat capacity',
+                          helperText: existing != null
+                              ? '${existing.occupiedSeats} seats currently occupied'
+                              : null,
                         ),
                         validator: (v) {
                           final n = int.tryParse(v ?? '');
-                          return (n == null || n <= 0)
-                              ? 'Enter a valid number'
-                              : null;
+                          if (n == null || n <= 0) return 'Enter a valid number';
+                          if (existing != null && n < existing.occupiedSeats) {
+                            return '${existing.occupiedSeats} seats are already occupied';
+                          }
+                          return null;
                         },
                       ),
                       const SizedBox(height: 12),
@@ -122,7 +135,7 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
                       Navigator.of(dialogContext).pop(true);
                     }
                   },
-                  child: const Text('Add'),
+                  child: Text(existing == null ? 'Add' : 'Save'),
                 ),
               ],
             );
@@ -131,27 +144,41 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
       },
     );
 
-    if (created != true || !mounted) return;
-    final now = DateTime.now();
-    final bus = BusEntity(
-      id: 'bus_${now.microsecondsSinceEpoch}',
-      schoolId: ref.read(currentSchoolIdProvider),
-      number: numberController.text.trim(),
-      routeName: routeController.text.trim(),
-      driverName: driverNameController.text.trim(),
-      driverPhone: driverPhoneController.text.trim(),
-      capacity: int.tryParse(capacityController.text.trim()) ?? 40,
-      occupiedSeats: 0,
-      status: status,
-    );
+    if (saved != true || !mounted) return;
+    final capacity = int.tryParse(capacityController.text.trim()) ?? 40;
 
     try {
-      await ref.read(busListProvider.notifier).addBus(bus);
-      if (!mounted) return;
-      context.showSuccessSnackBar('Bus ${bus.number} added');
+      if (existing == null) {
+        final bus = BusEntity(
+          id: 'bus_${DateTime.now().microsecondsSinceEpoch}',
+          schoolId: ref.read(currentSchoolIdProvider),
+          number: numberController.text.trim(),
+          routeName: routeController.text.trim(),
+          driverName: driverNameController.text.trim(),
+          driverPhone: driverPhoneController.text.trim(),
+          capacity: capacity,
+          occupiedSeats: 0,
+          status: status,
+        );
+        await ref.read(busListProvider.notifier).addBus(bus);
+        if (!mounted) return;
+        context.showSuccessSnackBar('Bus ${bus.number} added');
+      } else {
+        final updated = existing.copyWith(
+          number: numberController.text.trim(),
+          routeName: routeController.text.trim(),
+          driverName: driverNameController.text.trim(),
+          driverPhone: driverPhoneController.text.trim(),
+          capacity: capacity,
+          status: status,
+        );
+        await ref.read(busListProvider.notifier).editBus(updated);
+        if (!mounted) return;
+        context.showSuccessSnackBar('Bus ${updated.number} updated');
+      }
     } catch (e) {
       if (!mounted) return;
-      context.showErrorSnackBar('Could not add bus: $e');
+      context.showErrorSnackBar('Could not save bus: $e');
     }
   }
 
@@ -161,7 +188,7 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: _openAddBusDialog,
+        onPressed: () => _openAddOrEditBusDialog(),
         icon: const Icon(Icons.add),
         label: const Text('Add Bus'),
       ),
@@ -194,6 +221,7 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
                 final bus = buses[index];
                 return _VehicleTile(
                   bus: bus,
+                  onEdit: () => _openAddOrEditBusDialog(existing: bus),
                   onDelete: () async {
                     await ref.read(busListProvider.notifier).deleteBus(bus.id);
                     if (context.mounted) {
@@ -211,9 +239,14 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
 }
 
 class _VehicleTile extends StatelessWidget {
-  const _VehicleTile({required this.bus, required this.onDelete});
+  const _VehicleTile({
+    required this.bus,
+    required this.onEdit,
+    required this.onDelete,
+  });
 
   final BusEntity bus;
+  final VoidCallback onEdit;
   final VoidCallback onDelete;
 
   Color get _statusColor => switch (bus.status) {
@@ -231,53 +264,59 @@ class _VehicleTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlassCard(
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: AppColors.roleTransport.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(10),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onEdit,
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.roleTransport.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(
+                Icons.directions_bus,
+                color: AppColors.roleTransport,
+              ),
             ),
-            child: const Icon(
-              Icons.directions_bus,
-              color: AppColors.roleTransport,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    bus.number,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  Text(bus.routeName),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${bus.occupiedSeats}/${bus.capacity} seats',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  bus.number,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-                Text(bus.routeName),
-                const SizedBox(height: 2),
-                Text(
-                  '${bus.occupiedSeats}/${bus.capacity} seats',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+            Chip(
+              label: Text(_statusLabel, style: const TextStyle(fontSize: 11)),
+              backgroundColor: _statusColor.withValues(alpha: 0.15),
+              labelStyle: TextStyle(color: _statusColor),
+              padding: EdgeInsets.zero,
+              visualDensity: VisualDensity.compact,
+            ),
+            PopupMenuButton<String>(
+              onSelected: (value) {
+                if (value == 'edit') onEdit();
+                if (value == 'delete') onDelete();
+              },
+              itemBuilder: (context) => const [
+                PopupMenuItem(value: 'edit', child: Text('Edit')),
+                PopupMenuItem(value: 'delete', child: Text('Remove')),
               ],
             ),
-          ),
-          Chip(
-            label: Text(_statusLabel, style: const TextStyle(fontSize: 11)),
-            backgroundColor: _statusColor.withValues(alpha: 0.15),
-            labelStyle: TextStyle(color: _statusColor),
-            padding: EdgeInsets.zero,
-            visualDensity: VisualDensity.compact,
-          ),
-          PopupMenuButton<String>(
-            onSelected: (value) {
-              if (value == 'delete') onDelete();
-            },
-            itemBuilder: (context) => const [
-              PopupMenuItem(value: 'delete', child: Text('Remove')),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

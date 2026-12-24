@@ -29,6 +29,12 @@ class BusListNotifier extends AsyncNotifier<List<BusEntity>> {
     await refresh();
   }
 
+  Future<void> editBus(BusEntity bus) async {
+    final repo = ref.read(transportRepositoryProvider);
+    await repo.updateBus(bus);
+    await refresh();
+  }
+
   Future<void> deleteBus(String busId) async {
     final repo = ref.read(transportRepositoryProvider);
     await repo.deleteBus(busId);
